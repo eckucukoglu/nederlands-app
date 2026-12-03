@@ -4,6 +4,7 @@ import { vocabulary } from '../data';
 import { globalDictionary } from '../data/globalDictionary';
 import { useLanguage } from '../contexts/LanguageContext';
 import { speakDutch as speakDutchAudio, getSpeechRate } from '../utils/speech';
+import { safeParseJsonObject, safeParseJsonWordArray, sanitizeWordEntry } from '../utils/safeStorage';
 
 const translations = {
   tr: {
@@ -41,7 +42,8 @@ const translations = {
     history: "Geçmiş (Bu Kelime)",
     known: "Biliniyor",
     unknown: "Bilinmiyor",
-    clickToTranslate: "(Çeviri için tıkla of ⬆️ / Seslendir: ⬇️)",
+    clickToTranslate: "(Çeviri için tıkla veya ⬆️ / Seslendir: ⬇️)",
+    speak: "Oku",
     globalPoolLabel: "Benim Kelime Havuzum",
     bookPoolLabel: "Kitabın Kelime Havuzu"
   },
@@ -81,9 +83,51 @@ const translations = {
     known: "Known",
     unknown: "Unknown",
     clickToTranslate: "(Click to translate or ⬆️ / Speak: ⬇️)",
+    speak: "Speak",
     globalPoolLabel: "My Word Pool",
     bookPoolLabel: "Book's Word Pool"
   }
+};
+
+const isEmptyCard = (word) => typeof word?.id === 'string' && word.id.startsWith('empty');
+
+export const resolveFlashcardWord = (word) => {
+  if (!word || typeof word !== 'object') return { nl: "", tr: "", en: "", example: "" };
+
+  const safeNl = typeof word.nl === 'string' ? word.nl : "";
+  const safeTr = typeof word.tr === 'string' ? word.tr : "";
+  const safeEn = typeof word.en === 'string' ? word.en : "";
+  const safeExample = typeof word.example === 'string' ? word.example : "";
+
+  if (isEmptyCard(word)) {
+    return { ...word, nl: safeNl, tr: safeTr, en: safeEn, example: safeExample };
+  }
+
+  const lower = safeNl.toLowerCase().trim();
+  const cleanLower = lower.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
+
+  const match =
+    globalDictionary.find(item => item.nl.toLowerCase().trim() === lower) ||
+    globalDictionary.find(item => {
+      const itemLow = item.nl.toLowerCase().trim();
+      const itemClean = itemLow.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
+      return itemClean === cleanLower || itemLow === cleanLower;
+    });
+
+  const resolved = {
+    ...word,
+    nl: safeNl,
+    tr: safeTr || match?.tr || "",
+    en: safeEn || match?.en || "",
+    example: safeExample || match?.example || ""
+  };
+  if (Object.prototype.hasOwnProperty.call(resolved, 'pos') && typeof resolved.pos !== 'string') {
+    resolved.pos = '';
+  }
+  if (Object.prototype.hasOwnProperty.call(resolved, 'note') && typeof resolved.note !== 'string') {
+    resolved.note = '';
+  }
+  return resolved;
 };
 
 export default function Flashcards({ initialChapter, chapter }) {
@@ -118,38 +162,18 @@ export default function Flashcards({ initialChapter, chapter }) {
 
   const chapterVocab = useMemo(() => vocabulary.filter(v => v.chapter === targetChapter), [targetChapter]);
 
-  const getResolvedWord = useCallback((word) => {
-    if (!word) return { nl: "", tr: "", en: "", example: "" };
-    if (word.id?.startsWith('empty')) return word;
-
-    const lower = (word.nl || '').toLowerCase().trim();
-    const cleanLower = lower.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
-
-    const match = globalDictionary.find(item => {
-      const itemLow = item.nl.toLowerCase().trim();
-      if (itemLow === lower) return true;
-      const itemClean = itemLow.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
-      return itemClean === cleanLower || itemLow === cleanLower;
-    });
-
-    return {
-      ...word,
-      tr: word.tr || match?.tr || "",
-      en: word.en || match?.en || "",
-      example: word.example || match?.example || ""
-    };
-  }, []);
+  const getResolvedWord = useCallback((word) => resolveFlashcardWord(word), []);
 
   useEffect(() => {
-    const freshStats = JSON.parse(localStorage.getItem('flashcardStats')) || {};
+    const freshStats = safeParseJsonObject('flashcardStats', {});
     setGlobalStats(freshStats);
   }, [targetChapter, mode]);
 
   useEffect(() => {
     let newDeck = [];
     if (mode === 'global') {
-      const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
-      newDeck = Object.values(pool);
+      const pool = safeParseJsonObject('globalWordPool', {});
+      newDeck = Object.values(pool).map(sanitizeWordEntry).filter(Boolean);
       if (newDeck.length === 0) {
         newDeck = [{ id: 'empty_global', nl: "Geen woorden", en: "No words in My Word Pool", tr: "Benim Kelime Havuzumda kelime yok", example: t.emptyGlobalEx }];
       }
@@ -158,14 +182,14 @@ export default function Flashcards({ initialChapter, chapter }) {
     } else if (mode === 'all') {
       newDeck = chapterVocab;
     } else if (mode === 'reading') {
-      const saved = JSON.parse(localStorage.getItem(`readingUnknowns_${targetChapter}`)) || [];
+      const saved = safeParseJsonWordArray(`readingUnknowns_${targetChapter}`, []);
       if (saved.length > 0) {
         newDeck = saved;
       } else {
         newDeck = [{ id: 'empty', nl: "Geen woorden", en: "No words selected", tr: "Kelime seçilmedi", example: t.emptyReadingEx || t.emptyDialogEx }];
       }
     } else {
-      const saved = JSON.parse(localStorage.getItem(`dialogueUnknowns_${targetChapter}`)) || [];
+      const saved = safeParseJsonWordArray(`dialogueUnknowns_${targetChapter}`, []);
       if (saved.length > 0) {
         newDeck = saved;
       } else {
@@ -188,10 +212,10 @@ export default function Flashcards({ initialChapter, chapter }) {
   const displayDeck = useMemo(() => {
     if (!studyUnknownsOnly) return deckData;
     
-    const freshStats = JSON.parse(localStorage.getItem('flashcardStats')) || {};
+    const freshStats = safeParseJsonObject('flashcardStats', {});
     const filtered = deckData.filter(word => {
-      if (word.id?.startsWith('empty')) return false;
-      const wordId = word.id || word.nl;
+      if (isEmptyCard(word)) return false;
+      const wordId = (typeof word.id === 'string' || typeof word.id === 'number') ? word.id : word.nl;
       const stat = freshStats[wordId];
       const isUnknownGlobally = stat?.lastStatus === 'unknown';
       const isUnknownInPool = word.status === 'unknown';
@@ -207,8 +231,8 @@ export default function Flashcards({ initialChapter, chapter }) {
   const currentWord = getResolvedWord(displayDeck[currentIndex] || displayDeck[0]);
   const totalWords = displayDeck.length;
 
-  const trText = currentWord?.tr || "";
-  const enText = currentWord?.en || "";
+  const trText = typeof currentWord?.tr === 'string' ? currentWord.tr : "";
+  const enText = typeof currentWord?.en === 'string' ? currentWord.en : "";
 
   let primaryDisplay = "";
   let secondaryDisplay = "";
@@ -223,7 +247,7 @@ export default function Flashcards({ initialChapter, chapter }) {
 
   const speakWord = useCallback((e) => {
     if(e) e.stopPropagation();
-    if(!currentWord || currentWord.id?.startsWith('empty')) return;
+    if(!currentWord || isEmptyCard(currentWord)) return;
 
     let textToSpeak = "";
     let speechLang = "nl-NL";
@@ -255,13 +279,13 @@ export default function Flashcards({ initialChapter, chapter }) {
   };
 
   const updateStats = useCallback((isKnown) => {
-    if (!currentWord || currentWord.id?.startsWith('empty')) return; 
+    if (!currentWord || isEmptyCard(currentWord)) return; 
     
-    const wordId = currentWord.id || currentWord.nl; 
+    const wordId = (typeof currentWord.id === 'string' || typeof currentWord.id === 'number') ? currentWord.id : currentWord.nl; 
     
     setSessionStats(prev => ({ ...prev, [isKnown ? 'known' : 'unknown']: prev[isKnown ? 'known' : 'unknown'] + 1 }));
 
-    const freshStorage = JSON.parse(localStorage.getItem('flashcardStats')) || {};
+    const freshStorage = safeParseJsonObject('flashcardStats', {});
     const currentGlobal = freshStorage[wordId] || { known: 0, unknown: 0, lastStatus: null };
     
     const newGlobal = {
@@ -278,7 +302,7 @@ export default function Flashcards({ initialChapter, chapter }) {
 
     // Havuz ve genel durum senkronizasyonu
     try {
-      const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+      const pool = safeParseJsonObject('globalWordPool', {});
       const lowerNL = (currentWord.nl || '').toLowerCase();
       const cleanNL = lowerNL.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
       const existing = pool[lowerNL] || pool[cleanNL] || {};
@@ -348,35 +372,35 @@ export default function Flashcards({ initialChapter, chapter }) {
 
   const removeCurrentWord = (e) => {
     if (e) e.stopPropagation();
-    if (!currentWord || currentWord.id?.startsWith('empty')) return;
+    if (!currentWord || isEmptyCard(currentWord)) return;
     
-    const lowerNL = currentWord.nl.toLowerCase();
+    const lowerNL = (typeof currentWord.nl === 'string' ? currentWord.nl : '').toLowerCase();
     let deletedFrom = ""; 
 
     if (mode === 'global') {
-      const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+      const pool = safeParseJsonObject('globalWordPool', {});
       delete pool[lowerNL];
       localStorage.setItem('globalWordPool', JSON.stringify(pool));
       deletedFrom = lang === 'tr' ? "Benim Kelime Havuzum'dan" : "My Word Pool";
     } else if (mode === 'dialogue') {
       const storageKey = `dialogueUnknowns_${targetChapter}`;
-      let existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
-      existingUnknowns = existingUnknowns.filter(w => w.nl?.toLowerCase() !== lowerNL);
+      let existingUnknowns = safeParseJsonWordArray(storageKey, []);
+      existingUnknowns = existingUnknowns.filter(w => w.nl.toLowerCase() !== lowerNL);
       localStorage.setItem(storageKey, JSON.stringify(existingUnknowns));
       
       const statusKey = `dialogueWordStatuses_${targetChapter}`;
-      const statuses = JSON.parse(localStorage.getItem(statusKey)) || {};
+      const statuses = safeParseJsonObject(statusKey, {});
       delete statuses[lowerNL]; 
       localStorage.setItem(statusKey, JSON.stringify(statuses));
       deletedFrom = lang === 'tr' ? "Diyalog Kelimelerim listesinden" : "Dialogue Words";
     } else if (mode === 'reading') {
       const storageKey = `readingUnknowns_${targetChapter}`;
-      let existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
-      existingUnknowns = existingUnknowns.filter(w => w.nl?.toLowerCase() !== lowerNL);
+      let existingUnknowns = safeParseJsonWordArray(storageKey, []);
+      existingUnknowns = existingUnknowns.filter(w => w.nl.toLowerCase() !== lowerNL);
       localStorage.setItem(storageKey, JSON.stringify(existingUnknowns));
       
       const statusKey = `readingWordStatuses_${targetChapter}`;
-      const statuses = JSON.parse(localStorage.getItem(statusKey)) || {};
+      const statuses = safeParseJsonObject(statusKey, {});
       delete statuses[lowerNL]; 
       localStorage.setItem(statusKey, JSON.stringify(statuses));
       deletedFrom = lang === 'tr' ? "Okuma Kelimelerim listesinden" : "Reading Words";
@@ -392,7 +416,7 @@ export default function Flashcards({ initialChapter, chapter }) {
     window.dispatchEvent(new Event('wordStatusUpdated'));
 
     setDeckData(prev => {
-      const newDeck = prev.filter(w => w.nl?.toLowerCase() !== lowerNL);
+      const newDeck = prev.filter(w => (typeof w?.nl === 'string' ? w.nl.toLowerCase() : '') !== lowerNL);
       if (newDeck.length === 0) {
          return [{ id: 'empty_deleted', nl: t.emptyFilterTitle, en: t.noWordsInList, tr: t.noWordsInList, example: t.emptyFilterEx }];
       }
@@ -407,12 +431,12 @@ export default function Flashcards({ initialChapter, chapter }) {
   };
 
   const getListData = () => {
-    let rawList = deckData.filter(w => !w.id?.startsWith('empty')).map(getResolvedWord);
-    const freshStats = JSON.parse(localStorage.getItem('flashcardStats')) || {};
+    let rawList = deckData.filter(w => !isEmptyCard(w)).map(getResolvedWord);
+    const freshStats = safeParseJsonObject('flashcardStats', {});
 
     if (listModal.type === 'unknown') {
       rawList = rawList.filter(word => {
-        const wordId = word.id || word.nl;
+        const wordId = (typeof word.id === 'string' || typeof word.id === 'number') ? word.id : word.nl;
         const stat = freshStats[wordId];
         return stat?.lastStatus === 'unknown' || word.status === 'unknown';
       });
@@ -428,9 +452,10 @@ export default function Flashcards({ initialChapter, chapter }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const wordGlobalStat = globalStats[currentWord?.id || currentWord?.nl] || { known: 0, unknown: 0, lastStatus: null };
+  const currentWordId = (typeof currentWord?.id === 'string' || typeof currentWord?.id === 'number') ? currentWord.id : currentWord?.nl;
+  const wordGlobalStat = globalStats[currentWordId] || { known: 0, unknown: 0, lastStatus: null };
   const sessionCompleted = sessionStats.known + sessionStats.unknown;
-  const progressPercentage = totalWords > 0 && !currentWord?.id?.startsWith('empty')
+  const progressPercentage = totalWords > 0 && !isEmptyCard(currentWord)
     ? Math.min(100, Math.round((sessionCompleted / totalWords) * 100))
     : 0;
 
@@ -483,17 +508,22 @@ export default function Flashcards({ initialChapter, chapter }) {
             <div className="overflow-y-auto p-4 sm:p-5 flex-1 scrollbar-thin scrollbar-thumb-slate-700">
               {getListData().length > 0 ? (
                 <ul className="space-y-2">
-                  {getListData().map((w, i) => (
-                    <li key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-slate-800/50 rounded-xl border border-slate-700/50">
-                      <span className="font-bold text-brand-400 text-sm sm:text-base">{w.nl}</span>
-                      <div className="flex flex-col sm:items-end text-xs sm:text-sm mt-1 sm:mt-0">
-                        <span className="font-bold text-slate-200">{lang === 'tr' ? (w.tr || w.en) : (w.en || w.tr)}</span>
-                        {w.tr && w.en && w.tr.toLowerCase() !== w.en.toLowerCase() && (
-                          <span className="text-slate-400 text-xs">{lang === 'tr' ? w.en : w.tr}</span>
-                        )}
-                      </div>
-                    </li>
-                  ))}
+                  {getListData().map((w, i) => {
+                    const wNl = typeof w?.nl === 'string' ? w.nl : '';
+                    const wTr = typeof w?.tr === 'string' ? w.tr : '';
+                    const wEn = typeof w?.en === 'string' ? w.en : '';
+                    return (
+                      <li key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-slate-800/50 rounded-xl border border-slate-700/50">
+                        <span className="font-bold text-brand-400 text-sm sm:text-base">{wNl}</span>
+                        <div className="flex flex-col sm:items-end text-xs sm:text-sm mt-1 sm:mt-0">
+                          <span className="font-bold text-slate-200">{lang === 'tr' ? (wTr || wEn) : (wEn || wTr)}</span>
+                          {wTr && wEn && wTr.toLowerCase() !== wEn.toLowerCase() && (
+                            <span className="text-slate-400 text-xs">{lang === 'tr' ? wEn : wTr}</span>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <div className="text-center text-slate-500 py-12 flex flex-col items-center">
@@ -597,7 +627,7 @@ export default function Flashcards({ initialChapter, chapter }) {
         {(mode === 'global' || mode === 'dialogue' || mode === 'reading') && (
           <button 
             onClick={removeCurrentWord}
-            disabled={!currentWord || currentWord.id?.startsWith('empty')}
+            disabled={!currentWord || isEmptyCard(currentWord)}
             className="bg-slate-800 border border-slate-600 text-rose-400 hover:bg-rose-900/40 hover:text-rose-300 hover:border-rose-500 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <i className="fa-solid fa-trash-can"></i> {t.deleteWord}
@@ -607,7 +637,7 @@ export default function Flashcards({ initialChapter, chapter }) {
 
       <div className="bg-slate-800 p-5 rounded-2xl shadow-sm border border-slate-700">
         <div className="flex justify-between text-sm font-bold text-slate-400 mb-3">
-          <span>{t.card}: {totalWords > 0 && !currentWord?.id?.startsWith('empty') ? currentIndex + 1 : 0} / {totalWords}</span>
+          <span>{t.card}: {totalWords > 0 && !isEmptyCard(currentWord) ? currentIndex + 1 : 0} / {totalWords}</span>
           <span className="text-brand-400">{t.progress}: %{progressPercentage}</span>
         </div>
         <div className="w-full bg-slate-700 h-3 rounded-full overflow-hidden">
@@ -642,7 +672,7 @@ export default function Flashcards({ initialChapter, chapter }) {
                   {isReversed ? (lang === 'tr' ? 'Türkçe / İngilizce' : 'English / Turkish') : 'Nederlands'}
                 </span>
                 {/* Durum etiketi artık her modda görünebilecek */}
-                {currentWord?.status && !currentWord.id?.startsWith('empty') && (
+                {(currentWord?.status === 'known' || currentWord?.status === 'unknown') && !isEmptyCard(currentWord) && (
                   <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase border ${currentWord.status === 'known' ? 'bg-emerald-900/40 text-emerald-400 border-emerald-700/50' : 'bg-rose-900/40 text-rose-400 border-rose-700/50'}`}>
                     {currentWord.status === 'known' ? t.known : t.unknown}
                   </span>
@@ -684,7 +714,7 @@ export default function Flashcards({ initialChapter, chapter }) {
                 {isReversed ? (
                   <>
                     <h3 className="text-4xl font-extrabold drop-shadow-md">{currentWord?.nl}</h3>
-                    {currentWord?.example && !currentWord.id?.startsWith('empty') && (
+                    {currentWord?.example && !isEmptyCard(currentWord) && (
                       <div className="mt-4 p-2.5 bg-black/20 rounded-xl border border-white/10 w-full max-w-md">
                         <p className="text-xs sm:text-sm text-rose-50 italic">"{currentWord?.example}"</p>
                       </div>
@@ -697,7 +727,7 @@ export default function Flashcards({ initialChapter, chapter }) {
                       <h4 className="text-base font-normal mt-2 text-rose-100/80">{secondaryDisplay}</h4>
                     )}
                     
-                    {currentWord?.example && !currentWord.id?.startsWith('empty') && (
+                    {currentWord?.example && !isEmptyCard(currentWord) && (
                       <div className="mt-4 p-2.5 bg-black/20 rounded-xl border border-white/10 w-full max-w-md">
                         <p className="text-xs sm:text-sm text-rose-50 italic">"{currentWord?.example}"</p>
                       </div>
@@ -743,7 +773,7 @@ export default function Flashcards({ initialChapter, chapter }) {
 
         <div className="text-center mt-6">
           <div className="text-slate-500 text-[11px] sm:text-xs font-medium bg-slate-800/50 py-2 px-4 rounded-lg inline-block border border-slate-700/50">
-             <i className="fa-regular fa-keyboard mr-1.5"></i> {t.keyboard}: <strong>⬆️</strong> {t.flip} &nbsp;•&nbsp; <strong>⬇️</strong> Oku &nbsp;•&nbsp; <strong>⬅️</strong> {t.dontKnow} &nbsp;•&nbsp; <strong>➡️</strong> {t.know}
+             <i className="fa-regular fa-keyboard mr-1.5"></i> {t.keyboard}: <strong>⬆️</strong> {t.flip} &nbsp;•&nbsp; <strong>⬇️</strong> {t.speak} &nbsp;•&nbsp; <strong>⬅️</strong> {t.dontKnow} &nbsp;•&nbsp; <strong>➡️</strong> {t.know}
           </div>
         </div>
 

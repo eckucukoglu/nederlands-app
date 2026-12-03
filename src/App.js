@@ -20,6 +20,8 @@ import { auth, isSignInWithEmailLink, signInWithEmailLink, onAuthStateChanged, h
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { speakDutch as speakDutchAudio } from './utils/speech';
 import { calculateOverallProgress } from './utils/progress';
+import { safeParseJsonObject, sanitizeWordEntry } from './utils/safeStorage';
+import { fallbackDictionary, getFallbackEntry, escapeRegExp } from './utils/dictionaryLookup';
 import { APP_VERSION } from './version';
 import { 
   normalizeSectionId, 
@@ -38,22 +40,114 @@ const chapterTitles = {
   17: "Thuis", 18: "Bij de politie"
 };
 
-const fallbackDictionary = {
-  "de": "the", "een": "a/an", "het": "the", "ik": "I", "u": "you (formal)", "we": "we", "ze": "they", "mijn": "my", "uw": "your",
-  "is": "is", "zijn": "are", "ben": "am", "heeft": "has", "hebt": "have", "hebben": "have", "heb": "have", "kunt": "can", "wil": "want",
-  "wat": "what", "waar": "where", "wanneer": "when", "hoe": "how", "waarom": "why",
-  "nou": "well", "hoef": "need to", "niet": "not", "te": "to", "vragen": "ask", "hier": "here", "komt": "comes", "doen": "do",
-  "nee": "no", "dat": "that", "wel": "indeed/well", "er": "there", "aan": "on", "hand": "hand", "ziet": "see", "zit": "sit/is", 
-  "onder": "under / covered in", "rode": "red", "zitten": "sit/are", "op": "on", "en": "and", "alleen": "only", "maar": "but", 
-  "niets": "nothing", "sinds": "since", "vertellen": "tell", "gisteren": "yesterday", "met": "with", "huis": "house", "naar": "to",
-  "nog": "still/yet", "biertje": "beer", "iets": "something", "eigenlijk": "actually", "dagen": "days", "o": "oh", "ja": "yes", 
-  "in": "in", "weekend": "weekend", "heel": "very", "veel": "much/many", "aardbeien": "strawberries", "tuin": "garden", "meer": "more", 
-  "dan": "than", "jaar": "year", "andere": "other", "verder": "further", "mee": "along", "graag": "gladly", "voor": "for", 
-  "volgende": "next", "week": "week", "nieuwe": "new", "maken": "make", "bedankt": "thanks", "tot": "until/see you",
-  "beetje": "a bit", "van": "from", "onze": "our", "zeg": "say", "je": "you", "heet": "is called", "ook": "also", "erg": "very",
-  "sorry": "sorry", "zegt": "say", "oud": "old", "dus": "so", "bent": "are", "hij": "he/it", "prima": "fine", "misschien": "maybe", 
-  "even": "just/briefly", "kijken": "look", "vanmorgen": "this morning", "goed": "good", "zal": "will", "hele": "whole", 
-  "weer": "again", "als": "like/as", "nieuw": "new", "woorden": "words", "morgen": "tomorrow", "overmorgen": "the day after tomorrow", "dag": "dag"
+// fallbackDictionary moved to src/utils/dictionaryLookup.js
+export { escapeRegExp };
+
+const NON_CHAPTER_VIEWS = ['home', 'verbs', 'grammar', 'flashcards'];
+
+const isValidTabId = (id) =>
+  Boolean(id && (NON_CHAPTER_VIEWS.includes(id) || bookSections.some(s => s.id === id)));
+
+export const searchGlobalVocabulary = (
+  query,
+  {
+    vocab = vocabulary,
+    dictionary = globalDictionary,
+    customPool = {},
+    fallbackDict = fallbackDictionary,
+    notFoundText = 'Not found in dictionary',
+  } = {}
+) => {
+  const cleanWord = String(query || '').trim().toLowerCase();
+  if (!cleanWord) return [];
+
+  const customVocab = Object.values(customPool || {})
+    .map(sanitizeWordEntry)
+    .filter(Boolean)
+    .map(wordObj => ({
+      nl: wordObj.nl,
+      en: typeof wordObj.en === 'string' ? wordObj.en : "",
+      tr: typeof wordObj.tr === 'string' ? wordObj.tr : "",
+      example: typeof wordObj.example === 'string' ? wordObj.example : "",
+      pos: typeof wordObj.pos === 'string' ? wordObj.pos : "",
+      note: typeof wordObj.note === 'string' ? wordObj.note : ""
+    }));
+
+  const allVocab = [...vocab, ...dictionary, ...customVocab];
+  const uniqueVocabMap = new Map();
+  allVocab.forEach(item => {
+    const cleanItem = sanitizeWordEntry(item);
+    if (cleanItem) {
+      uniqueVocabMap.set(cleanItem.nl.toLowerCase(), {
+        ...cleanItem,
+        en: typeof cleanItem.en === 'string' ? cleanItem.en : "",
+        tr: typeof cleanItem.tr === 'string' ? cleanItem.tr : "",
+        example: typeof cleanItem.example === 'string' ? cleanItem.example : "",
+        pos: typeof cleanItem.pos === 'string' ? cleanItem.pos : "",
+        note: typeof cleanItem.note === 'string' ? cleanItem.note : ""
+      });
+    }
+  });
+  const uniqueVocab = Array.from(uniqueVocabMap.values());
+
+  const escapedWord = escapeRegExp(cleanWord);
+  const regex = new RegExp(`\\b${escapedWord}\\b`, 'i');
+  let matches = uniqueVocab.filter(v =>
+    regex.test(v.nl) ||
+    (typeof v.en === 'string' && v.en && regex.test(v.en)) ||
+    (typeof v.tr === 'string' && v.tr && regex.test(v.tr))
+  );
+
+  if (matches.length === 0) {
+    matches = uniqueVocab.filter(v =>
+      v.nl.toLowerCase().includes(cleanWord) ||
+      (typeof v.en === 'string' && v.en.toLowerCase().includes(cleanWord)) ||
+      (typeof v.tr === 'string' && v.tr.toLowerCase().includes(cleanWord))
+    );
+  }
+
+  if (matches.length === 0) {
+    const rawFallback =
+      fallbackDict && Object.prototype.hasOwnProperty.call(fallbackDict, cleanWord)
+        ? fallbackDict[cleanWord]
+        : null;
+    const fallbackObj = rawFallback
+      ? (typeof rawFallback === 'string'
+          ? { en: rawFallback, tr: rawFallback }
+          : {
+              en: typeof rawFallback.en === 'string' ? rawFallback.en : '',
+              tr: typeof rawFallback.tr === 'string' ? rawFallback.tr : ''
+            })
+      : null;
+    matches = [{
+      nl: cleanWord,
+      en: fallbackObj?.en || "Translation not available",
+      tr: fallbackObj?.tr || "Çeviri bulunamadı",
+      example: fallbackObj ? "Uit de dialoog" : notFoundText,
+      isCustom: !fallbackObj
+    }];
+  }
+
+  matches.sort((a, b) => {
+    const aExactNl = a.nl.toLowerCase() === cleanWord ? -2 : 0;
+    const bExactNl = b.nl.toLowerCase() === cleanWord ? -2 : 0;
+
+    const aEn = typeof a.en === 'string' ? a.en.toLowerCase() : '';
+    const aTr = typeof a.tr === 'string' ? a.tr.toLowerCase() : '';
+    const bEn = typeof b.en === 'string' ? b.en.toLowerCase() : '';
+    const bTr = typeof b.tr === 'string' ? b.tr.toLowerCase() : '';
+
+    const aExactOther = (aEn === cleanWord || aTr === cleanWord) ? -1 : 0;
+    const bExactOther = (bEn === cleanWord || bTr === cleanWord) ? -1 : 0;
+
+    const aScore = aExactNl + aExactOther;
+    const bScore = bExactNl + bExactOther;
+
+    if (aScore !== bScore) return aScore - bScore;
+    return a.nl.length - b.nl.length;
+  });
+
+  return matches;
 };
 
 // --- ORTAK KILAVUZ (ABOUT) BİLEŞENİ ---
@@ -365,7 +459,17 @@ const GuideContent = ({ lang }) => (
 
 
 function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
-  const { lang, t } = useLanguage(); 
+  const { lang, setLang, t } = useLanguage(); 
+
+  const handleHeaderLangToggle = (e) => {
+    const choiceEl = e.target?.closest?.('[data-lang-choice]');
+    const chosen = choiceEl?.getAttribute('data-lang-choice');
+    if (chosen === 'tr' || chosen === 'en') {
+      setLang(chosen);
+    } else {
+      setLang(lang === 'tr' ? 'en' : 'tr');
+    }
+  };
   
   const availableChapters = [...new Set(bookSections.map(sec => sec.chapter))].filter(Boolean).sort((a, b) => a - b);
   const fallbackChapter = availableChapters[0] || 1;
@@ -381,46 +485,28 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
   }, []);
 
   const [favorites, setFavorites] = useState(() => {
-    const saved = localStorage.getItem('favoriteSections');
-    if (!saved) return {};
-    try {
-      const parsed = JSON.parse(saved);
-      const { migrated } = migrateFavoriteSections(parsed);
-      return migrated;
-    } catch (e) {
-      return {};
-    }
+    const parsed = safeParseJsonObject('favoriteSections', {});
+    const { migrated } = migrateFavoriteSections(parsed);
+    return migrated;
   });
 
   const [completed, setCompleted] = useState(() => {
-    const saved = localStorage.getItem('completedSections');
-    if (!saved) return {};
-    try {
-      const parsed = JSON.parse(saved);
-      const { migrated } = migrateCompletedSections(parsed);
-      return migrated;
-    } catch (e) {
-      return {};
-    }
+    const parsed = safeParseJsonObject('completedSections', {});
+    const { migrated } = migrateCompletedSections(parsed);
+    return migrated;
   });
 
   useEffect(() => {
     const handleCloudRestore = () => {
-      const savedComp = localStorage.getItem('completedSections');
-      if (savedComp) {
-        try {
-          const parsed = JSON.parse(savedComp);
-          const { migrated } = migrateCompletedSections(parsed);
-          setCompleted(migrated);
-        } catch (e) {}
+      if (localStorage.getItem('completedSections')) {
+        const parsed = safeParseJsonObject('completedSections', {});
+        const { migrated } = migrateCompletedSections(parsed);
+        setCompleted(migrated);
       }
-      const savedFavs = localStorage.getItem('favoriteSections');
-      if (savedFavs) {
-        try {
-          const parsed = JSON.parse(savedFavs);
-          const { migrated } = migrateFavoriteSections(parsed);
-          setFavorites(migrated);
-        } catch (e) {}
+      if (localStorage.getItem('favoriteSections')) {
+        const parsed = safeParseJsonObject('favoriteSections', {});
+        const { migrated } = migrateFavoriteSections(parsed);
+        setFavorites(migrated);
       }
     };
 
@@ -431,23 +517,37 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
   const [activeTab, setActiveTab] = useState(() => {
     const savedTab = localStorage.getItem(`lastVisitedTab_${currentChapter}`);
     const normalizedTab = savedTab ? normalizeSectionId(savedTab) : null;
+    const isRestorableSection =
+      Boolean(normalizedTab) &&
+      !NON_CHAPTER_VIEWS.includes(normalizedTab) &&
+      bookSections.some(s => s.id === normalizedTab && s.chapter === currentChapter);
     const hasData = (Object.keys(favorites).length > 0) || (Object.keys(completed).length > 0);
-    if (!normalizedTab && !hasData) return 'home';
-    return normalizedTab ? normalizedTab : `${currentChapter}.1`;
+    if (!isRestorableSection && !hasData) return 'home';
+    return isRestorableSection ? normalizedTab : `${currentChapter}.1`;
   });
 
   const [previousTab, setPreviousTab] = useState('home');
 
   const [lastTabBeforeHome, setLastTabBeforeHome] = useState(() => {
     const saved = localStorage.getItem('lastTabBeforeHome');
-    if (saved && saved !== 'home') return normalizeSectionId(saved);
+    const normalizedSaved = saved ? normalizeSectionId(saved) : null;
+    if (normalizedSaved && normalizedSaved !== 'home' && isValidTabId(normalizedSaved)) {
+      return normalizedSaved;
+    }
     const savedTab = localStorage.getItem(`lastVisitedTab_${currentChapter}`);
-    if (savedTab && savedTab !== 'home') return normalizeSectionId(savedTab);
+    const normalizedSavedTab = savedTab ? normalizeSectionId(savedTab) : null;
+    if (
+      normalizedSavedTab &&
+      !NON_CHAPTER_VIEWS.includes(normalizedSavedTab) &&
+      bookSections.some(s => s.id === normalizedSavedTab && s.chapter === currentChapter)
+    ) {
+      return normalizedSavedTab;
+    }
     return `${currentChapter}.1`;
   });
 
   useEffect(() => {
-    if (activeTab !== 'home') {
+    if (activeTab !== 'home' && isValidTabId(activeTab)) {
       setLastTabBeforeHome(activeTab);
       localStorage.setItem('lastTabBeforeHome', activeTab);
     }
@@ -471,17 +571,25 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
   const [isSectionBarOverflowing, setIsSectionBarOverflowing] = useState(false);
 
   const [globalWordStatuses, setGlobalWordStatuses] = useState(() => {
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     const statuses = {};
-    Object.keys(pool).forEach(key => { statuses[key] = pool[key].status; });
+    Object.keys(pool).forEach(key => {
+      if (pool[key] && typeof pool[key] === 'object') {
+        statuses[key] = pool[key].status;
+      }
+    });
     return statuses;
   });
 
   useEffect(() => {
     const fetchStatuses = () => {
-      const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+      const pool = safeParseJsonObject('globalWordPool', {});
       const statuses = {};
-      Object.keys(pool).forEach(key => { statuses[key] = pool[key].status; });
+      Object.keys(pool).forEach(key => {
+        if (pool[key] && typeof pool[key] === 'object') {
+          statuses[key] = pool[key].status;
+        }
+      });
       setGlobalWordStatuses(statuses);
     };
     fetchStatuses();
@@ -741,11 +849,11 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
   };
 
   const checkIsCustom = (word) => {
-    const customPool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
-    const customVocab = Object.values(customPool);
+    const customPool = safeParseJsonObject('globalWordPool', {});
+    const customVocab = Object.values(customPool).filter(v => v && typeof v.nl === 'string');
     const allVocab = [...vocabulary, ...globalDictionary, ...customVocab];
-    const isMatched = allVocab.some(v => v.nl.toLowerCase() === word.toLowerCase());
-    const hasFallback = !!fallbackDictionary[word.toLowerCase()];
+    const isMatched = allVocab.some(v => v && typeof v.nl === 'string' && v.nl.toLowerCase() === word.toLowerCase());
+    const hasFallback = Boolean(getFallbackEntry(word));
     
     return !isMatched && !hasFallback;
   };
@@ -757,69 +865,17 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
 
     setLastSearchedQuery(cleanWord);
 
-    const customPool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
-    const customVocab = Object.values(customPool).map(wordObj => ({
-      nl: wordObj.nl,
-      en: wordObj.en || "",
-      tr: wordObj.tr || "",
-      example: wordObj.example || ""
-    }));
-
-    const allVocab = [...vocabulary, ...globalDictionary, ...customVocab];
-    const uniqueVocabMap = new Map();
-    allVocab.forEach(item => {
-      uniqueVocabMap.set(item.nl.toLowerCase(), item);
-    });
-    const uniqueVocab = Array.from(uniqueVocabMap.values());
-
-    let matches = [];
-    try {
-      const regex = new RegExp(`\\b${cleanWord}\\b`, 'i');
-      matches = uniqueVocab.filter(v => 
-        regex.test(v.nl) || 
-        (v.en && regex.test(v.en)) || 
-        (v.tr && regex.test(v.tr))
-      );
-    } catch (err) { console.error("Regex error:", err); }
-
-    if (matches.length === 0) {
-      matches = uniqueVocab.filter(v => 
-        v.nl.toLowerCase().includes(cleanWord) || 
-        (v.en && v.en.toLowerCase().includes(cleanWord)) || 
-        (v.tr && v.tr.toLowerCase().includes(cleanWord))
-      );
-    }
-
-    if (matches.length === 0) {
-      const fallback = fallbackDictionary[cleanWord];
-      matches = [{ 
-        nl: cleanWord, 
-        en: fallback || "Translation not available", 
-        tr: fallback ? "Çeviri bulunamadı" : "Çeviri bulunamadı",
-        example: fallback ? "Uit de dialoog" : t('notFound'),
-        isCustom: !fallback 
-      }];
-    }
-
-    matches.sort((a, b) => {
-      const aExactNl = a.nl.toLowerCase() === cleanWord ? -2 : 0;
-      const bExactNl = b.nl.toLowerCase() === cleanWord ? -2 : 0;
-      
-      const aExactOther = (a.en?.toLowerCase() === cleanWord || a.tr?.toLowerCase() === cleanWord) ? -1 : 0;
-      const bExactOther = (b.en?.toLowerCase() === cleanWord || b.tr?.toLowerCase() === cleanWord) ? -1 : 0;
-
-      const aScore = aExactNl + aExactOther;
-      const bScore = bExactNl + bExactOther;
-
-      if (aScore !== bScore) return aScore - bScore;
-      return a.nl.length - b.nl.length;
+    const customPool = safeParseJsonObject('globalWordPool', {});
+    const matches = searchGlobalVocabulary(cleanWord, {
+      customPool,
+      notFoundText: t('notFound'),
     });
 
     setSearchResults(matches);
   };
 
   const saveToGlobalPool = (wordObj, status) => {
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     if (status === undefined) {
       delete pool[wordObj.nl.toLowerCase()];
     } else {
@@ -897,10 +953,11 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
        return;
     }
 
+    const fb = getFallbackEntry(targetWord);
     const wordObj = {
       nl: targetWord,
-      en: "Not found in dictionary",
-      tr: "Sözlükte bulunamadı",
+      en: fb?.en || "Not found in dictionary",
+      tr: fb?.tr || "Sözlükte bulunamadı",
       example: "Manually marked by the user."
     };
 
@@ -937,7 +994,7 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
   }, [currentChapter]);
 
   useEffect(() => {
-    if (activeTab !== 'home') {
+    if (!NON_CHAPTER_VIEWS.includes(activeTab) && bookSections.some(s => s.id === activeTab)) {
       localStorage.setItem(`lastVisitedTab_${currentChapter}`, activeTab);
     }
   }, [activeTab, currentChapter]);
@@ -946,15 +1003,15 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
     const newChapter = Number(e.target.value);
     setCurrentChapter(newChapter);
 
-    if (activeTab === 'flashcards') {
-      // Flashcards açıkken chapter değişirse sayfadan çıkma, o chapter'ın kelimelerini aç
-      return;
-    }
-
     const savedTab = localStorage.getItem(`lastVisitedTab_${newChapter}`);
     const normalizedTab = savedTab ? normalizeSectionId(savedTab) : null;
     
-    if (normalizedTab && !normalizedTab.includes('On-Class') && normalizedTab !== 'home') {
+    if (
+      normalizedTab &&
+      !normalizedTab.includes('On-Class') &&
+      !NON_CHAPTER_VIEWS.includes(normalizedTab) &&
+      bookSections.some(s => s.id === normalizedTab && s.chapter === newChapter)
+    ) {
        setActiveTab(normalizedTab);
     } else {
        setActiveTab(`${newChapter}.1`);
@@ -986,7 +1043,7 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
     const sec = bookSections.find(s => s.id === secId || s.legacyId === secId || s.id === rawSecId);
     if (sec && sec.title) {
       const titleStr = typeof sec.title === 'object' ? (sec.title[lang] || sec.title.tr || sec.title.en) : sec.title;
-      const clean = String(titleStr).replace(new RegExp(`^(?:${sec.id.replace('.', '\\.')}\\s*[-–:]?\\s*)+`, 'i'), '').trim();
+      const clean = String(titleStr).replace(new RegExp(`^(?:${escapeRegExp(sec.id)}\\s*[-–:]?\\s*)+`, 'i'), '').trim();
       return clean ? `${sec.id} - ${clean}` : sec.id;
     }
     return `${secId} (${lang === 'tr' ? "Alıştırma" : "Exercise"})`;
@@ -997,7 +1054,11 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
     setIsSearchExpanded(false);
 
     if (activeTab === 'home') {
-      const target = lastTabBeforeHome || localStorage.getItem('lastTabBeforeHome') || `${currentChapter}.1`;
+      const rawTarget = lastTabBeforeHome || localStorage.getItem('lastTabBeforeHome');
+      const normalizedTarget = rawTarget ? normalizeSectionId(rawTarget) : null;
+      const target = (normalizedTarget && normalizedTarget !== 'home' && isValidTabId(normalizedTarget))
+        ? normalizedTarget
+        : `${currentChapter}.1`;
       if (target.startsWith('On-Class-')) {
         const ch = Number(target.replace('On-Class-', ''));
         if (!isNaN(ch) && availableChapters.includes(ch)) {
@@ -1050,12 +1111,16 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
         </div>
         <div className="space-y-3">
           {searchResults.map((wordObj, idx) => {
-            const currentStatus = globalWordStatuses[wordObj.nl.toLowerCase()];
+            const nlStr = typeof wordObj?.nl === 'string' ? wordObj.nl : '';
+            const trStr = typeof wordObj?.tr === 'string' ? wordObj.tr : '';
+            const enStr = typeof wordObj?.en === 'string' ? wordObj.en : '';
+            const exStr = typeof wordObj?.example === 'string' ? wordObj.example : '';
+            const currentStatus = nlStr ? globalWordStatuses[nlStr.toLowerCase()] : undefined;
             return (
               <div key={idx} className="border-b border-slate-700 last:border-0 pb-3 last:pb-0">
                 <div className="flex justify-between items-center mb-1">
-                  <h3 className="font-bold text-brand-400 text-[15px] leading-tight">{wordObj.nl}</h3>
-                  <button type="button" onClick={() => speakDutch(wordObj.nl)} className="text-slate-400 hover:text-brand-300 ml-2">
+                  <h3 className="font-bold text-brand-400 text-[15px] leading-tight">{nlStr}</h3>
+                  <button type="button" onClick={() => speakDutch(nlStr)} className="text-slate-400 hover:text-brand-300 ml-2">
                     <i className="fa-solid fa-volume-high text-xs"></i>
                   </button>
                 </div>
@@ -1063,38 +1128,38 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                 <div className="leading-snug mb-1.5 flex flex-col gap-0.5">
                   {lang === 'tr' ? (
                     <>
-                      {wordObj.tr && (
+                      {trStr && (
                         <div>
                           <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">TR</span>
-                          <span className="text-[14px] font-bold text-slate-100">{wordObj.tr}</span>
+                          <span className="text-[14px] font-bold text-slate-100">{trStr}</span>
                         </div>
                       )}
-                      {wordObj.en && (
+                      {enStr && (
                         <div>
                           <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">GB</span>
-                          <span className="text-[13px] font-normal text-slate-400">{wordObj.en}</span>
+                          <span className="text-[13px] font-normal text-slate-400">{enStr}</span>
                         </div>
                       )}
                     </>
                   ) : (
                     <>
-                      {wordObj.en && (
+                      {enStr && (
                         <div>
                           <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">GB</span>
-                          <span className="text-[14px] font-bold text-slate-100">{wordObj.en}</span>
+                          <span className="text-[14px] font-bold text-slate-100">{enStr}</span>
                         </div>
                       )}
-                      {wordObj.tr && (
+                      {trStr && (
                         <div>
                           <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">TR</span>
-                          <span className="text-[13px] font-normal text-slate-400">{wordObj.tr}</span>
+                          <span className="text-[13px] font-normal text-slate-400">{trStr}</span>
                         </div>
                       )}
                     </>
                   )}
                 </div>
 
-                {wordObj.example && <p className="text-[11px] text-slate-400 italic mb-2 leading-snug">"{wordObj.example}"</p>}
+                {exStr && <p className="text-[11px] text-slate-400 italic mb-2 leading-snug">"{exStr}"</p>}
                 <div className="flex gap-2 mt-1.5">
                   <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleSearchWordKnowledge(wordObj, true); }} className={`flex-1 py-1.5 rounded-md text-xs transition-all border ${currentStatus === 'known' ? 'bg-emerald-600 border-emerald-500 text-white shadow-inner scale-[0.98]' : 'bg-slate-700/50 border-slate-600 hover:bg-emerald-900/40 hover:border-emerald-700/50 text-slate-300'}`}><i className="fa-solid fa-check"></i></button>
                   <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleSearchWordKnowledge(wordObj, false); }} className={`flex-1 py-1.5 rounded-md text-xs transition-all border ${currentStatus === 'unknown' ? 'bg-rose-600 border-rose-500 text-white shadow-inner scale-[0.98]' : 'bg-slate-700/50 border-slate-600 hover:bg-rose-900/40 hover:border-rose-700/50 text-slate-300'}`}><i className="fa-solid fa-xmark"></i></button>
@@ -1419,6 +1484,30 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
               )}
             </button>
 
+            {/* DİL GEÇİŞ PİLLİ (SADECE DESKTOP - 390px MOBİLDE OVERFLOW ÖNLEME) */}
+            <button
+              type="button"
+              data-testid="header-lang-toggle"
+              onClick={handleHeaderLangToggle}
+              aria-label={lang === 'tr' ? 'Dil değiştir (TR / EN)' : 'Switch language (TR / EN)'}
+              title={lang === 'tr' ? 'Dili değiştir: Türkçe / English' : 'Switch language: Turkish / English'}
+              className="hidden sm:flex items-center bg-slate-800/80 hover:bg-slate-800 border border-slate-700/70 hover:border-brand-500/60 rounded-full p-0.5 gap-0.5 text-[11px] font-extrabold transition-all shadow-sm cursor-pointer flex-shrink-0"
+            >
+              <span
+                data-lang-choice="tr"
+                className={`px-2 py-1 rounded-full transition-colors ${lang === 'tr' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                TR
+              </span>
+              <span className="text-slate-600 select-none">|</span>
+              <span
+                data-lang-choice="en"
+                className={`px-2 py-1 rounded-full transition-colors ${lang === 'en' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+              >
+                EN
+              </span>
+            </button>
+
             {/* ARAMA BUTONU */}
             <div className="relative flex items-center" ref={searchRef}>
               <div className={`hidden sm:flex transition-all duration-300 ease-in-out overflow-hidden items-center ${isSearchExpanded ? 'w-56 opacity-100 mr-1' : 'w-0 opacity-0'}`}>
@@ -1594,6 +1683,7 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                 const isActive = activeTab === sec.id;
                 const isC = isSectionCompleted(completed, sec);
                 const favNote = getSectionFavoriteNote(favorites, sec);
+                const favNoteStr = typeof favNote === 'string' ? favNote : '';
                 const isF = Boolean(favNote);
                 const isSummary = sec.id.startsWith('On-Class-');
                 const isReading = sec.id.startsWith('Reading-');
@@ -1608,7 +1698,7 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                       }
                       setActiveTab(sec.id);
                     }}
-                    title={favNote ? `Favori Notu: ${favNote}` : ''}
+                    title={favNoteStr ? `Favori Notu: ${favNoteStr}` : ''}
                     className={`relative flex items-center h-9 px-3.5 sm:px-4 rounded-full text-[11px] sm:text-xs font-extrabold transition-all border shadow-sm whitespace-nowrap gap-1.5 ${
                       isActive 
                         ? (isSummary ? 'bg-amber-600 text-white border-amber-500 z-10' : isReading ? 'bg-indigo-600 text-white border-indigo-500 z-10' : isVocabulary ? 'bg-purple-600 text-white border-purple-500 z-10' : 'bg-brand-600 text-white border-brand-500 z-10')
@@ -1621,9 +1711,9 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                     {isVocabulary && <i className="fa-solid fa-spell-check text-[10px]"></i>}
                     <span>{isSummary ? (lang === 'tr' ? 'Özet' : 'Summary') : isReading ? (lang === 'tr' ? 'Okuma' : 'Reading') : isDialogue ? (lang === 'tr' ? 'Diyalog' : 'Dialogue') : isVocabulary ? 'Vocabulary' : sec.id}</span>
                     {isF && <i className="fa-solid fa-star text-amber-400 text-[10px]"></i>}
-                    {isF && favNote && (
+                    {isF && favNoteStr && (
                       <span className={`text-[10px] font-normal truncate max-w-[80px] ${isActive ? 'text-amber-200' : 'text-amber-400/80'}`}>
-                        {favNote}
+                        {favNoteStr}
                       </span>
                     )}
                     {isC && <i className="fa-solid fa-circle-check text-emerald-400 text-[10px] ml-0.5"></i>}
@@ -1713,6 +1803,7 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                 {currentSections.map(sec => {
                   const isC = isSectionCompleted(completed, sec);
                   const favNote = getSectionFavoriteNote(favorites, sec);
+                  const favNoteStr = typeof favNote === 'string' ? favNote : '';
                   const isF = Boolean(favNote);
                   const isSummary = sec.id.startsWith('On-Class-');
                   const isReading = sec.id.startsWith('Reading-');
@@ -1747,9 +1838,9 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
                             : getSectionTitle(sec.id)
                           }
                         </span>
-                        {favNote && (
+                        {favNoteStr && (
                           <span className="text-[11px] text-amber-400/90 italic truncate mt-0.5 flex items-center gap-1">
-                            <i className="fa-solid fa-star text-[9px]"></i> {favNote}
+                            <i className="fa-solid fa-star text-[9px]"></i> {favNoteStr}
                           </span>
                         )}
                       </div>
@@ -1774,7 +1865,8 @@ function MainContent({ user, setIsAuthModalOpen, isAuthModalOpen }) {
             favorites={favorites} 
             completed={completed} 
             goToSection={goToSection} 
-            lang={lang} 
+            lang={lang}
+            setLang={setLang}
             bookSections={bookSections}
             lastTabBeforeHome={lastTabBeforeHome}
             onReturn={handleTitleClick}

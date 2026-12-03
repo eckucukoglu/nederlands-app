@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="20" fill="#0f172a"/>
+  <rect x="24" y="24" width="286" height="352" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="167" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="#7dd3fc">WEERBERICHT - JUNI</text>
+  <rect x="44" y="76" width="246" height="128" rx="12" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+  <text x="60" y="102" font-size="14" font-weight="800" fill="#f8fafc">Vandaag</text>
+  <ellipse cx="94" cy="136" rx="26" ry="16" fill="#94a3b8"/>
+  <line x1="80" y1="158" x2="74" y2="174" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="94" y1="158" x2="88" y2="174" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="108" y1="158" x2="102" y2="174" stroke="#38bdf8" stroke-width="3"/>
+  <text x="142" y="144" font-size="28" font-weight="800" fill="#38bdf8">11 °C</text>
+  <text x="142" y="170" font-size="13" font-weight="700" fill="#cbd5e1">Koud en nat</text>
+  <text x="142" y="188" font-size="12" font-weight="600" fill="#fca5a5">Verwarming staat aan!</text>
+
+  <rect x="44" y="218" width="246" height="92" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="60" y="242" font-size="14" font-weight="800" fill="#fde047">Morgen</text>
+  <circle cx="94" cy="276" r="18" fill="#facc15"/>
+  <text x="142" y="276" font-size="26" font-weight="800" fill="#fde047">23 °C</text>
+  <text x="142" y="296" font-size="13" font-weight="700" fill="#fef08a">Mooi zonnig weer</text>
+
+  <rect x="44" y="322" width="246" height="38" rx="8" fill="#7f1d1d"/>
+  <text x="167" y="346" text-anchor="middle" font-size="13" font-weight="800" fill="#fecaca">Verkeer A28: 12 km file</text>
+
+  <rect x="330" y="24" width="286" height="352" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="2.5"/>
+  <text x="473" y="56" text-anchor="middle" font-size="17" font-weight="800" fill="#713f12">Op bezoek bij vrienden</text>
+  <text x="473" y="78" text-anchor="middle" font-size="13" font-weight="600" fill="#854d0e">Cadeautje voor Paul en Janine</text>
+
+  <line x1="410" y1="210" x2="386" y2="132" stroke="#15803d" stroke-width="4"/>
+  <line x1="416" y1="210" x2="416" y2="118" stroke="#16a34a" stroke-width="4"/>
+  <line x1="422" y1="210" x2="448" y2="132" stroke="#15803d" stroke-width="4"/>
+  <circle cx="386" cy="130" r="16" fill="#ec4899"/><circle cx="386" cy="130" r="6" fill="#fde047"/>
+  <circle cx="416" cy="116" r="18" fill="#ef4444"/><circle cx="416" cy="116" r="7" fill="#fef08a"/>
+  <circle cx="448" cy="130" r="16" fill="#a855f7"/><circle cx="448" cy="130" r="6" fill="#fde047"/>
+  <polygon points="392,196 440,196 448,266 384,266" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="416" y="240" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">VAAS</text>
+
+  <rect x="486" y="204" width="102" height="62" rx="10" fill="#78350f" stroke="#b45309" stroke-width="2"/>
+  <rect x="529" y="204" width="16" height="62" fill="#facc15"/>
+  <text x="537" y="286" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">Doos bonbons</text>
+
+  <rect x="352" y="302" width="242" height="56" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="473" y="326" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">Tip: stelen schuin afsnijden!</text>
+  <text x="473" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#854d0e">"Doe Maria de groeten terug!"</text>
+</svg>

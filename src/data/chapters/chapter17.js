@@ -50,14 +50,15 @@ export const chapter17Vocab = [
   { id: "17_46", chapter: 17, nl: "lust (lusten)", en: "fancy / like to eat/drink", example: "Ik lust wel een kopje thee." },
   { id: "17_47", chapter: 17, nl: "de thee", en: "tea", example: "Een kopje thee drinken." },
   { id: "17_48", chapter: 17, nl: "rustig", en: "quiet", example: "Het is rustig in de bibliotheek." },
-  { id: "17_49", chapter: 17, nl: "behalve", en: "besides / except", example: "Behalve de vaste publiek." },
+  { id: "17_49", chapter: 17, nl: "behalve", en: "besides / except", example: "Behalve het vaste publiek." },
   { id: "17_50", chapter: 17, nl: "vaste (vast)", en: "regular", example: "Het vaste publiek." },
   { id: "17_51", chapter: 17, nl: "het publiek", en: "audience", example: "Er was weinig publiek." },
   { id: "17_52", chapter: 17, nl: "niemand", en: "nobody", example: "Er was bijna niemand." },
   { id: "17_53", chapter: 17, nl: "het deel", en: "part / episode", example: "Ik heb deel 1 en 2 gezien." },
   { id: "17_54", chapter: 17, nl: "de serie", en: "series", example: "Een spannende serie." },
   { id: "17_55", chapter: 17, nl: "uitgenodigd (uitnodigen)", en: "invited", example: "Ik heb Max uitgenodigd." },
-  { id: "17_56", chapter: 17, nl: "de lieverd", en: "sweetheart", example: "Welterusten lieverd." }
+  { id: "17_56", chapter: 17, nl: "de lieverd", en: "sweetheart", example: "Welterusten lieverd." },
+  { id: "17_57", chapter: 17, nl: "lekker", en: "delicious / nice", example: "Ik ga een lekker ontbijtje voor je maken." }
 ];
 
 export const chapter17Dialogues = {
@@ -70,7 +71,7 @@ export const chapter17Dialogues = {
     { speaker: "Tina", text: "Wat ga je vandaag doen? Heb je een leuke dag?", translation: { tr: "Bugün ne yapacaksın? Güzel bir gün planın var mı?", en: "What are you going to do today? Do you have a nice day planned?" } },
     { speaker: "Sam", text: "Gewoon, niets bijzonders, hoop ik. Ik ga verder met dat nieuwe programma. Wat ga jij doen?", translation: { tr: "Her zamanki gibi, özel bir şey yok umarım. O yeni programa devam edeceğim. Sen ne yapacaksın?", en: "Just the usual, nothing special, I hope. I will continue with that new program. What are you going to do?" } },
     { speaker: "Tina", text: "Ik heb om 9.00 uur college en daarna ga ik naar de bibliotheek. Volgende week is dat tentamen over filosofiegeschiedenis.", translation: { tr: "Saat 9.00'da dersim var ve sonrasında kütüphaneye gideceğim. Haftaya felsefe tarihi üzerine şu sınav var.", en: "I have a lecture at 9:00 AM and afterwards I'm going to the library. Next week is that exam on the history of philosophy." } },
-    { speaker: "Sam", text: "Wil jij de bank nog even bellen over de hypotheek?", translation: { tr: "İpotek hakkında bankayı tekrar aramak ister misin?", en: "Do you want to call the bank about the mortgage?" } },
+    { speaker: "Sam", text: "Wil jij de bank nog even bellen over de hypotheek?", translation: { tr: "İpotek hakkında bankayı bir arar mısın?", en: "Do you want to call the bank about the mortgage?" } },
     { speaker: "Tina", text: "Doe ik. Ik zal meteen de afspraak veranderen.", translation: { tr: "Yaparım. Randevuyu hemen değiştireceğim.", en: "I will. I'll change the appointment right away." } },
     { speaker: "Sam", text: "Wat eten we?", translation: { tr: "Ne yiyoruz?", en: "What are we eating?" } },
     { speaker: "Tina", text: "Pasta met gehaktballetjes in tomatensaus en een salade. Het is klaar. Ga maar gauw zitten.", translation: { tr: "Domates soslu köfteli makarna ve salata. Hazır. Hadi çabuk otur.", en: "Pasta with meatballs in tomato sauce and a salad. It's ready. Go sit down quickly." } },
@@ -104,44 +105,52 @@ export const chapter17Sections = [
         {lang === 'tr' ? (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>📄 Tekst: Een dag uit het leven van Tina en Sam</h3>
-            <p>Sinema kasiyeri Tina ve bilgisayar programcısı Sam'in bir gününü saat saat takip ediyoruz:</p>
+            <p>Sinema kasiyeri (de caissière) ve felsefe öğrencisi (studeert filosofie) Tina ile bilişim teknolojisi öğrencisi ve bilgisayar programcısı (computerprogrammeur) Sam'in bir gününü saat saat takip ediyoruz:</p>
             <ul style={{ margin: '10px 0', paddingLeft: '20px', color: '#cbd5e1', listStyleType: 'disc' }}>
-              <li><strong>07.15 uur:</strong> Uyanma, kahvaltı hazırlama, planlar.</li>
-              <li><strong>08.35 uur:</strong> Otobüsle yola çıkış, fakülte, kütüphane ve tentamen (sınav) dönemi.</li>
-              <li><strong>13.00 uur:</strong> İş yerinde öğle yemeği ve sistem arızası (storing).</li>
-              <li><strong>17.30 uur:</strong> Eve dönüş ve akşam yemeği hazırlığı (pasta met gehaktballetjes).</li>
-              <li><strong>18.45 uur:</strong> Tina'nın sinemadaki iş mesaisi.</li>
-              <li><strong>23.00 uur:</strong> Eve dönüş, çay molası ve Sam'in iş yerindeki problemi düşünmesi.</li>
+              <li><strong>07.15 uur:</strong> Saat çalar. Sam kalkar, duş alır ve kahvaltı hazırlar; Tina biraz daha yatar, haberleri okur ve duş alır. Sam 08.00'de bisikletle (op de fiets) işe gider.</li>
+              <li><strong>08.35 uur:</strong> Sam'in toplantısı vardır. Tina saat 09.00'daki derse yetişmek için 08.35 otobüsünü bekler (kaza nedeniyle gecikse de yetişir), ardından kütüphaneye gider.</li>
+              <li><strong>13.00 uur:</strong> Sam iş arkadaşlarıyla öğle yemeği yer; programda bir sorun ve sistem arızası (storing) vardır, veriler kaybolmuştur. Tina kütüphane kantininde arkadaşlarıyla buluşur.</li>
+              <li><strong>15.30 uur:</strong> Sam İngiltere'deki bir meslektaşıyla telefonla görüşmektedir (is aan het telefoneren); sorunu çözemezler, bir uzman gelecektir veya Sam İngiltere'ye gidecektir. Tina alışveriş yapmaktadır (is boodschappen aan het doen).</li>
+              <li><strong>17.30 uur:</strong> Tina eve ilk dönen kişidir ve yemek yapmaya başlar (pasta met gehaktballetjes in tomatensaus).</li>
+              <li><strong>18.45 uur:</strong> Tina sinemadaki işine gider (haftada 4 gün). Sam bir dizi izler ve arkadaşlarıyla mesajlaşır.</li>
+              <li><strong>23.00 uur:</strong> Tina eve gelir, bir şeyler içip yatarlar. Tina hemen uyur ama Sam işteki sorunu düşündüğü için uyuyamaz.</li>
             </ul>
+            <div className="bg-blue-900/30 p-3 rounded-lg mt-3 text-xs text-blue-100 border border-blue-500/30">
+              <strong>Sınıf Notu (Dialogue Lesson 17):</strong> <em>Hoe laat begint de dag voor Tina en Sam?</em> ➔ Om kwart over zeven (07.15 uur). • <em>Wie gaat het eerst weg?</em> ➔ Sam vertrekt het eerst (om 08.00 uur op de fiets).
+            </div>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>📄 Text: A day in the life of Tina and Sam</h3>
-            <p>We follow a day in the life of cinema cashier Tina and computer programmer Sam, hour by hour:</p>
+            <p>We follow a day in the life of cinema cashier (caissière) and philosophy student (studeert filosofie) Tina and IT student / computer programmer (computerprogrammeur) Sam, hour by hour:</p>
             <ul style={{ margin: '10px 0', paddingLeft: '20px', color: '#cbd5e1', listStyleType: 'disc' }}>
-              <li><strong>07.15 uur:</strong> Waking up, preparing breakfast, plans.</li>
-              <li><strong>08.35 uur:</strong> Leaving by bus, faculty, library and exam (tentamen) period.</li>
-              <li><strong>13.00 uur:</strong> Lunch at work and system breakdown (storing).</li>
-              <li><strong>17.30 uur:</strong> Return home and dinner preparation (pasta met gehaktballetjes).</li>
-              <li><strong>18.45 uur:</strong> Tina's work shift at the cinema.</li>
-              <li><strong>23.00 uur:</strong> Return home, tea break and Sam thinking about the problem at work.</li>
+              <li><strong>07.15 uur:</strong> Alarm goes off. Sam gets up, showers, and makes breakfast; Tina stays in bed briefly, reads news, then showers. Sam leaves by bike at 08.00.</li>
+              <li><strong>08.35 uur:</strong> Sam has a meeting. Tina takes the 08.35 bus (delayed by an accident, still arrives in time for her 09.00 lecture) and then goes to the library.</li>
+              <li><strong>13.00 uur:</strong> Sam has lunch with colleagues; there is a program setting problem and a system breakdown (storing) with lost data. Tina lunches with friends in the library canteen.</li>
+              <li><strong>15.30 uur:</strong> Sam is on the phone with a colleague in England (is aan het telefoneren); they cannot solve it, so a specialist will come or Sam must go to England. Tina is doing groceries.</li>
+              <li><strong>17.30 uur:</strong> Tina gets home first and starts cooking dinner (pasta met gehaktballetjes in tomatensaus).</li>
+              <li><strong>18.45 uur:</strong> Tina goes to work at the cinema (4 days a week). Sam watches a series and texts friends and his brother.</li>
+              <li><strong>23.00 uur:</strong> Tina comes home, they have a drink and go to bed. Tina falls asleep immediately; Sam stays awake thinking about the problem at work.</li>
             </ul>
+            <div className="bg-blue-900/30 p-3 rounded-lg mt-3 text-xs text-blue-100 border border-blue-500/30">
+              <strong>Class Note (Dialogue Lesson 17):</strong> <em>Hoe laat begint de dag voor Tina en Sam?</em> ➔ Om kwart over zeven (07.15). • <em>Wie gaat het eerst weg?</em> ➔ Sam vertrekt het eerst (at 08.00 by bike).
+            </div>
           </div>
         )}
       </>
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 1: Bedenk zelf vragen bij de tekst (Okuduğunu Anlama / Reading Comprehension).",
+        instruction: "Opdracht 1: Beantwoord de vragen bij de tekst. (Okuduğunu Anlama / Reading Comprehension.)",
+        instructionTr: "Alıştırma 1: Tina ve Sam'in günü metniyle ilgili soruları cevaplayın.",
+        instructionEn: "Exercise 1: Answer the reading comprehension questions about Tina and Sam's day.",
         isExtra: false,
         questions: [
-          { id: "17.1_opd1_1", type: "multiple_choice", question: "Wat studeert Tina?", options: ["Informatietechnologie", "Filosofie", "Geschiedenis"], correctAnswer: "Filosofie" },
-
-
-{ id: "17.1_opd1_2", type: "multiple_choice", question: "Wat is het beroep van Sam?", options: ["Computerprogrammateur / IT", "Caissère in de bioscoop", "Makelaar"], correctAnswer: "Computerprogrammateur / IT" },
-          { id: "17.1_opd1_3", type: "multiple_choice", question: "Waarom heeft Sam slecht geslapen?", options: ["Omdat hij nadenkt over een probleem op zijn werk", "Omdat hij ziek is met hoge koorts", "Omdat het te warm was in de slaapkamer", "Omdat de buren feest vierden"], correctAnswer: "Omdat hij nadenkt over een probleem op zijn werk" },
-          { id: "17.1_opd1_4", type: "multiple_choice", question: "Wat doet Tina in het dagelijks leven volgens het verhaal?", options: ["Ze studeert en doet tentamens.", "Ze is piloot bij de KLM.", "Ze heeft een eigen restaurant.", "Ze werkt als tandarts."], correctAnswer: "Ze studeert en doet tentamens." },
-          { id: "17.1_opd1_5", type: "multiple_choice", question: "Wat besluiten Sam en Tina 's avonds te eten na een lange werkdag?", options: ["Stamppot boerenkool", "Sushi uit een Japans restaurant", "Spaghetti bolognese", "Pannenkoeken met stroop"], correctAnswer: "Stamppot boerenkool" }
+          { id: "17.1_opd1_1", type: "multiple_choice", question: "Wat studeert Tina?", options: ["Informatietechnologie", "Filosofie", "Geschiedenis"], correctAnswer: "Filosofie", explanationTr: "Metnin girişinde Tina'nın sinema kasiyeri olmasının yanında felsefe okuduğu ('studeert filosofie') belirtilir.", explanationEn: "The text introduction states that Tina studies philosophy ('studeert filosofie')." },
+          { id: "17.1_opd1_2", type: "multiple_choice", question: "Wat is het beroep van Sam?", options: ["Computerprogrammeur / IT", "Caissière in de bioscoop", "Makelaar"], correctAnswer: "Computerprogrammeur / IT", explanationTr: "Girişte Sam'in bilişim teknolojisi öğrencisi ve bilgisayar programcısı ('computerprogrammeur / IT') olduğu yazmaktadır.", explanationEn: "The text states that Sam is an IT student and computer programmer ('computerprogrammeur')." },
+          { id: "17.1_opd1_3", type: "multiple_choice", question: "Waarom heeft Sam slecht geslapen?", options: ["Omdat hij nadenkt over een probleem op zijn werk", "Omdat hij ziek is met hoge koorts", "Omdat het te warm was in de slaapkamer", "Omdat de buren feest vierden"], correctAnswer: "Omdat hij nadenkt over een probleem op zijn werk", explanationTr: "Saat 23.00 maddesinde Tina'nın hemen uyuduğu, Sam'in ise işteki sistem sorununu düşündüğü için uyuyamadığı anlatılır.", explanationEn: "At 23:00, Tina falls asleep immediately while Sam stays awake thinking about the problem at work." },
+          { id: "17.1_opd1_4", type: "multiple_choice", question: "Wat doet Tina in het dagelijks leven volgens het verhaal?", options: ["Ze studeert en doet tentamens.", "Ze is piloot bij de KLM.", "Ze heeft een eigen restaurant.", "Ze werkt als tandarts."], correctAnswer: "Ze studeert en doet tentamens.", explanationTr: "Metne göre Tina üniversite öğrencisidir (felsefe okur ve sınavlara girer) ve haftada 4 gün sinemada çalışır; pilot, restoran sahibi veya diş hekimi değildir.", explanationEn: "In the story, Tina is a university student who studies and takes exams (while working part-time at a cinema)." },
+          { id: "17.1_opd1_5", type: "multiple_choice", question: "Wat eten Sam en Tina 's avonds in de dialoog?", options: ["Pasta met gehaktballetjes in tomatensaus en een salade", "Stamppot boerenkool", "Sushi uit een Japans restaurant", "Pannenkoeken met stroop"], correctAnswer: "Pasta met gehaktballetjes in tomatensaus en een salade", explanationTr: "Saat 17.30 maddesinde Tina'nın eve dönüp domates soslu köfteli makarna ('pasta met gehaktballetjes in tomatensaus') ve salata hazırladığı belirtilir.", explanationEn: "At 17:30, Tina cooks pasta with meatballs in tomato sauce ('pasta met gehaktballetjes in tomatensaus') and a salad." }
         ]
       }
     ]
@@ -151,7 +160,22 @@ export const chapter17Sections = [
     chapter: 17,
     title: "Vocabulary",
     theory: null,
-    exerciseGroups: []
+    exerciseGroups: [
+      {
+        instruction: "Slimme Oefeningen (Smart Exercises): Hoofdstuk 17 Vocabulaire (Thuis & Dagelijks Leven)",
+        instructionTr: "Akıllı Alıştırmalar: 17. Bölüm Ev ve Günlük Yaşam Kelime Bilgisi.",
+        instructionEn: "Smart Exercises: Chapter 17 Home and Daily Life Vocabulary.",
+        isExtra: true,
+        questions: [
+          { id: "17.2_vocab_1", type: "fill_in", question: "Om 07.15 uur gaat de ________ af en Sam staat op. (alarm clock)", correctAnswer: "wekker", hintTr: "Sabah saat 07.15'te çalan 'çalar saat' kelimesini yazın (w... ile başlar).", hintEn: "Write the Dutch noun for 'alarm clock' (starts with w...).", explanationTr: "'de wekker' çalar saat anlamına gelir; 'de wekker gaat af' 'çalar saat çalıyor' demektir.", explanationEn: "'de wekker' means 'alarm clock' ('de wekker gaat af' = the alarm goes off)." },
+          { id: "17.2_vocab_2", type: "multiple_choice", question: "Sam maakt een ________ ontbijtje voor Tina klaar. (delicious / nice)", options: ["lekker", "pittig", "vreemd", "rustig"], correctAnswer: "lekker", explanationTr: "Kahvaltı için 'lezzetli / güzel' anlamında 'lekker' kullanılır; 'pittig' acı/baharatlı, 'vreemd' garip, 'rustig' sakin demektir.", explanationEn: "'lekker' means 'delicious / nice' ('een lekker ontbijtje'); 'pittig' is spicy, 'vreemd' is strange, and 'rustig' is calm." },
+          { id: "17.2_vocab_3", type: "multiple_choice", question: "Er was een ________ in het systeem, dus Sam kon niet verder werken.", options: ["storing", "hypotheek", "verdieping", "salade"], correctAnswer: "storing", explanationTr: "'de storing' teknik arıza veya sistem kesintisi demektir; 'hypotheek' ipotek, 'verdieping' kat, 'salade' salatadır.", explanationEn: "'een storing' means a technical breakdown or system outage." },
+          { id: "17.2_vocab_4", type: "fill_in", question: "Door de storing ben ik veel gegevens ________. (lost - kwijt zijn)", correctAnswer: "kwijt", hintTr: "'kaybetmiş olmak / yitirmiş olmak' anlamındaki 'k...' ile başlayan kelimeyi yazın ('... zijn').", hintEn: "Fill in the Dutch word meaning 'lost' in '... zijn' (starts with k...).", explanationTr: "'iets kwijt zijn' bir şeyi kaybetmiş olmak anlamına gelir ('gegevens kwijt zijn' = verileri kaybetmiş olmak).", explanationEn: "'kwijt zijn' means 'to have lost / be missing something' ('ik ben veel gegevens kwijt')." },
+          { id: "17.2_vocab_5", type: "multiple_choice", question: "Welk woord betekent 'besides / except'?", options: ["behalve", "tijdens", "gewoon", "helemaal"], correctAnswer: "behalve", explanationTr: "'behalve' '-den başka / hariç' ('besides / except') anlamına gelir; 'tijdens' sırasında, 'gewoon' sıradan/normal, 'helemaal' tamamen demektir.", explanationEn: "'behalve' means 'besides / except'; 'tijdens' is during, 'gewoon' is ordinary, and 'helemaal' is completely." },
+          { id: "17.2_vocab_6", type: "multiple_choice", question: "Als je goed hebt geslapen en je hebt veel energie, dan ben je...", options: ["uitgerust", "wakker", "kwijt", "pittig"], correctAnswer: "uitgerust", explanationTr: "'uitgerust' iyi uyuyup dinlenmiş, enerjisi yerinde anlamındadır; 'wakker' sadece uyanık demektir.", explanationEn: "'uitgerust' means 'well-rested' (having slept well and feeling energized)." }
+        ]
+      }
+    ]
   },
   {
     id: "17.3",
@@ -167,14 +191,17 @@ export const chapter17Sections = [
               <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-700 font-mono text-xs text-slate-200 mt-2 space-y-2">
                 <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Hoi Tina, hoe was het tentamen?</div>
                 <div className="bg-emerald-950/60 p-2 rounded-lg text-emerald-200 ml-4"><strong>Tina:</strong> Prima, geen problemen, geen storingen! 😊</div>
-                <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Ik heb zin in stampot boerenkool. Het is zo koud. ❄️</div>
+                <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Ik heb zin in stamppot boerenkool. Het is zo koud. ❄️</div>
                 <div className="bg-emerald-950/60 p-2 rounded-lg text-emerald-200 ml-4"><strong>Tina:</strong> Ja, lekker! Ik doe wel boodschappen.</div>
               </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>📞 Opdracht 5: Telefoongesprekken voeren (Telefon Görüşmeleri)</h3>
-              <p className="text-sm text-slate-300">Farklı durumlarda telefonla konuşurken kullanılan standart kalıplar:</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>📞 Opdracht 4 & 5: Telefoongesprekken voeren (Telefon Görüşmeleri)</h3>
+              <p className="text-sm text-slate-300">Telefon açılış kalıpları (Opdracht 4): <em>"ANWB, goedemiddag, waarmee kan ik u helpen?"</em> • <em>"Met Eva."</em> • <em>"Goedemorgen, u spreekt met..."</em></p>
+              <p className="text-xs text-cyan-200 mt-2 bg-cyan-900/30 p-2.5 rounded border border-cyan-500/30">
+                <strong>Sınıf Rehberi (opdracht 5):</strong> Arayan (beller) uygun bir selamlamayla başlar, arama nedenini açıkça söyler, sorular sorar/cevaplar, önemli bilgileri teyit eder ve teşekkür/veda ile kapatır.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
                 <div className="bg-slate-800/80 p-3 rounded-lg border border-cyan-500/30">
                   <strong className="text-cyan-300 block mb-1">🏥 Je huisarts bellen (Randevu Değiştirme)</strong>
@@ -203,14 +230,17 @@ export const chapter17Sections = [
               <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-700 font-mono text-xs text-slate-200 mt-2 space-y-2">
                 <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Hoi Tina, hoe was het tentamen?</div>
                 <div className="bg-emerald-950/60 p-2 rounded-lg text-emerald-200 ml-4"><strong>Tina:</strong> Prima, geen problemen, geen storingen! 😊</div>
-                <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Ik heb zin in stampot boerenkool. Het is zo koud. ❄️</div>
+                <div className="bg-slate-800 p-2 rounded-lg text-slate-300"><strong>Sam:</strong> Ik heb zin in stamppot boerenkool. Het is zo koud. ❄️</div>
                 <div className="bg-emerald-950/60 p-2 rounded-lg text-emerald-200 ml-4"><strong>Tina:</strong> Ja, lekker! Ik doe wel boodschappen.</div>
               </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>📞 Conducting Phone Calls (Telefoongesprekken voeren)</h3>
-              <p className="text-sm text-slate-300">Standard telephone expressions in various daily situations:</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>📞 Opdracht 4 & 5: Conducting Phone Calls</h3>
+              <p className="text-sm text-slate-300">Standard phone greetings (Opdracht 4): <em>"ANWB, goedemiddag, waarmee kan ik u helpen?"</em> • <em>"Met Eva."</em> • <em>"Goedemorgen, u spreekt met..."</em></p>
+              <p className="text-xs text-cyan-200 mt-2 bg-cyan-900/30 p-2.5 rounded border border-cyan-500/30">
+                <strong>Class Guide (opdracht 5):</strong> Caller starts with an appropriate greeting, explains the reason clearly, asks/answers questions, confirms key info, and closes with thanks and goodbye.
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs">
                 <div className="bg-slate-800/80 p-3 rounded-lg border border-cyan-500/30">
                   <strong className="text-cyan-300 block mb-1">🏥 Calling the Doctor (Reschedule)</strong>
@@ -237,13 +267,15 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 5: Telefoongesprekken - Kies de juiste reactie (Choose the right telephone phrase)",
+        instructionTr: "Alıştırma 5: Telefon görüşmeleri için en uygun Hollandaca ifadeyi seçin veya boşluğu doldurun.",
+        instructionEn: "Exercise 5: Choose the appropriate Dutch telephone phrase or fill in the missing verb.",
         isExtra: false,
         questions: [
-          { id: "17.3_opd5_1", type: "multiple_choice", question: "Je belt de huisarts omdat je niet kunt komen. Wat zeg je?", options: ["Ik wil graag een afspraak verzetten.", "Ik wil een pizza bestellen.", "Ik heb iets laten liggen."], correctAnswer: "Ik wil graag een afspraak verzetten." },
-          { id: "17.3_opd5_2", type: "multiple_choice", question: "Je bent je portemonnee vergeten in de bioscoop. Wat zeg je?", options: ["Ik heb gisteren iets laten liggen.", "Ik wil mijn afspraak annuleren.", "Ik wil een tentamen doen."], correctAnswer: "Ik heb gisteren iets laten liggen." },
-          { id: "17.3_opd5_3", type: "fill_in", question: "Vertaal: 'Bir randevuyu ertelemek/başka tarihe almak': Een afspraak ________.", correctAnswer: "verzetten" },
-          { id: "17.3_opd5_4", type: "multiple_choice", question: "Wat zeg je als je iemand belt en diegene is er niet, maar je wilt teruggebeld worden?", options: ["'Kunt u vragen of hij mij vanmiddag terugbelt?'", "'Hang nu direct maar op.'", "'Ik bel de politie wel.'", "'Geef mij onmiddellijk iemand anders.'"], correctAnswer: "'Kunt u vragen of hij mij vanmiddag terugbelt?'" },
-          { id: "17.3_opd5_5", type: "multiple_choice", question: "Wat is de beleefde manier om een telefoongesprek in het Nederlands te openen als beller?", options: ["'Goedemorgen, u spreekt met...' of 'Goedemorgen, met...'", "'Wie ben jij en wat wil je van mij?'", "'Zeg maar wat er is.'", "'Ja hallo, luister eens goed.'"], correctAnswer: "'Goedemorgen, u spreekt met...' of 'Goedemorgen, met...'" }
+          { id: "17.3_opd5_1", type: "multiple_choice", question: "Je belt de huisarts omdat je niet kunt komen. Wat zeg je?", options: ["Ik wil graag een afspraak verzetten.", "Ik wil een pizza bestellen.", "Ik heb iets laten liggen."], correctAnswer: "Ik wil graag een afspraak verzetten.", explanationTr: "Doktor randevusunu başka bir güne almak istediğinizde 'Ik wil graag een afspraak verzetten' (Randevuyu ertelemek/değiştirmek istiyorum) denir.", explanationEn: "To move a doctor's appointment, you say 'Ik wil graag een afspraak verzetten' (reschedule an appointment)." },
+          { id: "17.3_opd5_2", type: "multiple_choice", question: "Je bent je portemonnee vergeten in de bioscoop. Wat zeg je?", options: ["Ik heb gisteren iets laten liggen.", "Ik wil mijn afspraak annuleren.", "Ik wil een tentamen doen."], correctAnswer: "Ik heb gisteren iets laten liggen.", explanationTr: "Bir yerde eşya unuttuğunuzu söylerken 'Ik heb gisteren iets laten liggen' (Dün bir şey unuttum/bıraktım) kalıbı kullanılır.", explanationEn: "'Ik heb gisteren iets laten liggen' means 'I left something behind yesterday'." },
+          { id: "17.3_opd5_3", type: "fill_in", question: "Vertaal / Translate: 'Randevuyu başka bir tarihe ertelemek (To reschedule an appointment)': Een afspraak ________.", correctAnswer: "verzetten", hintTr: "'randevu ertelemek / gününü değiştirmek' anlamındaki 'v...' ile başlayan fiili yazın.", hintEn: "Write the Dutch infinitive meaning 'to reschedule / move (an appointment)' (starts with v...).", explanationTr: "'een afspraak verzetten' bir randevuyu başka bir tarih veya saate ertelemek/kaydırmak demektir.", explanationEn: "'verzetten' means 'to reschedule / move to another time' ('een afspraak verzetten')." },
+          { id: "17.3_opd5_4", type: "multiple_choice", question: "Wat zeg je als je iemand belt en diegene is er niet, maar je wilt teruggebeld worden?", options: ["'Kunt u vragen of hij mij vanmiddag terugbelt?'", "'Hang nu direct maar op.'", "'Ik bel de politie wel.'", "'Geef mij onmiddellijk iemand anders.'"], correctAnswer: "'Kunt u vragen of hij mij vanmiddag terugbelt?'", explanationTr: "Aradığınız kişi yoksa nazikçe 'Kunt u vragen of hij mij vanmiddag terugbelt?' (Öğleden sonra beni geri aramasını rica edebilir misiniz?) diye sorulur.", explanationEn: "'Kunt u vragen of hij mij vanmiddag terugbelt?' is the polite way to ask for a callback." },
+          { id: "17.3_opd5_5", type: "multiple_choice", question: "Wat is de beleefde manier om een telefoongesprek in het Nederlands te openen als beller?", options: ["'Goedemorgen, u spreekt met...' of 'Goedemorgen, met...'", "'Wie ben jij en wat wil je van mij?'", "'Zeg maar wat er is.'", "'Ja hallo, luister eens goed.'"], correctAnswer: "'Goedemorgen, u spreekt met...' of 'Goedemorgen, met...'", explanationTr: "Resmi veya kibar telefon açılışında selamla birlikte kendinizi 'Goedemorgen, u spreekt met...' veya 'Goedemorgen, met...' şeklinde tanıtırsınız.", explanationEn: "Polite Dutch phone openings combine a greeting with 'u spreekt met...' or 'met [name]'." }
         ]
       }
     ]
@@ -290,19 +322,23 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 6: Geef antwoord op de volgende vragen. Gebruik er of daar. (Answer the following questions. Use er or daar.)",
+        instructionTr: "Alıştırma 6: Soruları 'er' (belirtisiz varlık) veya 'daar' (belirli yer) kullanarak cevaplayın.",
+        instructionEn: "Exercise 6: Answer the questions using 'er' or 'daar'.",
         isExtra: false,
         questions: [
-          { id: "17.4_opd6_1", type: "multiple_choice", question: "1. Is er een sportschool? -> Ja, ________ is een sportschool in de straat.", options: ["er", "daar"], correctAnswer: "er" },
-          { id: "17.4_opd6_2", type: "multiple_choice", question: "2. Zijn er bananen? -> Nee, ________ (op de markt) zijn geen bananen.", options: ["er", "daar"], correctAnswer: "daar" },
-          { id: "17.4_opd6_3", type: "multiple_choice", question: "3. Is er nog plaats in de bibliotheek? -> Ja, ________ is nog plaats.", options: ["er", "daar"], correctAnswer: "er" }
+          { id: "17.4_opd6_1", type: "multiple_choice", question: "1. Is er een sportschool? -> Ja, ________ is een sportschool in de straat.", options: ["er", "daar"], correctAnswer: "er", explanationTr: "Belirtisiz 'een sportschool' (bir spor salonu) varlığından söz ederken 'Ja, er is een sportschool in de straat' şeklinde 'er' kullanılır.", explanationEn: "With an indefinite noun ('een sportschool'), Dutch uses existential 'er' ('Ja, er is een sportschool...')." },
+          { id: "17.4_opd6_2", type: "multiple_choice", question: "2. Zijn er bananen? -> Nee, ________ zijn geen bananen.", options: ["er", "daar"], correctAnswer: "er", explanationTr: "Belirtisiz çoğul 'geen bananen' (hiç muz yok) ifadesiyle genel yokluk bildirilirken 'er' kullanılır: 'Nee, er zijn geen bananen'.", explanationEn: "Stating existence or non-existence ('geen bananen') uses 'er' ('Nee, er zijn geen bananen')." },
+          { id: "17.4_opd6_3", type: "multiple_choice", question: "3. Is er nog plaats in de bibliotheek? -> Ja, ________ is nog plaats.", options: ["er", "daar"], correctAnswer: "er", explanationTr: "Kütüphanede yer olup olmadığını genel olarak cevaplarken 'Ja, er is nog plaats' şeklinde 'er' kullanılır.", explanationEn: "'Ja, er is nog plaats' uses 'er' to state that there is still room/space available." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Er vs Daar",
+        instructionTr: "Akıllı Alıştırmalar: 'Er' (genel varlık) ve 'Daar' (belirli yer gösterme) farkı.",
+        instructionEn: "Smart Exercises: Choosing between 'Er' and 'Daar'.",
         isExtra: true,
         questions: [
-          { id: "17.4_smart_1", type: "multiple_choice", question: "Kies de correcte vorm: 'Look at that building! ________ is an old church.'", options: ["Er", "Daar"], correctAnswer: "Daar" },
-          { id: "17.4_smart_2", type: "multiple_choice", question: "Kies de correcte vorm: '______ is a problem with the system.'", options: ["Er", "Daar"], correctAnswer: "Er" }
+          { id: "17.4_smart_1", type: "multiple_choice", question: "Kies het juiste woord: 'Kijk naar dat gebouw! ________ staat een oude kerk.'", options: ["Er", "Daar"], correctAnswer: "Daar", explanationTr: "İlk cümlede belirli bir binaya ('dat gebouw!') işaret edildiği için ikinci cümlede 'Orada' vurgusuyla 'Daar staat een oude kerk' denir.", explanationEn: "Because you are pointing specifically to that building ('dat gebouw!'), use 'Daar' (Over there) rather than general 'Er'." },
+          { id: "17.4_smart_2", type: "multiple_choice", question: "Kies het juiste woord: '________ is een storing in het systeem.'", options: ["Er", "Daar"], correctAnswer: "Er", explanationTr: "Belirtisiz bir özne ('een storing' = bir arıza) olduğu için İngilizcedeki 'There is a...' gibi cümle 'Er' ile başlar: 'Er is een storing in het systeem'.", explanationEn: "An indefinite subject ('een storing' = a malfunction) requires 'Er' at the start ('Er is een storing...')." }
         ]
       }
     ]
@@ -316,8 +352,8 @@ export const chapter17Sections = [
         {lang === 'tr' ? (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #10b981', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#34d399' }}>⏳ Şimdiki Zaman Vurgusu: "Aan het + Infinitief"</h3>
-            <p className="text-sm text-slate-300">Hollandacada normal şimdiki zaman (Presens) hem geniş zamanı hem de o an yapılan eylemi karşılar (Örn: *Ik werk* = Çalışıyorum veya Çalışırım).</p>
-            <p className="text-sm text-slate-300 mt-2">Ancak karşıdakine <strong>"Şu anda tam bu saniyede bu eylemi yapmaktayım"</strong> vurgusunu (İngilizcedeki Present Continuous: *I am working*) vermek istiyorsanız <strong>"zijn + aan het + mastar fiil"</strong> kalıbını kullanırsınız.</p>
+            <p className="text-sm text-slate-300">Hollandacada normal şimdiki zaman (Presens) hem geniş zamanı hem de o an yapılan eylemi karşılar (Örn: <em>Ik werk</em> = Çalışıyorum veya Çalışırım).</p>
+            <p className="text-sm text-slate-300 mt-2">Ancak karşıdakine <strong>"Şu anda tam bu saniyede bu eylemi yapmaktayım"</strong> vurgusunu (İngilizcedeki Present Continuous: <em>I am working</em>) vermek istiyorsanız <strong>"zijn + aan het + mastar fiil"</strong> kalıbını kullanırsınız.</p>
 
             <div className="bg-emerald-900/40 p-4 rounded-xl mt-4 border border-emerald-500/50">
               <h4 className="text-emerald-300 font-bold mb-2">Formül ve Örnekler:</h4>
@@ -332,8 +368,8 @@ export const chapter17Sections = [
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #10b981', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#34d399' }}>⏳ Present Continuous: "Aan het + Infinitive"</h3>
-            <p className="text-sm text-slate-300">In Dutch, the normal present tense (Presens) covers both the simple present and the present continuous (Ex: *Ik werk* = I work or I am working).</p>
-            <p className="text-sm text-slate-300 mt-2">However, if you want to emphasize to the listener <strong>"I am doing this action right now at this exact second"</strong> (Present Continuous in English: *I am working*), you use the <strong>"zijn + aan het + infinitive verb"</strong> pattern.</p>
+            <p className="text-sm text-slate-300">In Dutch, the normal present tense (Presens) covers both the simple present and the present continuous (Ex: <em>Ik werk</em> = I work or I am working).</p>
+            <p className="text-sm text-slate-300 mt-2">However, if you want to emphasize to the listener <strong>"I am doing this action right now at this exact second"</strong> (Present Continuous in English: <em>I am working</em>), you use the <strong>"zijn + aan het + infinitive verb"</strong> pattern.</p>
 
             <div className="bg-emerald-900/40 p-4 rounded-xl mt-4 border border-emerald-500/50">
               <h4 className="text-emerald-300 font-bold mb-2">Formula and Examples:</h4>
@@ -351,22 +387,26 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 8: Gebruik voor deze zin de constructie zijn – aan het + infinitief. (Use the construction zijn - aan het + infinitive for this sentence.)",
+        instructionTr: "Alıştırma 8: Cümleleri 'zijn + aan het + mastar (infinitief)' şimdiki zaman yapısıyla tamamlayın.",
+        instructionEn: "Exercise 8: Complete each sentence using the 'zijn + aan het + infinitive' continuous construction.",
         isExtra: false,
         questions: [
-          { id: "17.5_opd8_1", type: "fill_in", question: "1. Hans traint. -> Hans ________ aan het ________.", correctAnswer: "is, trainen" },
-          { id: "17.5_opd8_2", type: "fill_in", question: "2. We kijken naar een film over Amsterdam. -> We ________ aan het ________.", correctAnswer: "zijn, kijken" },
-          { id: "17.5_opd8_3", type: "fill_in", question: "3. Sam belt zijn collega in Londen. -> Sam ________ aan het ________.", correctAnswer: "is, bellen" },
-          { id: "17.5_opd8_4", type: "fill_in", question: "4. Ik leer Nederlands. -> Ik ________ aan het ________.", correctAnswer: "ben, leren" },
-          { id: "17.5_opd8_5", type: "fill_in", question: "5. Wat doe je nu? -> Wat ________ je aan het ________?", correctAnswer: "ben, doen" },
-          { id: "17.5_opd8_6", type: "fill_in", question: "6. Ze studeert in de bibliotheek. -> Ze ________ aan het ________.", correctAnswer: "is, studeren" }
+          { id: "17.5_opd8_1", type: "fill_in", question: "1. Hans traint. -> Hans is aan het ________.", correctAnswer: "trainen", hintTr: "Örnekteki 'traint' fiilinin mastar (infinitief) halini 'aan het'ten sonra yazın.", hintEn: "Write the infinitive form of 'traint' after 'aan het'.", explanationTr: "'zijn + aan het + infinitief' kalıbında asıl fiil mastar olarak en sona gider: 'Hans is aan het trainen'.", explanationEn: "In 'zijn + aan het + infinitive', the main verb goes at the end as an infinitive: 'trainen'." },
+          { id: "17.5_opd8_2", type: "fill_in", question: "2. We kijken naar een film over Amsterdam. -> We zijn naar een film over Amsterdam aan het ________.", correctAnswer: "kijken", hintTr: "'kijken' mastar fiilini 'aan het'ten sonra cümle sonuna yazın.", hintEn: "Place the infinitive 'kijken' at the end after 'aan het'.", explanationTr: "Nesne/yer ('naar een film over Amsterdam') 'zijn' ile 'aan het' arasına girer, mastar fiil ('kijken') sonda kalır.", explanationEn: "The complement ('naar een film over Amsterdam') sits between 'zijn' and 'aan het', with the infinitive 'kijken' at the end." },
+          { id: "17.5_opd8_3", type: "fill_in", question: "3. Sam belt zijn collega in Londen. -> Sam is zijn collega in Londen aan het ________.", correctAnswer: "bellen", hintTr: "'belt' fiilinin mastar (infinitief) halini cümlenin sonuna yazın.", hintEn: "Write the infinitive form of 'belt' (to call) at the end.", explanationTr: "'Sam is zijn collega in Londen aan het bellen' cümlesinde asıl fiil mastar ('bellen') olarak en sondadır.", explanationEn: "In 'Sam is zijn collega in Londen aan het bellen', the infinitive 'bellen' appears at the end." },
+          { id: "17.5_opd8_4", type: "fill_in", question: "4. Ik leer Nederlands. -> Ik ben Nederlands aan het ________.", correctAnswer: "leren", hintTr: "'leer' fiilinin mastar (infinitief) halini yazın.", hintEn: "Write the infinitive form of 'leer' (to learn).", explanationTr: "'Ik ben Nederlands aan het leren' (Şu anda Hollandaca öğreniyorum) yapısında 'leren' mastar olarak en sona gider.", explanationEn: "'Ik ben Nederlands aan het leren' places the infinitive 'leren' at the end after 'aan het'." },
+          { id: "17.5_opd8_5", type: "fill_in", question: "5. Wat doe je nu? -> Wat ________ je nu aan het doen?", correctAnswer: "ben", hintTr: "'zijn' fiilinin 'je' öznesiyle soru (inversie) halini yazın ('je' arkada olunca '-t' düşer!).", hintEn: "Conjugate 'zijn' before 'je' in inversion (drop the '-t'!).", explanationTr: "Normalde 'je bent' denir, ancak soruda 'je' fiilden sonra geldiğinde '-t' düşer ve 'Wat ben je nu aan het doen?' olur.", explanationEn: "In a question with 'je' after the verb, 'bent' drops its '-t': 'Wat ben je nu aan het doen?'." },
+          { id: "17.5_opd8_6", type: "fill_in", question: "6. Ze studeert in de bibliotheek. -> Ze is in de bibliotheek aan het ________.", correctAnswer: "studeren", hintTr: "'studeert' fiilinin mastar halini (dikkat: tek 'e' düşer, çift 'e' gelir!) yazın.", hintEn: "Write the infinitive of 'studeert' (notice 'studeert' -> 'studeren' with one 'e' before '-ren').", explanationTr: "'studeert' fiilinin mastar hali 'studeren'dir ('Ze is in de bibliotheek aan het studeren').", explanationEn: "The infinitive of 'studeert' is 'studeren' ('Ze is in de bibliotheek aan het studeren')." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Aan het + Infinitief",
+        instructionTr: "Akıllı Alıştırmalar: 'Aan het + infinitief' ile şu anda devam eden eylem yapısı.",
+        instructionEn: "Smart Exercises: Expressing ongoing actions with 'aan het + infinitive'.",
         isExtra: true,
         questions: [
-          { id: "17.5_smart_1", type: "multiple_choice", question: "Welke zin drukt uit dat een handeling *nu op dit exact moment* aan de gang is?", options: ["Ik kook pasta.", "Ik ben pasta aan het koken.", "Ik ga pasta koken."], correctAnswer: "Ik ben pasta aan het koken." },
-          { id: "17.5_smart_2", type: "multiple_choice", question: "Kies de correcte vorm voor 'wij':", options: ["Wij zijn koffie aan het drinken.", "Wij is koffie aan het drinken.", "Wij ben koffie aan het drinken."], correctAnswer: "Wij zijn koffie aan het drinken." }
+          { id: "17.5_smart_1", type: "multiple_choice", question: "Welke zin drukt uit dat een handeling nu op dit exact moment aan de gang is?", options: ["Ik kook pasta.", "Ik ben pasta aan het koken.", "Ik ga pasta koken."], correctAnswer: "Ik ben pasta aan het koken.", explanationTr: "Eylemin tam şu anda devam etmekte olduğunu vurgulamak için 'Ik ben pasta aan het koken' ('zijn + aan het + infinitief') kalıbı kullanılır.", explanationEn: "'Ik ben pasta aan het koken' uses 'zijn + aan het + infinitive' to emphasize an action happening right now." },
+          { id: "17.5_smart_2", type: "multiple_choice", question: "Kies de correcte vorm voor 'wij':", options: ["Wij zijn koffie aan het drinken.", "Wij is koffie aan het drinken.", "Wij ben koffie aan het drinken."], correctAnswer: "Wij zijn koffie aan het drinken.", explanationTr: "Çoğul 'wij' öznesiyle 'zijn' fiili 'zijn' olarak çekimlenir: 'Wij zijn koffie aan het drinken'.", explanationEn: "Plural 'Wij' takes 'zijn' ('Wij zijn koffie aan het drinken')." }
         ]
       }
     ]
@@ -381,7 +421,7 @@ export const chapter17Sections = [
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: r – l</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 12 & 13:</strong> Hollandacada <strong>r</strong> ile <strong>l</strong> seslerinin ayrımı çok önemlidir (Örn: rug vs lug, roepen vs lopen). Özellikle kelime başında veya sonunda bu iki akıcı ünsüzün karıştırılmaması gerekir.</p>
+              <p className="text-sm text-slate-300"><strong>Opdracht 12 & 13:</strong> Hollandacada <strong>r</strong> ile <strong>l</strong> seslerinin ayrımı çok önemlidir (Örn: roepen vs lopen, rug vs lig, raad vs laat). Özellikle kelime başında veya sonunda bu iki akıcı ünsüzün karıştırılmaması gerekir.</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
@@ -393,7 +433,7 @@ export const chapter17Sections = [
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: r – l (Pronunciation)</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 12 & 13:</strong> In Dutch, the distinction between the <strong>r</strong> and <strong>l</strong> sounds is very important (e.g. rug vs lug, roepen vs lopen). Especially at the beginning or end of a word, these two liquid consonants should not be mixed up.</p>
+              <p className="text-sm text-slate-300"><strong>Opdracht 12 & 13:</strong> In Dutch, the distinction between the <strong>r</strong> and <strong>l</strong> sounds is very important (e.g. roepen vs lopen, rug vs lig, raad vs laat). Especially at the beginning or end of a word, these two liquid consonants should not be mixed up.</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
@@ -407,13 +447,15 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "Slimme Oefeningen: Uitspraak en Cultuur (Pronunciation and Culture)",
+        instructionTr: "Akıllı Alıştırmalar: 'r – l' telaffuz ayrımı ve Hollanda'da evde misafirlik/komşuluk kültürü.",
+        instructionEn: "Smart Exercises: 'r – l' pronunciation and Dutch social/housing culture.",
         isExtra: true,
         questions: [
-          { id: "17.6_smart_1", type: "multiple_choice", question: "Waar spreken Nederlanders af met vrienden (meestal)?", options: ["Alleen thuis achter closed doors", "In een café of restaurant", "Op het station"], correctAnswer: "In een café of restaurant" },
-          { id: "17.6_smart_2", type: "multiple_choice", question: "Welk woord heeft een duidelijke 'r' klank vooraan?", options: ["roepen", "lopen", "lezen", "luisteren"], correctAnswer: "roepen" },
-          { id: "17.6_smart_3", type: "multiple_choice", question: "Wat zijn de gebruikelijke regels rondom geluidsoverlast (lawaai) in een Nederlands appartementencomplex (VvE)?", options: ["Na 22:00 uur moet het rustig zijn en mag je geen luide muziek draaien of klussen in huis.", "Je mag 24 uur per dag onbeperkt harde muziek draaien.", "Je moet altijd de politie bellen als de buren op hun balkon praten.", "Er zijn geen enkele regels voor rust."], correctAnswer: "Na 22:00 uur moet het rustig zijn en mag je geen luide muziek draaien of klussen in huis." },
-          { id: "17.6_smart_4", type: "multiple_choice", question: "Wat doe je traditioneel in Nederland als je een verjaardagsfeestje geeft in je flat en luide muziek verwacht?", options: ["Je stelt de buren van tevoren netjes op de hoogte met een briefje of een vriendelijk praatje.", "Je vraagt officiële toestemming aan de burgemeester.", "Je nodigt verplicht iedereen uit de hele straat uit.", "Je doet alsof je er zelf niet bij bent."], correctAnswer: "Je stelt de buren van tevoren netjes op de hoogte met een briefje of een vriendelijk praatje." },
-          { id: "17.6_smart_5", type: "multiple_choice", question: "Welk woord begint met een duidelijke 'l' klank en betekent 'wandelen / te voet gaan'?", options: ["lopen", "roepen", "rijden", "reizen"], correctAnswer: "lopen" }
+          { id: "17.6_smart_1", type: "multiple_choice", question: "Waar spreken Nederlanders af met vrienden (meestal)?", options: ["Alleen thuis achter gesloten deuren", "In een café of restaurant", "Op het station"], correctAnswer: "In een café of restaurant", explanationTr: "Kültür notuna göre Hollandalılar arkadaşlarıyla genellikle evde değil, dışarıda bir kafe veya restoranda ('in een café of restaurant') buluşur.", explanationEn: "In Dutch culture, friends usually meet at a café or restaurant rather than at home (which is kept for close circle/family)." },
+          { id: "17.6_smart_2", type: "multiple_choice", question: "Welk woord heeft een duidelijke 'r' klank vooraan?", options: ["roepen", "lopen", "lezen", "luisteren"], correctAnswer: "roepen", audioText: "roepen", explanationTr: "'roepen' (seslenmek/bağırmak) kelimesi 'r' harfiyle başlar; 'lopen', 'lezen' ve 'luisteren' ise 'l' ile başlar.", explanationEn: "'roepen' starts with a clear 'r', whereas 'lopen', 'lezen', and 'luisteren' all start with 'l'." },
+          { id: "17.6_smart_3", type: "multiple_choice", question: "Wat zijn de gebruikelijke regels rondom geluidsoverlast (lawaai) in een Nederlands appartementencomplex (VvE)?", options: ["Na 22:00 uur moet het rustig zijn en mag je geen luide muziek draaien of klussen in huis.", "Je mag 24 uur per dag onbeperkt harde muziek draaien.", "Je moet altijd de politie bellen als de buren op hun balkon praten.", "Er zijn geen enkele regels voor rust."], correctAnswer: "Na 22:00 uur moet het rustig zijn en mag je geen luide muziek draaien of klussen in huis.", explanationTr: "Hollanda apartmanlarında (VvE) gece saat 22.00'den sonra sessiz olunmalı, yüksek sesli müzik veya tadilat yapılmamalıdır.", explanationEn: "Standard Dutch apartment rules require quiet after 22:00—no loud music or noisy DIY work late at night." },
+          { id: "17.6_smart_4", type: "multiple_choice", question: "Wat doe je traditioneel in Nederland als je een verjaardagsfeestje geeft in je flat en luide muziek verwacht?", options: ["Je stelt de buren van tevoren netjes op de hoogte met een briefje of een vriendelijk praatje.", "Je vraagt officiële toestemming aan de burgemeester.", "Je nodigt verplicht iedereen uit de hele straat uit.", "Je doet alsof je er zelf niet bij bent."], correctAnswer: "Je stelt de buren van tevoren netjes op de hoogte met een briefje of een vriendelijk praatje.", explanationTr: "Evde parti verecekseniz önceden kapıya not bırakarak veya komşularla konuşarak haber vermek ('van tevoren op de hoogte stellen') Hollanda'da beklenen kibar kuraldır.", explanationEn: "In the Netherlands, it is customary and polite to notify your neighbors in advance with a note or friendly chat before hosting a party." },
+          { id: "17.6_smart_5", type: "multiple_choice", question: "Welk woord begint met een duidelijke 'l' klank en betekent 'wandelen / te voet gaan'?", options: ["lopen", "roepen", "rijden", "reizen"], correctAnswer: "lopen", audioText: "lopen", explanationTr: "'lopen' 'l' harfiyle başlar ve yürümek ('wandelen / te voet gaan') anlamına gelir; diğer üç seçenek 'r' ile başlar.", explanationEn: "'lopen' begins with 'l' and means 'to walk', whereas 'roepen', 'rijden', and 'reizen' all begin with 'r'." }
         ]
       }
     ]
@@ -471,6 +513,8 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "Deel 1: Direct Begrip & Dagindeling (1-7: Doğrudan Bilgi ve Günlük Düzen / Direct Facts)",
+        instructionTr: "Bölüm 1: Okuma parçasındaki doğrudan bilgiler ve günlük düzen (1-7).",
+        instructionEn: "Part 1: Direct facts and daily schedule from the reading passage (1-7).",
         isExtra: false,
         questions: [
           {
@@ -483,7 +527,9 @@ export const chapter17Sections = [
               "Op een woonboot in de gracht",
               "In een studentenkamer"
             ],
-            correctAnswer: "In een sfeervol gerenoveerd rijtjeshuis met een kleine tuin"
+            correctAnswer: "In een sfeervol gerenoveerd rijtjeshuis met een kleine tuin",
+            explanationTr: "İlk cümlede Tina ve Sam'in Utrecht'te küçük bahçeli, şirin yenilenmiş bir sıra evde ('een sfeervol gerenoveerd rijtjeshuis met een kleine tuin') yaşadığı yazmaktadır.",
+            explanationEn: "Paragraph 1 states they live together in an attractively renovated terraced house ('rijtjeshuis') with a small garden in Utrecht."
           },
           {
             id: "reading_17_2",
@@ -495,7 +541,9 @@ export const chapter17Sections = [
               "Om 07.30 uur",
               "Om 08.00 uur"
             ],
-            correctAnswer: "Om 06.45 uur (kwart voor zeven)"
+            correctAnswer: "Om 06.45 uur (kwart voor zeven)",
+            explanationTr: "İlk paragrafta hafta içi günlerde çalar saatin tam saat 06.45'te ('om kwart voor zeven') çaldığı belirtilir.",
+            explanationEn: "Paragraph 1 says their alarm goes off at exactly 06:45 ('kwart voor zeven') on weekdays."
           },
           {
             id: "reading_17_3",
@@ -507,7 +555,9 @@ export const chapter17Sections = [
               "Havermout met water",
               "Gebakken eieren met spek"
             ],
-            correctAnswer: "Verse koffie, geperst sinaasappelsap en volkorenbrood met kaas en jam"
+            correctAnswer: "Verse koffie, geperst sinaasappelsap en volkorenbrood met kaas en jam",
+            explanationTr: "İlk paragrafın sonunda Sam'in taze kahve demlediği, portakal suyu sıktığı ve peynirli-reçelli tam buğday ekmeği hazırladığı yazmaktadır.",
+            explanationEn: "Paragraph 1 lists Sam's breakfast: fresh coffee, freshly squeezed orange juice, and whole-wheat bread with Gouda cheese and strawberry jam."
           },
           {
             id: "reading_17_4",
@@ -519,7 +569,9 @@ export const chapter17Sections = [
               "De ramen lappen",
               "De tuin maaien"
             ],
-            correctAnswer: "De vaatwasser inruimen"
+            correctAnswer: "De vaatwasser inruimen",
+            explanationTr: "İkinci paragrafta Tina'nın Sam'e bulaşık makinesini doldururken ('terwijl jij de vaatwasser aan het inruimen bent') kendisinin yatakları toplayacağını söylediği geçer.",
+            explanationEn: "In paragraph 2, Tina mentions Sam is loading the dishwasher ('de vaatwasser aan het inruimen') right after breakfast."
           },
           {
             id: "reading_17_5",
@@ -531,7 +583,9 @@ export const chapter17Sections = [
               "Ze is docente Nederlands.",
               "Ze werkt in een bakkerij."
             ],
-            correctAnswer: "Ze werkt als grafisch ontwerper bij een modern mediabureau."
+            correctAnswer: "Ze werkt als grafisch ontwerper bij een modern mediabureau.",
+            explanationTr: "Üçüncü paragrafın ilk cümlesinde Tina'nın şehir merkezindeki modern bir medya ajansında grafik tasarımcı ('grafisch ontwerper') olarak çalıştığı belirtilir.",
+            explanationEn: "Paragraph 3 states Tina works as a graphic designer ('grafisch ontwerper') at a modern media agency."
           },
           {
             id: "reading_17_6",
@@ -543,7 +597,9 @@ export const chapter17Sections = [
               "Buschauffeur",
               "Politieagent"
             ],
-            correctAnswer: "Fysiotherapeut in een gezondheidscentrum"
+            correctAnswer: "Fysiotherapeut in een gezondheidscentrum",
+            explanationTr: "Üçüncü paragrafta Sam'in bir mahalle sağlık merkezinde fizyoterapist ('fysiotherapeut in een druk wijkgezondheidscentrum') olarak çalıştığı yazmaktadır.",
+            explanationEn: "Paragraph 3 says Sam works as a physiotherapist ('fysiotherapeut') in a busy neighborhood health center."
           },
           {
             id: "reading_17_7",
@@ -555,12 +611,16 @@ export const chapter17Sections = [
               "Met de trein",
               "Met de stadsbus"
             ],
-            correctAnswer: "Met de fiets"
+            correctAnswer: "Met de fiets",
+            explanationTr: "İkinci ve üçüncü paragraflarda ikisinin de her sabah işlerine bisikletle ('op hun fiets') gittiği belirtilir.",
+            explanationEn: "Paragraph 2 says they both get on their bicycles ('stappen beiden op hun fiets') to go to work."
           }
         ]
       },
       {
         instruction: "Deel 2: Avondroutine, Taken & Tijden (8-13: Akşam Rutini, Görevler ve Saatler / Evening)",
+        instructionTr: "Bölüm 2: Akşam rutini, ev işleri ve saatler (8-13).",
+        instructionEn: "Part 2: Evening routine, household chores, and times (8-13).",
         isExtra: false,
         questions: [
           {
@@ -573,7 +633,9 @@ export const chapter17Sections = [
               "Pas om 21.00 uur",
               "Om middernacht"
             ],
-            correctAnswer: "Rond 18.00 uur (zes uur)"
+            correctAnswer: "Rond 18.00 uur (zes uur)",
+            explanationTr: "Üçüncü paragrafta akşam saat altı civarında ('Rond zes uur 's avonds') neredeyse aynı anda eve döndükleri yazmaktadır.",
+            explanationEn: "Paragraph 3 states they arrive home almost simultaneously around 18:00 ('Rond zes uur 's avonds')."
           },
           {
             id: "reading_17_9",
@@ -585,7 +647,9 @@ export const chapter17Sections = [
               "Spaghetti bolognese",
               "Alleen een salade"
             ],
-            correctAnswer: "Een geurige groentesoep en gebakken aardappeltjes met groenten en kip"
+            correctAnswer: "Een geurige groentesoep en gebakken aardappeltjes met groenten en kip",
+            explanationTr: "Üçüncü ve dördüncü paragraflara göre Sam tavada patatesle birlikte mis kokulu sebze çorbası, taze sebze ve tavuk göğsü pişirir.",
+            explanationEn: "Paragraphs 3 and 4 describe Sam cooking a fragrant vegetable soup and pan-frying potatoes with fresh vegetables and chicken."
           },
           {
             id: "reading_17_10",
@@ -597,7 +661,9 @@ export const chapter17Sections = [
               "Ze wast de auto.",
               "Ze fietst naar de bibliotheek."
             ],
-            correctAnswer: "Ze stofzuigt de woonkamer en geeft de planten water."
+            correctAnswer: "Ze stofzuigt de woonkamer en geeft de planten water.",
+            explanationTr: "Dördüncü paragrafta Sam yemek yaparken Tina'nın oturma odasını süpürdüğü ve saksı çiçeklerini suladığı ('de woonkamer aan het stofzuigen en geeft de kamerplanten water') anlatılır.",
+            explanationEn: "While Sam cooks, Tina vacuums the living room and waters the houseplants."
           },
           {
             id: "reading_17_11",
@@ -609,7 +675,9 @@ export const chapter17Sections = [
               "Ze spelen computerspelletjes.",
               "Ze gaan naar de kroeg."
             ],
-            correctAnswer: "Ze ploffen op de hoekbank, kijken naar een natuurdocumentaire en drinken muntthee."
+            correctAnswer: "Ze ploffen op de hoekbank, kijken naar een natuurdocumentaire en drinken muntthee.",
+            explanationTr: "Son paragrafta saat 20.30'da köşe koltuğa yayılıp ilginç bir doğa belgeseli izledikleri ve taze nane çayı içtikleri yazmaktadır.",
+            explanationEn: "At 20:30 ('half negen'), they relax on the corner sofa, watch a nature documentary, and drink fresh mint tea."
           },
           {
             id: "reading_17_12",
@@ -621,7 +689,9 @@ export const chapter17Sections = [
               "Om 00.30 uur",
               "Pas om 02.00 uur"
             ],
-            correctAnswer: "Om 22.30 uur (half elf)"
+            correctAnswer: "Om 22.30 uur (half elf)",
+            explanationTr: "Son cümlede saat 22.30'da ('Om half elf') ışıkların kapandığı ve uykuya daldıkları belirtilir.",
+            explanationEn: "The last sentence states the lights go out at 22:30 ('half elf') and they fall asleep."
           },
           {
             id: "reading_17_13",
@@ -633,12 +703,16 @@ export const chapter17Sections = [
               "Een heel uur",
               "Vijfenveertig minuten"
             ],
-            correctAnswer: "Twintig minuten"
+            correctAnswer: "Twintig minuten",
+            explanationTr: "Üçüncü paragrafta Sam'in sağlık merkezine bisikletle yirmi dakikada ('in twintig minuten') gittiği yazmaktadır.",
+            explanationEn: "Paragraph 3 notes that Sam cycles there in twenty minutes ('twintig minuten')."
           }
         ]
       },
       {
         instruction: "Deel 3: Zijn aan het + inf & Er / Daar (14-20: Şimdiki Zaman ve Yer Zamirleri / Grammar)",
+        instructionTr: "Bölüm 3: 'Zijn aan het + inf.' şimdiki zaman yapısı ve 'er / daar' dilbilgisi (14-20).",
+        instructionEn: "Part 3: 'Zijn aan het + infinitive' and 'er / daar' grammar from the passage (14-20).",
         isExtra: false,
         questions: [
           {
@@ -651,7 +725,9 @@ export const chapter17Sections = [
               "Een bevel om snel te gaan koken.",
               "Een toekomstige wens."
             ],
-            correctAnswer: "Een handeling die nu op dit moment aan de gang is (duratief / continuatief aspect)."
+            correctAnswer: "Een handeling die nu op dit moment aan de gang is (duratief / continuatief aspect).",
+            explanationTr: "'is aan het koken' yapısı tam o anda sürmekte olan bir eylemi ('duratief / continuatief aspect') ifade eder.",
+            explanationEn: "'zijn + aan het + infinitive' expresses an ongoing action happening right at this moment (continuous/durative aspect)."
           },
           {
             id: "reading_17_15",
@@ -663,7 +739,9 @@ export const chapter17Sections = [
               "Wij werken aan het zijn.",
               "Wij zullen aan het werken."
             ],
-            correctAnswer: "Wij zijn aan het werken."
+            correctAnswer: "Wij zijn aan het werken.",
+            explanationTr: "Çoğul 'wij' öznesiyle 'zijn' yardımcı fiili 'zijn' olur, ardından 'aan het' ve mastar 'werken' gelir: 'Wij zijn aan het werken.'",
+            explanationEn: "With plural 'wij', conjugate 'zijn' as 'zijn', followed by 'aan het' + infinitive: 'Wij zijn aan het werken.'."
           },
           {
             id: "reading_17_16",
@@ -675,7 +753,9 @@ export const chapter17Sections = [
               "Naar de computer van Tina.",
               "Naar de stad Amsterdam."
             ],
-            correctAnswer: "Naar het mediabureau (als plaatsvervangend voornaamwoord van locatie)."
+            correctAnswer: "Naar het mediabureau (als plaatsvervangend voornaamwoord van locatie).",
+            explanationTr: "Buradaki 'er' önceki cümlede geçen yeri ('een modern mediabureau') tekrar etmeden 'orada' anlamında yerini tutar.",
+            explanationEn: "'er' acts as a locative pronoun referring back to the media agency ('op een mediabureau' = there)."
           },
           {
             id: "reading_17_17",
@@ -687,7 +767,9 @@ export const chapter17Sections = [
               "Omdat het over de tijd gaat.",
               "Het is een ontkennend woord."
             ],
-            correctAnswer: "Om te verwijzen naar een eerder genoemde bestemming / locatie met nadruk."
+            correctAnswer: "Om te verwijzen naar een eerder genoemde bestemming / locatie met nadruk.",
+            explanationTr: "'daar' daha önce adı geçen belirli bir konuma/hedefe ('een druk wijkgezondheidscentrum') vurgu yaparak atıfta bulunur ('daar ... naartoe' = oraya).",
+            explanationEn: "'daar' stresses and refers back to the previously mentioned destination ('daar ... naartoe' = over there to it)."
           },
           {
             id: "reading_17_18",
@@ -695,11 +777,13 @@ export const chapter17Sections = [
             question: "Wat betekent het Nederlandse woord 'rijtjeshuis'?",
             options: [
               "Een vrijstaand landhuis op een heuvel",
-              "Een eengezinswoning die in een aaneengesloten rij van identieke huizen staat (sıra ev)",
+              "Een eengezinswoning die in een aaneengesloten rij van identieke huizen staat",
               "Een houten hut in het bos",
               "Een flat op de zestiende etage"
             ],
-            correctAnswer: "Een eengezinswoning die in een aaneengesloten rij van identieke huizen staat (sıra ev)"
+            correctAnswer: "Een eengezinswoning die in een aaneengesloten rij van identieke huizen staat",
+            explanationTr: "'rijtjeshuis' Hollanda'da çok yaygın olan, yan yana bitişik nizamda sıralanmış tek aile evlerinden biridir.",
+            explanationEn: "A 'rijtjeshuis' is a terraced/row house—a single-family home connected in a row of identical houses."
           },
           {
             id: "reading_17_19",
@@ -711,7 +795,9 @@ export const chapter17Sections = [
               "stofzuigen",
               "dweilen"
             ],
-            correctAnswer: "stofzuigen"
+            correctAnswer: "stofzuigen",
+            explanationTr: "'stofzuigen' ('stof' = toz + 'zuigen' = emmek) elektrik süpürgesiyle yerleri süpürmek anlamına gelir.",
+            explanationEn: "'stofzuigen' literally means 'dust-sucking', i.e., vacuuming the floor."
           },
           {
             id: "reading_17_20",
@@ -723,7 +809,9 @@ export const chapter17Sections = [
               "Sam is fysiotherapeut en Tina is grafisch ontwerper.",
               "Ze drinken 's avonds muntthee op de bank en gaan om 22.30 uur slapen."
             ],
-            correctAnswer: "Tina weigert alle huishoudelijke taken en laat Sam alles alleen doen."
+            correctAnswer: "Tina weigert alle huishoudelijke taken en laat Sam alles alleen doen.",
+            explanationTr: "İkinci seçenek yanlıştır: metinde ev işlerini her zaman adil ve verimli paylaştıkları ('verdelen de huishoudelijke taken altijd eerlijk') açıkça belirtilir.",
+            explanationEn: "False statement: Tina does not refuse chores—she and Sam always share household tasks fairly."
           }
         ]
       }
@@ -750,9 +838,17 @@ export const chapter17Sections = [
                 <li><span className="text-indigo-300 font-bold">en (ve):</span> Ik ben op kantoor <strong className="text-white">en</strong> ik eet pizza.</li>
                 <li><span className="text-indigo-300 font-bold">want (çünkü):</span> Ik ga naar huis <strong className="text-white">want</strong> ik ben moe. <span className="text-slate-400 italic">(Sebep bildirir)</span></li>
                 <li><span className="text-indigo-300 font-bold">dus (bu yüzden):</span> Ik ben moe <strong className="text-white">dus</strong> ik ga naar huis. <span className="text-slate-400 italic">(Sonuç bildirir)</span></li>
+                <li><span className="text-indigo-300 font-bold">maar (ama):</span> Ik wil iets eten, <strong className="text-white">maar</strong> ik heb geen geld.</li>
+                <li><span className="text-indigo-300 font-bold">en / dus:</span> Ik ben ziek, <strong className="text-white">dus</strong> ik kan vandaag niet naar kantoor komen.</li>
               </ul>
               <div className="bg-indigo-900/30 p-3 rounded-lg mt-3 text-xs text-indigo-200">
                 <strong>💡 İpucu:</strong> Sebep-sonuç ilişkisine dikkat edin. "Hasta olduğum için (want) gelemiyorum" ile "Hastayım bu yüzden (dus) gelemiyorum" ifadeleri farklı bağlaçlar gerektirir.
+              </div>
+              <div className="bg-slate-900/60 p-3 rounded-lg mt-3 text-xs text-slate-200 border border-indigo-500/20">
+                <strong className="text-indigo-300 block mb-1">📝 Dialogue Lesson 17 & Opdracht 5 (Tahta Notları):</strong>
+                <p>• <em>Hoe laat begint de dag voor Tina en Sam?</em> ➔ Voor Tina en Sam begint de dag om kwart over zeven.</p>
+                <p>• <em>Wie gaat het eerst weg?</em> ➔ Sam vertrekt het eerst.</p>
+                <p className="mt-1 text-slate-300">• <strong>Opdracht 5 (Telefon):</strong> Student A arar, uygun selamlamayla başlar, arama nedenini açıklar, sorular sorar/cevaplar, önemli bilgileri teyit eder ve teşekkür/veda ile bitirir (birbirinize bakmadan konuşun).</p>
               </div>
             </div>
 
@@ -799,7 +895,7 @@ export const chapter17Sections = [
               <h3 className="text-lg font-bold text-amber-400 mb-3 border-b border-amber-500/20 pb-2">
                 <i className="fa-solid fa-clock-rotate-left mr-2"></i> 4. Intro: Imperfectum (Geçmiş Zamana Giriş)
               </h3>
-              <p className="text-sm text-slate-300">Düzenli fiillerin (örneğin <em>werken</em>) geçmiş zaman (imperfectum) çekim ekleri şunlardır:</p>
+              <p className="text-sm text-slate-300">Düzenli fiillerin (örneğin <em>werken</em>) geçmiş zaman (imperfectum) çekim ekleri şunlardır (<strong>'t kofschip</strong> kuralı: kökü <em>t, k, f, s, ch, p</em> ile bitenler <strong>-te/-ten</strong>, diğerleri <strong>-de/-den</strong> alır):</p>
               <div className="grid grid-cols-2 gap-4 mt-2 text-sm text-slate-200 font-mono bg-slate-900/50 p-3 rounded-xl">
                 <div>
                   <p>ik werk<strong className="text-amber-400">-te</strong></p>
@@ -829,9 +925,17 @@ export const chapter17Sections = [
                 <li><span className="text-indigo-300 font-bold">en (and):</span> Ik ben op kantoor <strong className="text-white">en</strong> ik eet pizza.</li>
                 <li><span className="text-indigo-300 font-bold">want (because):</span> Ik ga naar huis <strong className="text-white">want</strong> ik ben moe. <span className="text-slate-400 italic">(Provides reason)</span></li>
                 <li><span className="text-indigo-300 font-bold">dus (so):</span> Ik ben moe <strong className="text-white">dus</strong> ik ga naar huis. <span className="text-slate-400 italic">(Provides conclusion/result)</span></li>
+                <li><span className="text-indigo-300 font-bold">maar (but):</span> Ik wil iets eten, <strong className="text-white">maar</strong> ik heb geen geld.</li>
+                <li><span className="text-indigo-300 font-bold">en / dus:</span> Ik ben ziek, <strong className="text-white">dus</strong> ik kan vandaag niet naar kantoor komen.</li>
               </ul>
               <div className="bg-indigo-900/30 p-3 rounded-lg mt-3 text-xs text-indigo-200">
                 <strong>💡 Tip:</strong> Pay attention to cause and effect. "I can't come because (want) I am sick" vs "I am sick so (dus) I can't come".
+              </div>
+              <div className="bg-slate-900/60 p-3 rounded-lg mt-3 text-xs text-slate-200 border border-indigo-500/20">
+                <strong className="text-indigo-300 block mb-1">📝 Dialogue Lesson 17 & Opdracht 5 (Whiteboard Notes):</strong>
+                <p>• <em>Hoe laat begint de dag voor Tina en Sam?</em> ➔ Voor Tina en Sam begint de dag om kwart over zeven.</p>
+                <p>• <em>Wie gaat het eerst weg?</em> ➔ Sam vertrekt het eerst.</p>
+                <p className="mt-1 text-slate-300">• <strong>Opdracht 5 (Phone roleplay):</strong> Student A calls with an appropriate greeting, explains the reason for calling, asks/answers questions, confirms key info, and closes with thanks and goodbye (without looking at each other).</p>
               </div>
             </div>
 
@@ -878,7 +982,7 @@ export const chapter17Sections = [
               <h3 className="text-lg font-bold text-amber-400 mb-3 border-b border-amber-500/20 pb-2">
                 <i className="fa-solid fa-clock-rotate-left mr-2"></i> 4. Intro: Imperfectum (Past Tense)
               </h3>
-              <p className="text-sm text-slate-300">The past tense suffixes for regular verbs (like <em>werken</em>) are as follows:</p>
+              <p className="text-sm text-slate-300">The past tense suffixes for regular verbs (like <em>werken</em>) follow <strong>'t kofschip</strong> (stems ending in <em>t, k, f, s, ch, p</em> take <strong>-te/-ten</strong>; all other stems take <strong>-de/-den</strong>):</p>
               <div className="grid grid-cols-2 gap-4 mt-2 text-sm text-slate-200 font-mono bg-slate-900/50 p-3 rounded-xl">
                 <div>
                   <p>ik werk<strong className="text-amber-400">-te</strong></p>
@@ -899,31 +1003,37 @@ export const chapter17Sections = [
     exerciseGroups: [
       {
         instruction: "1. Conjunctions: Kies het juiste woord (want, dus, maar, en, of).",
+        instructionTr: "Ders Özeti Alıştırma 1: Sıralama bağlaçları (want, dus, maar, en, of).",
+        instructionEn: "Lesson Review Exercise 1: Choosing the right coordinating conjunction.",
         isExtra: true,
         questions: [
-          { id: "oc17_1_1", type: "multiple_choice", question: "Ik ga naar bed, ______ ik ben erg moe.", options: ["maar", "want", "dus"], correctAnswer: "want" },
-          { id: "oc17_1_2", type: "multiple_choice", question: "Ik ben ziek, ______ ik ga niet naar kantoor.", options: ["of", "maar", "dus"], correctAnswer: "dus" },
-          { id: "oc17_1_3", type: "multiple_choice", question: "Ik wil iets eten, ______ ik heb helaas geen geld.", options: ["maar", "want", "en"], correctAnswer: "maar" },
-          { id: "oc17_1_4", type: "multiple_choice", question: "In het weekend ben ik op kantoor ______ ik eet een pizza.", options: ["en", "of", "want"], correctAnswer: "en" }
+          { id: "oc17_1_1", type: "multiple_choice", question: "Ik ga naar bed, ______ ik ben erg moe.", options: ["maar", "want", "dus"], correctAnswer: "want", explanationTr: "Yatmaya gitmesinin sebebi ('reden') çok yorgun olmasıdır; sebep bağlacı 'want' (çünkü)tür.", explanationEn: "Being very tired is the reason for going to bed, so use 'want' (because)." },
+          { id: "oc17_1_2", type: "multiple_choice", question: "Ik ben ziek, ______ ik ga niet naar kantoor.", options: ["of", "maar", "dus"], correctAnswer: "dus", explanationTr: "Hasta olmasının sonucu ('gevolg') ofise gitmemektir; sonuç bildiren bağlaç 'dus' (bu yüzden)tur.", explanationEn: "Not going to the office is the result of being sick, so use 'dus' (so)." },
+          { id: "oc17_1_3", type: "multiple_choice", question: "Ik wil iets eten, ______ ik heb helaas geen geld.", options: ["maar", "want", "en"], correctAnswer: "maar", explanationTr: "Bir şeyler yemek istemek ile hiç parası olmamak arasında zıtlık ('tegenstelling') vardır; bu yüzden 'maar' (ama) kullanılır.", explanationEn: "'maar' (but) expresses the contrast between wanting to eat and having no money." },
+          { id: "oc17_1_4", type: "multiple_choice", question: "In het weekend ben ik op kantoor ______ ik eet een pizza.", options: ["en", "of", "want"], correctAnswer: "en", explanationTr: "İki eylemi ('ofisteyim VE pizza yiyorum') birbirine eklerken 'en' (ve) kullanılır.", explanationEn: "'en' (and) simply joins two parallel actions." }
         ]
       },
       {
         instruction: "2. Er of Daar? (Kies op basis van de a/an regel of specifieke locatie).",
+        instructionTr: "Ders Özeti Alıştırma 2: 'Er' (a/an belirtisiz özne kuralı) ve 'Daar' (belirli konum).",
+        instructionEn: "Lesson Review Exercise 2: 'Er' vs. 'Daar' (indefinite subject rule vs. specific location).",
         isExtra: true,
         questions: [
-          { id: "oc17_2_1", type: "multiple_choice", question: "A storm is coming. = ______ komt een storm.", options: ["Er", "Daar"], correctAnswer: "Er" },
-          { id: "oc17_2_2", type: "multiple_choice", question: "An accident has happened. = ______ is een ongeluk gebeurd.", options: ["Er", "Daar"], correctAnswer: "Er" },
-          { id: "oc17_2_3", type: "multiple_choice", question: "Ik woon in Amsterdam. Het is ______ druk.", options: ["er", "daar"], correctAnswer: "er" },
-          { id: "oc17_2_4", type: "multiple_choice", question: "Zie je dat grote gebouw? ______ woont mijn baas.", options: ["Er", "Daar"], correctAnswer: "Daar" }
+          { id: "oc17_2_1", type: "multiple_choice", question: "A storm is coming. = ______ komt een storm.", options: ["Er", "Daar"], correctAnswer: "Er", explanationTr: "'A storm' belirtisiz bir özne ('een storm') olduğu için Hollandacada cümleye 'Er' ile başlanır: 'Er komt een storm'.", explanationEn: "Because 'een storm' is an indefinite subject ('a storm'), Dutch starts the sentence with 'Er'." },
+          { id: "oc17_2_2", type: "multiple_choice", question: "An accident has happened. = ______ is een ongeluk gebeurd.", options: ["Er", "Daar"], correctAnswer: "Er", explanationTr: "'An accident' belirtisiz özne ('een ongeluk') olduğu için 'Er is een ongeluk gebeurd' denir.", explanationEn: "An indefinite subject ('een ongeluk' = an accident) requires 'Er' at the start." },
+          { id: "oc17_2_3", type: "multiple_choice", question: "Ik woon in Amsterdam. Het is ______ druk.", options: ["er", "daar"], correctAnswer: "er", explanationTr: "Cümle içinde daha önce bahsedilen yere ('Amsterdam') normal vurguyla 'orada' derken 'er' kullanılır: 'Het is er druk'.", explanationEn: "Inside the clause without heavy pointing emphasis, 'er' replaces the previously mentioned place ('Het is er druk')." },
+          { id: "oc17_2_4", type: "multiple_choice", question: "Zie je dat grote gebouw? ______ woont mijn baas.", options: ["Er", "Daar"], correctAnswer: "Daar", explanationTr: "Belirli bir binayı ('dat grote gebouw') işaret ederek cümle başında 'Orada' vurgusu yaparken 'Daar' kullanılır: 'Daar woont mijn baas'.", explanationEn: "When pointing directly to a specific object ('dat grote gebouw') at the start of the sentence, use 'Daar' (Over there)." }
         ]
       },
       {
         instruction: "3. Woordvolgorde (Word order): Zijn ... aan het + infinitief.",
+        instructionTr: "Ders Özeti Alıştırma 3: 'Zijn ... aan het + mastar' yapısında nesne ve yer kelimesinin sırası.",
+        instructionEn: "Lesson Review Exercise 3: Word order in 'zijn ... aan het + infinitive'.",
         isExtra: true,
         questions: [
-          { id: "oc17_3_1", type: "multiple_choice", question: "Wat is de juiste zin? (I am eating a pizza)", options: ["Ik ben aan het eten een pizza.", "Ik ben een pizza aan het eten.", "Ik een pizza ben aan het eten."], correctAnswer: "Ik ben een pizza aan het eten." },
-          { id: "oc17_3_2", type: "multiple_choice", question: "Wat is de juiste zin? (I am dancing in the bar)", options: ["Ik ben in de bar aan het dansen.", "Ik ben aan het dansen in de bar.", "Ik in de bar ben aan het dansen."], correctAnswer: "Ik ben in de bar aan het dansen." },
-          { id: "oc17_3_3", type: "multiple_choice", question: "Wat is de juiste zin? (We are making a reservation in the hotel)", options: ["Wij zijn aan het maken een reservering in het hotel.", "Wij zijn een reservering in het hotel aan het maken.", "Wij maken zijn een reservering in het hotel."], correctAnswer: "Wij zijn een reservering in het hotel aan het maken." }
+          { id: "oc17_3_1", type: "multiple_choice", question: "Wat is de juiste zin? (I am eating a pizza)", options: ["Ik ben aan het eten een pizza.", "Ik ben een pizza aan het eten.", "Ik een pizza ben aan het eten."], correctAnswer: "Ik ben een pizza aan het eten.", explanationTr: "'zijn + aan het + mastar' yapısında nesne ('een pizza') her zaman 'zijn' ('ben') ile 'aan het' arasına girer: 'Ik ben een pizza aan het eten'.", explanationEn: "The object ('een pizza') goes between 'ben' and 'aan het': 'Ik ben een pizza aan het eten'." },
+          { id: "oc17_3_2", type: "multiple_choice", question: "Wat is de juiste zin? (I am dancing in the bar)", options: ["Ik ben in de bar aan het dansen.", "Ik ben aan het in de bar dansen.", "Ik in de bar ben aan het dansen."], correctAnswer: "Ik ben in de bar aan het dansen.", explanationTr: "Yer zarfı ('in de bar') 'ben' ile 'aan het' arasında yer alır: 'Ik ben in de bar aan het dansen'.", explanationEn: "Location phrases ('in de bar') sit between 'ben' and 'aan het': 'Ik ben in de bar aan het dansen'." },
+          { id: "oc17_3_3", type: "multiple_choice", question: "Wat is de juiste zin? (We are making a reservation in the hotel)", options: ["Wij zijn aan het in het hotel een reservering maken.", "Wij zijn een reservering in het hotel aan het maken.", "Wij maken zijn een reservering in het hotel."], correctAnswer: "Wij zijn een reservering in het hotel aan het maken.", explanationTr: "Hem nesne hem yer ('een reservering in het hotel') 'zijn' ile 'aan het' arasına yerleştirilir, mastar ('maken') sonda kalır.", explanationEn: "Both object and location ('een reservering in het hotel') go between 'zijn' and 'aan het', with 'maken' at the end." }
         ]
       }
     ]

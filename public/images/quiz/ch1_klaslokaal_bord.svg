@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#1e293b"/>
+  <!-- Classroom Wall -->
+  <rect x="20" y="18" width="600" height="248" rx="10" fill="#92400e"/>
+  <rect x="32" y="30" width="576" height="224" rx="6" fill="#14532d"/>
+  <!-- Chalk Tray -->
+  <rect x="44" y="256" width="552" height="10" rx="3" fill="#b45309"/>
+  <rect x="470" y="250" width="42" height="6" rx="2" fill="#f8fafc"/>
+  <rect x="524" y="250" width="32" height="6" rx="2" fill="#fde047"/>
+
+  <!-- Whiteboard Content -->
+  <text x="320" y="64" text-anchor="middle" font-size="22" font-weight="700" fill="#fef08a">Lokaal 4 — Cursus Nederlands</text>
+  <line x1="80" y1="78" x2="560" y2="78" stroke="#4ade80" stroke-width="1.5" opacity="0.6"/>
+
+  <text x="64" y="112" font-size="16" font-weight="600" fill="#f8fafc">Docent: Paul de Vries (ma &amp; di)</text>
+  <text x="64" y="140" font-size="16" font-weight="600" fill="#f8fafc">Docent: Karin Dijkstra (wo t/m vr)</text>
+  <text x="64" y="168" font-size="16" font-weight="600" fill="#bbf7d0">Pauze: 10.30 uur</text>
+
+  <!-- Highlighted Page Instruction -->
+  <rect x="64" y="188" width="512" height="46" rx="8" fill="#064e3b" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="320" y="218" text-anchor="middle" font-size="21" font-weight="700" fill="#fde047">Tekst 2 op bladzijde 14</text>
+
+  <!-- Desk Nameplates -->
+  <g transform="translate(36, 286)">
+    <rect x="0" y="0" width="174" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="0" y="0" width="174" height="16" rx="8" fill="#0d9488"/>
+    <text x="87" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Amina</text>
+    <text x="87" y="62" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Syrië</text>
+  </g>
+  <g transform="translate(233, 286)">
+    <rect x="0" y="0" width="174" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="0" y="0" width="174" height="16" rx="8" fill="#2563eb"/>
+    <text x="87" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Mateo</text>
+    <text x="87" y="62" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Spanje</text>
+  </g>
+  <g transform="translate(430, 286)">
+    <rect x="0" y="0" width="174" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="0" y="0" width="174" height="16" rx="8" fill="#d97706"/>
+    <text x="87" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Yuki</text>
+    <text x="87" y="62" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">Japan</text>
+  </g>
+</svg>

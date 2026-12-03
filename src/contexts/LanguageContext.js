@@ -86,18 +86,33 @@ export const uiDictionary = {
   }
 };
 
+const SUPPORTED_LANGUAGES = ['en', 'tr'];
+const normalizeLanguage = (value) => (SUPPORTED_LANGUAGES.includes(value) ? value : 'en');
+
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLang] = useState(() => {
-	const savedLang = localStorage.getItem('appLanguage');
-	
-    return savedLang ? savedLang : 'en';
+  const [lang, setLangState] = useState(() => {
+    const savedLang = localStorage.getItem('appLanguage');
+    return normalizeLanguage(savedLang);
   });
+
+  const setLang = (nextLang) => {
+    setLangState(normalizeLanguage(nextLang));
+  };
 
   useEffect(() => {
     localStorage.setItem('appLanguage', lang);
   }, [lang]);
 
-  const t = (key) => uiDictionary[lang][key] || key;
+  const t = (key) => {
+    const dict = uiDictionary[lang] || uiDictionary.en;
+    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+      return dict[key];
+    }
+    if (Object.prototype.hasOwnProperty.call(uiDictionary.en, key)) {
+      return uiDictionary.en[key];
+    }
+    return key;
+  };
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>

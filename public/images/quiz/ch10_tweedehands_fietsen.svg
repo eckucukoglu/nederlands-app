@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Overzichtsbord in een fietsenwinkel met vier tweedehands fietsen, hun prijzen en aandachtspunten" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" fill="#0f172a" />
+  <rect x="20" y="18" width="600" height="344" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+
+  <!-- Header -->
+  <rect x="20" y="18" width="600" height="52" rx="14" fill="#1e293b" />
+  <rect x="20" y="54" width="600" height="16" fill="#1e293b" />
+  <text x="320" y="51" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Tweedehands Fietsen — Overzicht</text>
+
+  <!-- Card 1: Witte herenfiets -->
+  <rect x="38" y="86" width="274" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  <text x="54" y="114" font-size="16" font-weight="700" fill="#0f172a">1. Witte herenfiets</text>
+  <rect x="230" y="96" width="68" height="28" rx="6" fill="#dbeafe" />
+  <text x="264" y="115" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 200</text>
+  <text x="54" y="142" font-size="13" fill="#475569">3 jaar oud</text>
+  <rect x="54" y="158" width="166" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+  <text x="137" y="178" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Geen versnellingen</text>
+
+  <!-- Card 2: Zwarte racefiets -->
+  <rect x="328" y="86" width="274" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  <text x="344" y="114" font-size="16" font-weight="700" fill="#0f172a">2. Zwarte racefiets</text>
+  <rect x="520" y="96" width="68" height="28" rx="6" fill="#dbeafe" />
+  <text x="554" y="115" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 100</text>
+  <text x="344" y="142" font-size="13" fill="#475569">10 jaar oud</text>
+  <rect x="344" y="158" width="150" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="419" y="178" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="middle">Gladde banden</text>
+
+  <!-- Card 3: Groene mountainbike -->
+  <rect x="38" y="224" width="274" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  <text x="52" y="252" font-size="14" font-weight="700" fill="#0f172a">3. Groene mountainbike</text>
+  <rect x="238" y="234" width="62" height="28" rx="6" fill="#dbeafe" />
+  <text x="269" y="253" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 150</text>
+  <text x="54" y="280" font-size="13" fill="#475569">4 jaar oud</text>
+  <rect x="54" y="296" width="224" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="166" y="316" font-size="13" font-weight="700" fill="#b91c1c" text-anchor="middle">Remmen doen het niet goed</text>
+
+  <!-- Card 4: Roze damesfiets -->
+  <rect x="328" y="224" width="274" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+  <text x="344" y="252" font-size="16" font-weight="700" fill="#0f172a">4. Roze damesfiets</text>
+  <rect x="520" y="234" width="68" height="28" rx="6" fill="#dbeafe" />
+  <text x="554" y="253" font-size="15" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 75</text>
+  <text x="344" y="280" font-size="13" fill="#475569">6 jaar oud</text>
+  <rect x="344" y="296" width="174" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
+  <text x="431" y="316" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">Geen bagagedrager</text>
+</svg>

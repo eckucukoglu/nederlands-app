@@ -1,5 +1,6 @@
 // src/utils/speech.test.js
 import { 
+  cleanTextToken,
   parseTextTokens, 
   findTokenIndexAtChar, 
   buildSpeechChunks, 
@@ -144,6 +145,29 @@ describe('Speech Synthesis Robustness & Chunking Tests', () => {
 
     expect(speakMock).toHaveBeenCalledTimes(1);
     expect(speakMock.mock.calls[0][0].text).toBe('welkom');
+  });
+
+  test('cleanTextToken normalizes curly apostrophes, strips outer quotes, and preserves internal apostrophes, leading \'s, and HH.MM times', () => {
+    expect(cleanTextToken("'alles")).toBe('alles');
+    expect(cleanTextToken("liefde'")).toBe('liefde');
+    expect(cleanTextToken("'zomerhitte'")).toBe('zomerhitte');
+    expect(cleanTextToken("‘zomerhitte’")).toBe('zomerhitte');
+    expect(cleanTextToken("hobby's")).toBe("hobby's");
+    expect(cleanTextToken("edit's")).toBe("edit's");
+    expect(cleanTextToken("Edit's")).toBe("edit's");
+    expect(cleanTextToken("zo’n")).toBe("zo'n");
+    expect(cleanTextToken("zo‘n")).toBe("zo'n");
+    expect(cleanTextToken("'s")).toBe("'s");
+    expect(cleanTextToken("‘s")).toBe("'s");
+    expect(cleanTextToken('"\'s"')).toBe("'s");
+    expect(cleanTextToken('16.00')).toBe('16.00');
+    expect(cleanTextToken('20.15.')).toBe('20.15');
+    expect(cleanTextToken('(16.00),')).toBe('16.00');
+
+    const tokens = parseTextTokens("'s morgens om 16.00 heb ik zo’n zin in hobby's en 'zomerhitte'.");
+    expect(tokens.map(t => t.clean)).toEqual([
+      "'s", 'morgens', 'om', '16.00', 'heb', 'ik', "zo'n", 'zin', 'in', "hobby's", 'en', 'zomerhitte'
+    ]);
   });
 });
 

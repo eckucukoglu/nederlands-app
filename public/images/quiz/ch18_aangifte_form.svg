@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ingevuld aangifteformulier van de politie met gegevens over een gestolen voorwerp" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#0f172a" />
+  <!-- Clipboard backing -->
+  <rect x="44" y="22" width="552" height="364" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="4" />
+  <rect x="240" y="10" width="160" height="24" rx="8" fill="#64748b" />
+
+  <!-- Header -->
+  <rect x="44" y="34" width="552" height="46" fill="#1e3a8a" />
+  <text x="68" y="65" font-size="20" font-weight="700" fill="#ffffff">POLITIE — AANGIFTEFORMULIER</text>
+
+  <!-- Voorwerp -->
+  <text x="68" y="114" font-size="16" font-weight="700" fill="#475569">Voorwerp:</text>
+  <text x="200" y="114" font-size="17" font-weight="700" fill="#0f172a">Portemonnee (rood, leer)</text>
+  <line x1="68" y1="128" x2="572" y2="128" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Inhoud checkboxes -->
+  <text x="68" y="156" font-size="16" font-weight="700" fill="#475569">Inhoud:</text>
+
+  <rect x="200" y="139" width="180" height="32" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="214" y="161" font-size="16" font-weight="700" fill="#047857">[✓] Bankpas</text>
+
+  <rect x="392" y="139" width="180" height="32" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="406" y="161" font-size="16" font-weight="700" fill="#047857">[✓] Identiteitskaart</text>
+
+  <rect x="200" y="179" width="180" height="32" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" />
+  <text x="214" y="201" font-size="16" font-weight="700" fill="#047857">[✓] € 10,00 contant</text>
+
+  <rect x="392" y="179" width="180" height="32" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.5" />
+  <text x="406" y="201" font-size="16" font-weight="700" fill="#b91c1c">[✗] Rijbewijs (nee)</text>
+
+  <line x1="68" y1="226" x2="572" y2="226" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Locatie -->
+  <text x="68" y="256" font-size="16" font-weight="700" fill="#475569">Locatie:</text>
+  <text x="256" y="256" font-size="17" font-weight="700" fill="#0f172a">Terras Centrum</text>
+  <line x1="68" y1="272" x2="572" y2="272" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Dader gezien -->
+  <text x="68" y="302" font-size="16" font-weight="700" fill="#475569">Dader gezien:</text>
+  <text x="256" y="302" font-size="17" font-weight="700" fill="#b91c1c">Nee</text>
+  <line x1="68" y1="318" x2="572" y2="318" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Bankpas geblokkeerd -->
+  <text x="68" y="348" font-size="16" font-weight="700" fill="#475569">Bankpas geblokkeerd:</text>
+  <text x="256" y="348" font-size="17" font-weight="700" fill="#047857">Ja (direct)</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#f1f5f9"/>
+  <text x="320" y="50" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a">Kledingwinkel — Kledingrek</text>
+  <rect x="52" y="76" width="248" height="292" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M136 126 L176 112 L216 126 L234 190 L206 196 L202 154 L202 232 L150 232 L150 154 L146 196 L118 190 Z" fill="#16a34a"/>
+  <text x="176" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">de jas (groen)</text>
+  <rect x="122" y="292" width="108" height="42" rx="8" fill="#e2e8f0"/>
+  <text x="176" y="320" text-anchor="middle" font-size="22" font-weight="800" fill="#1e293b">€ 65</text>
+  <rect x="340" y="76" width="248" height="292" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="3"/>
+  <path d="M424 128 L464 118 L504 128 L524 164 L498 176 L490 154 L490 226 L438 226 L438 154 L430 176 L404 164 Z" fill="#16a34a"/>
+  <text x="464" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">het T-shirt (groen)</text>
+  <rect x="410" y="292" width="108" height="42" rx="8" fill="#dcfce7"/>
+  <text x="464" y="320" text-anchor="middle" font-size="22" font-weight="800" fill="#166534">€ 15</text>
+</svg>

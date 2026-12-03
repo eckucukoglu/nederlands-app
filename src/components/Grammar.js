@@ -80,6 +80,7 @@ const grammarData = [
              <li>{isTr ? "Eğer fiil kökü zaten '-t' harfi ile bitiyorsa, fiile fazladan bir '-t' daha eklenmez." : "If the stem ends in a -t, the verb does not get an extra -t."}</li>
              <li>{isTr ? "Tabloda yıldız (*) ile işaretlenen 'jij', 'zij' ve 'wij' zamirleri, vurgulu (accent) formlardır." : "Jij, zij (singular and plural) and wij are the forms of the personal pronoun with accent."}</li>
              <li>{isTr ? "Bu formları (jij, zij, wij), cümlede zıtlık yaratmak veya kişiyi özellikle vurgulamak istediğinizde kullanırsınız." : "These forms are used to put emphasis on the personal pronoun."}</li>
+             <li>{isTr ? "Not: Vurgulu ve vurgusuz formların ikisi de her durumda doğrudur (NB: Beide vormen zijn in alle situaties goed)." : "Note: Both accented and unaccented forms are correct in all situations (NB: Beide vormen zijn in alle situaties goed)."}</li>
              <li className="italic text-amber-300">Voorbeeld: Ik kom uit Nederland, <u>jij</u> komt uit Indonesië.</li>
            </ul>
         </div>
@@ -120,6 +121,12 @@ const grammarData = [
               </tbody>
            </table>
         </div>
+        <p className="text-xs text-slate-400 mt-2">
+          <strong className="text-rose-400">**</strong>{" "}
+          {isTr
+            ? "'u' zamiri ile hem 'u hebt' hem de 'u heeft' doğrudur ('jij / je' için ise yalnızca 'hebt' kullanılır)."
+            : "With 'u', both 'u hebt' and 'u heeft' are correct (for 'jij / je', only 'hebt' is used)."}
+        </p>
       </div>
     )
   },
@@ -273,30 +280,70 @@ const grammarData = [
           <p className="text-slate-300 text-sm mb-3">
              {isTr ? "Eğer bir soru kelimesi kullanıyorsanız dizilim: Soru Kelimesi + Fiil + Özne + Kalanlar şeklindedir." : "Word order for W-Questions: Vraagwoord + Persoonsvorm + Subject + Rest."}
           </p>
-          <div className="bg-slate-900/50 rounded-xl border border-slate-700 overflow-hidden mb-4 shadow-sm">
-             <table className="w-full text-sm text-left text-slate-300">
+          <div className="bg-slate-900/50 rounded-xl border border-slate-700 overflow-x-auto mb-4 shadow-sm">
+             <table className="w-full text-sm text-left text-slate-300 min-w-[480px]">
                 <thead className="text-xs uppercase bg-slate-800 text-slate-400">
                    <tr>
                       <th className="px-4 py-2 text-sky-400">Vraagwoord</th>
                       <th className="px-4 py-2 border-l border-slate-700">Persoonsvorm</th>
                       <th className="px-4 py-2 border-l border-slate-700">Subject</th>
+                      <th className="px-4 py-2 border-l border-slate-700">Rest</th>
                    </tr>
                 </thead>
                 <tbody>
                    <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                      <td className="px-4 py-2 font-bold text-sky-300">Wie (Kim)</td>
+                      <td className="px-4 py-2 font-bold text-sky-300">Wie ({isTr ? "Kim" : "Who"})</td>
                       <td className="px-4 py-2 border-l border-slate-700">heeft</td>
                       <td className="px-4 py-2 border-l border-slate-700">mijn boek?</td>
+                      <td className="px-4 py-2 border-l border-slate-700 text-slate-500">-</td>
                    </tr>
                    <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                      <td className="px-4 py-2 font-bold text-sky-300">Hoe (Nasıl)</td>
+                      <td className="px-4 py-2 font-bold text-sky-300">Hoe ({isTr ? "Nasıl" : "How"})</td>
                       <td className="px-4 py-2 border-l border-slate-700">heet</td>
                       <td className="px-4 py-2 border-l border-slate-700">je zus?</td>
+                      <td className="px-4 py-2 border-l border-slate-700 text-slate-500">-</td>
                    </tr>
-                   <tr className="hover:bg-slate-800/30">
-                      <td className="px-4 py-2 font-bold text-sky-300">Wat (Ne)</td>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Hoeveel talen ({isTr ? "Kaç dil" : "How many languages"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">spreek</td>
+                      <td className="px-4 py-2 border-l border-slate-700">je?</td>
+                      <td className="px-4 py-2 border-l border-slate-700 text-slate-500">-</td>
+                   </tr>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Wat ({isTr ? "Ne" : "What"})</td>
                       <td className="px-4 py-2 border-l border-slate-700">is</td>
                       <td className="px-4 py-2 border-l border-slate-700">zijn adres?</td>
+                      <td className="px-4 py-2 border-l border-slate-700 text-slate-500">-</td>
+                   </tr>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Waar ({isTr ? "Nerede" : "Where"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">werken</td>
+                      <td className="px-4 py-2 border-l border-slate-700">je ouders?</td>
+                      <td className="px-4 py-2 border-l border-slate-700 text-slate-500">-</td>
+                   </tr>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Welk boek* ({isTr ? "Hangi kitap" : "Which book"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">hebben</td>
+                      <td className="px-4 py-2 border-l border-slate-700">jullie</td>
+                      <td className="px-4 py-2 border-l border-slate-700">in de Nederlandse les?</td>
+                   </tr>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Welke dag** ({isTr ? "Hangi gün" : "Which day"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">is</td>
+                      <td className="px-4 py-2 border-l border-slate-700">het</td>
+                      <td className="px-4 py-2 border-l border-slate-700">vandaag?</td>
+                   </tr>
+                   <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Wanneer ({isTr ? "Ne zaman" : "When"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">is</td>
+                      <td className="px-4 py-2 border-l border-slate-700">het</td>
+                      <td className="px-4 py-2 border-l border-slate-700">daar zomer?</td>
+                   </tr>
+                   <tr className="hover:bg-slate-800/30">
+                      <td className="px-4 py-2 font-bold text-sky-300">Waarom ({isTr ? "Neden" : "Why"})</td>
+                      <td className="px-4 py-2 border-l border-slate-700">leer</td>
+                      <td className="px-4 py-2 border-l border-slate-700">je</td>
+                      <td className="px-4 py-2 border-l border-slate-700">Nederlands?</td>
                    </tr>
                 </tbody>
              </table>
@@ -304,11 +351,11 @@ const grammarData = [
 
           <div className="bg-sky-900/20 border border-sky-700/50 p-4 rounded-xl shadow-inner mt-4">
              <h4 className="text-sky-400 font-bold text-sm mb-2 flex items-center gap-2">
-               <i className="fa-solid fa-lightbulb"></i> Welk vs Welke (Hangi)
+               <i className="fa-solid fa-lightbulb"></i> Welk vs Welke ({isTr ? "Hangi" : "Which"})
              </h4>
              <ul className="text-sky-200/90 text-sm leading-relaxed list-disc list-inside space-y-1">
-               <li><strong className="text-white">Welk:</strong> {isTr ? "Yalnızca 'het' kelimeleriyle kullanılır." : "You use 'Welk' with 'het'-words."} <span className="italic text-slate-400 ml-1">(Voorbeeld: Welk boek?)</span></li>
-               <li><strong className="text-white">Welke:</strong> {isTr ? "Yalnızca 'de' kelimeleriyle kullanılır." : "You use 'Welke' with 'de'-words."} <span className="italic text-slate-400 ml-1">(Voorbeeld: Welke dag?)</span></li>
+               <li><strong className="text-white">* Welk:</strong> {isTr ? "Yalnızca 'het' kelimeleriyle kullanılır." : "You use 'Welk' with 'het'-words."} <span className="italic text-slate-400 ml-1">(Voorbeeld: Welk boek?)</span></li>
+               <li><strong className="text-white">** Welke:</strong> {isTr ? "Yalnızca 'de' kelimeleriyle kullanılır." : "You use 'Welke' with 'de'-words."} <span className="italic text-slate-400 ml-1">(Voorbeeld: Welke dag?)</span></li>
              </ul>
           </div>
         </div>
@@ -334,8 +381,8 @@ const grammarData = [
                  <thead className="text-xs uppercase bg-slate-800 text-slate-400">
                     <tr>
                        <th className="px-4 py-2">Type</th>
-                       <th className="px-4 py-2 border-l border-slate-700 text-brand-400">Definiet (Belirli)</th>
-                       <th className="px-4 py-2 border-l border-slate-700 text-emerald-400">Indefiniet (Belirsiz)</th>
+                       <th className="px-4 py-2 border-l border-slate-700 text-brand-400">Definiet ({isTr ? "Belirli" : "Definite"})</th>
+                       <th className="px-4 py-2 border-l border-slate-700 text-emerald-400">Indefiniet ({isTr ? "Belirsiz" : "Indefinite"})</th>
                     </tr>
                  </thead>
                  <tbody>
@@ -350,12 +397,12 @@ const grammarData = [
                        <td className="px-4 py-2 border-l border-slate-700">een café</td>
                     </tr>
                     <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                       <td className="px-4 py-2 font-bold text-indigo-300">diminutief (küçültme)</td>
+                       <td className="px-4 py-2 font-bold text-indigo-300">diminutief ({isTr ? "küçültme" : "diminutive"})</td>
                        <td className="px-4 py-2 border-l border-slate-700">het rondje</td>
                        <td className="px-4 py-2 border-l border-slate-700">een rondje</td>
                     </tr>
                     <tr className="hover:bg-slate-800/30">
-                       <td className="px-4 py-2 font-bold text-indigo-300">pluralis (çoğul)</td>
+                       <td className="px-4 py-2 font-bold text-indigo-300">pluralis ({isTr ? "çoğul" : "plural"})</td>
                        <td className="px-4 py-2 border-l border-slate-700">de cursussen<br/>de cafés</td>
                        <td className="px-4 py-2 border-l border-slate-700">cursussen <span className="text-slate-500 italic">(geen artikel)</span><br/>cafés</td>
                     </tr>
@@ -396,14 +443,14 @@ const grammarData = [
 
            <div className="space-y-4">
               <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> +en Kuralı</h5>
-                 <p className="text-sm text-slate-300 mb-2">{isTr ? "Çoğu Hollandaca kelime ve tek heceli kelimeler '-en' alır." : "Most Dutch words and words with one syllable get -en."}</p>
+                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> {isTr ? "+en Kuralı" : "+en Rule"}</h5>
+                 <p className="text-sm text-slate-300 mb-2">{isTr ? "Çoğu Hollandaca kelime ve tek heceli kelimeler '-en' alır (ancak tek heceli yabancı kelimeler genellikle '-s' alır, örn. films)." : "Most Dutch words and words with one syllable get -en (except one-syllable foreign words, which usually get -s, e.g. films)."}</p>
                  <p className="text-sm text-amber-200/80 italic">Voorbeeld: fiets - fiets<strong className="text-amber-400">en</strong>, boek - boek<strong className="text-amber-400">en</strong></p>
               </div>
 
               <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> +s Kuralı</h5>
-                 <p className="text-sm text-slate-300 mb-2">{isTr ? "İki veya daha fazla heceli olup sonu -el, -em, -en, -er, -je veya -e ile bitenler '-s' alır. Ayrıca tek heceli yabancı kelimeler de '-s' alır." : "Words with two or more syllables ending in -el, -em, -en, -er, -je or -e get -s. Also, foreign words usually get -s."}</p>
+                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> {isTr ? "+s Kuralı" : "+s Rule"}</h5>
+                 <p className="text-sm text-slate-300 mb-2">{isTr ? "İki veya daha fazla heceli olup sonu -el, -em, -en, -er, -je veya -e ile bitenler '-s' alır. Ayrıca yabancı kelimeler de genellikle '-s' alır." : "Words with two or more syllables ending in -el, -em, -en, -er, -je or -e get -s. Also, foreign words usually get -s."}</p>
                  <p className="text-sm text-amber-200/80 italic leading-relaxed">
                    Voorbeeld: aardappel<strong className="text-amber-400">s</strong>, jongen<strong className="text-amber-400">s</strong>, biertje<strong className="text-amber-400">s</strong>, kantine<strong className="text-amber-400">s</strong><br/>
                    (Vreemde woorden): film<strong className="text-amber-400">s</strong>, champignon<strong className="text-amber-400">s</strong>
@@ -411,7 +458,7 @@ const grammarData = [
               </div>
 
               <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> +'s Kuralı</h5>
+                 <h5 className="font-bold text-white mb-2"><span className="text-amber-400 mr-1">■</span> {isTr ? "+'s Kuralı" : "+'s Rule"}</h5>
                  <p className="text-sm text-slate-300 mb-2">{isTr ? "Sonu sesli harflerle (-a, -i, -o, -u, -y) biten kelimeler, okunuşu korumak için kesme işaretiyle '-s' alır." : "Words ending in -a, -i, -o, -u or -y get -'s."}</p>
                  <p className="text-sm text-amber-200/80 italic">Voorbeeld: paprika<strong className="text-amber-400">'s</strong>, auto<strong className="text-amber-400">'s</strong>, hobby<strong className="text-amber-400">'s</strong></p>
               </div>
@@ -476,7 +523,7 @@ const grammarData = [
                     </td>
                  </tr>
                  <tr className="hover:bg-slate-800/30">
-                    <td className="px-4 py-3 font-medium text-slate-200">Pluralis<br/><span className="text-xs text-slate-500">(çoğul)</span></td>
+                    <td className="px-4 py-3 font-medium text-slate-200">Pluralis<br/><span className="text-xs text-slate-500">({isTr ? "çoğul" : "plural"})</span></td>
                     <td className="px-4 py-3 border-l border-slate-700">
                       de klein<strong className="text-brand-400">e</strong> courgettes<br/>
                       klein<strong className="text-brand-400">e</strong> courgettes
@@ -496,8 +543,8 @@ const grammarData = [
            </h4>
            <p className="text-rose-200/90 text-sm leading-relaxed mb-3 font-medium">
              {isTr 
-               ? "Eğer isim bir 'het-woord' ise VE ismin önünde 'een', 'geen' veya 'hiçbir artikel yoksa', sıfat '-e' takısı ALMAZ!" 
-               : "If the noun is a 'het-word' AND there is 'een', 'geen', or 'no article' before it, the adjective gets NO '-e'!"}
+               ? "Eğer isim tekil (singular) bir 'het-woord' ise VE ismin önünde 'een', 'geen' veya 'hiçbir artikel yoksa', sıfat '-e' takısı ALMAZ!" 
+               : "If the noun is a singular 'het-word' AND there is 'een', 'geen', or 'no article' before it, the adjective gets NO '-e'!"}
            </p>
            <div className="space-y-1.5 text-sm font-mono bg-rose-950/40 p-3 rounded-lg text-rose-300 border border-rose-900/50">
               <div>✅ een <strong className="text-white">klein</strong> bosje peterselie</div>
@@ -551,11 +598,11 @@ const grammarData = [
                  <thead className="text-xs uppercase bg-slate-800 text-slate-400">
                     <tr>
                        <th className="px-3 py-2"></th>
-                       <th className="px-3 py-2 text-brand-400 border-l border-slate-700">mogen <span className="block text-[10px] font-normal text-slate-500">(izinli olmak)</span></th>
-                       <th className="px-3 py-2 text-sky-400 border-l border-slate-700">willen <span className="block text-[10px] font-normal text-slate-500">(istemek)</span></th>
-                       <th className="px-3 py-2 text-emerald-400 border-l border-slate-700">moeten <span className="block text-[10px] font-normal text-slate-500">(zorunda olmak)</span></th>
-                       <th className="px-3 py-2 text-purple-400 border-l border-slate-700">kunnen <span className="block text-[10px] font-normal text-slate-500">(-ebilmek)</span></th>
-                       <th className="px-3 py-2 text-amber-400 border-l border-slate-700">zullen <span className="block text-[10px] font-normal text-slate-500">(olacak/yapacak)</span></th>
+                       <th className="px-3 py-2 text-brand-400 border-l border-slate-700">mogen <span className="block text-[10px] font-normal text-slate-500">({isTr ? "izinli olmak" : "may / allowed to"})</span></th>
+                       <th className="px-3 py-2 text-sky-400 border-l border-slate-700">willen <span className="block text-[10px] font-normal text-slate-500">({isTr ? "istemek" : "want to"})</span></th>
+                       <th className="px-3 py-2 text-emerald-400 border-l border-slate-700">moeten <span className="block text-[10px] font-normal text-slate-500">({isTr ? "zorunda olmak" : "must / have to"})</span></th>
+                       <th className="px-3 py-2 text-purple-400 border-l border-slate-700">kunnen <span className="block text-[10px] font-normal text-slate-500">({isTr ? "-ebilmek" : "can / able to"})</span></th>
+                       <th className="px-3 py-2 text-amber-400 border-l border-slate-700">zullen <span className="block text-[10px] font-normal text-slate-500">({isTr ? "olacak/yapacak" : "will / shall"})</span></th>
                     </tr>
                  </thead>
                  <tbody>
@@ -597,7 +644,7 @@ const grammarData = [
 
            <div className="bg-brand-900/20 border border-brand-700/50 p-4 rounded-xl shadow-inner mt-4">
               <h4 className="text-brand-400 font-bold text-sm mb-2 flex items-center gap-2">
-                <i className="fa-solid fa-circle-info"></i> Cümle Dizilimi (Word Order)
+                <i className="fa-solid fa-circle-info"></i> {isTr ? "Cümle Dizilimi (Word Order)" : "Word Order"}
               </h4>
               <p className="text-brand-200/90 text-sm leading-relaxed mb-2">
                 {isTr 
@@ -631,8 +678,8 @@ const grammarData = [
                : "A proposal is always a question and the subject is 'ik' or 'wij/we'."}
            </p>
            <ul className="list-disc list-inside text-sm text-amber-200/80 space-y-1 ml-2 italic">
-              <li><strong className="text-amber-400 font-bold not-italic">Zal</strong> ik eten maken? <span className="text-slate-500 not-italic">(Yemek yapayım mı?)</span></li>
-              <li><strong className="text-amber-400 font-bold not-italic">Zullen</strong> we naar café De Zomer gaan? <span className="text-slate-500 not-italic">(De Zomer kafeye gidelim mi?)</span></li>
+              <li><strong className="text-amber-400 font-bold not-italic">Zal</strong> ik eten maken? <span className="text-slate-500 not-italic">({isTr ? "Yemek yapayım mı?" : "Shall I make food?"})</span></li>
+              <li><strong className="text-amber-400 font-bold not-italic">Zullen</strong> we naar café De Zomer gaan? <span className="text-slate-500 not-italic">({isTr ? "De Zomer kafeye gidelim mi?" : "Shall we go to café De Zomer?"})</span></li>
            </ul>
         </div>
 
@@ -697,7 +744,7 @@ const grammarData = [
                        <th className="px-4 py-3 text-white">Basisvorm</th>
                        <th className="px-4 py-3 border-l border-slate-700 text-indigo-400">Comparatief (+er)</th>
                        <th className="px-4 py-3 border-l border-slate-700 text-brand-400">Superlatief (+st)</th>
-                       <th className="px-4 py-3 border-l border-slate-700 text-emerald-400">Gelijk (Eşitlik)</th>
+                       <th className="px-4 py-3 border-l border-slate-700 text-emerald-400">Gelijk ({isTr ? "Eşitlik" : "Equality"})</th>
                     </tr>
                  </thead>
                  <tbody>
@@ -725,25 +772,25 @@ const grammarData = [
 
            <div className="bg-indigo-900/20 border border-indigo-700/50 p-4 rounded-xl shadow-inner space-y-3">
               <div>
-                 <h5 className="font-bold text-indigo-400 text-sm mb-1">Comparatief (Daha...)</h5>
+                 <h5 className="font-bold text-indigo-400 text-sm mb-1">Comparatief ({isTr ? "Daha..." : "More..."})</h5>
                  <p className="text-indigo-200/90 text-sm">
                    {isTr ? "Sıfatın sonuna '-er' eklenir. Karşılaştırma yaparken 'dan' (den/dan) kullanılır." : "Add '-er' to the adjective. Use 'dan' to compare."} 
                    <span className="italic ml-2">Mijn broer is oud<strong className="text-indigo-400">er</strong>.</span>
                  </p>
                  <p className="text-indigo-200/90 text-sm mt-1">
-                   <strong className="text-rose-400">* İstisna:</strong> {isTr ? "Sıfat '-r' ile bitiyorsa '-der' eklenir." : "If the adjective ends in '-r', add '-der'."} 
+                   <strong className="text-rose-400">* {isTr ? "İstisna:" : "Exception:"}</strong> {isTr ? "Sıfat '-r' ile bitiyorsa '-der' eklenir." : "If the adjective ends in '-r', add '-der'."} 
                    <span className="italic ml-2">duur ➡️ duur<strong className="text-rose-400">der</strong>.</span>
                  </p>
               </div>
               <div className="border-t border-indigo-800/50 pt-3">
-                 <h5 className="font-bold text-brand-400 text-sm mb-1">Superlatief (En...)</h5>
+                 <h5 className="font-bold text-brand-400 text-sm mb-1">Superlatief ({isTr ? "En..." : "Most..."})</h5>
                  <p className="text-indigo-200/90 text-sm">
                    {isTr ? "Sıfatın sonuna '-st' eklenir. Öncesinde 'het' kullanılır." : "Add '-st' to the adjective. Preceded by 'het'."} 
                    <span className="italic ml-2">Ik ben <strong className="text-brand-400">het</strong> jong<strong className="text-brand-400">st</strong> in de groep. Dit T-shirt is <strong className="text-brand-400">het</strong> mooi<strong className="text-brand-400">st</strong>.</span>
                  </p>
               </div>
               <div className="border-t border-indigo-800/50 pt-3">
-                 <h5 className="font-bold text-emerald-400 text-sm mb-1">Gelijk (Eşitlik)</h5>
+                 <h5 className="font-bold text-emerald-400 text-sm mb-1">Gelijk ({isTr ? "Eşitlik" : "Equality"})</h5>
                  <p className="text-indigo-200/90 text-sm">
                    {isTr ? "Nesneler eşitse 'even ... als' veya 'net zo ... als' kullanılır." : "If objects are equal, use 'even ... als' or 'net zo ... als'."} 
                    <span className="italic ml-2 font-mono mt-1 block bg-indigo-950/40 p-2 rounded">
@@ -770,22 +817,22 @@ const grammarData = [
                  </thead>
                  <tbody>
                     <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                       <td className="px-4 py-3 font-bold text-slate-200">goed (iyi)</td>
+                       <td className="px-4 py-3 font-bold text-slate-200">goed ({isTr ? "iyi" : "good"})</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-300">beter</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-400">het best</td>
                     </tr>
                     <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                       <td className="px-4 py-3 font-bold text-slate-200">veel (çok)</td>
+                       <td className="px-4 py-3 font-bold text-slate-200">veel ({isTr ? "çok" : "much / many"})</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-300">meer</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-400">het meest</td>
                     </tr>
                     <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                       <td className="px-4 py-3 font-bold text-slate-200">weinig (az)</td>
+                       <td className="px-4 py-3 font-bold text-slate-200">weinig ({isTr ? "az" : "little / few"})</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-300">minder</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-400">het minst</td>
                     </tr>
                     <tr className="hover:bg-slate-800/30">
-                       <td className="px-4 py-3 font-bold text-slate-200">graag (memnuniyetle)</td>
+                       <td className="px-4 py-3 font-bold text-slate-200">graag ({isTr ? "memnuniyetle" : "gladly"})</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-300">liever</td>
                        <td className="px-4 py-3 border-l border-slate-700 font-bold text-rose-400">het liefst</td>
                     </tr>
@@ -801,15 +848,19 @@ const grammarData = [
            </h4>
            <ul className="text-slate-300 text-sm leading-relaxed space-y-3 list-disc list-inside ml-2">
              <li>
-               <strong className="text-white">İsmin Önünde (Voor een substantief):</strong>
+               <strong className="text-white">{isTr ? "İsmin Önünde (Voor een substantief):" : "Before a noun (Voor een substantief):"}</strong>
                <div className="italic text-amber-200/80 ml-6 mt-1">Maria vindt geel een mooi<strong className="text-amber-400">ere</strong> kleur dan rood. <br/> Ilja is de oud<strong className="text-amber-400">ste</strong> man in de groep.</div>
              </li>
              <li>
-               <strong className="text-white">Fiille Birlikte Zarf Olarak (Na het werkwoord):</strong>
+               <strong className="text-white">{isTr ? "Fiille Birlikte Zarf Olarak (Na het werkwoord):" : "After the verb (Na het werkwoord):"}</strong>
                <div className="italic text-amber-200/80 ml-6 mt-1">Ik eet <strong className="text-amber-400">het liefst</strong> spaghetti.</div>
-               <div className="bg-rose-900/20 text-rose-300 p-2 rounded-lg mt-2 text-xs border border-rose-800/50">
-                 <strong className="text-rose-400">İSTİSNA:</strong> "vinden" fiilinde "het" kullanılmaz! <br/>
-                 ✅ Peter <strong className="text-rose-400">vindt</strong> biefstuk met frietjes <strong className="text-rose-400">lekkerst</strong>. (het lekkerst DEĞİL)
+               <div className="bg-amber-900/20 text-amber-200 p-2.5 rounded-lg mt-2 text-xs border border-amber-700/50">
+                 <strong className="text-amber-400">{isTr ? "NOT (vinden):" : "NOTE (vinden):"}</strong>{" "}
+                 {isTr
+                   ? '"vinden" fiilinde üstünlük sıfatı fiilden hemen sonra değil, nesneden sonra gelir (ve yine "het" ile kullanılır):'
+                   : 'With "vinden", the superlative follows the object rather than coming directly after the verb (and still uses "het"):'}
+                 <br/>
+                 ✅ Peter <strong className="text-amber-300">vindt</strong> biefstuk met frietjes <strong className="text-amber-300">het lekkerst</strong>.
                </div>
              </li>
            </ul>
@@ -907,7 +958,11 @@ const grammarData = [
 
            <p className="text-indigo-300 text-sm mt-3 bg-indigo-900/20 p-3 rounded-xl border border-indigo-800/50">
              <i className="fa-solid fa-circle-info mr-2"></i>
-             <strong className="text-white">Mij</strong> en <strong className="text-white">jou</strong> zijn de vormen met accent: <span className="italic ml-1">Hij heeft <strong className="text-white">jou</strong> en <strong className="text-white">mij</strong> in Utrecht gezien.</span>
+             {isTr ? (
+               <><strong className="text-white">Mij</strong> ve <strong className="text-white">jou</strong> vurgulu formlardır: <span className="italic ml-1">Hij heeft <strong className="text-white">jou</strong> en <strong className="text-white">mij</strong> in Utrecht gezien.</span></>
+             ) : (
+               <><strong className="text-white">Mij</strong> and <strong className="text-white">jou</strong> are the accented forms: <span className="italic ml-1">Hij heeft <strong className="text-white">jou</strong> en <strong className="text-white">mij</strong> in Utrecht gezien.</span></>
+             )}
            </p>
         </div>
 
@@ -921,8 +976,8 @@ const grammarData = [
                  <thead className="text-xs uppercase bg-slate-800 text-slate-400">
                     <tr>
                        <th className="px-4 py-3"></th>
-                       <th className="px-4 py-3 border-l border-slate-700 text-brand-400">hier (burada / yakında)</th>
-                       <th className="px-4 py-3 border-l border-slate-700 text-sky-400">daar (orada / uzakta)</th>
+                       <th className="px-4 py-3 border-l border-slate-700 text-brand-400">hier ({isTr ? "burada / yakında" : "here / near"})</th>
+                       <th className="px-4 py-3 border-l border-slate-700 text-sky-400">daar ({isTr ? "orada / uzakta" : "there / far"})</th>
                     </tr>
                  </thead>
                  <tbody>
@@ -996,13 +1051,15 @@ const grammarData = [
               </div>
 
               <div className="bg-rose-900/20 border border-rose-700/50 p-4 rounded-xl">
-                 <p className="text-rose-200/90 text-sm">
+                 <p className="text-rose-200/90 text-sm leading-relaxed">
                    <i className="fa-solid fa-triangle-exclamation text-rose-400 mr-2"></i>
                    {isTr 
-                     ? "Eğer bir şeyin yapılması YASAK veya KÖTÜ ise, 'moeten + niet/geen' kullanılır." 
-                     : "Use 'moeten + niet/geen' if something is forbidden or bad to do."}
-                   <br/>
-                   <span className="italic block mt-1">Moet ik u bellen? Nee, u <strong className="text-rose-400">moet</strong> mij <strong className="text-rose-400">niet bellen</strong>. Wij bellen u!</span>
+                     ? "Eğer bir şeyin yapılması YASAK (izin verilmiyor) ise 'mogen + niet/geen' kullanılır ('moeten + niet' değil). Gerekli olmadığını söylemek için ise 'hoeven + niet te' kullanılır." 
+                     : "Use 'mogen + niet/geen' when something is forbidden / not allowed (not 'moeten + niet'). Use 'hoeven + niet te' when something is not necessary."}
+                   <span className="italic block mt-1.5 space-y-1">
+                     <span className="block">Je <strong className="text-rose-400">mag</strong> hier <strong className="text-rose-400">niet</strong> parkeren. <span className="not-italic text-slate-400">({isTr ? 'yasak' : 'not allowed'})</span></span>
+                     <span className="block">Moet ik u bellen? Nee, u <strong className="text-rose-400">hoeft</strong> mij <strong className="text-rose-400">niet te bellen</strong>. Wij bellen u! <span className="not-italic text-slate-400">({isTr ? 'gerek yok' : 'not necessary'})</span></span>
+                   </span>
                  </p>
               </div>
            </div>
@@ -1042,9 +1099,27 @@ const grammarData = [
               </p>
               
               <ul className="space-y-2 mt-4 text-slate-300">
-                <li className="flex gap-2 items-start"><i className="fa-solid fa-check text-emerald-400 mt-1"></i> <div><strong className="text-emerald-400">EVET (YES):</strong> {isTr ? "Perfectum için +t, Imperfectum için +te(n) eklenir." : "For Perfectum add +t, for Imperfectum add +te(n)."} <br/><span className="text-xs text-slate-400 font-mono">werken ➡️ werk ➡️ gewerk<strong className="text-emerald-400">t</strong> / werk<strong className="text-emerald-400">te</strong></span></div></li>
-                <li className="flex gap-2 items-start"><i className="fa-solid fa-xmark text-rose-400 mt-1"></i> <div><strong className="text-rose-400">HAYIR (NO):</strong> {isTr ? "Diğer tüm seslerde Perfectum için +d, Imperfectum için +de(n) eklenir." : "For all other sounds, for Perfectum add +d, for Imperfectum add +de(n)."} <br/><span className="text-xs text-slate-400 font-mono">spelen ➡️ speel ➡️ gespeel<strong className="text-rose-400">d</strong> / speel<strong className="text-rose-400">de</strong></span></div></li>
+                <li className="flex gap-2 items-start"><i className="fa-solid fa-check text-emerald-400 mt-1"></i> <div><strong className="text-emerald-400">{isTr ? "EVET (YES):" : "YES:"}</strong> {isTr ? "Perfectum için +t, Imperfectum için +te(n) eklenir." : "For Perfectum add +t, for Imperfectum add +te(n)."} <br/><span className="text-xs text-slate-400 font-mono">werken ➡️ werk ➡️ gewerk<strong className="text-emerald-400">t</strong> / werk<strong className="text-emerald-400">te</strong></span></div></li>
+                <li className="flex gap-2 items-start"><i className="fa-solid fa-xmark text-rose-400 mt-1"></i> <div><strong className="text-rose-400">{isTr ? "HAYIR (NO):" : "NO:"}</strong> {isTr ? "Diğer tüm seslerde Perfectum için +d, Imperfectum için +de(n) eklenir." : "For all other sounds, for Perfectum add +d, for Imperfectum add +de(n)."} <br/><span className="text-xs text-slate-400 font-mono">spelen ➡️ speel ➡️ gespeel<strong className="text-rose-400">d</strong> / speel<strong className="text-rose-400">de</strong></span></div></li>
               </ul>
+
+              <div className="mt-4 pt-3 border-t border-slate-700/70 text-xs sm:text-sm text-amber-200/90 space-y-1.5">
+                <p>
+                  <strong className="text-amber-400">
+                    <i className="fa-solid fa-ear-listen mr-1.5"></i>
+                    {isTr ? 'İpucu — "Hoe klinkt de laatste letter?" (Son harf nasıl okunur?):' : 'Tip — "Hoe klinkt de laatste letter?" (How does the last letter sound?):'}
+                  </strong>{" "}
+                  {isTr
+                    ? "Kökün son harfi değil, mastar halindeki '-en' ekinden önceki SES önemlidir! Örneğin 'reizen' (/z/ sesi, soft ketchup içinde yok) ➡️ gereisd; 'leven' (/v/ sesi, soft ketchup içinde yok) ➡️ geleefd."
+                    : "Listen to the SOUND before '-en' in the infinitive, not just the spelling! For example: 'reizen' (/z/ sound, not in soft ketchup) ➡️ gereisd; 'leven' (/v/ sound, not in soft ketchup) ➡️ geleefd."}
+                </p>
+                <p className="text-slate-400 text-xs">
+                  <i className="fa-solid fa-bolt text-sky-400 mr-1.5"></i>
+                  {isTr
+                    ? "Düzensiz (güçlü) fiillerin geçmiş zaman halleri için 'Irregular Verbs' (Düzensiz Fiiller / Bijlage 3) sekmesine bakın."
+                    : "For irregular (strong) verb forms, see the 'Irregular Verbs' tab (Bijlage 3)."}
+                </p>
+              </div>
            </div>
         </div>
 
@@ -1062,8 +1137,8 @@ const grammarData = [
                  <thead className="text-xs uppercase bg-slate-800 text-slate-400">
                     <tr>
                        <th className="px-4 py-3">Zijn vs Hebben</th>
-                       <th className="px-4 py-3 border-l border-slate-700">Regel (Kural)</th>
-                       <th className="px-4 py-3 border-l border-slate-700">Voorbeeld (Örnek)</th>
+                       <th className="px-4 py-3 border-l border-slate-700">Regel ({isTr ? "Kural" : "Rule"})</th>
+                       <th className="px-4 py-3 border-l border-slate-700">Voorbeeld ({isTr ? "Örnek" : "Example"})</th>
                     </tr>
                  </thead>
                  <tbody>
@@ -1169,7 +1244,7 @@ const grammarData = [
                    </thead>
                    <tbody>
                       <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
-                         <td className="px-2 py-2 font-bold text-white">ik / jij / hij</td>
+                         <td className="px-2 py-2 font-bold text-white">ik / jij / u / hij / zij / het</td>
                          <td className="px-2 py-2 border-l border-slate-700 text-amber-300">mocht</td>
                          <td className="px-2 py-2 border-l border-slate-700 text-amber-300">wilde / wou</td>
                          <td className="px-2 py-2 border-l border-slate-700 text-amber-300">moest</td>
@@ -1191,7 +1266,7 @@ const grammarData = [
 
            <div className="bg-indigo-900/20 border border-indigo-700/50 p-4 rounded-xl shadow-inner mt-4">
              <h4 className="text-indigo-400 font-bold text-sm mb-2 flex items-center gap-2">
-               <i className="fa-solid fa-code-compare"></i> Perfectum vs Imperfectum (Kullanım Farkı)
+               <i className="fa-solid fa-code-compare"></i> Perfectum vs Imperfectum ({isTr ? "Kullanım Farkı" : "Usage Difference"})
              </h4>
              <ul className="text-indigo-200/90 text-sm leading-relaxed space-y-3 list-disc list-inside">
                <li>
@@ -1235,7 +1310,7 @@ const grammarData = [
                    {isTr ? "Şimdiki zaman ve imperfectum'da, fiilin ilk parçası (prefix) cümlenin EN SONUNA gider." : "In present and imperfectum, the first part (prefix) goes to the END of the sentence."}
                  </p>
                  <div className="text-sm font-mono bg-slate-950/40 p-3 rounded-lg text-brand-200 border border-brand-900/30">
-                    <span className="text-slate-400 text-xs block mb-1">afrekenen (hesap ödemek)</span>
+                    <span className="text-slate-400 text-xs block mb-1">afrekenen ({isTr ? "hesap ödemek" : "to pay the bill"})</span>
                     We <strong className="text-brand-400">rekenen</strong> het eten <strong className="text-brand-400">af</strong>. <br/>
                     We <strong className="text-brand-400">rekenden</strong> het eten <strong className="text-brand-400">af</strong>.
                  </div>
@@ -1307,16 +1382,16 @@ const grammarData = [
 
            <div className="bg-purple-900/20 border border-purple-700/50 p-4 rounded-xl shadow-inner space-y-4">
               <div>
-                 <h5 className="font-bold text-purple-400 text-sm mb-1">* 'u' Zamiri İçin İstisna</h5>
+                 <h5 className="font-bold text-purple-400 text-sm mb-1">{isTr ? "* 'u' Zamiri İstisnası" : "* Exception for 'u'"}</h5>
                  <p className="text-purple-200/90 text-sm leading-relaxed">
                    {isTr 
-                     ? "'u' zamiri için genellikle yine 'u' kullanılır (özellikle prepozisyonlardan önce veya devrik cümlelerde). Ancak 'zich' kullanımı da doğrudur." 
-                     : "'U' is used more often than 'zich', especially before a preposition or in inversion."}
-                   <br/><span className="italic mt-1 block">Vergist <strong className="text-purple-400">u</strong> <strong className="text-purple-400">u</strong> zich niet? (of: Vergist u zich niet?)</span>
+                     ? "'u' zamiri için (özellikle bir edattan/prepozisyondan SONRA) 'u' formu 'zich'ten daha sık kullanılır. Ancak devrik cümlede (inversie) 'zich' kullanılır:" 
+                     : "'u' is used more often than 'zich', especially AFTER a preposition. In inversion, however, you use 'zich':"}
+                   <br/><span className="italic mt-1 block">Vergist <strong className="text-purple-400">u zich</strong> niet?</span>
                  </p>
               </div>
               <div className="border-t border-purple-800/50 pt-3">
-                 <h5 className="font-bold text-emerald-400 text-sm mb-1">Elkaar (Birbirini / Birbirine)</h5>
+                 <h5 className="font-bold text-emerald-400 text-sm mb-1">Elkaar ({isTr ? "Birbirini / Birbirine" : "Each other"})</h5>
                  <p className="text-purple-200/90 text-sm leading-relaxed">
                    {isTr 
                      ? "Karşılıklı yapılan eylemlerde (reciprocal) 'elkaar' kullanılır." 
@@ -1386,6 +1461,20 @@ const grammarData = [
                  </div>
               </div>
            </div>
+
+           <div className="bg-amber-900/20 border border-amber-700/50 p-4 rounded-xl shadow-inner mt-4">
+              <h5 className="text-amber-400 font-bold text-sm mb-1.5 flex items-center gap-2">
+                <i className="fa-solid fa-triangle-exclamation"></i> Let op!
+              </h5>
+              <p className="text-amber-200/90 text-sm leading-relaxed">
+                {isTr
+                  ? "1 (presens) ve 2 (gaan + infinitief) yapıları, 3'ten (zullen) çok daha sık kullanılır. Resmi olmayan günlük bir gelecek cümlesinde 'zullen' kullanırsanız, bu kulağa bir SÖZ (belofte) gibi gelir:"
+                  : "Forms 1 (presens) and 2 (gaan + infinitief) are used much more often than 3 (zullen). If you use 'zullen' for an informal future context, it sounds like a promise:"}
+              </p>
+              <div className="font-mono text-xs sm:text-sm text-amber-300 mt-2 bg-amber-950/40 p-2.5 rounded">
+                Ik zal tv-kijken. ➡️ {isTr ? '"Ik beloof dat ik tv-kijk." (TV izleyeceğime söz veriyorum) gibi duyulur.' : 'sounds like: "Ik beloof dat ik tv-kijk."'}
+              </div>
+           </div>
         </div>
 
         {/* Zullen - Other Functions */}
@@ -1401,19 +1490,19 @@ const grammarData = [
 
            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-amber-900/10 p-5 rounded-xl border border-amber-700/50 shadow-inner">
-                 <h5 className="font-bold text-amber-400 mb-2 flex items-center gap-2"><i className="fa-solid fa-hand-holding-heart"></i> Belofte (Söz / Vaat)</h5>
+                 <h5 className="font-bold text-amber-400 mb-2 flex items-center gap-2"><i className="fa-solid fa-hand-holding-heart"></i> Belofte ({isTr ? "Söz / Vaat" : "Promise"})</h5>
                  <p className="text-sm text-amber-100/90 mb-3">
                    {isTr ? "Eğer resmi olmayan bir durumda 'zullen' kullanıyorsanız, bu kulağa bir SÖZ VERME (belofte) gibi gelir. Öznesi daima 'ik' veya 'wij/we' olur." : "In informal contexts, it sounds like a promise. The subject is 'ik' or 'wij/we'."}
                  </p>
                  <div className="font-mono text-sm text-amber-300 bg-amber-950/40 p-2 rounded">
                    Ik <strong className="text-amber-400">zal</strong> vanavond eten maken.<br/>
                    We <strong className="text-amber-400">zullen</strong> je helpen.<br/>
-                   <span className="text-xs text-amber-200/50 mt-1 block">("Ik beloof dat ik..." anlamı verir)</span>
+                   <span className="text-xs text-amber-200/50 mt-1 block">{isTr ? '("Ik beloof dat ik..." anlamı verir)' : '(Means "Ik beloof dat ik...")'}</span>
                  </div>
               </div>
 
               <div className="bg-sky-900/10 p-5 rounded-xl border border-sky-700/50 shadow-inner">
-                 <h5 className="font-bold text-sky-400 mb-2 flex items-center gap-2"><i className="fa-solid fa-cloud-sun"></i> Waarschijnlijkheid (Olasılık)</h5>
+                 <h5 className="font-bold text-sky-400 mb-2 flex items-center gap-2"><i className="fa-solid fa-cloud-sun"></i> Waarschijnlijkheid ({isTr ? "Olasılık" : "Probability"})</h5>
                  <p className="text-sm text-sky-100/90 mb-3">
                    {isTr ? "'Zullen' genellikle 'wel' kelimesiyle birlikte kullanılarak güçlü bir ihtimal/olasılık belirtir." : "Often used with the word 'wel' to express probability."}
                  </p>
@@ -1461,13 +1550,13 @@ const grammarData = [
               </div>
 
               <div className="bg-slate-900/50 p-5 rounded-xl border border-slate-700 shadow-sm">
-                 <h5 className="font-bold text-sky-400 mb-2 text-base">B. Er / daar als plaats (Yer bildiren)</h5>
+                 <h5 className="font-bold text-sky-400 mb-2 text-base">B. Er / daar als plaats ({isTr ? "Yer bildiren" : "Place"})</h5>
                  <p className="text-sm text-slate-300 mb-3">
                    {isTr ? "'Daar', yere özel bir VURGU (accent) yapar ve cümlenin en başına gelebilir. 'Er' ise yer belirtse bile vurgusuzdur ve cümlenin en başına YER ANLAMIYLA gelemez." : "'Daar' puts emphasis on the place and can stand first in the sentence. 'Er' (as a place) cannot."}
                  </p>
                  <div className="text-sm font-mono text-sky-200 bg-slate-950/40 p-3 rounded-lg border border-sky-900/30 leading-relaxed">
-                    Ik ben <strong className="text-sky-400">er</strong> morgenochtend niet. (Orada değilim)<br/>
-                    <strong className="text-sky-400">Daar</strong> (in Thailand) is het zes uur later. (ORADA saat altı saat ileride)
+                    Ik ben <strong className="text-sky-400">er</strong> morgenochtend niet. ({isTr ? "Orada değilim" : "I am not there"})<br/>
+                    <strong className="text-sky-400">Daar</strong> (in Thailand) is het zes uur later. ({isTr ? "ORADA saat altı saat ileride" : "THERE it is six hours later"})
                  </div>
               </div>
            </div>
@@ -1558,7 +1647,7 @@ const grammarData = [
                      <div className="font-mono text-amber-200">Wat vind je van de kaas? <strong className="text-amber-400">Die</strong> vind ik lekker.</div>
                    </li>
                    <li className="border-t border-slate-700/50 pt-2">
-                     <span className="text-xs font-bold text-slate-500 uppercase block mb-1">personen (Kişiler)</span>
+                     <span className="text-xs font-bold text-slate-500 uppercase block mb-1">personen ({isTr ? "Kişiler" : "People"})</span>
                      <div className="font-mono text-amber-200">Waar is tante Lena? <strong className="text-amber-400">Die</strong> moest helaas werken.</div>
                      <div className="font-mono text-amber-200 mt-1">Waar zijn Tom en Marit? <strong className="text-amber-400">Die</strong> zijn naar de beurs.</div>
                    </li>
@@ -1573,7 +1662,7 @@ const grammarData = [
                      <div className="font-mono text-amber-200">We zien zo het Naardermeer. <strong className="text-amber-400">Dat</strong> is prachtig.</div>
                    </li>
                    <li className="border-t border-slate-700/50 pt-2">
-                     <span className="text-xs font-bold text-slate-500 uppercase block mb-1">hele zin (Bütün bir Cümle)</span>
+                     <span className="text-xs font-bold text-slate-500 uppercase block mb-1">hele zin ({isTr ? "Bütün bir Cümle" : "Whole Sentence"})</span>
                      <div className="font-mono text-amber-200">Je hebt koffie meegenomen? Ja, <strong className="text-amber-400">dat</strong> heb ik gedaan.</div>
                      <div className="font-mono text-amber-200 mt-1">Wanneer maak je je huiswerk? <strong className="text-amber-400">Dat</strong> doe ik vanmiddag.</div>
                    </li>
@@ -1582,7 +1671,7 @@ const grammarData = [
            </div>
 
            <div className="bg-sky-900/20 border border-sky-700/50 p-4 rounded-xl shadow-inner mt-4">
-              <h5 className="font-bold text-sky-400 mb-1 flex items-center gap-2"><i className="fa-solid fa-hand-sparkles"></i> Presenteren (Sunmak/Tanıtmak)</h5>
+              <h5 className="font-bold text-sky-400 mb-1 flex items-center gap-2"><i className="fa-solid fa-hand-sparkles"></i> Presenteren ({isTr ? "Sunmak/Tanıtmak" : "Presenting/Introducing"})</h5>
               <p className="text-sm text-sky-200/90 mb-2">
                 {isTr ? "Bir şeyi veya kişiyi ilk defa sunarken 'dit' veya 'dat' kullanılır. Çoğul olsalar bile!" : "To present something, use 'dit' or 'dat'. Even if it is plural!"}
               </p>
@@ -1681,7 +1770,7 @@ const grammarData = [
         {/* Want vs Omdat */}
         <div className="mt-8">
            <h4 className="font-bold text-lg text-rose-400 mb-3 border-b border-slate-700 pb-2 flex items-center gap-2">
-             <i className="fa-solid fa-code-compare"></i> Want vs Omdat (Çünkü)
+             <i className="fa-solid fa-code-compare"></i> Want vs Omdat ({isTr ? "Çünkü" : "Because"})
            </h4>
            <p className="text-slate-300 text-sm mb-3 leading-relaxed">
              {isTr 
@@ -1718,7 +1807,7 @@ const grammarData = [
            
            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-amber-950/30 p-4 rounded-xl border border-amber-700/50 shadow-sm">
-                 <h5 className="font-bold text-amber-300 mb-2">⏳ Toen (Geçmişte Tek Bir An / When in the past)</h5>
+                 <h5 className="font-bold text-amber-300 mb-2">⏳ Toen ({isTr ? "Geçmişte Tek Bir An" : "Single Moment in the Past"})</h5>
                  <p className="text-xs text-slate-300 mb-2">
                    {isTr 
                      ? "Yalnızca GEÇMİŞ ZAMANDA yaşanmış tek bir an veya olay için kullanılır:" 
@@ -1730,7 +1819,7 @@ const grammarData = [
                  </div>
               </div>
               <div className="bg-emerald-950/30 p-4 rounded-xl border border-emerald-700/50 shadow-sm">
-                 <h5 className="font-bold text-emerald-300 mb-2">🌱 Als (Koşul / Gelecek & Şimdiki Zaman / Her Zaman)</h5>
+                 <h5 className="font-bold text-emerald-300 mb-2">🌱 Als ({isTr ? "Koşul / Gelecek & Şimdiki Zaman / Her Zaman" : "Condition / Present & Future / Always"})</h5>
                  <p className="text-xs text-slate-300 mb-2">
                    {isTr 
                      ? "KOŞUL (eğer), ŞİMDİKİ / GELECEK ZAMAN, veya her zaman tekrarlanan olaylar için:" 
@@ -1766,14 +1855,14 @@ const grammarData = [
 
              <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-700 shadow-sm">
                 <p className="text-sm font-bold text-white mb-2">
-                  <span className="text-amber-400 mr-2">2.</span> Hebben/Zijn + Participium (3. Hal)
+                  <span className="text-amber-400 mr-2">2.</span> Hebben/Zijn + Participium ({isTr ? "3. Hal" : "Past Participle"})
                 </p>
                 <p className="text-sm text-slate-400 mb-2">
                   {isTr ? "İki sıralama da DOĞRUDUR. İstediğinizi kullanabilirsiniz." : "Both orders are CORRECT. You can choose."}
                 </p>
-                <div className="font-mono text-sm text-emerald-200 bg-slate-950/40 p-2 rounded">
-                  Zodra uw portemonnee <strong className="text-emerald-400">gevonden is</strong>.<br/>
-                  Zodra uw portemonnee <strong className="text-emerald-400">is gevonden</strong>.
+                <div className="font-mono text-sm text-emerald-200 bg-slate-950/40 p-2 rounded space-y-1">
+                  <div>Zodra uw portemonnee <strong className="text-emerald-400">gevonden is</strong>, ... / Zodra uw portemonnee <strong className="text-emerald-400">is gevonden</strong>, ...</div>
+                  <div>... omdat hij het boek <strong className="text-emerald-400">gelezen heeft</strong>. / ... omdat hij het boek <strong className="text-emerald-400">heeft gelezen</strong>.</div>
                 </div>
              </div>
            </div>
@@ -1799,10 +1888,10 @@ const grammarData = [
            <table className="w-full text-sm text-left text-slate-300 min-w-[600px]">
               <thead className="text-[11px] sm:text-xs uppercase bg-slate-800 text-slate-400">
                  <tr>
-                    <th className="px-4 py-3 text-white">Subjectvorm <span className="block text-[9px] text-slate-500 font-normal lowercase">(Özne)</span></th>
-                    <th className="px-4 py-3 border-l border-slate-700 text-indigo-400">Objectvorm <span className="block text-[9px] text-slate-500 font-normal lowercase">(Nesne - Beni/Bana)</span></th>
-                    <th className="px-4 py-3 border-l border-slate-700 text-sky-400">Possessief <span className="block text-[9px] text-slate-500 font-normal lowercase">(İyelik - Benim)</span></th>
-                    <th className="px-4 py-3 border-l border-slate-700 text-purple-400">Reflexief <span className="block text-[9px] text-slate-500 font-normal lowercase">(Dönüşlü - Kendimi)</span></th>
+                    <th className="px-4 py-3 text-white">Subjectvorm <span className="block text-[9px] text-slate-500 font-normal lowercase">({isTr ? "Özne" : "Subject"})</span></th>
+                    <th className="px-4 py-3 border-l border-slate-700 text-indigo-400">Objectvorm <span className="block text-[9px] text-slate-500 font-normal lowercase">({isTr ? "Nesne - Beni/Bana" : "Object - Me"})</span></th>
+                    <th className="px-4 py-3 border-l border-slate-700 text-sky-400">Possessief <span className="block text-[9px] text-slate-500 font-normal lowercase">({isTr ? "İyelik - Benim" : "Possessive - My"})</span></th>
+                    <th className="px-4 py-3 border-l border-slate-700 text-purple-400">Reflexief <span className="block text-[9px] text-slate-500 font-normal lowercase">({isTr ? "Dönüşlü - Kendimi" : "Reflexive - Myself"})</span></th>
                  </tr>
               </thead>
               <tbody>
@@ -1815,7 +1904,7 @@ const grammarData = [
                  <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
                     <td className="px-4 py-3 font-bold text-white">jij / je</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-indigo-300">jou / je</td>
-                    <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">jouw / je</td>
+                    <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">jouw* / je</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">je</td>
                  </tr>
                  <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
@@ -1831,7 +1920,7 @@ const grammarData = [
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">zich</td>
                  </tr>
                  <tr className="border-b border-slate-700/50 hover:bg-slate-800/30 bg-slate-800/20">
-                    <td className="px-4 py-3 font-bold text-white">zij / ze <span className="text-xs font-normal text-slate-500">(tekil)</span></td>
+                    <td className="px-4 py-3 font-bold text-white">zij / ze <span className="text-xs font-normal text-slate-500">({isTr ? "tekil" : "singular"})</span></td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-indigo-300">haar</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">haar</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">zich</td>
@@ -1845,7 +1934,7 @@ const grammarData = [
                  <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
                     <td className="px-4 py-3 font-bold text-white">wij / we</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-indigo-300">ons</td>
-                    <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">ons, onze</td>
+                    <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">ons, onze**</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">ons</td>
                  </tr>
                  <tr className="border-b border-slate-700/50 hover:bg-slate-800/30">
@@ -1855,13 +1944,69 @@ const grammarData = [
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">je</td>
                  </tr>
                  <tr className="hover:bg-slate-800/30">
-                    <td className="px-4 py-3 font-bold text-white">zij / ze <span className="text-xs font-normal text-slate-500">(çoğul)</span></td>
+                    <td className="px-4 py-3 font-bold text-white">zij / ze <span className="text-xs font-normal text-slate-500">({isTr ? "çoğul" : "plural"})</span></td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-indigo-300">hen, ze</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-sky-300">hun</td>
                     <td className="px-4 py-3 border-l border-slate-700 font-medium text-purple-300">zich</td>
                  </tr>
               </tbody>
            </table>
+        </div>
+
+        {/* Possessief pronomen */}
+        <div className="mt-8">
+           <h4 className="font-bold text-lg text-sky-400 mb-3 border-b border-slate-700 pb-2 flex items-center gap-2">
+             <i className="fa-solid fa-key"></i> {isTr ? "İyelik Bildirme (Possessief pronomen)" : "Expressing Possession (Possessief pronomen)"}
+           </h4>
+           <p className="text-slate-300 text-sm mb-3">
+             {isTr
+               ? "Hollandacada sahiplik/iyelik belirtmenin 3 farklı yolu vardır:"
+               : "You can express possession in Dutch in 3 ways:"}
+           </p>
+           <ul className="space-y-2 text-sm text-slate-300 bg-slate-900/50 p-4 rounded-xl border border-slate-700 mb-4">
+             <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-800 pb-2">
+               <span><strong className="text-sky-400">1. met van:</strong> {isTr ? "'van' edatı ile" : "with 'van'"}</span>
+               <span className="font-mono text-sky-200 italic">Het boek is van Felicia.</span>
+             </li>
+             <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-slate-800 pb-2">
+               <span><strong className="text-sky-400">2. met -s of -'s:</strong> {isTr ? "isim sonuna -s veya -'s ile" : "with -s or -'s"}</span>
+               <span className="font-mono text-sky-200 italic">Het is Felicia's boek.</span>
+             </li>
+             <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+               <span><strong className="text-sky-400">3. met een possessief pronomen:</strong> {isTr ? "iyelik zamiri ile" : "with a possessive pronoun"}</span>
+               <span className="font-mono text-sky-200 italic">Het is haar boek.</span>
+             </li>
+           </ul>
+
+           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+             <div className="bg-sky-900/20 border border-sky-700/50 p-4 rounded-xl shadow-inner">
+               <h5 className="font-bold text-sky-400 text-sm mb-1.5">* jouw vs je ({isTr ? "Vurgulu Form" : "Accented Form"})</h5>
+               <p className="text-sm text-sky-100/90 leading-relaxed mb-2">
+                 {isTr
+                   ? "'Jouw', iyelik zamirinin vurgulu (accent) halidir. Karşıtlık veya vurgu yapmak istediğinizde kullanılır:"
+                   : "'Jouw' is the accented form of the possessive pronoun, used to put emphasis or contrast:"}
+               </p>
+               <div className="font-mono text-xs sm:text-sm text-sky-200 bg-sky-950/40 p-2.5 rounded">
+                 <u>Mijn</u> broer komt ook. <strong className="text-sky-400">Jouw</strong> broer komt niet.
+               </div>
+             </div>
+
+             <div className="bg-indigo-900/20 border border-indigo-700/50 p-4 rounded-xl shadow-inner">
+               <h5 className="font-bold text-indigo-400 text-sm mb-1.5">** onze vs ons ({isTr ? "de/çoğul vs tekil het" : "de/plural vs singular het"})</h5>
+               <ul className="text-sm text-indigo-100/90 leading-relaxed space-y-1.5">
+                 <li>
+                   <strong className="text-white">onze:</strong>{" "}
+                   {isTr ? "'de' kelimeleri ve tüm çoğullarla kullanılır." : "used with 'de'-words and all plurals."}{" "}
+                   <span className="font-mono italic text-indigo-300">(onze les)</span>
+                 </li>
+                 <li>
+                   <strong className="text-white">ons:</strong>{" "}
+                   {isTr ? "tekil 'het' kelimeleriyle kullanılır." : "used with singular 'het'-words."}{" "}
+                   <span className="font-mono italic text-indigo-300">(ons adres)</span>
+                 </li>
+               </ul>
+             </div>
+           </div>
         </div>
 
       </div>

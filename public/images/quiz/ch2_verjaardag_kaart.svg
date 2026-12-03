@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <!-- Festive Birthday Card -->
+  <rect x="52" y="24" width="536" height="332" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+  <!-- Confetti -->
+  <circle cx="96" cy="58" r="5" fill="#ef4444"/>
+  <circle cx="536" cy="64" r="5" fill="#3b82f6"/>
+  <circle cx="136" cy="320" r="5" fill="#10b981"/>
+  <circle cx="516" cy="316" r="5" fill="#ec4899"/>
+  <rect x="546" y="130" width="8" height="8" rx="2" fill="#f59e0b" transform="rotate(20 550 134)"/>
+
+  <!-- Balloons Left -->
+  <g transform="translate(88, 92)">
+    <ellipse cx="22" cy="30" rx="20" ry="26" fill="#ef4444"/>
+    <path d="M22 56 q-6 26 2 52" stroke="#64748b" stroke-width="2" fill="none"/>
+    <ellipse cx="52" cy="52" rx="18" ry="24" fill="#3b82f6"/>
+    <path d="M52 76 q6 22 -4 44" stroke="#64748b" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Birthday Cake Right -->
+  <g transform="translate(468, 224)">
+    <rect x="12" y="34" width="76" height="40" rx="6" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+    <rect x="12" y="34" width="76" height="12" rx="4" fill="#ffffff"/>
+    <rect x="34" y="14" width="6" height="20" fill="#38bdf8"/>
+    <rect x="47" y="10" width="6" height="24" fill="#fde047"/>
+    <rect x="60" y="14" width="6" height="20" fill="#4ade80"/>
+    <circle cx="37" cy="9" r="4" fill="#f97316"/>
+    <circle cx="50" cy="5" r="4" fill="#f97316"/>
+    <circle cx="63" cy="9" r="4" fill="#f97316"/>
+  </g>
+
+  <!-- Invitation Text -->
+  <text x="320" y="84" text-anchor="middle" font-size="30" font-weight="800" fill="#d97706">Uitnodiging!</text>
+  <text x="320" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Op zaterdag 19 december ben ik jarig!</text>
+  <text x="320" y="170" text-anchor="middle" font-size="18" font-weight="600" fill="#334155">Kom jij om 15.30 uur?</text>
+  <rect x="180" y="196" width="280" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="320" y="222" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">Adres: Oranjestraat 9</text>
+  <text x="320" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#0d9488">Groetjes, Noor</text>
+</svg>

@@ -565,7 +565,7 @@ export const CHAPTER_THEMES = {
 
 export const WORD_METADATA = {
   "1_1": {
-    "pos": "verb",
+    "pos": "adjective",
     "context": "greetings",
     "tr": "hoş geldin"
   },
@@ -576,7 +576,7 @@ export const WORD_METADATA = {
   },
   "1_3": {
     "pos": "adjective",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "hepsi, herkes"
   },
   "1_4": {
@@ -611,7 +611,7 @@ export const WORD_METADATA = {
   },
   "1_10": {
     "pos": "pronoun",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "siz (çoğul), sizin"
   },
   "1_11": {
@@ -620,13 +620,13 @@ export const WORD_METADATA = {
     "tr": "öğretmen, öğretim görevlisi"
   },
   "1_12": {
-    "pos": "expression",
+    "pos": "noun",
     "context": "classroom",
     "tr": "öğretmenler (öğretmen)"
   },
   "1_13": {
     "pos": "pronoun",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "siz (çoğul), sizin"
   },
   "1_14": {
@@ -661,7 +661,7 @@ export const WORD_METADATA = {
   },
   "1_20": {
     "pos": "noun",
-    "context": "greetings",
+    "context": "numbers_time",
     "tr": "günler"
   },
   "1_21": {
@@ -697,7 +697,7 @@ export const WORD_METADATA = {
   "1_27": {
     "pos": "verb",
     "context": "core_words",
-    "tr": "-im / yim"
+    "tr": "-sin / sın (sen)"
   },
   "1_28": {
     "pos": "pronoun",
@@ -707,7 +707,7 @@ export const WORD_METADATA = {
   "1_29": {
     "pos": "pronoun",
     "context": "greetings",
-    "tr": "ne / biraz"
+    "tr": "ne"
   },
   "1_30": {
     "pos": "pronoun",
@@ -720,7 +720,7 @@ export const WORD_METADATA = {
     "tr": "isim"
   },
   "1_32": {
-    "pos": "adverb_conjunction",
+    "pos": "pronoun",
     "context": "core_words",
     "tr": "benim"
   },
@@ -802,7 +802,7 @@ export const WORD_METADATA = {
   "1_48": {
     "pos": "pronoun",
     "context": "core_words",
-    "tr": "nerede / doğru"
+    "tr": "nerede"
   },
   "1_49": {
     "pos": "noun",
@@ -851,11 +851,11 @@ export const WORD_METADATA = {
   },
   "1_58": {
     "pos": "pronoun",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "siz (kibar)"
   },
   "1_59": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "personal_info",
     "tr": "hanımefendi"
   },
@@ -866,12 +866,12 @@ export const WORD_METADATA = {
   },
   "1_61": {
     "pos": "adverb_conjunction",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "de, da, ayrıca"
   },
   "1_62": {
     "pos": "verb",
-    "context": "numbers_time",
+    "context": "core_words",
     "tr": "söylemek"
   },
   "1_63": {
@@ -910,8 +910,8 @@ export const WORD_METADATA = {
     "tr": "yıl"
   },
   "1_70": {
-    "pos": "expression",
-    "context": "numbers_time",
+    "pos": "verb",
+    "context": "classroom",
     "tr": "devam etmek"
   },
   "1_71": {
@@ -990,7 +990,7 @@ export const WORD_METADATA = {
     "tr": "bir an, biraz"
   },
   "1_86": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "dir / dır"
   },
@@ -1008,6 +1008,11 @@ export const WORD_METADATA = {
     "pos": "adverb_conjunction",
     "context": "numbers_time",
     "tr": "birazdan, az sonra"
+  },
+  "1_90": {
+    "pos": "expression",
+    "context": "classroom",
+    "tr": "tamam, peki"
   },
   "2_1": {
     "pos": "verb",
@@ -1095,13 +1100,13 @@ export const WORD_METADATA = {
     "tr": "bugün"
   },
   "2_18": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "days_time",
     "tr": "perşembe"
   },
   "2_19": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "noun",
+    "context": "days_time",
     "tr": "ağustos"
   },
   "2_20": {
@@ -1120,8 +1125,8 @@ export const WORD_METADATA = {
     "tr": "ne kadar güzel"
   },
   "2_23": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "noun",
+    "context": "days_time",
     "tr": "aralık"
   },
   "2_24": {
@@ -1131,7 +1136,7 @@ export const WORD_METADATA = {
   },
   "2_25": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "days_time",
     "tr": "kış"
   },
   "2_26": {
@@ -1155,7 +1160,7 @@ export const WORD_METADATA = {
     "tr": "erkek kardeş"
   },
   "2_30": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha genç"
   },
@@ -1170,7 +1175,7 @@ export const WORD_METADATA = {
     "tr": "kesinlikle / -di (vurgu)"
   },
   "2_33": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha uzun"
   },
@@ -1180,12 +1185,12 @@ export const WORD_METADATA = {
     "tr": "daha fazla"
   },
   "2_35": {
-    "pos": "expression",
+    "pos": "noun",
     "context": "core_words",
     "tr": "erkek kardeşler"
   },
   "2_36": {
-    "pos": "expression",
+    "pos": "noun",
     "context": "core_words",
     "tr": "kız kardeşler"
   },
@@ -1215,7 +1220,7 @@ export const WORD_METADATA = {
     "tr": "çok"
   },
   "2_42": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "farklı / diğer"
   },
@@ -1260,7 +1265,7 @@ export const WORD_METADATA = {
     "tr": "şu anda"
   },
   "2_51": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "Endonezya"
   },
@@ -1295,9 +1300,9 @@ export const WORD_METADATA = {
     "tr": "için, önce, önünde"
   },
   "2_58": {
-    "pos": "adverb_conjunction",
+    "pos": "pronoun",
     "context": "core_words",
-    "tr": "olmak / onun"
+    "tr": "onun"
   },
   "2_59": {
     "pos": "noun",
@@ -1306,7 +1311,7 @@ export const WORD_METADATA = {
   },
   "2_60": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "days_time",
     "tr": "mevsim"
   },
   "2_61": {
@@ -1316,12 +1321,12 @@ export const WORD_METADATA = {
   },
   "2_62": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "days_time",
     "tr": "yaz"
   },
   "2_63": {
     "pos": "verb",
-    "context": "food_drinks",
+    "context": "core_words",
     "tr": "bilmek"
   },
   "2_64": {
@@ -1371,8 +1376,8 @@ export const WORD_METADATA = {
   },
   "2_73": {
     "pos": "verb",
-    "context": "food_drinks",
-    "tr": "-meli, zorında olmak"
+    "context": "core_words",
+    "tr": "-meli, zorunda olmak"
   },
   "2_74": {
     "pos": "adverb_conjunction",
@@ -1383,6 +1388,11 @@ export const WORD_METADATA = {
     "pos": "preposition",
     "context": "core_words",
     "tr": "-e doğru / -ye"
+  },
+  "2_76": {
+    "pos": "adverb_conjunction",
+    "context": "core_words",
+    "tr": "daha, ayrıca, bir ... daha"
   },
   "3_1": {
     "pos": "verb",
@@ -1452,7 +1462,7 @@ export const WORD_METADATA = {
   "3_14": {
     "pos": "noun",
     "context": "drinks_cafe",
-    "tr": "her zaman coca-cola"
+    "tr": "kola"
   },
   "3_15": {
     "pos": "noun",
@@ -1465,7 +1475,7 @@ export const WORD_METADATA = {
     "tr": "almak"
   },
   "3_17": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "kırmızı"
   },
@@ -1490,8 +1500,8 @@ export const WORD_METADATA = {
     "tr": "izinli olmak"
   },
   "3_22": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "verb",
+    "context": "drinks_cafe",
     "tr": "sipariş vermek"
   },
   "3_23": {
@@ -1500,17 +1510,17 @@ export const WORD_METADATA = {
     "tr": "lütfen (kibar)"
   },
   "3_24": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "Fransız"
   },
   "3_25": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "İspanyol"
   },
   "3_26": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "Güney Afrikalı"
   },
@@ -1530,12 +1540,12 @@ export const WORD_METADATA = {
     "tr": "şerefe"
   },
   "3_30": {
-    "pos": "verb",
+    "pos": "expression",
     "context": "celebration",
     "tr": "doğum günün kutlu olsun"
   },
   "3_31": {
-    "pos": "adverb_conjunction",
+    "pos": "expression",
     "context": "core_words",
     "tr": "teşekkürler"
   },
@@ -1545,7 +1555,7 @@ export const WORD_METADATA = {
     "tr": "kısa süre"
   },
   "3_33": {
-    "pos": "expression",
+    "pos": "adverb_conjunction",
     "context": "core_words",
     "tr": "sonra"
   },
@@ -1607,7 +1617,7 @@ export const WORD_METADATA = {
   "3_45": {
     "pos": "expression",
     "context": "core_words",
-    "tr": "sadece, daha yeni"
+    "tr": "bir tane daha"
   },
   "3_46": {
     "pos": "noun",
@@ -1615,8 +1625,8 @@ export const WORD_METADATA = {
     "tr": "bardak, cam"
   },
   "3_47": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "verb",
+    "context": "drinks_cafe",
     "tr": "hesabı ödemek"
   },
   "3_48": {
@@ -1639,13 +1649,28 @@ export const WORD_METADATA = {
     "context": "core_words",
     "tr": "ikinci"
   },
+  "3_52": {
+    "pos": "noun",
+    "context": "drinks_cafe",
+    "tr": "hesap, fatura"
+  },
+  "3_53": {
+    "pos": "expression",
+    "context": "drinks_cafe",
+    "tr": "ne tür, nasıl bir"
+  },
+  "3_54": {
+    "pos": "expression",
+    "context": "social_meeting",
+    "tr": "memnun oldum"
+  },
   "4_1": {
     "pos": "noun",
     "context": "meeting_street",
     "tr": "sokak, cadde"
   },
   "4_2": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "meeting_street",
     "tr": "arkadaş"
   },
@@ -1680,7 +1705,7 @@ export const WORD_METADATA = {
     "tr": "seni, sana"
   },
   "4_9": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "idare eder, fena değil"
   },
@@ -1690,7 +1715,7 @@ export const WORD_METADATA = {
     "tr": "problemler"
   },
   "4_11": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "meeting_street",
     "tr": "komşular"
   },
@@ -1720,7 +1745,7 @@ export const WORD_METADATA = {
     "tr": "birkaç gün"
   },
   "4_17": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "Venedik"
   },
@@ -1730,7 +1755,7 @@ export const WORD_METADATA = {
     "tr": "vay canına"
   },
   "4_19": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "harika, muhteşem"
   },
@@ -1760,7 +1785,7 @@ export const WORD_METADATA = {
     "tr": "kamera"
   },
   "4_25": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "romantik"
   },
@@ -1790,7 +1815,7 @@ export const WORD_METADATA = {
     "tr": "bir şey, biraz"
   },
   "4_31": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "randevulaşmak, sözleşmek"
   },
@@ -1840,7 +1865,7 @@ export const WORD_METADATA = {
     "tr": "kalmak"
   },
   "4_41": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yemek yemek"
   },
@@ -1915,7 +1940,7 @@ export const WORD_METADATA = {
     "tr": "siz (çoğul), sizin"
   },
   "4_56": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "iyi / güzel"
   },
@@ -1925,7 +1950,7 @@ export const WORD_METADATA = {
     "tr": "...'a selam söyle"
   },
   "4_58": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "gelecek, sonraki"
   },
@@ -1933,6 +1958,11 @@ export const WORD_METADATA = {
     "pos": "expression",
     "context": "core_words",
     "tr": "o zamana dek"
+  },
+  "4_60": {
+    "pos": "expression",
+    "context": "meeting_street",
+    "tr": "ya / desene (ünlem)"
   },
   "5_1": {
     "pos": "verb",
@@ -1970,7 +2000,7 @@ export const WORD_METADATA = {
     "tr": "lütfen"
   },
   "5_8": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "küçük"
   },
@@ -1980,7 +2010,7 @@ export const WORD_METADATA = {
     "tr": "kabak"
   },
   "5_10": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "sarı"
   },
@@ -1990,7 +2020,7 @@ export const WORD_METADATA = {
     "tr": "dolmalık biber"
   },
   "5_12": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "güzel"
   },
@@ -2020,7 +2050,7 @@ export const WORD_METADATA = {
     "tr": "başka bir şey var mı?"
   },
   "5_18": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "tipik"
   },
@@ -2031,12 +2061,12 @@ export const WORD_METADATA = {
   },
   "5_20": {
     "pos": "noun",
-    "context": "vegetables",
+    "context": "core_words",
     "tr": "yabancılar"
   },
   "5_21": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "vegetables",
     "tr": "hindiba"
   },
   "5_22": {
@@ -2055,12 +2085,12 @@ export const WORD_METADATA = {
     "tr": "sık sık"
   },
   "5_25": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "lezzetli, harika"
   },
   "5_26": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "ucuz"
   },
@@ -2085,7 +2115,7 @@ export const WORD_METADATA = {
     "tr": "yaklaşık"
   },
   "5_31": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "yarım"
   },
@@ -2101,7 +2131,7 @@ export const WORD_METADATA = {
   },
   "5_34": {
     "pos": "noun",
-    "context": "vegetables",
+    "context": "market_shopping",
     "tr": "kasap"
   },
   "5_35": {
@@ -2126,7 +2156,7 @@ export const WORD_METADATA = {
   },
   "5_39": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "vegetables",
     "tr": "maydanoz"
   },
   "5_40": {
@@ -2145,7 +2175,7 @@ export const WORD_METADATA = {
     "tr": "fasulyeler"
   },
   "5_43": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "market_shopping",
     "tr": "taze"
   },
@@ -2166,7 +2196,7 @@ export const WORD_METADATA = {
   },
   "5_47": {
     "pos": "adverb_conjunction",
-    "context": "vegetables",
+    "context": "core_words",
     "tr": "kesinlikle / -di (vurgu)"
   },
   "5_48": {
@@ -2195,7 +2225,7 @@ export const WORD_METADATA = {
     "tr": "önemli değil / sorun yok"
   },
   "5_53": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "hoş, güzel"
   },
@@ -2203,6 +2233,51 @@ export const WORD_METADATA = {
     "pos": "noun",
     "context": "core_words",
     "tr": "hafta sonu"
+  },
+  "5_55": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "taze fasulye"
+  },
+  "5_56": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "marul / salata"
+  },
+  "5_57": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "brokoli"
+  },
+  "5_58": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "lahana"
+  },
+  "5_59": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "beyaz lahana"
+  },
+  "5_60": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "kırmızı lahana"
+  },
+  "5_61": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "kıvırcık lahana / karalahana"
+  },
+  "5_62": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "lahana turşusu"
+  },
+  "5_63": {
+    "pos": "noun",
+    "context": "vegetables",
+    "tr": "patlıcan"
   },
   "6_1": {
     "pos": "noun",
@@ -2257,7 +2332,7 @@ export const WORD_METADATA = {
   "6_11": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "-e, çok"
+    "tr": "-mek / -mak için"
   },
   "6_12": {
     "pos": "noun",
@@ -2337,7 +2412,7 @@ export const WORD_METADATA = {
   "6_27": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "olarak, eğer"
+    "tr": "olarak"
   },
   "6_28": {
     "pos": "noun",
@@ -2390,7 +2465,7 @@ export const WORD_METADATA = {
     "tr": "yine de, -meli, öyle değil mi"
   },
   "6_38": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "dishes_taste",
     "tr": "vejetaryen"
   },
@@ -2400,7 +2475,7 @@ export const WORD_METADATA = {
     "tr": "günün menüsü/yemeği"
   },
   "6_40": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "seçmek"
   },
@@ -2422,7 +2497,7 @@ export const WORD_METADATA = {
   "6_44": {
     "pos": "noun",
     "context": "core_words",
-    "tr": "bir an, bir küçük moment"
+    "tr": "bir an, bir saniye"
   },
   "6_45": {
     "pos": "noun",
@@ -2430,7 +2505,7 @@ export const WORD_METADATA = {
     "tr": "kaşık"
   },
   "6_46": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "getirmek, almak"
   },
@@ -2445,7 +2520,7 @@ export const WORD_METADATA = {
     "tr": "zor"
   },
   "6_49": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "idare eder, fena değil"
   },
@@ -2480,12 +2555,12 @@ export const WORD_METADATA = {
     "tr": "ne / biraz"
   },
   "6_56": {
-    "pos": "noun",
+    "pos": "adverb_conjunction",
     "context": "core_words",
     "tr": "biraz"
   },
   "6_57": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "yağlı"
   },
@@ -2535,7 +2610,7 @@ export const WORD_METADATA = {
     "tr": "üstü kalsın"
   },
   "6_67": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "bırakmak, izin vermek"
   },
@@ -2548,6 +2623,11 @@ export const WORD_METADATA = {
     "pos": "noun",
     "context": "core_words",
     "tr": "akşam"
+  },
+  "6_70": {
+    "pos": "noun",
+    "context": "restaurant_dining",
+    "tr": "geri kalanı / para üstü"
   },
   "7_1": {
     "pos": "noun",
@@ -2575,7 +2655,7 @@ export const WORD_METADATA = {
     "tr": "pantolon"
   },
   "7_6": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "satın almak"
   },
@@ -2585,7 +2665,7 @@ export const WORD_METADATA = {
     "tr": "kadın satış elemanı"
   },
   "7_8": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "store_payment",
     "tr": "yardım etmek"
   },
@@ -2625,7 +2705,7 @@ export const WORD_METADATA = {
     "tr": "bazen"
   },
   "7_16": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha büyük"
   },
@@ -2645,17 +2725,17 @@ export const WORD_METADATA = {
     "tr": "model, tarz"
   },
   "7_20": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "açık (renk) / hafif"
   },
   "7_21": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "alçak, düşük"
   },
   "7_22": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "farklı, çeşitli"
   },
@@ -2680,7 +2760,7 @@ export const WORD_METADATA = {
     "tr": "bir yerde"
   },
   "7_27": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "fitting_sizes",
     "tr": "denemek, uymak"
   },
@@ -2690,19 +2770,19 @@ export const WORD_METADATA = {
     "tr": "deneme kabinleri"
   },
   "7_29": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
-    "tr": "oturmak"
+    "tr": "uymak, oturmak (kıyafet)"
   },
   "7_30": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha iyi"
   },
   "7_31": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "o zaman, -den/-dan"
+    "tr": "-den / -dan (karşılaştırma)"
   },
   "7_32": {
     "pos": "pronoun",
@@ -2715,22 +2795,22 @@ export const WORD_METADATA = {
     "tr": "onu, ona (erkek)"
   },
   "7_34": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "geniş"
   },
   "7_35": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha küçük"
   },
   "7_36": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "özür dilerim, üzgünüm"
   },
   "7_37": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "en küçük"
   },
@@ -2745,7 +2825,7 @@ export const WORD_METADATA = {
     "tr": "gerekirse, ihtimal dahilinde"
   },
   "7_40": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "değiştirmek, takas etmek"
   },
@@ -2765,7 +2845,7 @@ export const WORD_METADATA = {
     "tr": "tişörtler"
   },
   "7_44": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yatmak, uzanmak, bulunmak"
   },
@@ -2785,7 +2865,7 @@ export const WORD_METADATA = {
     "tr": "siyah"
   },
   "7_48": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "pembe"
   },
@@ -2800,7 +2880,7 @@ export const WORD_METADATA = {
     "tr": "mavi"
   },
   "7_51": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "karar vermek"
   },
@@ -2810,14 +2890,34 @@ export const WORD_METADATA = {
     "tr": "bana en çok yakışan"
   },
   "7_53": {
-    "pos": "noun",
+    "pos": "adverb_conjunction",
     "context": "core_words",
     "tr": "en iyi, iyi"
   },
   "7_54": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "store_payment",
     "tr": "kartla ödemek"
+  },
+  "7_55": {
+    "pos": "pronoun",
+    "context": "core_words",
+    "tr": "sizi / size (nesne)"
+  },
+  "7_56": {
+    "pos": "pronoun",
+    "context": "core_words",
+    "tr": "onları (nesne)"
+  },
+  "7_57": {
+    "pos": "adverb_conjunction",
+    "context": "core_words",
+    "tr": "şöyle bir, sadece"
+  },
+  "7_58": {
+    "pos": "adverb_conjunction",
+    "context": "core_words",
+    "tr": "bu kadar, böyle"
   },
   "8_1": {
     "pos": "noun",
@@ -2845,12 +2945,12 @@ export const WORD_METADATA = {
     "tr": "erkek arkadaş, dost"
   },
   "8_6": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "birlikte yaşamak"
   },
   "8_7": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "belirli"
   },
@@ -2890,7 +2990,7 @@ export const WORD_METADATA = {
     "tr": "form"
   },
   "8_15": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "maksimum"
   },
@@ -2900,7 +3000,7 @@ export const WORD_METADATA = {
     "tr": "kira bedeli"
   },
   "8_17": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "real_estate",
     "tr": "kiralamak"
   },
@@ -2925,7 +3025,7 @@ export const WORD_METADATA = {
     "tr": "kat"
   },
   "8_22": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "eski"
   },
@@ -2935,7 +3035,7 @@ export const WORD_METADATA = {
     "tr": "mahalle"
   },
   "8_24": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "uzak"
   },
@@ -2965,7 +3065,7 @@ export const WORD_METADATA = {
     "tr": "metrekare"
   },
   "8_30": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "kare"
   },
@@ -2985,7 +3085,7 @@ export const WORD_METADATA = {
     "tr": "mutfak"
   },
   "8_34": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "geniş / ferah"
   },
@@ -3015,7 +3115,7 @@ export const WORD_METADATA = {
     "tr": "tuvalet"
   },
   "8_40": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "basit / sade"
   },
@@ -3030,7 +3130,7 @@ export const WORD_METADATA = {
     "tr": "duş"
   },
   "8_43": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "gerekmek, ihtiyacı olmak (genellikle olumsuz kullanılır)"
   },
@@ -3040,12 +3140,12 @@ export const WORD_METADATA = {
     "tr": "banyo, küvet"
   },
   "8_45": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kullanmak"
   },
   "8_46": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "uygun"
   },
@@ -3055,7 +3155,7 @@ export const WORD_METADATA = {
     "tr": "evler"
   },
   "8_48": {
-    "pos": "verb",
+    "pos": "expression",
     "context": "real_estate",
     "tr": "kiralık"
   },
@@ -3080,7 +3180,7 @@ export const WORD_METADATA = {
     "tr": "kiraya vermek"
   },
   "8_53": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "furniture_interior",
     "tr": "mobilyalı"
   },
@@ -3120,7 +3220,7 @@ export const WORD_METADATA = {
     "tr": "hiçbir şey"
   },
   "8_61": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "güneşli"
   },
@@ -3130,7 +3230,7 @@ export const WORD_METADATA = {
     "tr": "oda"
   },
   "8_63": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "real_estate",
     "tr": "zemin kat dairesi"
   },
@@ -3140,12 +3240,12 @@ export const WORD_METADATA = {
     "tr": "bu bana harika geliyor"
   },
   "8_65": {
-    "pos": "pronoun",
+    "pos": "adjective",
     "context": "core_words",
-    "tr": "nerede / doğru"
+    "tr": "doğru, gerçek"
   },
   "8_66": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "istişare etmek, görüşmek"
   },
@@ -3160,12 +3260,12 @@ export const WORD_METADATA = {
     "tr": "mümkün olduğunca çabuk"
   },
   "8_69": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "yeni"
   },
   "9_1": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "bey / beyefendi"
   },
@@ -3196,41 +3296,41 @@ export const WORD_METADATA = {
   },
   "9_7": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "kabarcıklar / şişlikler"
   },
   "9_8": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "kollar"
   },
   "9_9": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "bacaklar"
   },
   "9_10": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "karın"
   },
   "9_11": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "sırt"
   },
   "9_12": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "yüz"
   },
   "9_13": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "verb",
+    "context": "symptoms_illness",
     "tr": "kaşınmak"
   },
   "9_14": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "korkunç, berbat"
   },
@@ -3315,7 +3415,7 @@ export const WORD_METADATA = {
     "tr": "içti"
   },
   "9_31": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "özel (bir şey)"
   },
@@ -3330,12 +3430,12 @@ export const WORD_METADATA = {
     "tr": "geçen, bitmiş"
   },
   "9_34": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "unutmak"
   },
   "9_35": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "düşünmek"
   },
@@ -3345,7 +3445,7 @@ export const WORD_METADATA = {
     "tr": "öyle ya, aa evet"
   },
   "9_37": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "olgun"
   },
@@ -3360,38 +3460,38 @@ export const WORD_METADATA = {
     "tr": "dolu"
   },
   "9_40": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "symptoms_illness",
     "tr": "geçen"
   },
   "9_41": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "noun",
+    "context": "symptoms_illness",
     "tr": "şikayetler"
   },
   "9_42": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "benziyor"
   },
   "9_43": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "adjective",
+    "context": "symptoms_illness",
     "tr": "alerjik"
   },
   "9_44": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "tepki, reaksiyon"
   },
   "9_45": {
-    "pos": "expression",
-    "context": "core_words",
+    "pos": "verb",
+    "context": "treatment_pharmacy",
     "tr": "vermek / yanına vermek"
   },
   "9_46": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "treatment_pharmacy",
     "tr": "merhem"
   },
   "9_47": {
@@ -3401,7 +3501,7 @@ export const WORD_METADATA = {
   },
   "9_48": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "kaşıntı"
   },
   "9_49": {
@@ -3411,22 +3511,22 @@ export const WORD_METADATA = {
   },
   "9_50": {
     "pos": "verb",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "kaşımak"
   },
   "9_51": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "symptoms_illness",
     "tr": "cilt, ten"
   },
   "9_52": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "bozuk, kırık"
   },
   "9_53": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "expression",
+    "context": "treatment_pharmacy",
     "tr": "geçmiş olsun / güç dilerim"
   },
   "10_1": {
@@ -3450,7 +3550,7 @@ export const WORD_METADATA = {
     "tr": "açık, net"
   },
   "10_5": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "görünüyor / benziyor"
   },
@@ -3460,22 +3560,22 @@ export const WORD_METADATA = {
     "tr": "pert, hurda"
   },
   "10_7": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "oldu / gerçekleşti"
   },
   "10_8": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "traffic_trouble",
     "tr": "düştü"
   },
   "10_9": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "traffic_trouble",
     "tr": "yağmur yağıyordu"
   },
   "10_10": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "traffic_trouble",
     "tr": "kaygan"
   },
@@ -3485,7 +3585,7 @@ export const WORD_METADATA = {
     "tr": "bisikletle uzaklaştı"
   },
   "10_12": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "bike_transport",
     "tr": "bisiklete binmek"
   },
@@ -3495,7 +3595,7 @@ export const WORD_METADATA = {
     "tr": "pratik, muayenehane"
   },
   "10_14": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "istedi"
   },
@@ -3510,7 +3610,7 @@ export const WORD_METADATA = {
     "tr": "kaydı"
   },
   "10_17": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kusuru/hasarı vardı"
   },
@@ -3540,12 +3640,12 @@ export const WORD_METADATA = {
     "tr": "sele"
   },
   "10_23": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "ayakta durmak, yakışmak"
   },
   "10_24": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "eğri"
   },
@@ -3565,12 +3665,12 @@ export const WORD_METADATA = {
     "tr": "bagaj taşıyıcı"
   },
   "10_28": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kırılmış / kopmuş"
   },
   "10_29": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kastediyor"
   },
@@ -3580,22 +3680,22 @@ export const WORD_METADATA = {
     "tr": "pedal"
   },
   "10_31": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "traffic_trouble",
     "tr": "bozuk, kırık"
   },
   "10_32": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "bike_transport",
     "tr": "lastikler"
   },
   "10_33": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "anlamak, duymak"
   },
   "10_34": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "mantıklı"
   },
@@ -3605,22 +3705,22 @@ export const WORD_METADATA = {
     "tr": "tamamen, hiç"
   },
   "10_36": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "sürüyor / gidiyor"
   },
   "10_37": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "bike_transport",
     "tr": "frenler"
   },
   "10_38": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "çalışıyordu / yapıyordu"
   },
   "10_39": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kontrol etmek"
   },
@@ -3635,12 +3735,12 @@ export const WORD_METADATA = {
     "tr": "sapasağlam / mükemmel durumda"
   },
   "10_42": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "öğrenmek"
   },
   "10_43": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "ifadeler / deyimler"
   },
@@ -3650,7 +3750,7 @@ export const WORD_METADATA = {
     "tr": "hazır, bitmiş"
   },
   "10_45": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "Kral Günü"
   },
@@ -3665,7 +3765,7 @@ export const WORD_METADATA = {
     "tr": "parti, kutlama"
   },
   "10_48": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "anlamına gelir"
   },
@@ -3680,9 +3780,54 @@ export const WORD_METADATA = {
     "tr": "son"
   },
   "10_51": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "gidip almak, toplamak"
+  },
+  "10_52": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "bisiklet kadrosu / gövdesi"
+  },
+  "10_53": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "bisiklet zili"
+  },
+  "10_54": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "ön far / ön lamba"
+  },
+  "10_55": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "arka far / arka lamba"
+  },
+  "10_56": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "kilit"
+  },
+  "10_57": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "bisiklet ayaklığı"
+  },
+  "10_58": {
+    "pos": "noun",
+    "context": "bike_transport",
+    "tr": "bisiklet zinciri"
+  },
+  "10_59": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "anlamak (manasını kavramak)"
+  },
+  "10_60": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "tekrarlamak"
   },
   "11_1": {
     "pos": "noun",
@@ -3690,12 +3835,12 @@ export const WORD_METADATA = {
     "tr": "kadın komşu"
   },
   "11_2": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yaşamak"
   },
   "11_3": {
-    "pos": "adverb_conjunction",
+    "pos": "expression",
     "context": "core_words",
     "tr": "yaşasın"
   },
@@ -3740,7 +3885,7 @@ export const WORD_METADATA = {
     "tr": "henüz değil"
   },
   "11_12": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "Küba'ya ait"
   },
@@ -3775,7 +3920,7 @@ export const WORD_METADATA = {
     "tr": "pasta"
   },
   "11_19": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "yolu biliyorsun"
   },
@@ -3820,7 +3965,7 @@ export const WORD_METADATA = {
     "tr": "ofis, büro"
   },
   "11_28": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "kendi"
   },
@@ -3857,10 +4002,10 @@ export const WORD_METADATA = {
   "11_35": {
     "pos": "verb",
     "context": "core_words",
-    "tr": "(vurgu, tabii ki)"
+    "tr": "duymak"
   },
   "11_36": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "Almanca, Alman"
   },
@@ -3880,7 +4025,7 @@ export const WORD_METADATA = {
     "tr": "son zamanlarda"
   },
   "11_40": {
-    "pos": "noun",
+    "pos": "expression",
     "context": "core_words",
     "tr": "bu benim hoşuma gidiyor"
   },
@@ -3900,7 +4045,7 @@ export const WORD_METADATA = {
     "tr": "dil ve konuşma terapisi"
   },
   "11_44": {
-    "pos": "adverb_conjunction",
+    "pos": "preposition",
     "context": "core_words",
     "tr": "yanında"
   },
@@ -3915,7 +4060,7 @@ export const WORD_METADATA = {
     "tr": "eğitim, öğrenim"
   },
   "11_47": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "her"
   },
@@ -3960,12 +4105,12 @@ export const WORD_METADATA = {
     "tr": "spor"
   },
   "11_56": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yüzmek"
   },
   "11_57": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yürümek"
   },
@@ -3995,7 +4140,7 @@ export const WORD_METADATA = {
     "tr": "seyahat, gezi"
   },
   "11_63": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "Şili"
   },
@@ -4015,12 +4160,12 @@ export const WORD_METADATA = {
     "tr": "not etmek, yazmak"
   },
   "11_67": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "akılda tutmak"
   },
   "11_68": {
-    "pos": "expression",
+    "pos": "adverb_conjunction",
     "context": "core_words",
     "tr": "daha yavaş (yavaş)"
   },
@@ -4035,9 +4180,49 @@ export const WORD_METADATA = {
     "tr": "kâğıt"
   },
   "11_71": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "konuşmak"
+  },
+  "11_72": {
+    "pos": "noun",
+    "context": "birthday_party",
+    "tr": "doğum günü sahibi"
+  },
+  "11_73": {
+    "pos": "verb",
+    "context": "gifts_surprises",
+    "tr": "hediye paketini açmak"
+  },
+  "11_74": {
+    "pos": "verb",
+    "context": "social_gathering",
+    "tr": "kendini tanıtmak"
+  },
+  "11_75": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "hissetmek (kendini)"
+  },
+  "11_76": {
+    "pos": "expression",
+    "context": "core_words",
+    "tr": "yanında bulundurmak"
+  },
+  "11_77": {
+    "pos": "pronoun",
+    "context": "social_gathering",
+    "tr": "birbirini / birbirine"
+  },
+  "11_78": {
+    "pos": "expression",
+    "context": "social_gathering",
+    "tr": "geçmiş olsun!"
+  },
+  "11_79": {
+    "pos": "expression",
+    "context": "social_gathering",
+    "tr": "ne can sıkıcı / ne kötü!"
   },
   "12_1": {
     "pos": "noun",
@@ -4050,7 +4235,7 @@ export const WORD_METADATA = {
     "tr": "Buraları biliyor musunuz? (tanıdık mısınız?)"
   },
   "12_3": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "bilinen, tanıdık"
   },
@@ -4075,14 +4260,14 @@ export const WORD_METADATA = {
     "tr": "şoför"
   },
   "12_8": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yürümek"
   },
   "12_9": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "-e, çok"
+    "tr": "çok, fazla"
   },
   "12_10": {
     "pos": "adjective",
@@ -4125,7 +4310,7 @@ export const WORD_METADATA = {
     "tr": "hemen, doğrudan"
   },
   "12_18": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "binmek (araç)"
   },
@@ -4165,7 +4350,7 @@ export const WORD_METADATA = {
     "tr": "yukarısı, üst kat"
   },
   "12_26": {
-    "pos": "expression",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yukarı çıkmak"
   },
@@ -4190,7 +4375,7 @@ export const WORD_METADATA = {
     "tr": "tanımak"
   },
   "12_31": {
-    "pos": "verb",
+    "pos": "adverb_conjunction",
     "context": "directions_orientation",
     "tr": "sola dön"
   },
@@ -4240,9 +4425,9 @@ export const WORD_METADATA = {
     "tr": "(aşağı) inmek"
   },
   "12_41": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
-    "tr": "uzamak, sarkmak"
+    "tr": "sonuna kadar yürümek (koridor vb.)"
   },
   "12_42": {
     "pos": "adverb_conjunction",
@@ -4255,14 +4440,64 @@ export const WORD_METADATA = {
     "tr": "küçük tabelalar"
   },
   "12_44": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "takip etmek"
   },
   "12_45": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "daha kolay"
+  },
+  "12_46": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "hesabı ödemek"
+  },
+  "12_47": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "birlikte yaşamak"
+  },
+  "12_48": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "buluşmak için sözleşmek"
+  },
+  "12_49": {
+    "pos": "verb",
+    "context": "asking_way",
+    "tr": "karşılaşmak, denk gelmek"
+  },
+  "12_50": {
+    "pos": "verb",
+    "context": "directions_orientation",
+    "tr": "devam etmek"
+  },
+  "12_51": {
+    "pos": "verb",
+    "context": "core_words",
+    "tr": "açmak"
+  },
+  "12_52": {
+    "pos": "noun",
+    "context": "directions_orientation",
+    "tr": "sol taraf"
+  },
+  "12_53": {
+    "pos": "noun",
+    "context": "directions_orientation",
+    "tr": "sağ taraf"
+  },
+  "12_54": {
+    "pos": "noun",
+    "context": "directions_orientation",
+    "tr": "yön, istikamet"
+  },
+  "12_55": {
+    "pos": "adjective",
+    "context": "city_landmarks",
+    "tr": "izin verilen, serbest"
   },
   "13_1": {
     "pos": "verb",
@@ -4290,7 +4525,7 @@ export const WORD_METADATA = {
     "tr": "olabilirdi / yapabildi"
   },
   "13_6": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "özlemek, kaçırmak"
   },
@@ -4315,23 +4550,23 @@ export const WORD_METADATA = {
     "tr": "araba"
   },
   "13_11": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "getirmek, götürmek"
   },
   "13_12": {
     "pos": "adjective",
     "context": "core_words",
-    "tr": "güzel, lezzetli"
+    "tr": "iyi, hoş, rahat"
   },
   "13_13": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "core_words",
     "tr": "selamlar"
   },
   "13_14": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "ona benden/bizden selam söyle"
   },
   "13_15": {
@@ -4340,7 +4575,7 @@ export const WORD_METADATA = {
     "tr": "erken"
   },
   "13_16": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "özür dilemek"
   },
@@ -4352,7 +4587,7 @@ export const WORD_METADATA = {
   "13_18": {
     "pos": "noun",
     "context": "core_words",
-    "tr": "hava / tekrar"
+    "tr": "hava (durumu)"
   },
   "13_19": {
     "pos": "adverb_conjunction",
@@ -4361,7 +4596,7 @@ export const WORD_METADATA = {
   },
   "13_20": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "Kesinlikle öyle! / Ne demezsin!"
   },
   "13_21": {
@@ -4370,7 +4605,7 @@ export const WORD_METADATA = {
     "tr": "soğuk"
   },
   "13_22": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "ıslak"
   },
@@ -4395,7 +4630,7 @@ export const WORD_METADATA = {
     "tr": "ısıtma, kalorifer"
   },
   "13_27": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "gülünç, saçma"
   },
@@ -4412,7 +4647,7 @@ export const WORD_METADATA = {
   "13_30": {
     "pos": "verb",
     "context": "core_words",
-    "tr": "buyur geç / içeri gel"
+    "tr": "içeri gel / buyur geç"
   },
   "13_31": {
     "pos": "adverb_conjunction",
@@ -4421,7 +4656,7 @@ export const WORD_METADATA = {
   },
   "13_32": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "güzel sıcak"
   },
   "13_33": {
@@ -4431,31 +4666,31 @@ export const WORD_METADATA = {
   },
   "13_34": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "kutu"
   },
   "13_35": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "çikolatalar"
   },
   "13_36": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "demet"
   },
   "13_37": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "çiçekler"
   },
   "13_38": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "hospitality_chat",
     "tr": "vazo"
   },
   "13_39": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "koymak"
   },
@@ -4470,7 +4705,7 @@ export const WORD_METADATA = {
     "tr": "çapraz, eğik"
   },
   "13_42": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kesmek, yolunu kesmek"
   },
@@ -4521,7 +4756,7 @@ export const WORD_METADATA = {
   },
   "13_52": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "kaza"
   },
   "13_53": {
@@ -4531,22 +4766,22 @@ export const WORD_METADATA = {
   },
   "13_54": {
     "pos": "expression",
-    "context": "core_words",
-    "tr": "arabanın altında kaldı"
+    "context": "feelings_life",
+    "tr": "arabanın altında kalmak / kaldı"
   },
   "13_55": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "...için çok üzüldük / yas tuttuk"
   },
   "13_56": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "üzüntü, keder"
   },
   "13_57": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "ölüm"
   },
   "13_58": {
@@ -4561,17 +4796,17 @@ export const WORD_METADATA = {
   },
   "13_60": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "sağlık"
   },
   "13_61": {
-    "pos": "adverb_conjunction",
-    "context": "core_words",
+    "pos": "verb",
+    "context": "feelings_life",
     "tr": "gülmek"
   },
   "13_62": {
     "pos": "adjective",
-    "context": "core_words",
+    "context": "feelings_life",
     "tr": "sağlıklı"
   },
   "13_63": {
@@ -4582,7 +4817,7 @@ export const WORD_METADATA = {
   "13_64": {
     "pos": "noun",
     "context": "core_words",
-    "tr": "kulübe, deponun yeri"
+    "tr": "kulübe, depo, ardiye"
   },
   "13_65": {
     "pos": "expression",
@@ -4600,12 +4835,12 @@ export const WORD_METADATA = {
     "tr": "aldı / elde etti"
   },
   "13_68": {
-    "pos": "adverb_conjunction",
+    "pos": "pronoun",
     "context": "core_words",
     "tr": "birisi"
   },
   "13_69": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "son"
   },
@@ -4650,12 +4885,12 @@ export const WORD_METADATA = {
     "tr": "fark"
   },
   "14_9": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "her"
   },
   "14_10": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "iptal etmek, feshetmek"
   },
@@ -4670,17 +4905,17 @@ export const WORD_METADATA = {
     "tr": "ikisi de, her ikisi"
   },
   "14_13": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "sınırsız"
   },
   "14_14": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "gym_fitness",
     "tr": "spor yapmak"
   },
   "14_15": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "özel"
   },
@@ -4700,7 +4935,7 @@ export const WORD_METADATA = {
     "tr": "indirim"
   },
   "14_19": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "bedava, ücretsiz"
   },
@@ -4715,7 +4950,7 @@ export const WORD_METADATA = {
     "tr": "kondisyon, form"
   },
   "14_22": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "geliştirmek, düzeltmek"
   },
@@ -4725,7 +4960,7 @@ export const WORD_METADATA = {
     "tr": "kaslar"
   },
   "14_24": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "güçlendirmek"
   },
@@ -4735,7 +4970,7 @@ export const WORD_METADATA = {
     "tr": "ağırlık, kilo"
   },
   "14_26": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "kaybetmek"
   },
@@ -4755,7 +4990,7 @@ export const WORD_METADATA = {
     "tr": "niyetlisin / planlıyorsun"
   },
   "14_30": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "evlenmek"
   },
@@ -4770,12 +5005,12 @@ export const WORD_METADATA = {
     "tr": "yaşam, hayat"
   },
   "14_33": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "health_body",
     "tr": "formda / fit"
   },
   "14_34": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "çekici"
   },
@@ -4835,12 +5070,12 @@ export const WORD_METADATA = {
     "tr": "sunmak"
   },
   "14_46": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "sanal"
   },
   "14_47": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "değiştirmek"
   },
@@ -4860,7 +5095,7 @@ export const WORD_METADATA = {
     "tr": "düzenli olarak"
   },
   "14_51": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "göndermek"
   },
@@ -4895,7 +5130,7 @@ export const WORD_METADATA = {
     "tr": "giysiler"
   },
   "14_58": {
-    "pos": "expression",
+    "pos": "verb",
     "context": "core_words",
     "tr": "yürürlüğe girer / başlar"
   },
@@ -4907,15 +5142,15 @@ export const WORD_METADATA = {
   "14_60": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "derhalve, hemen"
+    "tr": "hemen, derhal"
   },
   "14_61": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "katılmak"
   },
   "14_62": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "giymek, açmak (ışık vb.)"
   },
@@ -4930,12 +5165,12 @@ export const WORD_METADATA = {
     "tr": "kart"
   },
   "14_65": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "satmak"
   },
   "14_66": {
-    "pos": "adverb_conjunction",
+    "pos": "noun",
     "context": "health_body",
     "tr": "enerji içecekleri"
   },
@@ -4965,7 +5200,7 @@ export const WORD_METADATA = {
     "tr": "bakiye"
   },
   "14_72": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "şarj etmek, yüklemek"
   },
@@ -4985,7 +5220,7 @@ export const WORD_METADATA = {
     "tr": "kas ağrısı"
   },
   "14_76": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "korkmuş"
   },
@@ -5020,7 +5255,7 @@ export const WORD_METADATA = {
     "tr": "maalesef"
   },
   "15_7": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "misafir olarak kalmak"
   },
@@ -5045,7 +5280,7 @@ export const WORD_METADATA = {
     "tr": "çanta"
   },
   "15_12": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "harika, müthiş"
   },
@@ -5060,7 +5295,7 @@ export const WORD_METADATA = {
     "tr": "bavul, valiz"
   },
   "15_15": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "taşımak, giymek"
   },
@@ -5087,7 +5322,7 @@ export const WORD_METADATA = {
   "15_20": {
     "pos": "adjective",
     "context": "core_words",
-    "tr": "güzel, lezzetli"
+    "tr": "keyifle, güzelce"
   },
   "15_21": {
     "pos": "adverb_conjunction",
@@ -5097,7 +5332,7 @@ export const WORD_METADATA = {
   "15_22": {
     "pos": "verb",
     "context": "train_travel",
-    "tr": "seyahat"
+    "tr": "seyahat etmek"
   },
   "15_23": {
     "pos": "noun",
@@ -5122,7 +5357,7 @@ export const WORD_METADATA = {
   "15_27": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "henüz, tam"
+    "tr": "tıpkı, tam ... gibi"
   },
   "15_28": {
     "pos": "noun",
@@ -5135,12 +5370,12 @@ export const WORD_METADATA = {
     "tr": "peyzaj, manzara"
   },
   "15_30": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
-    "tr": "aksi takdirde, farklı"
+    "tr": "farklı, başka"
   },
   "15_31": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "düz"
   },
@@ -5150,12 +5385,12 @@ export const WORD_METADATA = {
     "tr": "dağ"
   },
   "15_33": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "alışkın"
   },
   "15_34": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "dikkat etmek"
   },
@@ -5225,7 +5460,7 @@ export const WORD_METADATA = {
     "tr": "yorgun"
   },
   "15_48": {
-    "pos": "adverb_conjunction",
+    "pos": "expression",
     "context": "core_words",
     "tr": "iyi geceler"
   },
@@ -5241,11 +5476,11 @@ export const WORD_METADATA = {
   },
   "16_1": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "cinema_films",
     "tr": "kasiyer"
   },
   "16_2": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "rezervasyon yapmak"
   },
@@ -5256,11 +5491,11 @@ export const WORD_METADATA = {
   },
   "16_4": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "reviews_opinions",
     "tr": "ne kadar aptalca"
   },
   "16_5": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "yanlış"
   },
@@ -5285,7 +5520,7 @@ export const WORD_METADATA = {
     "tr": "kaçırdım"
   },
   "16_10": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "cinema_films",
     "tr": "dönmek, göstermek (film vb.)"
   },
@@ -5316,32 +5551,32 @@ export const WORD_METADATA = {
   },
   "16_16": {
     "pos": "expression",
-    "context": "core_words",
+    "context": "reviews_opinions",
     "tr": "hikayesinden uyarlandı"
   },
   "16_17": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "cinema_films",
     "tr": "doğa belgeseli"
   },
   "16_18": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "cinema_films",
     "tr": "belgesel"
   },
   "16_19": {
     "pos": "verb",
-    "context": "core_words",
+    "context": "reviews_opinions",
     "tr": "konuşulan / seslendirme"
   },
   "16_20": {
     "pos": "noun",
-    "context": "core_words",
+    "context": "reviews_opinions",
     "tr": "altyazı"
   },
   "16_21": {
     "pos": "verb",
-    "context": "core_words",
+    "context": "reviews_opinions",
     "tr": "altyazılı"
   },
   "16_22": {
@@ -5385,7 +5620,7 @@ export const WORD_METADATA = {
     "tr": "hazine, sevgilim"
   },
   "17_7": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "lezzetli, harika"
   },
@@ -5395,7 +5630,7 @@ export const WORD_METADATA = {
     "tr": "rüya gördüm"
   },
   "17_9": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "tropik"
   },
@@ -5415,7 +5650,7 @@ export const WORD_METADATA = {
     "tr": "tamamen, hiç"
   },
   "17_13": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "morning_evening",
     "tr": "uyanık"
   },
@@ -5430,7 +5665,7 @@ export const WORD_METADATA = {
     "tr": "kalkıyorum"
   },
   "17_16": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "morning_evening",
     "tr": "duş almak"
   },
@@ -5481,8 +5716,8 @@ export const WORD_METADATA = {
   },
   "17_26": {
     "pos": "noun",
-    "context": "home_daily",
-    "tr": "kanepe / koltuk"
+    "context": "core_words",
+    "tr": "banka"
   },
   "17_27": {
     "pos": "noun",
@@ -5515,7 +5750,7 @@ export const WORD_METADATA = {
     "tr": "sos"
   },
   "17_33": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "home_daily",
     "tr": "yıkamak"
   },
@@ -5540,7 +5775,7 @@ export const WORD_METADATA = {
     "tr": "veriler"
   },
   "17_38": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "tuhaf, yabancı"
   },
@@ -5550,7 +5785,7 @@ export const WORD_METADATA = {
     "tr": "pişirdin"
   },
   "17_40": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "acılı, baharatlı"
   },
@@ -5600,7 +5835,7 @@ export const WORD_METADATA = {
     "tr": "haricinde, dışında"
   },
   "17_50": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "sabit"
   },
@@ -5634,6 +5869,11 @@ export const WORD_METADATA = {
     "context": "couple_talk",
     "tr": "canım, tatlım"
   },
+  "17_57": {
+    "pos": "adjective",
+    "context": "morning_evening",
+    "tr": "lezzetli, güzel"
+  },
   "18_1": {
     "pos": "noun",
     "context": "police_reporting",
@@ -5665,7 +5905,7 @@ export const WORD_METADATA = {
     "tr": "polis memuru"
   },
   "18_7": {
-    "pos": "adverb_conjunction",
+    "pos": "preposition",
     "context": "core_words",
     "tr": "yoluyla, vasıtasıyla"
   },
@@ -5770,7 +6010,7 @@ export const WORD_METADATA = {
     "tr": "yani, zira, çünkü"
   },
   "18_28": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "akıllı, zeki"
   },
@@ -5825,14 +6065,14 @@ export const WORD_METADATA = {
     "tr": "hesap, fatura"
   },
   "18_39": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "official_formalities",
     "tr": "engellemek, bloke etmek"
   },
   "18_40": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "derhalve, derhal"
+    "tr": "derhal, hemen"
   },
   "18_41": {
     "pos": "adverb_conjunction",
@@ -5840,9 +6080,9 @@ export const WORD_METADATA = {
     "tr": "-e rağmen"
   },
   "18_42": {
-    "pos": "expression",
+    "pos": "adjective",
     "context": "core_words",
-    "tr": "kullanışlı, pratik"
+    "tr": "kullanışlı / beceriksiz (onhandig)"
   },
   "18_43": {
     "pos": "adverb_conjunction",
@@ -5850,12 +6090,12 @@ export const WORD_METADATA = {
     "tr": "nasıl yani, ne münasebet"
   },
   "18_44": {
-    "pos": "adverb_conjunction",
+    "pos": "verb",
     "context": "core_words",
     "tr": "gidip almak, toplamak"
   },
   "18_45": {
-    "pos": "adverb_conjunction",
+    "pos": "adjective",
     "context": "core_words",
     "tr": "can sıkıcı"
   },
@@ -5872,7 +6112,7 @@ export const WORD_METADATA = {
   "18_48": {
     "pos": "verb",
     "context": "core_words",
-    "tr": "bulunursa"
+    "tr": "bulundu / bulunduysa"
   },
   "18_49": {
     "pos": "expression",
@@ -5887,7 +6127,7 @@ export const WORD_METADATA = {
   "18_51": {
     "pos": "adverb_conjunction",
     "context": "core_words",
-    "tr": "olarak, eğer"
+    "tr": "eğer, -dığında"
   },
   "18_52": {
     "pos": "adjective",

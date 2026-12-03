@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#f8fafc"/>
+  <rect x="28" y="32" width="276" height="336" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="166" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#991b1b">1. Eerst (gisteren)</text>
+  <circle cx="166" cy="166" r="36" fill="none" stroke="#dc2626" stroke-width="6"/>
+  <line x1="122" y1="210" x2="210" y2="122" stroke="#dc2626" stroke-width="6"/>
+  <text x="166" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Fiets gestolen!</text>
+  <text x="166" y="288" text-anchor="middle" font-size="15" fill="#475569">(fietsslot doorgeknipt)</text>
+  <polygon points="310,192 334,192 334,182 354,200 334,218 334,208 310,208" fill="#1e293b"/>
+  <rect x="358" y="32" width="254" height="336" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="485" y="68" text-anchor="middle" font-size="20" font-weight="800" fill="#1e40af">2. Daarna</text>
+  <rect x="410" y="106" width="150" height="52" rx="8" fill="#1d4ed8"/>
+  <text x="485" y="140" text-anchor="middle" font-size="23" font-weight="900" fill="#ffffff">POLITIE</text>
+  <rect x="448" y="176" width="74" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="485" y="205" text-anchor="middle" font-size="16" font-weight="800" fill="#1e3a8a">TEL</text>
+  <text x="485" y="256" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">Politie bellen</text>
+  <text x="485" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Persoon: hij</text>
+</svg>

@@ -1,10 +1,15 @@
 // src/components/ExerciseEngine.js
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { vocabulary } from '../data';
+import { globalDictionary } from '../data/globalDictionary';
 import QuizModule from './QuizModule';
 import ReadingPassage from './ReadingPassage';
 import ExerciseResultToast from './ExerciseResultToast';
-import { speakDutch as speakDutchAudio } from '../utils/speech';
+import WordLookupPopup from './WordLookupPopup';
+import { speakDutch as speakDutchAudio, parseTextTokens } from '../utils/speech';
+import { lookupWordMatches } from '../utils/dictionaryLookup';
+import { safeParseJsonObject } from '../utils/safeStorage';
 
 const translations = {
   tr: {
@@ -39,48 +44,111 @@ const translations = {
   }
 };
 
+const normalizeExerciseAnswer = (value) =>
+  String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+
+const isQuestionCorrect = (userAns, q) => {
+  const norm = normalizeExerciseAnswer(userAns);
+  if (!norm || !q) return false;
+  const valid = [
+    q.correctAnswer,
+    ...(Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [])
+  ]
+    .filter(val => val !== null && val !== undefined && String(val).trim() !== '')
+    .map(a => normalizeExerciseAnswer(a));
+  return valid.includes(norm);
+};
+
+const resolveExerciseAssetUrl = (path) => {
+  if (!path || typeof path !== 'string') return '';
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  const prefix = process.env.PUBLIC_URL || '';
+  if (prefix && path.startsWith(prefix)) return path;
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${prefix}${normalized}`;
+};
+
 export default function ExerciseEngine({ sectionData, chapterNum, favorites, toggleFavorite, completed, toggleCompleted }) {
   const { lang } = useLanguage();
+  const isTr = lang === 'tr';
   const t = translations[lang] || translations['tr'];
 
   const secId = sectionData?.id || 'general';
 
   const [answers, setAnswers] = useState({});
-  const [savedResult, setSavedResult] = useState(() => {
-    try {
-      const saved = localStorage.getItem(`sectionExerciseResult_${secId}`);
-      return saved ? JSON.parse(saved) : null;
-    } catch (e) {
-      return null;
-    }
-  });
+  const [savedResult, setSavedResult] = useState(() =>
+    safeParseJsonObject(`sectionExerciseResult_${secId}`, null)
+  );
   const [showResults, setShowResults] = useState(false);
   const [activeToast, setActiveToast] = useState(null);
-  const [qStats, setQStats] = useState(JSON.parse(localStorage.getItem('questionStats')) || {});
+  const [qStats, setQStats] = useState(() => safeParseJsonObject('questionStats', {}));
 
   const [showFavInput, setShowFavInput] = useState(false);
   const [favNote, setFavNote] = useState("");
   
-  const [isQuizOpen, setIsQuizOpen] = useState(false); 
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
+
+  const [selectedWords, setSelectedWords] = useState(null);
+  const [popupAnchor, setPopupAnchor] = useState(null);
+  const [clickedWordRaw, setClickedWordRaw] = useState("");
+  const [wordStatuses, setWordStatuses] = useState({});
 
   const isFav = favorites && favorites[sectionData?.id];
   const isComp = completed && completed[sectionData?.id];
   const isSummaryMode = sectionData?.id?.startsWith('On-Class-'); 
-  const isReadingMode = sectionData?.id?.startsWith('Reading-'); 
+  const isReadingMode = sectionData?.id?.startsWith('Reading-');
+  const effectiveChapter = chapterNum || sectionData?.chapter || (isSummaryMode ? Number(sectionData.id.replace('On-Class-', '')) : (isReadingMode ? Number(sectionData.id.replace('Reading-', '')) : 1));
+
+  const loadWordStatuses = useCallback(() => {
+    try {
+      const statuses = {};
+      ['vocabularyWordStatuses_', 'dialogueWordStatuses_', 'readingWordStatuses_'].forEach((prefix) => {
+        const parsed = safeParseJsonObject(`${prefix}${effectiveChapter}`, null);
+        if (parsed) {
+          Object.assign(statuses, parsed);
+        }
+      });
+      const pool = safeParseJsonObject('globalWordPool', {});
+      Object.entries(pool).forEach(([key, obj]) => {
+        if (obj && obj.status) {
+          const lowerKey = key.toLowerCase();
+          statuses[lowerKey] = obj.status;
+          if (lowerKey.includes('(')) {
+            const parts = lowerKey.split('(');
+            const mainPart = parts[0].trim();
+            const insideParen = parts[1].replace(')', '').trim();
+            if (mainPart && !statuses[mainPart]) statuses[mainPart] = obj.status;
+            if (insideParen && !statuses[insideParen]) statuses[insideParen] = obj.status;
+          }
+          const articleMatch = lowerKey.match(/^(de|het|een)\s+(.+)$/);
+          if (articleMatch && !statuses[articleMatch[2].trim()]) {
+            statuses[articleMatch[2].trim()] = obj.status;
+          }
+        }
+      });
+      setWordStatuses(statuses);
+    } catch (e) {
+      setWordStatuses({});
+    }
+  }, [effectiveChapter]);
+
+  useEffect(() => {
+    loadWordStatuses();
+    window.addEventListener('wordStatusUpdated', loadWordStatuses);
+    return () => window.removeEventListener('wordStatusUpdated', loadWordStatuses);
+  }, [loadWordStatuses]);
 
   useEffect(() => {
     const currentId = sectionData?.id || 'general';
     setAnswers({});
     setShowResults(false);
-    try {
-      const savedRes = localStorage.getItem(`sectionExerciseResult_${currentId}`);
-      setSavedResult(savedRes ? JSON.parse(savedRes) : null);
-    } catch (e) {
-      setSavedResult(null);
-    }
+    setSavedResult(safeParseJsonObject(`sectionExerciseResult_${currentId}`, null));
     setActiveToast(null);
     setShowFavInput(false); 
-    setIsQuizOpen(false);   
+    setIsQuizOpen(false);
+    setSelectedWords(null);
+    setPopupAnchor(null);
+    setClickedWordRaw("");
   }, [sectionData?.id]);
 
   if (!sectionData) return null;
@@ -106,7 +174,7 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
       group.questions.forEach(q => {
         total += 1;
         const userAns = answers[q.id]?.toLowerCase().trim() || "";
-        const isCorrect = Boolean(userAns && q.correctAnswer && userAns === q.correctAnswer.toLowerCase().trim());
+        const isCorrect = isQuestionCorrect(userAns, q);
         if (!userAns) {
           unanswered += 1;
           incorrect += 1;
@@ -142,6 +210,158 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
     speakDutchAudio(text);
   };
 
+  const handleQuestionWordClick = (e, cleanWord, questionText) => {
+    e.stopPropagation();
+    if (!cleanWord) return;
+    setClickedWordRaw(cleanWord);
+    const targetRect = e.currentTarget?.getBoundingClientRect?.();
+    setPopupAnchor({
+      clickX: e.clientX,
+      clickY: e.clientY,
+      targetRect: targetRect ? {
+        left: targetRect.left,
+        right: targetRect.right,
+        top: targetRect.top,
+        bottom: targetRect.bottom,
+        width: targetRect.width,
+        height: targetRect.height,
+      } : null,
+    });
+    const matches = lookupWordMatches(cleanWord, {
+      vocab: vocabulary,
+      dictionary: globalDictionary,
+      chapterId: effectiveChapter,
+      isTr,
+      contextExample: questionText,
+    });
+    setSelectedWords(matches);
+  };
+
+  const saveWordToGlobalPool = (wordObj, status) => {
+    try {
+      const pool = safeParseJsonObject('globalWordPool', {});
+      const key = wordObj.nl.toLowerCase();
+      if (status === undefined) {
+        delete pool[key];
+      } else {
+        pool[key] = {
+          ...wordObj,
+          chapter: String(effectiveChapter),
+          status,
+          addedAt: new Date().toISOString(),
+        };
+      }
+      localStorage.setItem('globalWordPool', JSON.stringify(pool));
+      window.dispatchEvent(new Event('wordStatusUpdated'));
+      window.dispatchEvent(new Event('progressUpdated'));
+    } catch (e) {}
+  };
+
+  const handleWordKnowledge = (wordObj, isKnown) => {
+    saveWordToGlobalPool(wordObj, isKnown ? 'known' : 'unknown');
+    const keysToUpdate = new Set();
+    const lowerNL = wordObj.nl.toLowerCase();
+    keysToUpdate.add(lowerNL);
+    if (lowerNL.includes('(')) {
+      const parts = lowerNL.split('(');
+      const mainPart = parts[0].trim();
+      const insideParen = parts[1].replace(')', '').trim();
+      if (mainPart) keysToUpdate.add(mainPart);
+      if (insideParen) keysToUpdate.add(insideParen);
+    }
+    const articleMatch = lowerNL.match(/^(de|het|een)\s+(.+)$/);
+    if (articleMatch) {
+      keysToUpdate.add(articleMatch[2].trim());
+    }
+    if (clickedWordRaw) {
+      keysToUpdate.add(clickedWordRaw);
+    }
+    setWordStatuses((prev) => {
+      const next = { ...prev };
+      keysToUpdate.forEach((k) => {
+        next[k] = isKnown ? 'known' : 'unknown';
+      });
+      return next;
+    });
+    setSelectedWords(null);
+  };
+
+  const handleRawWordToggle = (direction, e) => {
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!clickedWordRaw) return;
+    const currentStatus = wordStatuses[clickedWordRaw];
+    let newStatus;
+    if (direction === 'left') {
+      newStatus = currentStatus === 'known' ? undefined : 'unknown';
+    } else if (direction === 'right') {
+      newStatus = currentStatus === 'unknown' ? undefined : 'known';
+    }
+    saveWordToGlobalPool(
+      {
+        nl: clickedWordRaw,
+        en: 'Not found in dictionary',
+        tr: 'Sözlükte bulunamadı',
+        example: 'Manually marked by the user.',
+      },
+      newStatus
+    );
+    setWordStatuses((prev) => {
+      const next = { ...prev };
+      if (newStatus === undefined) delete next[clickedWordRaw];
+      else next[clickedWordRaw] = newStatus;
+      return next;
+    });
+  };
+
+  const renderClickableQuestion = (questionText) => {
+    if (!questionText || typeof questionText !== 'string') return questionText;
+    const tokens = parseTextTokens(questionText);
+    if (tokens.length === 0) return questionText;
+
+    const nodes = [];
+    let cursor = 0;
+
+    tokens.forEach((token, idx) => {
+      if (token.startChar > cursor) {
+        nodes.push(questionText.slice(cursor, token.startChar));
+      }
+      const isBlank = /_{2,}/.test(token.raw);
+      const hasWordChar = /[a-zA-ZÀ-ÿ0-9]/.test(token.clean);
+
+      if (isBlank || !hasWordChar) {
+        nodes.push(token.raw);
+      } else {
+        const status = wordStatuses[token.clean];
+        let wordColor = 'inherit';
+        if (status === 'known') wordColor = '#34d399';
+        if (status === 'unknown') wordColor = '#fb7185';
+
+        nodes.push(
+          <span
+            key={`q-tok-${idx}-${token.startChar}`}
+            style={{
+              color: wordColor,
+              textDecoration: 'underline',
+              textDecorationStyle: 'dotted',
+              cursor: 'pointer',
+            }}
+            onClick={(e) => handleQuestionWordClick(e, token.clean, questionText)}
+            className="transition-colors duration-150 rounded-sm hover:text-brand-300"
+          >
+            {token.raw}
+          </span>
+        );
+      }
+      cursor = token.endChar;
+    });
+
+    if (cursor < questionText.length) {
+      nodes.push(questionText.slice(cursor));
+    }
+
+    return nodes;
+  };
+
   const handleStarClick = (e) => {
     e.stopPropagation();
     if (isFav) toggleFavorite(sectionData.id, null);
@@ -170,12 +390,12 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
           <div className="relative z-10">
             <div className="inline-flex items-center space-x-2 bg-amber-950/50 border border-amber-800/60 text-amber-300 font-bold px-3 py-1 rounded-full text-xs mb-2">
               <i className="fa-solid fa-chalkboard-user text-[11px]"></i>
-              <span>Hoofdstuk ({t.chapter}) {chapterNum} • {lang === 'tr' ? 'Özet' : 'Summary'}</span>
+              <span>Hoofdstuk ({t.chapter}) {effectiveChapter} • {lang === 'tr' ? 'Özet' : 'Summary'}</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight">
-              {lang === 'tr' ? `Bölüm ${chapterNum} - Ders Özeti (Summary)` : `Chapter ${chapterNum} - Chapter Summary`}
+              {lang === 'tr' ? `Bölüm ${effectiveChapter} - Ders Özeti (Summary)` : `Chapter ${effectiveChapter} - Chapter Summary`}
             </h2>
-            {isFav && favorites[sectionData.id] && (
+            {isFav && typeof favorites?.[sectionData.id] === 'string' && favorites[sectionData.id] && (
               <span className="text-xs text-amber-400 font-medium flex items-center gap-1 mt-1">
                 <i className="fa-solid fa-star text-[10px]"></i> {favorites[sectionData.id]}
               </span>
@@ -218,7 +438,7 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
                 type="button"
                 onClick={handleStarClick}
                 className="text-2xl transition-transform hover:scale-110 focus:outline-none cursor-pointer flex items-center justify-center w-8 h-8"
-                title={isFav ? `Favori: ${favorites[sectionData.id]}` : (lang === 'tr' ? "Favorilere ekle" : "Add to favorites")}
+                title={isFav && typeof favorites?.[sectionData.id] === 'string' ? `Favori: ${favorites[sectionData.id]}` : (lang === 'tr' ? "Favorilere ekle" : "Add to favorites")}
               >
                 {isFav ? (
                   <i className="fa-solid fa-star text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]"></i>
@@ -277,7 +497,7 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
                       ? (sectionData.title[lang] || sectionData.title.tr || sectionData.title.en) 
                       : sectionData.title}
                   </h2>
-                  {isFav && (
+                  {isFav && typeof favorites?.[sectionData.id] === 'string' && favorites[sectionData.id] && (
                     <span className="text-xs text-amber-400 font-medium flex items-center gap-1 mt-1">
                       <i className="fa-solid fa-star text-[10px]"></i> {favorites[sectionData.id]}
                     </span>
@@ -366,31 +586,80 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
             </span>
           </div>
 
-          {currentGroups.map((group, gIdx) => (
+          {currentGroups.map((group, gIdx) => {
+            const groupInstruction =
+              (isTr
+                ? (group.instructionTr || group.instructionEn)
+                : (group.instructionEn || group.instructionTr)) ||
+              group.instruction ||
+              group.instructions;
+
+            return (
             <div key={gIdx} className="space-y-6 mb-8">
               <h4 className="font-bold text-brand-400 border-b border-slate-700/60 pb-2 flex items-center space-x-2 text-sm sm:text-base">
                 <i className="fa-solid fa-circle-question text-xs text-brand-400/70"></i>
-                <span>{group.instruction}</span>
+                <span>{groupInstruction}</span>
               </h4>
 
             {group.questions.filter(q => q && q.question).map((q, idx) => {
               const userAns = answers[q.id];
-              const isCorrect = Boolean(userAns && q.correctAnswer && userAns.toLowerCase().trim() === q.correctAnswer.toLowerCase().trim());
+              const isCorrect = isQuestionCorrect(userAns, q);
+              const localizedQuestion = isTr ? (q.questionTr || q.questionEn) : (q.questionEn || q.questionTr);
+              const fillInHint = isTr ? (q.hintTr || q.hintEn) : (q.hintEn || q.hintTr);
+              const primaryCorrect = q.correctAnswer || (Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers[0] : '') || '';
+              const altAccepted = (Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : []).filter(
+                (ans) =>
+                  ans !== null &&
+                  ans !== undefined &&
+                  String(ans).trim() !== '' &&
+                  normalizeExerciseAnswer(ans) !== normalizeExerciseAnswer(primaryCorrect)
+              );
+              const explanationText = isTr
+                ? (q.explanationTr || q.explanationEn)
+                : (q.explanationEn || q.explanationTr);
+              const fallbackExplanation = isTr
+                ? 'İpucu: Yukarıdaki bölüm açıklaması ve kelime listesiyle bu cümledeki dil bilgisini kontrol edin.'
+                : 'Note: Review the section grammar notes and vocabulary above for this sentence pattern.';
 
               return (
                 <div key={q.id} className="p-4 rounded-xl border border-slate-700 bg-slate-900/50 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-extrabold text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md">Q{idx + 1}</span>
-                    <p className="flex-1 font-semibold text-sm text-slate-200">{q.question}</p>
-                    <button onClick={() => speakDutch(q.question)} className="text-slate-500 hover:text-brand-400 text-xs transition-colors">
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm text-slate-200 break-words">
+                        {renderClickableQuestion(q.question)}
+                      </p>
+                      {localizedQuestion && localizedQuestion !== q.question && (
+                        <p className="text-xs text-slate-400 italic mt-1 break-words">
+                          {localizedQuestion}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={isTr ? 'Sesli dinle' : 'Listen'}
+                      onClick={() => speakDutch(q.audioText || q.question)}
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-brand-400 hover:bg-slate-800/70 text-xs transition-colors cursor-pointer"
+                    >
                       <i className="fa-solid fa-volume-high"></i>
                     </button>
                   </div>
 
+                  {q.image && (
+                    <div className="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/60 p-2 flex justify-center">
+                      <img
+                        src={resolveExerciseAssetUrl(q.image)}
+                        alt={q.imageAlt || ''}
+                        className="max-h-56 w-auto object-contain rounded-lg"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+
                   <div className="pt-1">
-                    {q.type === 'multiple_choice' ? (
+                    {(q.type === 'multiple_choice' || q.type === 'image_multiple_choice') ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {q.options.map(opt => {
+                        {(q.options || []).map((opt, oIdx) => {
                           let btnClass = "bg-slate-800 border-slate-600 text-slate-300 hover:border-brand-500 hover:bg-slate-700";
                           if (userAns === opt) btnClass = "bg-brand-600 text-white border-brand-500 shadow-sm";
                           if (showResults) {
@@ -398,36 +667,65 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
                             else if (userAns === opt && !isCorrect) btnClass = "bg-rose-600 text-white border-rose-500";
                           }
                           return (
-                            <button key={opt} onClick={() => handleAnswerChange(q.id, opt)} className={`p-3 rounded-lg border text-xs text-left font-medium transition-all flex items-center justify-between ${btnClass}`}>
-                              <span>{opt}</span>
-                              {showResults && opt === q.correctAnswer && <i className="fa-solid fa-circle-check text-emerald-200 text-sm"></i>}
-                              {showResults && userAns === opt && !isCorrect && <i className="fa-solid fa-circle-xmark text-rose-200 text-sm"></i>}
+                            <button type="button" key={`${opt}_${oIdx}`} onClick={() => handleAnswerChange(q.id, opt)} className={`p-3 rounded-lg border text-xs text-left font-medium transition-all flex items-center justify-between gap-2 ${btnClass}`}>
+                              <span className="break-words">{opt}</span>
+                              {showResults && opt === q.correctAnswer && <i className="fa-solid fa-circle-check text-emerald-200 text-sm flex-shrink-0"></i>}
+                              {showResults && userAns === opt && !isCorrect && <i className="fa-solid fa-circle-xmark text-rose-200 text-sm flex-shrink-0"></i>}
                             </button>
                           );
                         })}
                       </div>
                     ) : (
-                      <input 
-                        type="text" 
-                        placeholder={t.typeAnswer} 
-                        value={userAns || ''} 
-                        onChange={(e) => handleAnswerChange(q.id, e.target.value)}
-                        className="p-3 w-full max-w-sm text-sm rounded-xl border border-slate-600 bg-slate-900 text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-brand-500 outline-none"
-                      />
+                      <div>
+                        <input 
+                          type="text" 
+                          placeholder={t.typeAnswer} 
+                          value={userAns || ''} 
+                          onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+                          className="p-3 w-full max-w-sm text-sm rounded-xl border border-slate-600 bg-slate-900 text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-brand-500 outline-none"
+                        />
+                        {fillInHint && (
+                          <div className="mt-2 inline-flex items-start gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/30 border border-amber-700/40 text-amber-200/90 text-[11px] leading-snug">
+                            <i className="fa-solid fa-circle-info text-amber-400 mt-0.5 flex-shrink-0 text-[10px]"></i>
+                            <span>
+                              <strong className="text-amber-300 mr-1">{isTr ? 'İpucu:' : 'Hint:'}</strong>
+                              {fillInHint}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
 
                   {showResults && (
                     <div className={`p-3 rounded-lg text-xs leading-relaxed ${isCorrect ? "bg-emerald-900/30 text-emerald-300 border border-emerald-800" : "bg-rose-900/30 text-rose-300 border border-rose-800"}`}>
-                      <span className="font-bold">{isCorrect ? t.correct : t.incorrect} </span>
-                      {!isCorrect && <span>{t.correctAnswerIs}<strong className="text-white">{q.correctAnswer}</strong></span>}
+                      <div>
+                        <span className="font-bold">{isCorrect ? t.correct : t.incorrect} </span>
+                        {!isCorrect && (
+                          <span>
+                            {t.correctAnswerIs}
+                            <strong className="text-white">{primaryCorrect}</strong>
+                          </span>
+                        )}
+                      </div>
+                      {!isCorrect && altAccepted.length > 0 && (
+                        <div className="mt-1 text-[11px] opacity-90">
+                          <span>{isTr ? 'Kabul edilen diğer cevaplar:' : 'Also accepted:'} </span>
+                          <strong className="text-white">{altAccepted.join(', ')}</strong>
+                        </div>
+                      )}
+                      <div className="mt-2 pt-2 border-t border-slate-700/60 flex items-start gap-2 text-slate-200/90 italic">
+                        <i className="fa-solid fa-lightbulb text-amber-400 mt-0.5 flex-shrink-0 text-xs"></i>
+                        <span>{explanationText || fallbackExplanation}</span>
+                      </div>
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
-        ))}
+          );
+          })}
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-700">
           {savedResult ? (
@@ -449,7 +747,7 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
               )}
             </div>
           ) : <div className="hidden sm:block"></div>}
-          <button onClick={handleVerify} className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold shadow-lg transition cursor-pointer">
+          <button type="button" onClick={handleVerify} className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold shadow-lg transition cursor-pointer">
             {t.verifyAnswers}
           </button>
         </div>
@@ -466,11 +764,28 @@ export default function ExerciseEngine({ sectionData, chapterNum, favorites, tog
       {/* YENİ EKLENEN: QUIZ MODÜLÜ */}
       {isQuizOpen && (
         <QuizModule 
-          tags={[`summary_ch${chapterNum}`]} 
+          tags={[`summary_ch${effectiveChapter}`]} 
           onClose={() => setIsQuizOpen(false)} 
-          title={`${t.summaryQuizTitle} (H${chapterNum})`}
+          title={`${t.summaryQuizTitle} (H${effectiveChapter})`}
         />
       )}
+
+      {/* KELİME ÇEVİRİ VE İŞARETLEME POPUP */}
+      <WordLookupPopup
+        words={selectedWords}
+        anchorRect={popupAnchor}
+        onClose={() => setSelectedWords(null)}
+        onSpeak={(nlWord) => speakDutch(nlWord)}
+        onToggleKnown={handleWordKnowledge}
+        wordStatuses={wordStatuses}
+        clickedWordRaw={clickedWordRaw}
+        onRawWordToggle={handleRawWordToggle}
+        accentColor="brand"
+        lang={lang}
+        isTr={isTr}
+        maxInitialItems={5}
+        zIndexClass="z-50"
+      />
     </div>
   );
 }

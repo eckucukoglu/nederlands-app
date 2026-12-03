@@ -1,6 +1,5 @@
 // src/data/chapters/chapter3.js
 import React from 'react';
-import { generateSmartQuestions } from '../questionGenerator';
 
 export const chapter3Vocab = [
   { id: "3_1", chapter: 3, nl: "viert (vieren)", en: "is celebrating", example: "Edit viert haar verjaardag." },
@@ -53,7 +52,10 @@ export const chapter3Vocab = [
   { id: "3_48", chapter: 3, nl: "alles", en: "everything", example: "Alles samen?" },
   { id: "3_49", chapter: 3, nl: "daarom", en: "that's why", example: "Ik ben jarig, daarom betaal ik." },
   { id: "3_50", chapter: 3, nl: "eerste", en: "first", example: "Het eerste rondje." },
-  { id: "3_51", chapter: 3, nl: "tweede", en: "second", example: "Het tweede rondje betaalt hij." }
+  { id: "3_51", chapter: 3, nl: "tweede", en: "second", example: "Het tweede rondje betaalt hij." },
+  { id: "3_52", chapter: 3, nl: "de rekening", en: "the bill", example: "Mag ik de rekening, alstublieft?" },
+  { id: "3_53", chapter: 3, nl: "wat voor", en: "what kind of", example: "Wat voor wijn wil je?" },
+  { id: "3_54", chapter: 3, nl: "aangenaam", en: "nice to meet you", example: "Aangenaam, ik ben Susy." }
 ];
 
 export const chapter3Dialogues = {
@@ -120,25 +122,29 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 1: Kies het goede vervolg: a of b. (Choose the correct continuation: a or b.)",
+        instruction: "Opdracht 1: Kies het goede vervolg: a of b. (Choose the correct continuation: a or b.)", instructionTr: "Alıştırma 1: Diyalog bilgilerine göre doğru devam cümlesini seç (a veya b).", instructionEn: "Exercise 1: Choose the correct continuation (a or b) based on the dialogue.",
         isExtra: false,
         questions: [
-          { id: "3.1_opd1_1", type: "multiple_choice", question: "1. Edit, Andres en Susy zijn...", options: ["a) in een café.", "b) in de les."], correctAnswer: "a) in een café." },
+          { id: "3.1_opd1_1", type: "multiple_choice", question: "1. Edit, Andres en Susy zijn...", options: ["a) in een café.", "b) in de les."], correctAnswer: "a) in een café.", explanationTr: "3.1 diyalogunda Edit, kardeşi Andres ve Susy doğum gününü kutlamak için bir kafede ('in een café') buluşurlar.", explanationEn: "In Dialogue 3.1, Edit, Andres, and Susy meet in a cafe ('in een café')." },
 
 
-{ id: "3.1_opd1_2", type: "multiple_choice", question: "2. Andres is...", options: ["a) de zus van Edit.", "b) de broer van Edit."], correctAnswer: "b) de broer van Edit." },
-          { id: "3.1_opd1_3", type: "multiple_choice", question: "3. Edit en Susy kennen elkaar...", options: ["a) van de cursus.", "b) van het werk."], correctAnswer: "a) van de cursus." },
-          { id: "3.1_opd1_4", type: "multiple_choice", question: "4. Edit is jarig en zij geeft...", options: ["a) een rondje.", "b) een glas wijn."], correctAnswer: "a) een rondje." },
-          { id: "3.1_opd1_5", type: "multiple_choice", question: "5. Andres betaalt...", options: ["a) alles.", "b) het tweede rondje."], correctAnswer: "b) het tweede rondje." }
+{ id: "3.1_opd1_2", type: "multiple_choice", question: "2. Andres is...", options: ["a) de zus van Edit.", "b) de broer van Edit."], correctAnswer: "b) de broer van Edit.", explanationTr: "Edit Susy'ye 'Dit is mijn broer, Andres' diyerek Andres'in erkek kardeşi ('de broer van Edit') olduğunu söyler.", explanationEn: "Edit introduces Andres as her brother ('de broer van Edit')." },
+          { id: "3.1_opd1_3", type: "multiple_choice", question: "3. Edit en Susy kennen elkaar...", options: ["a) van de cursus.", "b) van het werk."], correctAnswer: "a) van de cursus.", explanationTr: "Andres nasıl tanıştıklarını sorduğunda Edit ve Susy 'Van de cursus' (kurstan) diye cevap verir.", explanationEn: "Edit and Susy know each other from the Dutch course ('van de cursus')." },
+          { id: "3.1_opd1_4", type: "multiple_choice", question: "4. Edit is jarig en zij geeft...", options: ["a) een rondje.", "b) een glas wijn."], correctAnswer: "a) een rondje.", explanationTr: "Edit doğum günü olduğu için 'Ik trakteer' diyerek masadakilere ilk içecek turunu ('een rondje') ısmarlar.", explanationEn: "Because it's her birthday, Edit treats everyone to a round of drinks ('een rondje')." },
+          { id: "3.1_opd1_5", type: "multiple_choice", question: "5. Andres betaalt...", options: ["a) alles.", "b) het tweede rondje."], correctAnswer: "b) het tweede rondje.", explanationTr: "Diyalogda ikinci turda Andres 'Dit rondje betaal ik' diyerek yalnızca ikinci turu ('het tweede rondje') öder.", explanationEn: "Andres says 'Dit rondje betaal ik', meaning he pays for the second round ('het tweede rondje')." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Woorden en Begrip",
+        instruction: "Slimme Oefeningen (Smart Exercises): Woorden en Begrip", instructionTr: "Akıllı Alıştırmalar: Kafede Sipariş ve Kelime Bilgisi", instructionEn: "Smart Exercises: Cafe Vocabulary & Comprehension",
         isExtra: true,
         questions: [
-          { id: "3.1_smart_1", type: "multiple_choice", question: "Waarom betaalt Edit het eerste rondje?", options: ["Omdat Andres geen geld heeft.", "Omdat ze jarig is.", "Omdat ze de ober kent."], correctAnswer: "Omdat ze jarig is." },
-          { id: "3.1_smart_2", type: "fill_in", question: "Wat zegt Susy als ze Edit ziet? '________ met je verjaardag!'", correctAnswer: "Gefeliciteerd" },
-          ...generateSmartQuestions(3, "Woordenlijst", 5, chapter3Vocab)
+          { id: "3.1_smart_1", type: "multiple_choice", question: "Waarom betaalt Edit het eerste rondje?", options: ["Omdat Andres geen geld heeft.", "Omdat ze jarig is.", "Omdat ze de ober kent."], correctAnswer: "Omdat ze jarig is.", explanationTr: "Hollanda kültüründe doğum günü olan kişi arkadaşlarına ikramda bulunur; Edit doğum günü olduğu için ('Omdat ze jarig is') ilk turu öder.", explanationEn: "In Dutch culture, the birthday person treats others, so Edit pays the first round because it is her birthday." },
+          { id: "3.1_smart_2", type: "fill_in", question: "Wat zegt Susy als ze Edit ziet? '________ met je verjaardag!'", correctAnswer: "Gefeliciteerd", hintTr: "'Tebrikler!' anlamında doğum günlerinde kullanılan temel kutlama kelimesi (büyük harfle).", hintEn: "Dutch word for 'Congratulations!' used in birthday wishes (capitalized).", explanationTr: "Doğum günü kutlarken 'Gefeliciteerd met je verjaardag!' (Doğum günün kutlu olsun / Tebrikler!) kalıbı kullanılır.", explanationEn: "To wish someone a happy birthday, say 'Gefeliciteerd met je verjaardag!'." },
+          { id: "3.1_smart_3", type: "multiple_choice", question: "Wat betekent 'Ik trakteer'?", options: ["Ik betaal voor ons allemaal.", "Ik wil afrekenen.", "Ik neem rode wijn.", "Ik ken hem niet."], correctAnswer: "Ik betaal voor ons allemaal.", explanationTr: "'Ik trakteer' (Ben ısmarlıyorum) masadaki herkesin hesabını/içeceğini ben ödüyorum ('Ik betaal voor ons allemaal') anlamına gelir.", explanationEn: "'Ik trakteer' means 'it's my treat' — I am paying for everyone ('Ik betaal voor ons allemaal')." },
+          { id: "3.1_smart_4", type: "fill_in", question: "Vul in: 'Zullen we nog een keer ________?' (sipariş vermek / order)", correctAnswer: "bestellen", hintTr: "'Zullen we...' yardımcı fiilinden sonra cümle sonuna gelen 'sipariş vermek' anlamındaki mastar fiil.", hintEn: "Infinitive verb meaning 'to order' placed at the end after 'Zullen we...'.", explanationTr: "'Sipariş vermek' fiili 'bestellen'dir: 'Zullen we nog een keer bestellen?' (Bir tur daha sipariş verelim mi?)", explanationEn: "'To order' is 'bestellen': 'Zullen we nog een keer bestellen?'." },
+          { id: "3.1_smart_5", type: "multiple_choice", question: "Welke uitdrukking betekent 'nice to meet you'?", options: ["Aangenaam", "Proost", "Hetzelfde", "Daarom"], correctAnswer: "Aangenaam", explanationTr: "'Aangenaam' (tanıştığımıza memnun oldum) 'prettig met je kennis te maken' ile aynı anlamda kısa ve kibar bir tanışma ifadesidir. 'Proost' = şerefe, 'Hetzelfde' = size de, 'Daarom' = bu yüzden.", explanationEn: "'Aangenaam' means 'nice to meet you' (short for 'aangenaam kennis te maken')." },
+          { id: "3.1_smart_6", type: "fill_in", question: "Vul in: 'Ober, mogen we ________?' (hesabı ödemek / settle the bill)", correctAnswer: "afrekenen", hintTr: "Kafe/restoranda 'hesabı ödemek / hesaplaşmak' anlamındaki mastar fiil ('mogen we ...?').", hintEn: "Infinitive verb meaning 'to settle the bill / pay' ('Ober, mogen we ...?').", explanationTr: "'Afrekenen' bir restoranda veya kafede hesabı kapatmak/ödemek demektir: 'Ober, mogen we afrekenen?'", explanationEn: "'Afrekenen' means to settle/pay the bill: 'Ober, mogen we afrekenen?'." },
+          { id: "3.1_smart_7", type: "multiple_choice", question: "Wat vraag je als je het soort wijn wilt weten?", options: ["Wat voor wijn wil je?", "Hoeveel rondjes zijn er?", "Waarom betaal je?", "Wie is de ober?"], correctAnswer: "Wat voor wijn wil je?", explanationTr: "Bir şeyin türünü veya çeşidini sormak için 'Wat voor...?' (Ne tür / nasıl bir...?) kalıbı kullanılır: 'Wat voor wijn wil je?'", explanationEn: "To ask 'what kind of', Dutch uses 'Wat voor...?': 'Wat voor wijn wil je?'." }
         ]
       }
     ]
@@ -231,25 +237,31 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 4: De tekst compleet maken. Vul de zinnen in. (Complete the text. Fill in the sentences.)",
+        instruction: "Opdracht 4: De tekst compleet maken. Vul de zinnen in. (Complete the text. Fill in the sentences.)", instructionTr: "Alıştırma 4: Diyaloğu tamamla ve duruma uygun ifadeleri seç.", instructionEn: "Exercise 4: Complete the dialogue and choose the right expressions.",
         isExtra: false,
         questions: [
-          { id: "3.3_opd4_1", type: "fill_in", question: "Henk: Wat willen jullie ________? (drinken/drink)", correctAnswer: "drinken" },
-          { id: "3.3_opd4_2", type: "fill_in", question: "Raiza: Ik ________ cola. (neem/take)", correctAnswer: "neem" },
-          { id: "3.3_opd4_3", type: "fill_in", question: "Henk: En jij, Ella? Wat ________ jij? (wil/want)", correctAnswer: "wil" },
-          { id: "3.3_opd4_4", type: "fill_in", question: "Ella: O, ik ________ het niet. Ik neem ook wijn. Of koffie? Ja, ik ________ koffie. (weet, wil graag)", correctAnswer: "weet, wil graag" },
-          { id: "3.3_opd4_5", type: "fill_in", question: "Raiza: Daar is de ober. Meneer! Kunnen wij ________? (bestellen/order)", correctAnswer: "bestellen" },
-          { id: "3.3_opd4_6", type: "fill_in", question: "Henk: Een biertje, een ________ en ________. (cola, een rode wijn)", correctAnswer: "cola, een rode wijn" },
-          { id: "3.3_opd4_7", type: "fill_in", question: "Raiza: Hoe laat is het? Henk: Het is ________. (elf uur/11:00)", correctAnswer: "elf uur" },
-          { id: "3.3_opd4_8", type: "fill_in", question: "Ella: Ik ________. (betaal/pay)", correctAnswer: "betaal" }
+          { id: "3.3_opd4_1", type: "fill_in", question: "Henk: Wat willen jullie ________? (drinken/drink)", correctAnswer: "drinken", hintTr: "'willen' yardımcı fiilinden sonra gelen 'içmek' anlamındaki mastar fiil.", hintEn: "Infinitive verb meaning 'to drink' after 'Wat willen jullie...'.", explanationTr: "'Wat willen jullie drinken?' (Ne içmek istersiniz?) sorusunda 'willen'den sonra mastar fiil 'drinken' cümle sonunda yer alır.", explanationEn: "After the modal verb 'willen', the infinitive 'drinken' (to drink) goes at the end." },
+          { id: "3.3_opd4_2", type: "fill_in", question: "Raiza: Ik ________ cola. (neem/take)", correctAnswer: "neem", hintTr: "'nemen' (almak / sipariş etmek) fiilinin 'ik' öznesi için kökü.", hintEn: "Present tense stem of 'nemen' (to take/have) for 'ik'.", explanationTr: "Sipariş verirken 'nemen' fiili sık kullanılır; 'ik' öznesiyle kısa kök formu 'neem' (uzun 'ee' ile) olur: 'Ik neem cola.'", explanationEn: "With 'ik', the verb 'nemen' takes the stem 'neem' (spelled 'ee' to keep the long vowel): 'Ik neem cola.'" },
+          { id: "3.3_opd4_3", type: "fill_in", question: "Henk: En jij, Ella? Wat ________ jij? (wil/want)", correctAnswer: "wil", hintTr: "'willen' (istemek) fiilinin soru devrik yapısında 'jij' öznesi için çekimi (Dikkat: '-t' almaz!).", hintEn: "Form of 'willen' (to want) with 'jij' in inversion (no '-t').", explanationTr: "'Willen' fiilinin 'ik' ve devrik 'jij' şekli 'wil'dir ('Wat wil jij?'). 'Wil' kelimesine devrik soruda '-t' eklenmez.", explanationEn: "In inversion with 'jij', 'willen' uses 'wil' (no '-t'): 'Wat wil jij?'." },
+          { id: "3.3_opd4_4", type: "fill_in", question: "Ella: O, ik ________ het niet. Ik neem ook wijn. Of koffie? (weten)", correctAnswer: "weet", hintTr: "'weten' (bilmek) fiilinin 'ik' öznesiyle çekilmiş kökü.", hintEn: "Present tense stem of 'weten' (to know) for 'ik'.", explanationTr: "'Ik weet het niet' (Bilmiyorum) kalıbında 'weten' fiilinin 'ik' çekimi 'weet'tir.", explanationEn: "'I don't know' uses the 'ik'-stem of 'weten', which is 'weet': 'Ik weet het niet.'" },
+          { id: "3.3_opd4_4b", type: "fill_in", question: "Ella: Ja, ik ________ graag koffie. (willen)", correctAnswer: "wil", hintTr: "'willen' (istemek) fiilinin 'ik' öznesi için çekimi.", hintEn: "Present tense form of 'willen' (to want) for 'ik'.", explanationTr: "'Ik' öznesi için 'willen' fiilinin çekimi 'wil'dir: 'Ja, ik wil graag koffie.'", explanationEn: "For 'ik', 'willen' conjugates as 'wil': 'Ja, ik wil graag koffie.'" },
+          { id: "3.3_opd4_5", type: "fill_in", question: "Raiza: Daar is de ober. Meneer! Kunnen wij ________? (bestellen/order)", correctAnswer: "bestellen", hintTr: "'Kunnen wij ...?' kalıbını tamamlayan 'sipariş vermek' mastar fiili.", hintEn: "Infinitive verb meaning 'to order' after 'Kunnen wij...'.", explanationTr: "Garsona 'Sipariş verebilir miyiz?' derken 'Kunnen wij bestellen?' sorusu kullanılır.", explanationEn: "To ask the waiter 'Can we order?', say 'Kunnen wij bestellen?'." },
+          { id: "3.3_opd4_6", type: "fill_in", question: "Henk: Een biertje, een cola en een rode ________. (wine)", correctAnswer: "wijn", hintTr: "'rode ...' ifadesini tamamlayan 'şarap' anlamındaki Hollandaca kelime.", hintEn: "Dutch noun for 'wine' after 'rode'.", explanationTr: "Kırmızı şarap Hollandaca'da 'rode wijn' olarak söylenir.", explanationEn: "Red wine in Dutch is 'rode wijn'." },
+          { id: "3.3_opd4_7", type: "fill_in", question: "Raiza: Hoe laat is het? Henk: Het is elf ________. (11:00)", correctAnswer: "uur", hintTr: "Tam saatlerin sonunda kullanılan 'saat' anlamındaki Hollandaca kelime.", hintEn: "Dutch word placed after whole hours (equivalent to 'o'clock').", explanationTr: "Tam saatlerde sayıdan sonra 'uur' eklenir: 'Het is elf uur' (Saat on bir).", explanationEn: "Whole hours in Dutch are followed by 'uur': 'Het is elf uur' (It is 11 o'clock)." },
+          { id: "3.3_opd4_8", type: "fill_in", question: "Ella: Ik ________. (betaal/pay)", correctAnswer: "betaal", hintTr: "'betalen' (ödemek) fiilinin 'ik' öznesi için kökü (uzun 'aa' sesini korumak için çift 'a' ile).", hintEn: "Present tense stem of 'betalen' (to pay) for 'ik' (keep the long 'aa').", explanationTr: "'Betalen' fiilinin kökü kapalı hecede uzun 'aa' sesini korumak için 'betaal' şeklinde yazılır: 'Ik betaal.'", explanationEn: "The stem of 'betalen' doubles the 'a' in the closed syllable to keep the long sound: 'Ik betaal.'" },
+          { id: "3.3_opd4_9", type: "fill_in", question: "Ober: Voor ________ is de koffie? (who)", correctAnswer: "wie", hintTr: "'Voor ...?' (Kimin için?) sorusundaki 'kim' anlamına gelen soru kelimesi.", hintEn: "Dutch question word for 'who / whom' after 'Voor'.", explanationTr: "Garson içeceğin kime ait olduğunu sorarken 'Voor wie is de koffie?' (Kahve kimin için?) der.", explanationEn: "'Voor wie is de koffie?' means 'Who is the coffee for?'." },
+          { id: "3.3_opd4_10", type: "fill_in", question: "Ella: Voor mij. Dank je ________. (thank you)", correctAnswer: "wel", hintTr: "'Dank je ...' teşekkür ifadesini tamamlayan kısa kelime.", hintEn: "Word completing the standard Dutch thank-you phrase 'Dank je ...'.", explanationTr: "'Teşekkür ederim' kalıbı 'Dank je wel' (samimi) veya 'Dank u wel' (resmi) şeklinde tamamlanır.", explanationEn: "'Thank you' is completed with 'wel': 'Dank je wel.'" },
+          { id: "3.3_opd4_11", type: "multiple_choice", question: "Raiza: Ik heb een afspraak om ________. (11:40)", options: ["tien over half twaalf", "kwart voor elf", "twee uur"], correctAnswer: "tien over half twaalf", explanationTr: "11:40, saat 11:30'un ('half twaalf') 10 dakika sonrasıdır; bu yüzden 'tien over half twaalf' olarak söylenir.", explanationEn: "11:40 is 10 minutes past 11:30 ('half twaalf'), so in Dutch it is 'tien over half twaalf'." },
+          { id: "3.3_opd4_12", type: "multiple_choice", question: "Raiza: Zullen we ________?", options: ["betalen / afrekenen", "trakteren", "spellen"], correctAnswer: "betalen / afrekenen", explanationTr: "Kafeden ayrılmadan önce hesabı ödemeyi teklif etmek için 'Zullen we betalen / afrekenen?' denir.", explanationEn: "To suggest paying the bill, say 'Zullen we betalen / afrekenen?'." },
+          { id: "3.3_opd4_13", type: "multiple_choice", question: "Raiza neemt afscheid: 'Tot ziens!' Wat zegt Henk terug?", options: ["Tot ziens!", "Zegt u het maar.", "Ik trakteer."], correctAnswer: "Tot ziens!", explanationTr: "'Tot ziens!' (Görüşürüz!) vedalaşmasına aynı şekilde 'Tot ziens!' diye karşılık verilir.", explanationEn: "The natural reply to 'Tot ziens!' (Goodbye) is 'Tot ziens!'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Bestellen & Afrekenen",
+        instruction: "Slimme Oefeningen (Smart Exercises): Bestellen & Afrekenen", instructionTr: "Akıllı Alıştırmalar: Sipariş Verme ve Hesap Ödeme", instructionEn: "Smart Exercises: Ordering & Paying",
         isExtra: true,
         questions: [
-          { id: "3.3_smart_1", type: "multiple_choice", question: "Welke zin gebruik je als je wilt betalen? (Which sentence do you use when you want to pay?)", options: ["Mag ik bestellen?", "Zegt u het maar.", "Mag ik de rekening?"], correctAnswer: "Mag ik de rekening?" },
-          { id: "3.3_smart_2", type: "fill_in", question: "Vertaal (Translate): 'Benim için bir kola lütfen.' (A cola for me please) -> ________ mij een cola, alstublieft.", correctAnswer: "Voor" }
+          { id: "3.3_smart_1", type: "multiple_choice", question: "Welke zin gebruik je als je wilt betalen? (Which sentence do you use when you want to pay?)", options: ["Mag ik bestellen?", "Zegt u het maar.", "Mag ik de rekening?"], correctAnswer: "Mag ik de rekening?", explanationTr: "Hesap istemek için 'Mag ik de rekening?' (Hesabı alabilir miyim?) denir. 'Mag ik bestellen?' sipariş vermek içindir; 'Zegt u het maar' ise garsonun 'Buyurun söyleyin' demesidir.", explanationEn: "'Mag ik de rekening?' means 'May I have the bill?'. 'Mag ik bestellen?' is for ordering, and 'Zegt u het maar' is what the waiter says to you." },
+          { id: "3.3_smart_2", type: "fill_in", question: "Vertaal (Translate): 'Benim için bir kola lütfen.' (A cola for me please) -> ________ mij een cola, alstublieft.", correctAnswer: "Voor", hintTr: "'... için' anlamına gelen edat (cümle başı, büyük harfle).", hintEn: "Dutch preposition meaning 'For' (capitalized at the start).", explanationTr: "'Benim için' Hollandaca'da 'Voor mij' demektir: 'Voor mij een cola, alstublieft.'", explanationEn: "'For me' is 'Voor mij': 'Voor mij een cola, alstublieft.'" }
         ]
       }
     ]
@@ -271,6 +283,7 @@ export const chapter3Sections = [
               <tbody>
                 <tr><td><strong>de-woord</strong></td><td>de cursus</td><td>een cursus</td></tr>
                 <tr><td><strong>het-woord</strong></td><td>het café</td><td>een café</td></tr>
+                <tr><td><strong>pluralis (meervoud)</strong></td><td>de cursussen</td><td>cursussen <em>(geen 'een')</em></td></tr>
               </tbody>
             </table>
 
@@ -294,6 +307,7 @@ export const chapter3Sections = [
               <tbody>
                 <tr><td><strong>de-woord</strong></td><td>de cursus</td><td>een cursus</td></tr>
                 <tr><td><strong>het-woord</strong></td><td>het café</td><td>een café</td></tr>
+                <tr><td><strong>pluralis (meervoud)</strong></td><td>de cursussen</td><td>cursussen <em>(geen 'een')</em></td></tr>
               </tbody>
             </table>
 
@@ -312,36 +326,36 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 5: Kies bij elk woord het goede artikel: de of het. (Choose the correct article for each word: de or het.)",
+        instruction: "Opdracht 5: Kies bij elk woord het goede artikel: de of het. (Choose the correct article for each word: de or het.)", instructionTr: "Alıştırma 5: Her kelime için doğru artikeli ('de' veya 'het') seç.", instructionEn: "Exercise 5: Choose the correct article ('de' or 'het') for each noun.",
         isExtra: false,
         questions: [
-          { id: "3.6_opd5_1", type: "multiple_choice", question: "adres", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_2", type: "multiple_choice", question: "broer", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_3", type: "multiple_choice", question: "café", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_4", type: "multiple_choice", question: "cursus", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_5", type: "multiple_choice", question: "rondje (let op: diminutief!)", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_6", type: "multiple_choice", question: "foto", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_7", type: "multiple_choice", question: "gezin", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_8", type: "multiple_choice", question: "haar", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_9", type: "multiple_choice", question: "zomer", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_10", type: "multiple_choice", question: "kantine", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_11", type: "multiple_choice", question: "koffie", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_12", type: "multiple_choice", question: "biertje (let op: diminutief!)", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_13", type: "multiple_choice", question: "zus", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_14", type: "multiple_choice", question: "seizoen", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_15", type: "multiple_choice", question: "maand", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_16", type: "multiple_choice", question: "land", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3.6_opd5_17", type: "multiple_choice", question: "pauze", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3.6_opd5_18", type: "multiple_choice", question: "tekst", options: ["de", "het"], correctAnswer: "de" }
+          { id: "3.6_opd5_1", type: "multiple_choice", question: "adres", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Adres' kelimesinin artikeli 'het'tir: 'het adres'.", explanationEn: "'Adres' is a 'het'-word: 'het adres'." },
+          { id: "3.6_opd5_2", type: "multiple_choice", question: "broer", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Broer' (erkek kardeş) insan/kişi bildiren kelimelerden biridir ve artikeli 'de'dir: 'de broer'.", explanationEn: "'Broer' (a person) takes 'de': 'de broer'." },
+          { id: "3.6_opd5_3", type: "multiple_choice", question: "café", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Café' kelimesinin artikeli 'het'tir: 'het café'.", explanationEn: "'Café' is a 'het'-word: 'het café'." },
+          { id: "3.6_opd5_4", type: "multiple_choice", question: "cursus", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Cursus' kelimesinin artikeli 'de'dir: 'de cursus'.", explanationEn: "'Cursus' is a 'de'-word: 'de cursus'." },
+          { id: "3.6_opd5_5", type: "multiple_choice", question: "rondje (let op: diminutief!)", options: ["de", "het"], correctAnswer: "het", explanationTr: "Sonu '-je', '-tje', '-pje' ile biten tüm küçültme kelimeleri (diminutief) istisnasız 'het' artikeli alır: 'het rondje'.", explanationEn: "All diminutives ending in '-je/-tje/-pje' always take 'het': 'het rondje'." },
+          { id: "3.6_opd5_6", type: "multiple_choice", question: "foto", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Foto' kelimesinin artikeli 'de'dir: 'de foto'.", explanationEn: "'Foto' is a 'de'-word: 'de foto'." },
+          { id: "3.6_opd5_7", type: "multiple_choice", question: "gezin", options: ["de", "het"], correctAnswer: "het", explanationTr: "'ge-' ön ekiyle başlayan pek çok isim gibi 'gezin' kelimesinin artikeli de 'het'tir: 'het gezin'.", explanationEn: "'Gezin' (like many nouns starting with 'ge-') takes 'het': 'het gezin'." },
+          { id: "3.6_opd5_8", type: "multiple_choice", question: "haar", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Haar' (saç) kelimesinin artikeli 'het'tir: 'het haar'.", explanationEn: "'Haar' (hair) is a 'het'-word: 'het haar'." },
+          { id: "3.6_opd5_9", type: "multiple_choice", question: "zomer", options: ["de", "het"], correctAnswer: "de", explanationTr: "Mevsimlerin tümü ('de zomer', 'de winter', 'de lente', 'de herfst') 'de' artikeli alır.", explanationEn: "All seasons take 'de': 'de zomer'." },
+          { id: "3.6_opd5_10", type: "multiple_choice", question: "kantine", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Kantine' kelimesinin artikeli 'de'dir: 'de kantine'.", explanationEn: "'Kantine' is a 'de'-word: 'de kantine'." },
+          { id: "3.6_opd5_11", type: "multiple_choice", question: "koffie", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Koffie' (ve 'thee') kelimesinin artikeli 'de'dir: 'de koffie'.", explanationEn: "'Koffie' is a 'de'-word: 'de koffie'." },
+          { id: "3.6_opd5_12", type: "multiple_choice", question: "biertje (let op: diminutief!)", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Biertje' (-tje ile biten küçültme kelimesi) olduğu için artikeli kesinlikle 'het'tir: 'het biertje'.", explanationEn: "'Biertje' is a diminutive ending in '-tje', so its article is always 'het'." },
+          { id: "3.6_opd5_13", type: "multiple_choice", question: "zus", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Zus' (kız kardeş) kişi bildirdiği için artikeli 'de'dir: 'de zus'.", explanationEn: "'Zus' (sister) is a 'de'-word: 'de zus'." },
+          { id: "3.6_opd5_14", type: "multiple_choice", question: "seizoen", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Seizoen' kelimesinin artikeli 'het'tir: 'het seizoen'.", explanationEn: "'Seizoen' (season) is a 'het'-word: 'het seizoen'." },
+          { id: "3.6_opd5_15", type: "multiple_choice", question: "maand", options: ["de", "het"], correctAnswer: "de", explanationTr: "Zaman birimlerinden 'maand', 'week', 'dag' kelimelerinin hepsi 'de' alır ('het jaar' hariç): 'de maand'.", explanationEn: "'Maand' (month) takes 'de': 'de maand' (along with 'de dag' and 'de week'; 'het jaar' is an exception)." },
+          { id: "3.6_opd5_16", type: "multiple_choice", question: "land", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Land' kelimesinin artikeli 'het'tir: 'het land'.", explanationEn: "'Land' (country) is a 'het'-word: 'het land'." },
+          { id: "3.6_opd5_17", type: "multiple_choice", question: "pauze", options: ["de", "het"], correctAnswer: "de", explanationTr: "Sonu '-e' ile biten kelimelerin büyük çoğunluğu gibi 'pauze' de 'de' artikeli alır: 'de pauze'.", explanationEn: "'Pauze' (like most nouns ending in '-e') is a 'de'-word: 'de pauze'." },
+          { id: "3.6_opd5_18", type: "multiple_choice", question: "tekst", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Tekst' kelimesinin artikeli 'de'dir: 'de tekst'.", explanationEn: "'Tekst' is a 'de'-word: 'de tekst'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Pluralis en Diminutief",
+        instruction: "Slimme Oefeningen (Smart Exercises): Pluralis en Diminutief", instructionTr: "Akıllı Alıştırmalar: Çoğul ve Küçültme (-tje/-je) Artikelleri", instructionEn: "Smart Exercises: Plurals and Diminutives",
         isExtra: true,
         questions: [
-          { id: "3.6_smart_1", type: "multiple_choice", question: "Wat is het artikel voor 'biertjes' (meervoud / plural)?", options: ["het", "de", "een"], correctAnswer: "de" },
-          { id: "3.6_smart_2", type: "multiple_choice", question: "Het woord is 'wijntje' (diminutief). Wat is het artikel?", options: ["de", "het", "een"], correctAnswer: "het" },
-          { id: "3.6_smart_3", type: "multiple_choice", question: "Wat is de regel voor meervoud (plural) woorden in het Nederlands?", options: ["Ze krijgen altijd 'het'.", "Ze krijgen altijd 'de'.", "Het hangt af van het woord."], correctAnswer: "Ze krijgen altijd 'de'." }
+          { id: "3.6_smart_1", type: "multiple_choice", question: "Wat is het artikel voor 'biertjes' (meervoud / plural)?", options: ["het", "de", "een"], correctAnswer: "de", explanationTr: "Tekili 'het biertje' olsa bile, Hollandaca'da TÜM çoğul isimler her zaman 'de' artikeli alır: 'de biertjes'.", explanationEn: "Even though singular 'biertje' takes 'het', ALL plural nouns in Dutch always take 'de': 'de biertjes'." },
+          { id: "3.6_smart_2", type: "multiple_choice", question: "Het woord is 'wijntje' (diminutief). Wat is het artikel?", options: ["de", "het", "een"], correctAnswer: "het", explanationTr: "Sonu '-je/-tje/-pje' ile biten tüm tekil küçültme isimleri (diminutief) her zaman 'het' alır: 'het wijntje'.", explanationEn: "Every singular diminutive ending in '-je/-tje/-pje' takes 'het': 'het wijntje'." },
+          { id: "3.6_smart_3", type: "multiple_choice", question: "Wat is de regel voor meervoud (plural) woorden in het Nederlands?", options: ["Ze krijgen altijd 'het'.", "Ze krijgen altijd 'de'.", "Het hangt af van het woord."], correctAnswer: "Ze krijgen altijd 'de'.", explanationTr: "Hollandaca'da altın kural: Çoğul ('meervoud') olan her isim, tekili ne olursa olsun her zaman 'de' artikeli alır.", explanationEn: "Golden rule in Dutch: all plural nouns always take 'de', regardless of their singular article." }
         ]
       }
     ]
@@ -362,6 +376,7 @@ export const chapter3Sections = [
             <div className="bg-rose-900/30 p-4 rounded-xl mt-4 border border-rose-500/50">
               <h4 className="text-rose-300 font-bold mb-2">⚠️ ALTIN KURAL (Inversie):</h4>
               <p className="text-sm text-rose-100">Eğer cümleye ÖZNE DIŞINDA bir kelimeyle (Örneğin zaman veya yer zarfıyla) başlarsanız, <strong>Fiil ve Özne yer değiştirir!</strong> Fiil her zaman 2. sırada kalmak zorundadır.</p>
+              <p className="text-sm text-rose-100 mt-2"><strong>💡 Özne Nasıl Bulunur?</strong> "Eylemi yapan kim?" diye sorun: <em>Ik ga naar het park. ➔ Parka kim gidiyor? ➔ <strong>IK!</strong></em></p>
               <p className="text-sm italic mt-3 font-semibold text-white">Vandaag (Zaman) + ga (Fiil) + ik (Özne) + naar het park.</p>
               <p className="text-sm italic text-slate-300 mt-1">"Vandaag ik ga" KESİNLİKLE YANLIŞTIR!</p>
             </div>
@@ -375,6 +390,7 @@ export const chapter3Sections = [
             <div className="bg-rose-900/30 p-4 rounded-xl mt-4 border border-rose-500/50">
               <h4 className="text-rose-300 font-bold mb-2">⚠️ GOLDEN RULE (Inversie):</h4>
               <p className="text-sm text-rose-100">If you start a sentence with anything OTHER THAN THE SUBJECT (like an adverb of time or place), <strong>the Verb and Subject swap places!</strong> The verb must always remain in the 2nd position.</p>
+              <p className="text-sm text-rose-100 mt-2"><strong>💡 How to find the subject:</strong> Ask "Who does the action?": <em>Ik ga naar het park. ➔ Who goes to the park? ➔ <strong>IK!</strong></em></p>
               <p className="text-sm italic mt-3 font-semibold text-white">Vandaag (Time) + ga (Verb) + ik (Subject) + naar het park.</p>
               <p className="text-sm italic text-slate-300 mt-1">"Vandaag ik ga" is STRICTLY INCORRECT!</p>
             </div>
@@ -384,30 +400,30 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 6: Lees de zin, maar begin met het blauwe deel. (Read the sentence, but start with the blue part - Apply inversion!)",
+        instruction: "Opdracht 6: Lees de zin, maar begin met het blauwe deel. (Read the sentence, but start with the blue part - Apply inversion!)", instructionTr: "Alıştırma 6: Cümleye belirtilen zaman/yer/nesne ifadesiyle başla ve devrik kuralı (inversie) uygula.", instructionEn: "Exercise 6: Start the sentence with the highlighted part and apply inversion (verb in 2nd position).",
         isExtra: false,
         questions: [
-          { id: "3.7_opd6_1", type: "fill_in", question: "Joyce is donderdag jarig. (Begin met: Donderdag...)", correctAnswer: "Donderdag is Joyce jarig." },
-          { id: "3.7_opd6_2", type: "fill_in", question: "We drinken koffie in de kantine. (Begin met: In de kantine...)", correctAnswer: "In de kantine drinken we koffie." },
-          { id: "3.7_opd6_3", type: "fill_in", question: "Ze zijn op dit moment in Indonesië. (Begin met: Op dit moment...)", correctAnswer: "Op dit moment zijn ze in Indonesië." },
-          { id: "3.7_opd6_4", type: "fill_in", question: "Ik weet dat niet. (Begin met: Dat...)", correctAnswer: "Dat weet ik niet." },
-          { id: "3.7_opd6_5", type: "fill_in", question: "Ze wonen in de winter in Barcelona. (Begin met: In de winter...)", correctAnswer: "In de winter wonen ze in Barcelona." },
-          { id: "3.7_opd6_6", type: "fill_in", question: "We gaan na de pauze verder. (Begin met: Na de pauze...)", correctAnswer: "Na de pauze gaan we verder." },
-          { id: "3.7_opd6_7", type: "fill_in", question: "Ik heb Susy's adres niet. (Begin met: Susy's adres...)", correctAnswer: "Susy's adres heb ik niet." },
-          { id: "3.7_opd6_8", type: "fill_in", question: "We spreken later over de tekst. (Begin met: Later...)", correctAnswer: "Later spreken we over de tekst." },
-          { id: "3.7_opd6_9", type: "fill_in", question: "Ik neem nu ook wijn. (Begin met: Nu...)", correctAnswer: "Nu neem ik ook wijn." },
-          { id: "3.7_opd6_10", type: "fill_in", question: "Eddy geeft vandaag les. (Begin met: Vandaag...)", correctAnswer: "Vandaag geeft Eddy les." },
-          { id: "3.7_opd6_11", type: "fill_in", question: "We beginnen morgen met tekst 3. (Begin met: Morgen...)", correctAnswer: "Morgen beginnen we met tekst 3." },
-          { id: "3.7_opd6_12", type: "fill_in", question: "De tekst begint op bladzijde 2. (Begin met: Op bladzijde 2...)", correctAnswer: "Op bladzijde 2 begint de tekst." }
+          { id: "3.7_opd6_1", type: "multiple_choice", question: "Joyce is donderdag jarig. (Begin met: Donderdag...)", options: ["Donderdag is Joyce jarig.", "Donderdag Joyce is jarig.", "Donderdag jarig is Joyce."], correctAnswer: "Donderdag is Joyce jarig.", explanationTr: "Devrik cümle (inversie) kuralı: Cümle özne dışında bir öğeyle ('Donderdag') başlarsa çekimli fiil ('is') hemen 2. sırada kalır ve özne ('Joyce') fiilden sonra gelir: 'Donderdag is Joyce jarig.'", explanationEn: "V2 inversion rule: when a sentence starts with 'Donderdag', the finite verb ('is') stays in 2nd position before the subject ('Joyce'): 'Donderdag is Joyce jarig.'" },
+          { id: "3.7_opd6_2", type: "multiple_choice", question: "We drinken koffie in de kantine. (Begin met: In de kantine...)", options: ["In de kantine we drinken koffie.", "In de kantine drinken we koffie.", "In de kantine koffie drinken we."], correctAnswer: "In de kantine drinken we koffie.", explanationTr: "'In de kantine' yer ifadesi başa gelince fiil ('drinken') 2. pozisyonda durur, özne ('we') fiilin arkasına geçer: 'In de kantine drinken we koffie.'", explanationEn: "Starting with 'In de kantine' puts the verb ('drinken') 2nd and the subject ('we') 3rd: 'In de kantine drinken we koffie.'" },
+          { id: "3.7_opd6_3", type: "multiple_choice", question: "Ze zijn op dit moment in Indonesië. (Begin met: Op dit moment...)", options: ["Op dit moment zijn ze in Indonesië.", "Op dit moment ze zijn in Indonesië.", "Op dit moment in Indonesië zijn ze."], correctAnswer: "Op dit moment zijn ze in Indonesië.", explanationTr: "'Op dit moment' (tek bir zaman öbeği) 1. pozisyonu aldığında 2. pozisyona fiil ('zijn') gelir: 'Op dit moment zijn ze in Indonesië.'", explanationEn: "'Op dit moment' occupies position 1, so the verb ('zijn') comes 2nd before 'ze': 'Op dit moment zijn ze in Indonesië.'" },
+          { id: "3.7_opd6_4", type: "multiple_choice", question: "Ik weet dat niet. (Begin met: Dat...)", options: ["Dat ik weet niet.", "Dat weet ik niet.", "Dat niet weet ik."], correctAnswer: "Dat weet ik niet.", explanationTr: "Nesne olan 'Dat' başa geldiğinde fiil ('weet') 2. sırada kalır ve 'ik' fiilden sonra gelir: 'Dat weet ik niet.'", explanationEn: "When the object 'Dat' moves to the front, the verb ('weet') stays 2nd: 'Dat weet ik niet.'" },
+          { id: "3.7_opd6_5", type: "multiple_choice", question: "Ze wonen in de winter in Barcelona. (Begin met: In de winter...)", options: ["In de winter wonen ze in Barcelona.", "In de winter ze wonen in Barcelona.", "In de winter in Barcelona wonen ze."], correctAnswer: "In de winter wonen ze in Barcelona.", explanationTr: "'In de winter' cümle başına gelince hemen ardından fiil ('wonen') ve sonra özne ('ze') gelir: 'In de winter wonen ze in Barcelona.'", explanationEn: "Fronting 'In de winter' triggers inversion: verb 'wonen' + subject 'ze'." },
+          { id: "3.7_opd6_6", type: "multiple_choice", question: "We gaan na de pauze verder. (Begin met: Na de pauze...)", options: ["Na de pauze we gaan verder.", "Na de pauze gaan we verder.", "Na de pauze verder gaan we."], correctAnswer: "Na de pauze gaan we verder.", explanationTr: "'Na de pauze' ile başlayan cümlede 2. pozisyonda fiil ('gaan'), ardından özne ('we') yer alır: 'Na de pauze gaan we verder.'", explanationEn: "Starting with 'Na de pauze' places 'gaan' in position 2 and 'we' in position 3: 'Na de pauze gaan we verder.'" },
+          { id: "3.7_opd6_7", type: "multiple_choice", question: "Ik heb Susy's adres niet. (Begin met: Susy's adres...)", options: ["Susy's adres heb ik niet.", "Susy's adres ik heb niet.", "Susy's adres niet heb ik."], correctAnswer: "Susy's adres heb ik niet.", explanationTr: "'Susy's adres' nesnesi başa geçince fiil ('heb') 2. sıraya, özne ('ik') 3. sıraya yerleşir: 'Susy's adres heb ik niet.'", explanationEn: "Fronting 'Susy's adres' triggers inversion: 'Susy's adres heb ik niet.'" },
+          { id: "3.7_opd6_8", type: "multiple_choice", question: "We spreken later over de tekst. (Begin met: Later...)", options: ["Later we spreken over de tekst.", "Later spreken we over de tekst.", "Later over de tekst spreken we."], correctAnswer: "Later spreken we over de tekst.", explanationTr: "Zaman zarfı 'Later' başa gelince 'spreken' hemen arkasına, 'we' ise fiilden sonraya gelir: 'Later spreken we over de tekst.'", explanationEn: "With 'Later' first, the verb 'spreken' comes 2nd before 'we': 'Later spreken we over de tekst.'" },
+          { id: "3.7_opd6_9", type: "multiple_choice", question: "Ik neem nu ook wijn. (Begin met: Nu...)", options: ["Nu neem ik ook wijn.", "Nu ik neem ook wijn.", "Nu ook wijn neem ik."], correctAnswer: "Nu neem ik ook wijn.", explanationTr: "'Nu' (şimdi) başa geldiğinde devrik yapı uygulanır: 'Nu neem ik ook wijn.'", explanationEn: "Starting with 'Nu' puts the verb 'neem' 2nd before 'ik': 'Nu neem ik ook wijn.'" },
+          { id: "3.7_opd6_10", type: "multiple_choice", question: "Eddy geeft vandaag les. (Begin met: Vandaag...)", options: ["Vandaag Eddy geeft les.", "Vandaag geeft Eddy les.", "Vandaag les geeft Eddy."], correctAnswer: "Vandaag geeft Eddy les.", explanationTr: "'Vandaag' cümle başında olduğu için fiil ('geeft') özne ('Eddy') önüne geçer: 'Vandaag geeft Eddy les.'", explanationEn: "Fronting 'Vandaag' places the verb 'geeft' before the subject 'Eddy': 'Vandaag geeft Eddy les.'" },
+          { id: "3.7_opd6_11", type: "multiple_choice", question: "We beginnen morgen met tekst 3. (Begin met: Morgen...)", options: ["Morgen beginnen we met tekst 3.", "Morgen we beginnen met tekst 3.", "Morgen met tekst 3 beginnen we."], correctAnswer: "Morgen beginnen we met tekst 3.", explanationTr: "'Morgen' 1. sırada, fiil ('beginnen') 2. sırada, özne ('we') 3. sırada olur: 'Morgen beginnen we met tekst 3.'", explanationEn: "'Morgen' is 1st, verb 'beginnen' is 2nd, subject 'we' is 3rd: 'Morgen beginnen we met tekst 3.'" },
+          { id: "3.7_opd6_12", type: "multiple_choice", question: "De tekst begint op bladzijde 2. (Begin met: Op bladzijde 2...)", options: ["Op bladzijde 2 de tekst begint.", "Op bladzijde 2 begint de tekst.", "Op bladzijde 2 begint tekst de."], correctAnswer: "Op bladzijde 2 begint de tekst.", explanationTr: "'Op bladzijde 2' yer öbeği 1. sıradayken fiil ('begint') 2. sırada, özne ('de tekst') 3. sırada yer alır: 'Op bladzijde 2 begint de tekst.'", explanationEn: "'Op bladzijde 2' is 1st, so verb 'begint' stays 2nd before subject 'de tekst'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Inversie Test",
+        instruction: "Slimme Oefeningen (Smart Exercises): Inversie Test", instructionTr: "Akıllı Alıştırmalar: Devrik Cümle (Inversie) Testi", instructionEn: "Smart Exercises: Inversion Test",
         isExtra: true,
         questions: [
-          { id: "3.7_smart_1", type: "multiple_choice", question: "Welke zin is correct? (Which sentence is correct?)", options: ["Morgen ik wil een biertje.", "Morgen wil ik een biertje.", "Ik morgen wil een biertje."], correctAnswer: "Morgen wil ik een biertje." },
-          { id: "3.7_smart_2", type: "fill_in", question: "Maak een zin met inversie: Ik koop vandaag een appel. -> Vandaag ________ ik een appel.", correctAnswer: "koop" },
-          { id: "3.7_smart_3", type: "multiple_choice", question: "Welke regel is belangrijk bij inversie in een hoofdzin? (Which rule is important for inversion?)", options: ["Het werkwoord (verb) staat altijd op de tweede plaats.", "Het subject (özne/subject) staat altijd op de eerste plaats.", "Er is geen regel."], correctAnswer: "Het werkwoord (verb) staat altijd op de tweede plaats." }
+          { id: "3.7_smart_1", type: "multiple_choice", question: "Welke zin is correct? (Which sentence is correct?)", options: ["Morgen ik wil een biertje.", "Morgen wil ik een biertje.", "Ik morgen wil een biertje."], correctAnswer: "Morgen wil ik een biertje.", explanationTr: "Ana cümlede çekimli fiil her zaman 2. sıradadır. 'Morgen' 1. sıradaysa 2. sırada 'wil' bulunmalıdır: 'Morgen wil ik een biertje.'", explanationEn: "The finite verb always holds position 2 in a Dutch main clause, so 'Morgen wil ik een biertje.' is the only correct sentence." },
+          { id: "3.7_smart_2", type: "fill_in", question: "Maak een zin met inversie: Ik koop vandaag een appel. -> Vandaag ________ ik een appel.", correctAnswer: "koop", hintTr: "'kopen' (satın almak) fiilinin 'ik' öznesi için kökü (uzun 'oo' ile).", hintEn: "Present tense stem of 'kopen' (to buy) for 'ik'.", explanationTr: "'Vandaag' başa geldiği için 2. sıraya 'ik' ile çekimlenen fiil kökü 'koop' gelir: 'Vandaag koop ik een appel.'", explanationEn: "With 'Vandaag' first, the verb 'koop' (stem of 'kopen' for 'ik') goes in 2nd position." },
+          { id: "3.7_smart_3", type: "multiple_choice", question: "Welke regel is belangrijk bij inversie in een hoofdzin? (Which rule is important for inversion?)", options: ["Het werkwoord staat altijd op de tweede plaats.", "Het onderwerp staat altijd op de eerste plaats.", "Er is geen regel."], correctAnswer: "Het werkwoord staat altijd op de tweede plaats.", explanationTr: "Hollandaca ana cümlelerin (hoofdzin) en temel kuralı: Çekimli fiil her zaman 2. sırada ('op de tweede plaats') bulunur.", explanationEn: "The core V2 rule of Dutch main clauses is that the conjugated verb always stands in second position." }
         ]
       }
     ]
@@ -422,23 +438,23 @@ export const chapter3Sections = [
         {lang === 'tr' ? (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🔢 Rangtelwoorden (Birinci, İkinci, Üçüncü...)</h3>
-            <p className="text-sm text-slate-300">Hollandacada sıra sayıları genellikle sayının sonuna <strong>-de</strong> veya <strong>-ste</strong> eklenerek oluşturulur. "1." ve "3." düzensizdir.</p>
+            <p className="text-sm text-slate-300">Hollandacada sıra sayıları <strong>-de</strong> veya <strong>-ste</strong> eklenerek oluşturulur: <strong>1e eerste</strong> ve <strong>3e derde</strong> düzensizdir; <strong>2–19</strong> arası <strong>-de</strong> (istisna: <strong>8e achtste</strong>); <strong>20 ve üzeri</strong> ise her zaman <strong>-ste</strong> alır.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 text-sm text-slate-200">
               <div>1e <strong>eerste</strong><br/>2e <strong>tweede</strong><br/>3e <strong>derde</strong><br/>4e vier<strong>de</strong><br/>5e vijf<strong>de</strong></div>
               <div>6e zes<strong>de</strong><br/>7e zeven<strong>de</strong><br/>8e acht<strong>ste</strong><br/>9e negen<strong>de</strong><br/>10e tien<strong>de</strong></div>
-              <div>11e elf<strong>de</strong><br/>12e twaalf<strong>de</strong><br/>13e dertien<strong>de</strong><br/>14e veertien<strong>de</strong><br/>19e negentien<strong>de</strong></div>
-              <div>20e twintig<strong>ste</strong><br/>21e eenentwintig<strong>ste</strong><br/>100e honderd<strong>ste</strong></div>
+              <div>11e elf<strong>de</strong><br/>12e twaalf<strong>de</strong><br/>13e dertien<strong>de</strong><br/>14e veertien<strong>de</strong><br/>15e vijf<strong>tiende</strong><br/>16e zes<strong>tiende</strong></div>
+              <div>17e zeven<strong>tiende</strong><br/>18e acht<strong>tiende</strong><br/>19e negen<strong>tiende</strong><br/>20e twintig<strong>ste</strong><br/>21e eenentwintig<strong>ste</strong><br/>100e honderd<strong>ste</strong></div>
             </div>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
             <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🔢 Rangtelwoorden (First, Second, Third...)</h3>
-            <p className="text-sm text-slate-300">In Dutch, ordinal numbers are usually formed by adding <strong>-de</strong> or <strong>-ste</strong> to the number. "1st" and "3rd" are irregular.</p>
+            <p className="text-sm text-slate-300">In Dutch, ordinal numbers add <strong>-de</strong> or <strong>-ste</strong>: <strong>1e eerste</strong> and <strong>3e derde</strong> are irregular; numbers <strong>2–19</strong> take <strong>-de</strong> (exception: <strong>8e achtste</strong>); numbers <strong>20 and above</strong> always take <strong>-ste</strong>.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 text-sm text-slate-200">
               <div>1e <strong>eerste</strong><br/>2e <strong>tweede</strong><br/>3e <strong>derde</strong><br/>4e vier<strong>de</strong><br/>5e vijf<strong>de</strong></div>
               <div>6e zes<strong>de</strong><br/>7e zeven<strong>de</strong><br/>8e acht<strong>ste</strong><br/>9e negen<strong>de</strong><br/>10e tien<strong>de</strong></div>
-              <div>11e elf<strong>de</strong><br/>12e twaalf<strong>de</strong><br/>13e dertien<strong>de</strong><br/>14e veertien<strong>de</strong><br/>19e negentien<strong>de</strong></div>
-              <div>20e twintig<strong>ste</strong><br/>21e eenentwintig<strong>ste</strong><br/>100e honderd<strong>ste</strong></div>
+              <div>11e elf<strong>de</strong><br/>12e twaalf<strong>de</strong><br/>13e dertien<strong>de</strong><br/>14e veertien<strong>de</strong><br/>15e vijf<strong>tiende</strong><br/>16e zes<strong>tiende</strong></div>
+              <div>17e zeven<strong>tiende</strong><br/>18e acht<strong>tiende</strong><br/>19e negen<strong>tiende</strong><br/>20e twintig<strong>ste</strong><br/>21e eenentwintig<strong>ste</strong><br/>100e honderd<strong>ste</strong></div>
             </div>
           </div>
         )}
@@ -446,21 +462,22 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 7: Beantwoord de vragen met rangtelwoorden. (Answer the questions using ordinal numbers.)",
+        instruction: "Opdracht 7: Beantwoord de vragen met rangtelwoorden. (Answer the questions using ordinal numbers.)", instructionTr: "Alıştırma 7: Soruları sıra sayıları (rangtelwoorden) kullanarak yanıtla.", instructionEn: "Exercise 7: Answer the questions using ordinal numbers.",
         isExtra: false,
         questions: [
-          { id: "3.8_opd7_1", type: "multiple_choice", question: "Welke dag van de week is maandag?", options: ["De eerste dag.", "De tweede dag.", "De derde dag."], correctAnswer: "De eerste dag." },
-          { id: "3.8_opd7_2", type: "multiple_choice", question: "Welke maand van het jaar is juli?", options: ["De zesde maand.", "De zevende maand.", "De achtste maand."], correctAnswer: "De zevende maand." },
-          { id: "3.8_opd7_3", type: "multiple_choice", question: "Welke letter van het alfabet is de d?", options: ["De derde letter.", "De vierde letter.", "De vijfde letter."], correctAnswer: "De vierde letter." }
+          { id: "3.8_opd7_1", type: "multiple_choice", question: "Welke dag van de week is maandag?", options: ["De eerste dag.", "De tweede dag.", "De derde dag."], correctAnswer: "De eerste dag.", explanationTr: "Haftanın 1. günü Pazartesi olduğu için 'De eerste dag' (birinci gün) denir.", explanationEn: "Monday is the 1st day of the week: 'De eerste dag'." },
+          { id: "3.8_opd7_2", type: "multiple_choice", question: "Welke maand van het jaar is juli?", options: ["De zesde maand.", "De zevende maand.", "De achtste maand."], correctAnswer: "De zevende maand.", explanationTr: "Temmuz ('juli') yılın 7. ayıdır: 'De zevende maand' (yedinci ay).", explanationEn: "July is the 7th month of the year: 'De zevende maand'." },
+          { id: "3.8_opd7_3", type: "multiple_choice", question: "Welke letter van het alfabet is de d?", options: ["De derde letter.", "De vierde letter.", "De vijfde letter."], correctAnswer: "De vierde letter.", explanationTr: "Alfabenin 4. harfi 'd'dir (a, b, c, d): 'De vierde letter'.", explanationEn: "'d' is the 4th letter of the alphabet: 'De vierde letter'." },
+          { id: "3.8_opd7_4", type: "multiple_choice", question: "De hoeveelste les is dit? (Dit is hoofdstuk 3)", options: ["De tweede les.", "De derde les.", "De vierde les."], correctAnswer: "De derde les.", explanationTr: "3. ünite olduğu için 'üçüncü ders' anlamında 'De derde les' kullanılır ('drie' -> 'derde' düzensizdir!).", explanationEn: "Chapter 3 is the 3rd lesson: 'De derde les' (note irregular 'derde' from 'drie')." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Rangtelwoorden Test",
+        instruction: "Slimme Oefeningen (Smart Exercises): Rangtelwoorden Test", instructionTr: "Akıllı Alıştırmalar: Sıra Sayıları Testi", instructionEn: "Smart Exercises: Ordinal Numbers Test",
         isExtra: true,
         questions: [
-          { id: "3.8_smart_1", type: "fill_in", question: "Schrijf '3e' als woord:", correctAnswer: "derde" },
-          { id: "3.8_smart_2", type: "fill_in", question: "Schrijf '8e' als woord:", correctAnswer: "achtste" },
-          { id: "3.8_smart_3", type: "multiple_choice", question: "Hoe zeg je 'twentieth' (20.) in het Nederlands?", options: ["twintigste", "twintigde", "tweede"], correctAnswer: "twintigste" }
+          { id: "3.8_smart_1", type: "fill_in", question: "Schrijf '3e' als woord:", correctAnswer: "derde", hintTr: "'drie' (3) sayısının düzensiz sıra sayısı hali ('üçüncü').", hintEn: "Irregular Dutch ordinal number for '3rd' (from 'drie').", explanationTr: "3. sıra sayısı düzensizdir: 'drie' kelimesinden 'driede' değil, 'derde' (üçüncü) türetilir.", explanationEn: "The ordinal for 3 is irregular: 'derde' (3rd)." },
+          { id: "3.8_smart_2", type: "fill_in", question: "Schrijf '8e' als woord:", correctAnswer: "achtste", hintTr: "'acht' (8) sayısına 1–19 kuralına göre '-ste' mi '-de' mi eklenir?", hintEn: "Ordinal number for '8th' ('acht' takes '-ste').", explanationTr: "8 sayısı istisnai olarak '-de' yerine '-ste' eki alır: 'acht' + 'ste' = 'achtste'.", explanationEn: "8 takes '-ste' instead of '-de': 'achtste' (8th)." },
+          { id: "3.8_smart_3", type: "multiple_choice", question: "Hoe zeg je 'twentieth' (20.) in het Nederlands?", options: ["twintigste", "twintigde", "tweede"], correctAnswer: "twintigste", explanationTr: "20 ve üzeri tüm sayılar sıra sayısı yapılırken '-ste' eki alır: 'twintig' + 'ste' = 'twintigste'.", explanationEn: "Numbers 20 and above take '-ste' to form ordinals: 'twintigste' (20th)." }
         ]
       }
     ]
@@ -496,6 +513,14 @@ export const chapter3Sections = [
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>✉️ Opdracht 9: Reageren op een uitnodiging (Davete Yanıt)</h3>
+              <div className="bg-indigo-900/30 p-4 rounded-xl border border-indigo-500/30 text-sm text-slate-200 mb-3">
+                <p><em>"Hoi, Volgende week woensdag 9 mei ben ik jarig en dan word ik 20! Ik wil dit graag met jullie vieren. Kom je ook naar café De Dromer vanaf 21.00 uur? Benedetta"</em></p>
+              </div>
+              <p className="text-xs text-slate-300"><strong>Örnek A2 Yanıt:</strong> <em>"Hoi Benedetta, alvast gefeliciteerd! Ja, leuk! Ik kom woensdag om 21.00 uur naar café De Dromer. Tot dan!"</em></p>
+            </div>
+
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Tekst: Op het terras</h3>
               <p className="text-sm text-slate-200 italic p-4 bg-indigo-900/30 rounded-xl border border-indigo-500/30">
                 "Bij goed weer kun je op dit terras zitten. Je drinkt dan buiten een lekker kopje koffie, een biertje of cola. In de zomer kijk je naar de boten in het water."
@@ -505,7 +530,7 @@ export const chapter3Sections = [
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Woordaccent en o - oo</h3>
-              <p className="text-sm text-slate-300"><strong>Woordaccent:</strong> Hollandacada her kelimenin vurgulu bir hecesi (klemtoon) vardır. (Örn: voor-<strong>naam</strong>, <strong>do</strong>-cent, Ne-der-<strong>lands</strong>).</p>
+              <p className="text-sm text-slate-300"><strong>Woordaccent:</strong> Hollandacada her kelimenin vurgulu bir hecesi (klemtoon) vardır. (Örn: <strong>voor</strong>-naam, do-<strong>cent</strong>, <strong>Ne</strong>-der-lands).</p>
               <hr className="my-3 border-rose-500/30"/>
               <p className="text-sm text-slate-300"><strong>Vocalen (o vs oo):</strong> Kısa 'o' (örn: donderdag, donker, stoppen) ile uzun 'oo' (örn: voor, ook, woon, zomer) sesleri Hollandacada anlamı tamamen değiştirebilir. (Örn: bot = kemik, boot = tekne).</p>
             </div>
@@ -534,6 +559,14 @@ export const chapter3Sections = [
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>✉️ Opdracht 9: Reageren op een uitnodiging (Replying to an Invitation)</h3>
+              <div className="bg-indigo-900/30 p-4 rounded-xl border border-indigo-500/30 text-sm text-slate-200 mb-3">
+                <p><em>"Hoi, Volgende week woensdag 9 mei ben ik jarig en dan word ik 20! Ik wil dit graag met jullie vieren. Kom je ook naar café De Dromer vanaf 21.00 uur? Benedetta"</em></p>
+              </div>
+              <p className="text-xs text-slate-300"><strong>Example A2 Reply:</strong> <em>"Hoi Benedetta, alvast gefeliciteerd! Ja, leuk! Ik kom woensdag om 21.00 uur naar café De Dromer. Tot dan!"</em></p>
+            </div>
+
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Tekst: Op het terras (On the terrace)</h3>
               <p className="text-sm text-slate-200 italic p-4 bg-indigo-900/30 rounded-xl border border-indigo-500/30">
                 "Bij goed weer kun je op dit terras zitten. Je drinkt dan buiten een lekker kopje koffie, een biertje of cola. In de zomer kijk je naar de boten in het water." (In good weather you can sit on this terrace. You then drink a nice cup of coffee, a beer or cola outside. In the summer you look at the boats in the water.)
@@ -543,7 +576,7 @@ export const chapter3Sections = [
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Woordaccent en o - oo (Pronunciation)</h3>
-              <p className="text-sm text-slate-300"><strong>Woordaccent (Word Stress):</strong> Every word in Dutch has a stressed syllable (klemtoon). (Ex: voor-<strong>naam</strong>, <strong>do</strong>-cent, Ne-der-<strong>lands</strong>).</p>
+              <p className="text-sm text-slate-300"><strong>Woordaccent (Word Stress):</strong> Every word in Dutch has a stressed syllable (klemtoon). (Ex: <strong>voor</strong>-naam, do-<strong>cent</strong>, <strong>Ne</strong>-der-lands).</p>
               <hr className="my-3 border-rose-500/30"/>
               <p className="text-sm text-slate-300"><strong>Vocalen (o vs oo):</strong> The difference between a short 'o' (ex: donderdag, donker, stoppen) and a long 'oo' (ex: voor, ook, woon, zomer) can completely change the meaning of a word in Dutch. (Ex: bot = bone, boot = boat).</p>
             </div>
@@ -553,20 +586,22 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Cultuur & Begrip: Verjaardagstradities in Nederland",
+        instruction: "Cultuur & Begrip: Verjaardagstradities in Nederland", instructionTr: "Kültür ve Anlama: Hollanda'da Doğum Günü Gelenekleri ve Davetiye", instructionEn: "Culture & Comprehension: Dutch Birthday Traditions & Invitation",
         isExtra: false,
         questions: [
-          { id: "3.9_cult_1", type: "multiple_choice", question: "Je bent jarig in Nederland en je gaat naar je werk. Wat is de gewoonte?", options: ["Je collega's kopen een grote lunch voor jou.", "Je neemt zelf taart of gebak mee om te trakteren.", "Je blijft verplicht thuis."], correctAnswer: "Je neemt zelf taart of gebak mee om te trakteren." },
-          { id: "3.9_cult_2", type: "multiple_choice", question: "Wat betekent de uitdrukking 'een rondje geven' in een café?", options: ["Een rondje hardlopen om het café.", "Voor iedereen aan tafel een drankje bestellen en betalen.", "De ober een fooi geven."], correctAnswer: "Voor iedereen aan tafel een drankje bestellen en betalen." }
+          { id: "3.9_cult_1", type: "multiple_choice", question: "Je bent jarig in Nederland en je gaat naar je werk. Wat is de gewoonte?", options: ["Je collega's kopen een grote lunch voor jou.", "Je neemt zelf taart of gebak mee om te trakteren.", "Je blijft verplicht thuis."], correctAnswer: "Je neemt zelf taart of gebak mee om te trakteren.", explanationTr: "Hollanda iş/okul kültüründe doğum günü olan kişi pasta veya tatlı ('taart of gebak') getirip iş arkadaşlarına ikram eder ('trakteren').", explanationEn: "In the Netherlands, the birthday person brings cake or pastries ('taart of gebak') to work to treat colleagues." },
+          { id: "3.9_cult_2", type: "multiple_choice", question: "Wat betekent de uitdrukking 'een rondje geven' in een café?", options: ["Een rondje hardlopen om het café.", "Voor iedereen aan tafel een drankje bestellen en betalen.", "De ober een fooi geven."], correctAnswer: "Voor iedereen aan tafel een drankje bestellen en betalen.", explanationTr: "'Een rondje geven' bir kafede masadaki herkesin içeceğini sipariş edip hesabını ödemek (bir tur ısmarlamak) demektir.", explanationEn: "'Een rondje geven' means ordering and paying for a round of drinks for everyone at the table." },
+          { id: "3.9_opd9_1", type: "multiple_choice", question: "Opdracht 9 (Uitnodiging van Benedetta): Hoe oud wordt Benedetta op woensdag 9 mei?", options: ["19 jaar", "20 jaar", "21 jaar"], correctAnswer: "20 jaar", explanationTr: "Benedetta'nın doğum günü davetiyesinde 9 Mayıs Çarşamba günü 20 yaşına ('20 jaar') gireceği yazmaktadır.", explanationEn: "In Benedetta's invitation, she states she is turning 20 years old ('20 jaar') on Wednesday, May 9." },
+          { id: "3.9_opd9_2", type: "multiple_choice", question: "Hoe laat en waar viert Benedetta haar verjaardag?", options: ["Om 21.00 uur in café De Dromer", "Om 19.00 uur thuis", "Om 16.00 uur in de kantine"], correctAnswer: "Om 21.00 uur in café De Dromer", explanationTr: "Davetiyeye göre kutlama saat 21:00'de De Dromer adlı kafede ('Om 21.00 uur in café De Dromer') yapılacaktır.", explanationEn: "According to the invitation, the celebration is at 21:00 in café De Dromer." }
         ]
       },
       {
-        instruction: "Uitspraak Test: Korte 'o' of Lange 'oo'? (Short 'o' or Long 'oo'?)",
+        instruction: "Uitspraak Test: Korte 'o' of Lange 'oo'? (Short 'o' or Long 'oo'?)", instructionTr: "Telaffuz Testi: Kısa 'o' mu, Uzun 'oo' mu ve Kelime Vurgusu", instructionEn: "Pronunciation Test: Short 'o' vs Long 'oo' & Word Stress",
         isExtra: true,
         questions: [
-          { id: "3.10_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'oo' klank?", options: ["donker", "stoppen", "zomer"], correctAnswer: "zomer" },
-          { id: "3.10_smart_2", type: "multiple_choice", question: "Welk woord heeft een KORTE 'o' klank?", options: ["woon", "koffie", "ook"], correctAnswer: "koffie" },
-          { id: "3.10_smart_3", type: "multiple_choice", question: "Waar ligt het accent (klemtoon) in het woord 'Nederlands'?", options: ["Ne-der-lands", "Ne-der-lands (op 'lands')", "Ne-der-lands (op 'Ne')"], correctAnswer: "Ne-der-lands (op 'Ne')" }
+          { id: "3.10_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'oo' klank?", options: ["donker", "stoppen", "zomer"], correctAnswer: "zomer", explanationTr: "'Zomer' kelimesi 'zo-mer' diye hecelenir; ilk hece sesliyle bittiği için (açık hece) tek 'o' uzun 'oo' gibi okunur. 'Donker' ve 'stoppen' kapalı hecede kısa 'o' içerir.", explanationEn: "'Zomer' splits into 'zo-mer'; the open first syllable makes the single 'o' long ('oo'). 'Donker' and 'stoppen' have short 'o' in closed syllables." },
+          { id: "3.10_smart_2", type: "multiple_choice", question: "Welk woord heeft een KORTE 'o' klank?", options: ["woon", "koffie", "ook"], correctAnswer: "koffie", explanationTr: "'Koffie' kelimesinde çift 'ff' bulunduğu için ilk hece 'kof-' kapalıdır ve kısa 'o' sesi verir. 'Woon' ve 'ook' ise çift 'oo' ile uzun okunur.", explanationEn: "'Koffie' has a closed first syllable ('kof-fie') with short 'o', while 'woon' and 'ook' have long 'oo'." },
+          { id: "3.10_smart_3", type: "multiple_choice", question: "Waar ligt het accent (klemtoon) in het woord 'Nederlands'?", options: ["NE-der-lands (op 'Ne')", "ne-DER-lands (op 'der')", "ne-der-LANDS (op 'lands')"], correctAnswer: "NE-der-lands (op 'Ne')", explanationTr: "'Nederlands' kelimesinde vurgu ilk hece olan 'NE-' üzerindedir: NE-der-lands.", explanationEn: "In 'Nederlands', the primary word stress falls on the first syllable: NE-der-lands." }
         ]
       }
     ]
@@ -625,7 +660,7 @@ export const chapter3Sections = [
     },
     exerciseGroups: [
       {
-        instruction: "Deel 1: Direct Begrip & Gebeurtenissen (1-7: Doğrudan Bilgi ve Olaylar / Direct Facts)",
+        instruction: "Deel 1: Direct Begrip & Gebeurtenissen (1-7: Doğrudan Bilgi ve Olaylar / Direct Facts)", instructionTr: "Bölüm 1: Doğrudan Bilgi ve Olaylar (1-7)", instructionEn: "Part 1: Direct Comprehension & Events (1-7)",
         isExtra: false,
         questions: [
           {
@@ -638,7 +673,7 @@ export const chapter3Sections = [
               "In een duur restaurant in Amsterdam",
               "Bij haar ouders thuis in Indonesië"
             ],
-            correctAnswer: "Buiten op het terras van café De Dom bij het water"
+            correctAnswer: "Buiten op het terras van café De Dom bij het water", explanationTr: "Okuma parçasında Edit 25. doğum gününü su kenarındaki café De Dom'un terasında ('Buiten op het terras van café De Dom bij het water') kutlamaktadır.", explanationEn: "In the reading text, Edit celebrates her 25th birthday outside on the terrace of café De Dom by the water."
           },
           {
             id: "reading_3_2",
@@ -650,7 +685,7 @@ export const chapter3Sections = [
               "Haar broer Andres",
               "De ober van het café"
             ],
-            correctAnswer: "Haar broer Andres"
+            correctAnswer: "Haar broer Andres", explanationTr: "Susy geldiğinde Edit ona erkek kardeşi Andres'i ('Haar broer Andres') tanıştırır.", explanationEn: "When Susy arrives, Edit introduces her brother Andres to her."
           },
           {
             id: "reading_3_3",
@@ -662,7 +697,7 @@ export const chapter3Sections = [
               "Ze kennen elkaar van de cursus Nederlands.",
               "Ze zijn samen op vakantie geweest in Spanje."
             ],
-            correctAnswer: "Ze kennen elkaar van de cursus Nederlands."
+            correctAnswer: "Ze kennen elkaar van de cursus Nederlands.", explanationTr: "Metne göre Susy ve Edit birbirlerini Hollandaca kursundan ('van de cursus Nederlands') tanımaktadır.", explanationEn: "The text says Susy and Edit know each other from the Dutch course."
           },
           {
             id: "reading_3_4",
@@ -674,7 +709,7 @@ export const chapter3Sections = [
               "Witte wijn voor Edit, thee voor Susy en koffie voor Andres",
               "Drie glazen koud water met citroen"
             ],
-            correctAnswer: "Cola voor Andres, bier voor Susy en Spaanse rode wijn voor Edit"
+            correctAnswer: "Cola voor Andres, bier voor Susy en Spaanse rode wijn voor Edit", explanationTr: "İlk turda Andres kola, Susy bira, Edit ise İspanyol kırmızı şarabı içer.", explanationEn: "In the first round, Andres orders cola, Susy orders beer, and Edit orders Spanish red wine."
           },
           {
             id: "reading_3_5",
@@ -686,7 +721,7 @@ export const chapter3Sections = [
               "De Spaanse rode wijn",
               "De Chileense rode wijn"
             ],
-            correctAnswer: "De Spaanse rode wijn"
+            correctAnswer: "De Spaanse rode wijn", explanationTr: "Garson seçenekleri saydığında Edit İspanyol kırmızı şarabını ('De Spaanse rode wijn') seçer.", explanationEn: "Edit chooses the Spanish red wine ('De Spaanse rode wijn') from the options."
           },
           {
             id: "reading_3_6",
@@ -698,7 +733,7 @@ export const chapter3Sections = [
               "\"Smakelijk eten allemaal!\"",
               "\"Prettig met u kennis te maken!\""
             ],
-            correctAnswer: "\"Proost! Op jouw verjaardag!\""
+            correctAnswer: "\"Proost! Op jouw verjaardag!\"", explanationTr: "Kadeh kaldırırken Susy ve Andres 'Proost! Op jouw verjaardag!' (Şerefe! Doğum gününe!) derler.", explanationEn: "Clinking their glasses, Susy and Andres shout 'Proost! Op jouw verjaardag!'."
           },
           {
             id: "reading_3_7",
@@ -710,12 +745,12 @@ export const chapter3Sections = [
               "Een grote markt met kramen",
               "Het treinstation van Utrecht"
             ],
-            correctAnswer: "De boten die over het water varen"
+            correctAnswer: "De boten die over het water varen", explanationTr: "Arkadaşlar terastan eski kanal ('de oude gracht') üzerinde geçen tekneleri ('De boten die over het water varen') izlerler.", explanationEn: "From the terrace by the canal, the friends watch the boats sailing past on the water."
           }
         ]
       },
       {
-        instruction: "Deel 2: Rondjes, Tijd & Rangtelwoorden (8-13: Sıra Sayıları ve Hesap / Numbers & Rounds)",
+        instruction: "Deel 2: Rondjes, Tijd & Rangtelwoorden (8-13: Sıra Sayıları ve Hesap / Numbers & Rounds)", instructionTr: "Bölüm 2: Turlar, Saat ve Sıra Sayıları (8-13)", instructionEn: "Part 2: Rounds, Time & Ordinal Numbers (8-13)",
         isExtra: false,
         questions: [
           {
@@ -728,7 +763,7 @@ export const chapter3Sections = [
               "Haar vijfentwintigste (25ste) verjaardag",
               "Haar dertigste (30ste) verjaardag"
             ],
-            correctAnswer: "Haar vijfentwintigste (25ste) verjaardag"
+            correctAnswer: "Haar vijfentwintigste (25ste) verjaardag", explanationTr: "Metinde Edit'in 25. ('vijfentwintigste') doğum gününü kutladığı belirtilir.", explanationEn: "The passage states Edit is celebrating her 25th ('vijfentwintigste') birthday."
           },
           {
             id: "reading_3_9",
@@ -740,7 +775,7 @@ export const chapter3Sections = [
               "Het is al zijn vijfde bezoek.",
               "Hij woont al tien jaar in Utrecht."
             ],
-            correctAnswer: "Het is zijn eerste bezoek aan Utrecht."
+            correctAnswer: "Het is zijn eerste bezoek aan Utrecht.", explanationTr: "Andres Utrecht şehrini ilk kez ('zijn eerste bezoek aan Utrecht') ziyaret etmektedir.", explanationEn: "This is Andres's first visit ('eerste bezoek') to Utrecht."
           },
           {
             id: "reading_3_10",
@@ -752,7 +787,7 @@ export const chapter3Sections = [
               "Edit",
               "De ober geeft het gratis"
             ],
-            correctAnswer: "Andres"
+            correctAnswer: "Andres", explanationTr: "İkinci tur içecekleri Edit'in kardeşi Andres öder.", explanationEn: "Andres pays for the second round of drinks."
           },
           {
             id: "reading_3_11",
@@ -764,7 +799,7 @@ export const chapter3Sections = [
               "Een biertje",
               "Een kopje zwarte koffie"
             ],
-            correctAnswer: "Een biertje"
+            correctAnswer: "Een biertje", explanationTr: "Andres ilk turda kola içmesine rağmen ikinci turda bir bira ('Een biertje') içer.", explanationEn: "Unlike the first round (cola), Andres drinks a beer ('Een biertje') in the second round."
           },
           {
             id: "reading_3_12",
@@ -776,7 +811,7 @@ export const chapter3Sections = [
               "Om half zes (17:30)",
               "Om zes uur (18:00)"
             ],
-            correctAnswer: "Om half zes (17:30)"
+            correctAnswer: "Om half zes (17:30)", explanationTr: "Saat 17:30'da ('Om half zes') hesabı ödemek için garsonu çağırırlar.", explanationEn: "At 17:30 ('half zes'), they call the waiter to pay the bill."
           },
           {
             id: "reading_3_13",
@@ -788,12 +823,12 @@ export const chapter3Sections = [
               "Ze betalen niet omdat Edit jarig is",
               "Met een cadeaubon van de universiteit"
             ],
-            correctAnswer: "Met de pinpas (pinnen)"
+            correctAnswer: "Met de pinpas (pinnen)", explanationTr: "Arkadaşlar hesabı banka kartıyla ('Met de pinpas / pinnen') öderler.", explanationEn: "The friends pay the bill by debit card ('Met de pinpas / pinnen')."
           }
         ]
       },
       {
-        instruction: "Deel 3: Taalgebruik, Grammatica & Synthese (14-20: Dilbilgisi ve Anlama / Grammar & Synthesis)",
+        instruction: "Deel 3: Taalgebruik, Grammatica & Synthese (14-20: Dilbilgisi ve Anlama / Grammar & Synthesis)", instructionTr: "Bölüm 3: Dil Kullanımı, Dilbilgisi ve Çıkarım (14-20)", instructionEn: "Part 3: Language Use, Grammar & Synthesis (14-20)",
         isExtra: false,
         questions: [
           {
@@ -806,7 +841,7 @@ export const chapter3Sections = [
               "Ik lust geen alcohol.",
               "Ik ben te laat voor de afspraak."
             ],
-            correctAnswer: "Ik betaal de kosten / het is mijn traktatie."
+            correctAnswer: "Ik betaal de kosten / het is mijn traktatie.", explanationTr: "'Ik trakteer' 'Hesabı ben ödüyorum / Bu benden' anlamına gelir.", explanationEn: "'Ik trakteer' means 'I am paying / it is my treat'."
           },
           {
             id: "reading_3_15",
@@ -818,7 +853,7 @@ export const chapter3Sections = [
               "\"Geen dank hoor.\"",
               "\"Mag het ietsje meer zijn?\""
             ],
-            correctAnswer: "\"Zegt u het maar.\""
+            correctAnswer: "\"Zegt u het maar.\"", explanationTr: "Hollanda'da garson sipariş almaya hazır olduğunda müşteriye kibar bir şekilde 'Zegt u het maar.' (Buyurun, ne arzu edersiniz?) der.", explanationEn: "Waiters in the Netherlands commonly say 'Zegt u het maar.' when ready to take your order."
           },
           {
             id: "reading_3_16",
@@ -830,7 +865,7 @@ export const chapter3Sections = [
               "Omdat Susy haar portemonnee is vergeten.",
               "Omdat de ober geen groepstransacties accepteert."
             ],
-            correctAnswer: "Omdat zij jarig is en daarom alleen het eerste rondje betaalt, en Andres het tweede."
+            correctAnswer: "Omdat zij jarig is en daarom alleen het eerste rondje betaalt, en Andres het tweede.", explanationTr: "Doğum günü olduğu için Edit sadece ilk turu, Andres ise ikinci turu ısmarlamak istediğinden hesabı ayrı öderler.", explanationEn: "They pay separately because Edit wants to pay for the first round (her birthday treat) and Andres pays for the second."
           },
           {
             id: "reading_3_17",
@@ -842,7 +877,7 @@ export const chapter3Sections = [
               "Geen lidwoord",
               "'de' voor terras en 'het' voor bier"
             ],
-            correctAnswer: "Altijd 'het'"
+            correctAnswer: "Altijd 'het'", explanationTr: "'Café', 'terras' ve 'bier' kelimelerinin hepsi 'het' artikeli alır ('het café', 'het terras', 'het bier').", explanationEn: "All three nouns — 'café', 'terras', and 'bier' — take the article 'het'."
           },
           {
             id: "reading_3_18",
@@ -854,7 +889,7 @@ export const chapter3Sections = [
               "Een vraagzin zonder vraagteken.",
               "Een voltooid deelwoord."
             ],
-            correctAnswer: "Inversie: het lijdend voorwerp staat voorop, daarom komt het werkwoord (betaal) vóór het onderwerp (ik)."
+            correctAnswer: "Inversie: het lijdend voorwerp staat voorop, daarom komt het werkwoord (betaal) vóór het onderwerp (ik).", explanationTr: "'Dit tweede rondje' nesnesi cümle başına gelince devrik yapı (inversie) uygulanır: çekimli fiil ('betaal') öznenin ('ik') önüne geçerek 2. sırada kalır.", explanationEn: "Because the object 'Dit tweede rondje' opens the clause, inversion applies: the verb ('betaal') comes 2nd before the subject ('ik')."
           },
           {
             id: "reading_3_19",
@@ -866,7 +901,7 @@ export const chapter3Sections = [
               "Ze maken een gezellige wandeling door de historische binnenstad.",
               "Ze nemen de trein terug naar Spanje."
             ],
-            correctAnswer: "Ze maken een gezellige wandeling door de historische binnenstad."
+            correctAnswer: "Ze maken een gezellige wandeling door de historische binnenstad.", explanationTr: "Hesabı ödedikten sonra Edit, Andres ve Susy tarihi şehir merkezinde keyifli bir yürüyüş yaparlar.", explanationEn: "After paying, they go for a pleasant walk through the historic city center."
           },
           {
             id: "reading_3_20",
@@ -878,7 +913,7 @@ export const chapter3Sections = [
               "Susy drinkt zowel in het eerste als in het tweede rondje bier.",
               "Andres is de broer van Edit."
             ],
-            correctAnswer: "Andres drinkt in beide rondjes uitsluitend cola met ijs."
+            correctAnswer: "Andres drinkt in beide rondjes uitsluitend cola met ijs.", explanationTr: "Andres her iki turda da sadece kola içmez; ikinci turda bira içer. Bu nedenle 2. seçenek metne göre yanlıştır.", explanationEn: "Andres switches to beer in the second round, so claiming he only drinks cola in both rounds is false."
           }
         ]
       }
@@ -926,7 +961,7 @@ export const chapter3Sections = [
                     <li><strong>Mag ik bestellen?</strong> = May I order?</li>
                     <li><strong>Mag ik een cola?</strong> = May I have a cola/coke?</li>
                     <li><strong>Een cola, alstublieft.</strong> = One cola, please.</li>
-                    <li><strong>Voor mij een cola.</strong> = One cola for me.</li>
+                    <li><strong>Voor mij een cola / een sapje.</strong> = One cola / juice for me. (<em>het sapje = juice, het sinaasappelsap = orange juice</em>)</li>
                   </ul>
                 </div>
               </div>
@@ -938,6 +973,7 @@ export const chapter3Sections = [
                   <li><strong>eigenlijk:</strong> actually / by the way (Aslında)</li>
                   <li><strong>kennis te maken:</strong> to make acquaintance (Tanışmak)</li>
                   <li><strong>aangenaam:</strong> nice to meet you (Memnun oldum)</li>
+                  <li><strong>het sapje / het sinaasappelsap:</strong> juice / orange juice (meyve suyu / portakal suyu)</li>
                 </ul>
               </div>
             </div>
@@ -1001,10 +1037,11 @@ export const chapter3Sections = [
               <ul className="text-sm text-slate-200 space-y-1 list-disc pl-5">
                 <li><strong>Waar zijn Edit, Andres en Susy?</strong> ➔ Zij zijn in een café.</li>
                 <li><strong>Waarom zijn ze in het café?</strong> ➔ Het is de verjaardag van Edit.</li>
-                <li><strong>Wie is Andres?</strong> ➔ Andres is de broer van Edit.</li>
+                <li><strong>Wie is Andres?</strong> ➔ Andres is de broer van Edit. (<em>"de broer van mijn zussen" = kız kardeşlerimin erkek kardeşi</em>)</li>
                 <li><strong>Wat voor wijn wil Edit?</strong> ➔ Edit wil rode wijn. (wat voor = what kind of)</li>
                 <li><strong>Wie betaalt het eerste rondje?</strong> ➔ Edit betaalt het eerste rondje.</li>
               </ul>
+              <p className="text-xs text-indigo-200 mt-3 pt-2 border-t border-indigo-500/30">🎧 <strong>Ders İpucu (On-Class Tip):</strong> Hollandaca dinleme pratiği için podcast veya YouTube kanalı: <strong>Easy Dutch</strong>.</p>
             </div>
           </>
         ) : (
@@ -1043,7 +1080,7 @@ export const chapter3Sections = [
                     <li><strong>Mag ik bestellen?</strong> = May I order?</li>
                     <li><strong>Mag ik een cola?</strong> = May I have a cola/coke?</li>
                     <li><strong>Een cola, alstublieft.</strong> = One cola, please.</li>
-                    <li><strong>Voor mij een cola.</strong> = One cola for me.</li>
+                    <li><strong>Voor mij een cola / een sapje.</strong> = One cola / juice for me. (<em>het sapje = juice, het sinaasappelsap = orange juice</em>)</li>
                   </ul>
                 </div>
               </div>
@@ -1055,6 +1092,7 @@ export const chapter3Sections = [
                   <li><strong>eigenlijk:</strong> actually / by the way</li>
                   <li><strong>kennis te maken:</strong> to make acquaintance</li>
                   <li><strong>aangenaam:</strong> nice to meet you</li>
+                  <li><strong>het sapje / het sinaasappelsap:</strong> juice / orange juice</li>
                 </ul>
               </div>
             </div>
@@ -1118,10 +1156,11 @@ export const chapter3Sections = [
               <ul className="text-sm text-slate-200 space-y-1 list-disc pl-5">
                 <li><strong>Waar zijn Edit, Andres en Susy?</strong> ➔ Zij zijn in een café.</li>
                 <li><strong>Waarom zijn ze in het café?</strong> ➔ Het is de verjaardag van Edit.</li>
-                <li><strong>Wie is Andres?</strong> ➔ Andres is de broer van Edit.</li>
+                <li><strong>Wie is Andres?</strong> ➔ Andres is de broer van Edit. (<em>"de broer van mijn zussen" = my sisters' brother</em>)</li>
                 <li><strong>Wat voor wijn wil Edit?</strong> ➔ Edit wil rode wijn.</li>
                 <li><strong>Wie betaalt het eerste rondje?</strong> ➔ Edit betaalt het eerste rondje.</li>
               </ul>
+              <p className="text-xs text-indigo-200 mt-3 pt-2 border-t border-indigo-500/30">🎧 <strong>Lesson Tip (On-Class):</strong> Recommended podcast or YouTube channel for Dutch listening practice: <strong>Easy Dutch</strong>.</p>
             </div>
           </>
         )}
@@ -1129,58 +1168,58 @@ export const chapter3Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "On-Class Oefening 1: Repetitie (Tijd & Basisvragen)",
+        instruction: "On-Class Oefening 1: Repetitie (Tijd & Basisvragen)", instructionTr: "Konu Pekiştirme 1: Tekrar (Saat ve Temel Sorular)", instructionEn: "Review Exercise 1: Review (Time & Basic Questions)",
         isExtra: false,
         questions: [
-          { id: "3_onclass_1_1", type: "fill_in", question: "Hoe laat is het? Het is 12 ________ vier. (past)", correctAnswer: "over" },
-          { id: "3_onclass_1_2", type: "multiple_choice", question: "Welk seizoen is het in juli?", options: ["Het is zomer.", "Het is winter.", "Het is lente."], correctAnswer: "Het is zomer." },
-          { id: "3_onclass_1_3", type: "fill_in", question: "Wanneer ben jij ________? (birthday/born)", correctAnswer: "jarig" },
-          { id: "3_onclass_1_4", type: "multiple_choice", question: "Heb jij broers of zussen?", options: ["Nee, ik ben jarig op 13 december.", "Nee, ik heb geen broers of zussen.", "Het gaat goed."], correctAnswer: "Nee, ik heb geen broers of zussen." }
+          { id: "3_onclass_1_1", type: "fill_in", question: "Hoe laat is het? Het is 12 ________ vier. (past)", correctAnswer: "over", hintTr: "Saat 12 geçeyi ifade eden edat ('past').", hintEn: "Dutch preposition meaning 'past' when telling time.", explanationTr: "Saat söylerken 'geçiyor' anlamında 'over' kullanılır: 'Het is twaalf over vier' (4'ü 12 geçiyor).", explanationEn: "In telling time, 'past' is 'over': 'Het is 12 over vier.'" },
+          { id: "3_onclass_1_2", type: "multiple_choice", question: "Welk seizoen is het in juli?", options: ["Het is zomer.", "Het is winter.", "Het is lente."], correctAnswer: "Het is zomer.", explanationTr: "Temmuz ('juli') yaz ('zomer') mevsimindedir: 'Het is zomer.'", explanationEn: "July is in summer: 'Het is zomer.'" },
+          { id: "3_onclass_1_3", type: "fill_in", question: "Wanneer ben jij ________? (having your birthday)", correctAnswer: "jarig", hintTr: "'doğum günü olmak' kalıbını tamamlayan sıfat ('ik ben ...').", hintEn: "Dutch adjective used with 'zijn' to mean 'having a birthday'.", explanationTr: "'Ne zaman doğum günün?' sorusu 'Wanneer ben jij jarig?' şeklinde kurulur.", explanationEn: "'When is your birthday?' uses 'jarig': 'Wanneer ben jij jarig?'." },
+          { id: "3_onclass_1_4", type: "multiple_choice", question: "Heb jij broers of zussen?", options: ["Nee, ik ben jarig op 13 december.", "Nee, ik heb geen broers of zussen.", "Het gaat goed."], correctAnswer: "Nee, ik heb geen broers of zussen.", explanationTr: "'Kardeşin var mı?' sorusuna mantıklı cevap 'Nee, ik heb geen broers of zussen' (Hayır, hiç kardeşim yok) olur.", explanationEn: "To 'Do you have brothers or sisters?', the logical answer is 'Nee, ik heb geen broers of zussen.'" }
         ]
       },
       {
-        instruction: "On-Class Oefening 2: Bestellen en Afrekenen (Opdracht 4 Woorden)",
+        instruction: "On-Class Oefening 2: Bestellen en Afrekenen (Opdracht 4 Woorden)", instructionTr: "Konu Pekiştirme 2: Sipariş Verme ve Hesap Ödeme", instructionEn: "Review Exercise 2: Ordering & Paying the Bill",
         isExtra: false,
         questions: [
-          { id: "3_onclass_2_1", type: "fill_in", question: "Een cola, ________. (please)", correctAnswer: "alstublieft" },
-          { id: "3_onclass_2_2", type: "fill_in", question: "Zullen we nog een keer ________? (order)", correctAnswer: "bestellen" },
-          { id: "3_onclass_2_3", type: "multiple_choice", question: "Hoe zeg je 'Can we pay the bill?'", options: ["Mogen we bestellen?", "Mogen we afrekenen?", "Mag ik een cola?"], correctAnswer: "Mogen we afrekenen?" },
-          { id: "3_onclass_2_4", type: "fill_in", question: "________ mij maar een biertje. (I'll have / make it a...)", correctAnswer: "Doe" },
-          { id: "3_onclass_2_5", type: "fill_in", question: "________ mij een sinaasappelsap. (For me)", correctAnswer: "Voor" }
+          { id: "3_onclass_2_1", type: "fill_in", question: "Een cola, ________. (please)", correctAnswer: "alstublieft", hintTr: "'lütfen' anlamına gelen kibar kelime.", hintEn: "Polite Dutch word for 'please'.", explanationTr: "Sipariş verirken kibarlık için 'alstublieft' (lütfen) eklenir: 'Een cola, alstublieft.'", explanationEn: "'Please' in Dutch is 'alstublieft': 'Een cola, alstublieft.'" },
+          { id: "3_onclass_2_2", type: "fill_in", question: "Zullen we nog een keer ________? (order)", correctAnswer: "bestellen", hintTr: "'Zullen we...' sonrasında gelen 'sipariş vermek' anlamındaki mastar fiil.", hintEn: "Infinitive verb meaning 'to order' after 'Zullen we...'.", explanationTr: "'Sipariş vermek' fiili 'bestellen'dir: 'Zullen we nog een keer bestellen?'", explanationEn: "'To order' is 'bestellen': 'Zullen we nog een keer bestellen?'." },
+          { id: "3_onclass_2_3", type: "multiple_choice", question: "Hoe zeg je 'Can we pay the bill?'", options: ["Mogen we bestellen?", "Mogen we afrekenen?", "Mag ik een cola?"], correctAnswer: "Mogen we afrekenen?", explanationTr: "'Hesabı ödeyebilir miyiz?' sorusu 'Mogen we afrekenen?' şeklinde sorulur.", explanationEn: "'Can we pay the bill?' is 'Mogen we afrekenen?'." },
+          { id: "3_onclass_2_4", type: "fill_in", question: "________ mij maar een biertje. (I'll have / make it a...)", correctAnswer: "Doe", hintTr: "'... mij maar een biertje' sipariş kalıbını başlatan fiil (büyük harfle).", hintEn: "Verb starting the Dutch ordering idiom '... mij maar een biertje' (capitalized).", explanationTr: "'Doe mij maar...' (Bana bir ... ver / Ben ... alayım) kafelerde sipariş verirken çok yaygın bir kalıptır.", explanationEn: "'Doe mij maar...' is a very common Dutch idiom for ordering ('I'll have a...' / 'Make it a...')." },
+          { id: "3_onclass_2_5", type: "fill_in", question: "________ mij een sinaasappelsap. (For me)", correctAnswer: "Voor", hintTr: "'Benim için' anlamını veren edat (cümle başı, büyük harfle).", hintEn: "Dutch preposition meaning 'For' (capitalized).", explanationTr: "'Benim için bir portakal suyu' demek için 'Voor mij een sinaasappelsap' denir.", explanationEn: "'For me' is 'Voor mij': 'Voor mij een sinaasappelsap.'" }
         ]
       },
       {
-        instruction: "On-Class Oefening 3: Artikel (De of Het? - Opdracht 5)",
+        instruction: "On-Class Oefening 3: Artikel (De of Het? - Opdracht 5)", instructionTr: "Konu Pekiştirme 3: Artikel ('de' mi, 'het' mi?)", instructionEn: "Review Exercise 3: Articles ('de' or 'het'?)",
         isExtra: true,
         questions: [
-          { id: "3_onclass_3_1", type: "multiple_choice", question: "Wat is het juiste artikel voor 'adres'?", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3_onclass_3_2", type: "multiple_choice", question: "Wat is het juiste artikel voor 'biertje' (klein / diminutief)?", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3_onclass_3_3", type: "multiple_choice", question: "Wat is het juiste artikel voor 'pauze'?", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3_onclass_3_4", type: "multiple_choice", question: "Wat is het juiste artikel voor 'gezin'?", options: ["de", "het"], correctAnswer: "het" },
-          { id: "3_onclass_3_5", type: "multiple_choice", question: "Wat is het juiste artikel voor meervoud (plural), bijvoorbeeld 'biertjes'?", options: ["de", "het"], correctAnswer: "de" },
-          { id: "3_onclass_3_6", type: "multiple_choice", question: "Wat is het juiste artikel voor 'rondje'?", options: ["de", "het"], correctAnswer: "het" }
+          { id: "3_onclass_3_1", type: "multiple_choice", question: "Wat is het juiste artikel voor 'adres'?", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Adres' kelimesinin artikeli 'het'tir ('het adres').", explanationEn: "'Adres' takes 'het': 'het adres'." },
+          { id: "3_onclass_3_2", type: "multiple_choice", question: "Wat is het juiste artikel voor 'biertje' (klein / diminutief)?", options: ["de", "het"], correctAnswer: "het", explanationTr: "Küçültme eki (-tje) alan her kelime 'het' artikeli alır: 'het biertje'.", explanationEn: "All diminutives take 'het': 'het biertje'." },
+          { id: "3_onclass_3_3", type: "multiple_choice", question: "Wat is het juiste artikel voor 'pauze'?", options: ["de", "het"], correctAnswer: "de", explanationTr: "'Pauze' kelimesinin artikeli 'de'dir ('de pauze').", explanationEn: "'Pauze' takes 'de': 'de pauze'." },
+          { id: "3_onclass_3_4", type: "multiple_choice", question: "Wat is het juiste artikel voor 'gezin'?", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Gezin' (çekirdek aile) kelimesinin artikeli 'het'tir ('het gezin').", explanationEn: "'Gezin' takes 'het': 'het gezin'." },
+          { id: "3_onclass_3_5", type: "multiple_choice", question: "Wat is het juiste artikel voor meervoud (plural), bijvoorbeeld 'biertjes'?", options: ["de", "het"], correctAnswer: "de", explanationTr: "Tüm çoğul isimler istisnasız 'de' artikeli alır: 'de biertjes'.", explanationEn: "All plural nouns take 'de': 'de biertjes'." },
+          { id: "3_onclass_3_6", type: "multiple_choice", question: "Wat is het juiste artikel voor 'rondje'?", options: ["de", "het"], correctAnswer: "het", explanationTr: "'Rondje' küçültme eki (-je) ile bittiği için artikeli 'het'tir: 'het rondje'.", explanationEn: "'Rondje' ends in '-je' (diminutive), so it takes 'het': 'het rondje'." }
         ]
       },
       {
-        instruction: "On-Class Oefening 4: Inversie (Opdracht 6 Regels)",
+        instruction: "On-Class Oefening 4: Inversie (Opdracht 6 Regels)", instructionTr: "Konu Pekiştirme 4: Devrik Cümle (Inversie) Kuralları", instructionEn: "Review Exercise 4: Inversion Rules",
         isExtra: true,
         questions: [
-          { id: "3_onclass_4_1", type: "multiple_choice", question: "Kies de juiste zin (Inversie met 'Vandaag'):", options: ["Vandaag studeer ik Nederlands.", "Vandaag ik studeer Nederlands.", "Ik vandaag studeer Nederlands."], correctAnswer: "Vandaag studeer ik Nederlands." },
-          { id: "3_onclass_4_2", type: "fill_in", question: "Donderdag ________ Joyce jarig. (is)", correctAnswer: "is" },
-          { id: "3_onclass_4_3", type: "fill_in", question: "In de kantine ________ we koffie. (drinken)", correctAnswer: "drinken" },
-          { id: "3_onclass_4_4", type: "fill_in", question: "Nu ________ ik hier. (ben)", correctAnswer: "ben" },
-          { id: "3_onclass_4_5", type: "multiple_choice", question: "Kies de juiste zin (Inversie met 'Morgen'):", options: ["Morgen we beginnen met tekst 3.", "Morgen beginnen we met tekst 3.", "Morgen tekst 3 beginnen we."], correctAnswer: "Morgen beginnen we met tekst 3." },
-          { id: "3_onclass_4_6", type: "fill_in", question: "Op maandag ________ ik naar school. (gaan)", correctAnswer: "ga" }
+          { id: "3_onclass_4_1", type: "multiple_choice", question: "Kies de juiste zin (Inversie met 'Vandaag'):", options: ["Vandaag studeer ik Nederlands.", "Vandaag ik studeer Nederlands.", "Ik vandaag studeer Nederlands."], correctAnswer: "Vandaag studeer ik Nederlands.", explanationTr: "Cümle 'Vandaag' ile başladığı için devrik yapı (inversie) gerekir: çekimli fiil ('studeer') 2. sıraya, özne ('ik') 3. sıraya gelir.", explanationEn: "Starting with 'Vandaag' requires V2 inversion: verb 'studeer' in 2nd position before 'ik'." },
+          { id: "3_onclass_4_2", type: "fill_in", question: "Donderdag ________ Joyce jarig. (is)", correctAnswer: "is", hintTr: "'zijn' fiilinin 3. tekil şahıs ('Joyce') çekimi (2. sırada).", hintEn: "3rd person singular form of 'zijn' for 'Joyce' (in 2nd position).", explanationTr: "'Donderdag' 1. sırada olduğu için 2. sıraya 'Joyce' öznesine uygun fiil 'is' gelir: 'Donderdag is Joyce jarig.'", explanationEn: "After 'Donderdag', the verb 'is' takes position 2 before 'Joyce': 'Donderdag is Joyce jarig.'" },
+          { id: "3_onclass_4_3", type: "fill_in", question: "In de kantine ________ we koffie. (drinken)", correctAnswer: "drinken", hintTr: "'we' (biz) öznesiyle 'drinken' fiilinin çoğul çekimi (2. sırada).", hintEn: "Plural form of 'drinken' for 'we' (in 2nd position).", explanationTr: "'In de kantine' yer öbeği 1. sıradayken 2. sıraya 'we' ile uyumlu çoğul fiil 'drinken' gelir.", explanationEn: "After 'In de kantine', the plural verb 'drinken' comes 2nd before 'we'." },
+          { id: "3_onclass_4_4", type: "fill_in", question: "Nu ________ ik hier. (ben)", correctAnswer: "ben", hintTr: "'zijn' fiilinin 'ik' (ben) öznesi için çekimi (2. sırada).", hintEn: "Form of 'zijn' for 'ik' (in 2nd position).", explanationTr: "'Nu' başa geldiğinde 2. sıraya 'ik' ile çekimlenen 'ben' gelir: 'Nu ben ik hier.'", explanationEn: "After 'Nu', the verb 'ben' (for 'ik') comes 2nd: 'Nu ben ik hier.'" },
+          { id: "3_onclass_4_5", type: "multiple_choice", question: "Kies de juiste zin (Inversie met 'Morgen'):", options: ["Morgen we beginnen met tekst 3.", "Morgen beginnen we met tekst 3.", "Morgen tekst 3 beginnen we."], correctAnswer: "Morgen beginnen we met tekst 3.", explanationTr: "'Morgen' cümle başında olduğunda hemen ardından çekimli fiil ('beginnen') ve sonra özne ('we') gelir: 'Morgen beginnen we met tekst 3.'", explanationEn: "Starting with 'Morgen' puts the verb 'beginnen' 2nd before 'we': 'Morgen beginnen we met tekst 3.'" },
+          { id: "3_onclass_4_6", type: "fill_in", question: "Op maandag ________ ik naar school. (gaan)", correctAnswer: "ga", hintTr: "'gaan' (gitmek) fiilinin 'ik' öznesiyle çekilen kökü.", hintEn: "Present tense stem of 'gaan' (to go) for 'ik'.", explanationTr: "'Op maandag' 1. sıradayken 2. sıraya 'gaan' fiilinin 'ik' kökü olan 'ga' gelir: 'Op maandag ga ik naar school.'", explanationEn: "With 'Op maandag' first, 'ga' (the 'ik' form of 'gaan') comes 2nd before 'ik'." }
         ]
       },
       {
-        instruction: "On-Class Oefening 5: Dialoog en Extra Woorden",
+        instruction: "On-Class Oefening 5: Dialoog en Extra Woorden", instructionTr: "Konu Pekiştirme 5: Diyalog ve Ekstra Kelimeler", instructionEn: "Review Exercise 5: Dialogue & Extra Vocabulary",
         isExtra: true,
         questions: [
-          { id: "3_onclass_5_1", type: "multiple_choice", question: "Wat betekent 'wat voor'?", options: ["What kind of", "Where for", "Why"], correctAnswer: "What kind of" },
-          { id: "3_onclass_5_2", type: "multiple_choice", question: "Waarom zijn Edit, Andres en Susy in het café?", options: ["Het is de verjaardag van Edit.", "Ze drinken koffie.", "Andres is jarig."], correctAnswer: "Het is de verjaardag van Edit." },
-          { id: "3_onclass_5_3", type: "fill_in", question: "Prettig om ________ te maken. (Nice to meet you / make acquaintance)", correctAnswer: "kennis" },
-          { id: "3_onclass_5_4", type: "fill_in", question: "Edit betaalt het eerste ________. (round of drinks)", correctAnswer: "rondje" }
+          { id: "3_onclass_5_1", type: "multiple_choice", question: "Wat betekent 'wat voor'?", options: ["What kind of", "Where for", "Why"], correctAnswer: "What kind of", explanationTr: "'Wat voor' 'Ne tür / Nasıl bir' ('What kind of') anlamına gelir (ör. 'Wat voor wijn?').", explanationEn: "'Wat voor' means 'What kind of' (e.g., 'Wat voor wijn?')." },
+          { id: "3_onclass_5_2", type: "multiple_choice", question: "Waarom zijn Edit, Andres en Susy in het café?", options: ["Het is de verjaardag van Edit.", "Ze drinken koffie.", "Andres is jarig."], correctAnswer: "Het is de verjaardag van Edit.", explanationTr: "3. bölüm diyalogunda üç arkadaş Edit'in doğum gününü kutlamak için kafede buluşurlar.", explanationEn: "Edit, Andres, and Susy are in the cafe to celebrate Edit's birthday." },
+          { id: "3_onclass_5_3", type: "fill_in", question: "Prettig om ________ te maken. (Nice to meet you / make acquaintance)", correctAnswer: "kennis", hintTr: "'tanışmak' ('kennis maken') kalıbını tamamlayan isim.", hintEn: "Noun completing the fixed phrase 'Prettig om ... te maken' (nice to meet you).", explanationTr: "'Tanıştığımıza memnun oldum' kalıbı 'Prettig om kennis te maken' şeklindedir.", explanationEn: "'Nice to meet you' uses the fixed phrase 'Prettig om kennis te maken'." },
+          { id: "3_onclass_5_4", type: "fill_in", question: "Edit betaalt het eerste ________. (round of drinks)", correctAnswer: "rondje", hintTr: "Kafede 'bir tur içecek' anlamına gelen '-je' ekli isim.", hintEn: "Dutch diminutive noun meaning 'a round (of drinks)'.", explanationTr: "Kafede bir masaya ısmarlanan içecek turuna 'het rondje' denir: 'Edit betaalt het eerste rondje.'", explanationEn: "A round of drinks in Dutch is 'een rondje': 'Edit betaalt het eerste rondje.'" }
         ]
       }
     ]

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Scherm van een bankapp en een geldautomaat met een waarschuwing over een geblokkeerde pas" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#0f172a" />
+
+  <!-- Left: Smartphone MijnBank App -->
+  <rect x="28" y="24" width="290" height="352" rx="22" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+  <rect x="44" y="42" width="258" height="44" rx="10" fill="#0369a1" />
+  <text x="173" y="71" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">MijnBank App</text>
+
+  <!-- 14.02 uur -->
+  <rect x="46" y="102" width="254" height="80" rx="10" fill="#f8fafc" />
+  <rect x="58" y="112" width="96" height="28" rx="6" fill="#0f172a" />
+  <text x="106" y="132" font-size="16" font-weight="700" fill="#fbbf24" text-anchor="middle">14.02 uur</text>
+  <text x="58" y="166" font-size="17" font-weight="700" fill="#0f172a">Diefstal gemeld</text>
+
+  <!-- Down arrow -->
+  <line x1="173" y1="186" x2="173" y2="216" stroke="#34d399" stroke-width="4" />
+  <polygon points="163,210 183,210 173,224" fill="#34d399" />
+
+  <!-- 14.03 uur -->
+  <rect x="46" y="228" width="254" height="126" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2.5" />
+  <rect x="58" y="240" width="96" height="28" rx="6" fill="#065f46" />
+  <text x="106" y="260" font-size="16" font-weight="700" fill="#a7f3d0" text-anchor="middle">14.03 uur</text>
+  <!-- Green shield checkmark -->
+  <path d="M254 240 h28 v18 c0 12 -14 18 -14 18 s-14 -6 -14 -18 Z" fill="#047857" />
+  <path d="M261 256 l5 5 l10 -11" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="58" y="298" font-size="17" font-weight="700" fill="#0f172a">Bankpas</text>
+  <text x="58" y="328" font-size="20" font-weight="700" fill="#047857">GEBLOKKEERD</text>
+
+  <!-- Right: ATM Geldautomaat -->
+  <rect x="342" y="24" width="270" height="352" rx="16" fill="#334155" stroke="#94a3b8" stroke-width="2.5" />
+  <rect x="362" y="42" width="230" height="44" rx="8" fill="#1e293b" />
+  <text x="477" y="71" font-size="19" font-weight="700" fill="#f8fafc" text-anchor="middle">Geldautomaat</text>
+
+  <!-- ATM Red Screen -->
+  <rect x="362" y="102" width="230" height="196" rx="10" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5" />
+  <circle cx="477" cy="158" r="32" fill="#dc2626" stroke="#fecaca" stroke-width="2.5" />
+  <line x1="463" y1="144" x2="491" y2="172" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+  <line x1="491" y1="144" x2="463" y2="172" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+  <text x="477" y="222" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">Pinnen of geld</text>
+  <text x="477" y="246" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">ophalen niet</text>
+  <text x="477" y="270" font-size="17" font-weight="700" fill="#fecaca" text-anchor="middle">mogelijk</text>
+
+  <!-- Card slot graphic -->
+  <rect x="394" y="320" width="166" height="32" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+  <rect x="424" y="333" width="106" height="6" rx="3" fill="#0f172a" />
+</svg>

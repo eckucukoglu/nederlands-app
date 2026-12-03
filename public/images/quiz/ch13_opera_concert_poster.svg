@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="20" fill="#0f172a"/>
+  <rect x="28" y="22" width="584" height="356" rx="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3"/>
+  <rect x="28" y="22" width="584" height="72" rx="18" fill="#4c1d95"/>
+  <rect x="28" y="72" width="584" height="22" fill="#4c1d95"/>
+  <text x="320" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">NOORD-NEDERLANDSE OPERA</text>
+  <text x="320" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#ddd6fe">ZOMERCONCERT GRONINGEN • KLASSIEKE MUZIEK</text>
+
+  <circle cx="96" cy="176" r="38" fill="#312e81" stroke="#8b5cf6" stroke-width="2"/>
+  <circle cx="84" cy="190" r="9" fill="#f472b6"/>
+  <circle cx="110" cy="184" r="9" fill="#f472b6"/>
+  <line x1="92" y1="190" x2="92" y2="152" stroke="#f472b6" stroke-width="4"/>
+  <line x1="118" y1="184" x2="118" y2="146" stroke="#f472b6" stroke-width="4"/>
+  <line x1="92" y1="152" x2="118" y2="146" stroke="#f472b6" stroke-width="6"/>
+
+  <text x="156" y="142" font-size="18" font-weight="800" fill="#fde047">Gastoptreden: Evelyn Koster (23)</text>
+  <text x="156" y="168" font-size="14" font-weight="600" fill="#e2e8f0">Zangeres &amp; studente Kunsten, Cultuur en Media</text>
+  <text x="156" y="192" font-size="13" font-weight="600" fill="#c4b5fd">Programma: Beroemde operastukken en koorzang</text>
+
+  <rect x="52" y="228" width="256" height="122" rx="12" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+  <text x="70" y="256" font-size="14" font-weight="800" fill="#93c5fd">DATUM &amp; TIJD</text>
+  <text x="70" y="282" font-size="14" font-weight="700" fill="#ffffff">Vrijdag 14 juni</text>
+  <text x="70" y="308" font-size="16" font-weight="800" fill="#fde047">Aanvang: 19.30 uur</text>
+  <text x="70" y="332" font-size="12" font-weight="600" fill="#cbd5e1">Zaal open: 19.00 uur</text>
+
+  <rect x="332" y="228" width="256" height="122" rx="12" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+  <text x="350" y="256" font-size="14" font-weight="800" fill="#93c5fd">LOCATIE &amp; ENTREE</text>
+  <text x="350" y="282" font-size="13" font-weight="700" fill="#ffffff">Stadsschouwburg Groningen</text>
+  <text x="350" y="308" font-size="14" font-weight="800" fill="#6ee7b7">Volwassenen: € 12,50</text>
+  <text x="350" y="332" font-size="14" font-weight="800" fill="#6ee7b7">Studenten: € 8,00</text>
+</svg>

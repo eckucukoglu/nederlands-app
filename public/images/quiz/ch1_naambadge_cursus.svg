@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <!-- Lanyard -->
+  <polygon points="270,0 302,0 315,62 293,62" fill="#2563eb"/>
+  <polygon points="370,0 338,0 325,62 347,62" fill="#1d4ed8"/>
+  <rect x="298" y="54" width="44" height="18" rx="4" fill="#94a3b8"/>
+  <rect x="312" y="68" width="16" height="18" rx="3" fill="#cbd5e1"/>
+
+  <!-- Badge Card -->
+  <rect x="88" y="82" width="464" height="274" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="88" y="82" width="464" height="54" rx="16" fill="#1e3a8a"/>
+  <rect x="88" y="118" width="464" height="18" fill="#1e3a8a"/>
+  <text x="320" y="116" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff" letter-spacing="1">CURSISTENPAS — A1/A2</text>
+
+  <!-- Photo Box -->
+  <rect x="114" y="156" width="118" height="148" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="173" cy="204" r="28" fill="#64748b"/>
+  <path d="M133 284 c0 -26 80 -26 80 0 Z" fill="#475569"/>
+  <rect x="114" y="314" width="118" height="24" rx="6" fill="#dbeafe"/>
+  <text x="173" y="331" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Nr. 27</text>
+
+  <!-- Details -->
+  <g font-size="15">
+    <text x="256" y="176" fill="#64748b" font-weight="600">Naam:</text>
+    <text x="366" y="176" fill="#0f172a" font-weight="700">Lukas Nowak</text>
+    <line x1="256" y1="186" x2="528" y2="186" stroke="#e2e8f0"/>
+
+    <text x="256" y="208" fill="#64748b" font-weight="600">Land:</text>
+    <text x="366" y="208" fill="#0f172a" font-weight="700">Polen</text>
+    <line x1="256" y1="218" x2="528" y2="218" stroke="#e2e8f0"/>
+
+    <text x="256" y="240" fill="#64748b" font-weight="600">Taal:</text>
+    <text x="366" y="240" fill="#0f172a" font-weight="700">Pools &amp; Engels</text>
+    <line x1="256" y1="250" x2="528" y2="250" stroke="#e2e8f0"/>
+
+    <text x="256" y="272" fill="#64748b" font-weight="600">Woonplaats:</text>
+    <text x="366" y="272" fill="#0f172a" font-weight="700">Amersfoort</text>
+    <line x1="256" y1="282" x2="528" y2="282" stroke="#e2e8f0"/>
+
+    <text x="256" y="304" fill="#64748b" font-weight="600">Groep:</text>
+    <text x="366" y="304" fill="#0d9488" font-weight="700">Avondles 19.00–21.00</text>
+    <line x1="256" y1="314" x2="528" y2="314" stroke="#e2e8f0"/>
+
+    <text x="256" y="336" fill="#64748b" font-weight="600">Cursistnummer:</text>
+    <text x="382" y="336" fill="#0f172a" font-weight="700">27</text>
+  </g>
+</svg>

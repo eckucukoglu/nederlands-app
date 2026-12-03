@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#fdf4ff"/>
+  <rect x="56" y="28" width="528" height="344" rx="16" fill="#ffffff" stroke="#a21caf" stroke-width="3"/>
+  <rect x="56" y="28" width="528" height="64" rx="14" fill="#a21caf"/>
+  <rect x="56" y="72" width="528" height="20" fill="#a21caf"/>
+  <text x="320" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">MAANDPLANNER VAN LISA</text>
+  <text x="96" y="128" font-size="18" font-weight="700" fill="#701a75">Naam:</text>
+  <text x="166" y="128" font-size="20" font-weight="800" fill="#0f172a">Lisa</text>
+  <text x="330" y="128" font-size="16" font-weight="600" fill="#64748b">Avondgroep A2</text>
+  <rect x="96" y="148" width="448" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="118" y="178" font-size="16" font-weight="700" fill="#475569">Volgende maand (vast plan):</text>
+  <text x="118" y="210" font-size="21" font-weight="800" fill="#0f172a">Nederlandse cursus volgen</text>
+  <rect x="96" y="242" width="448" height="80" rx="12" fill="#fae8ff" stroke="#d946ef" stroke-width="2.5"/>
+  <text x="118" y="272" font-size="16" font-weight="700" fill="#86198f">Volgend jaar (vast plan):</text>
+  <text x="118" y="304" font-size="22" font-weight="800" fill="#0f172a">Verhuizen</text>
+  <text x="320" y="352" text-anchor="middle" font-size="15" fill="#64748b">Taalschool De Brug — Persoonlijke planner</text>
+</svg>

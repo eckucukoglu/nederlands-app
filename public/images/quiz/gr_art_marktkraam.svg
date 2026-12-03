@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#fefce8"/>
+  <rect x="24" y="24" width="592" height="70" rx="10" fill="#b91c1c"/>
+  <text x="320" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#ffffff">MARKTKRAAM DE ZON — AANBIEDING</text>
+  <rect x="36" y="122" width="176" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <circle cx="124" cy="184" r="34" fill="#ef4444"/>
+  <path d="M124 148 Q134 134 142 142" stroke="#15803d" stroke-width="4" fill="none"/>
+  <text x="124" y="256" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Verse appels</text>
+  <rect x="64" y="278" width="120" height="40" rx="8" fill="#fef08a"/>
+  <text x="124" y="305" text-anchor="middle" font-size="20" font-weight="800" fill="#854d0e">€ 2,50 / kg</text>
+  <rect x="232" y="122" width="176" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="296" y="154" width="48" height="58" rx="14" fill="#f97316"/>
+  <text x="320" y="256" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Zoete paprika's</text>
+  <rect x="260" y="278" width="120" height="40" rx="8" fill="#fef08a"/>
+  <text x="320" y="305" text-anchor="middle" font-size="20" font-weight="800" fill="#854d0e">€ 1,80 / st</text>
+  <rect x="428" y="122" width="176" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <ellipse cx="500" cy="186" rx="18" ry="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <ellipse cx="532" cy="186" rx="18" ry="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+  <text x="516" y="256" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Biologische eieren</text>
+  <rect x="456" y="278" width="120" height="40" rx="8" fill="#fef08a"/>
+  <text x="516" y="305" text-anchor="middle" font-size="20" font-weight="800" fill="#854d0e">€ 3,50 / 10</text>
+</svg>

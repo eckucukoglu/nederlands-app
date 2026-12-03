@@ -1,0 +1,6 @@
+{
+  "name": "huisarts-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Standalone opaque-box Playwright E2E test harness for Dutch A2 learning app"
+}

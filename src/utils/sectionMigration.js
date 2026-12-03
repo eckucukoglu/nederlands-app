@@ -77,21 +77,39 @@ export const migrateCompletedSections = (rawCompleted = {}) => {
 };
 
 /**
+ * Sanitizes a favorite section note value.
+ * Preserves non-empty strings and boolean `true`; drops objects, arrays, numbers, `null`, `false`, and empty strings.
+ */
+export const sanitizeFavoriteNote = (note) => {
+  if (typeof note === 'string' && note.length > 0) return note;
+  if (note === true) return true;
+  return null;
+};
+
+/**
  * Migrates favorite sections map so that notes attached to obsolete IDs are ported.
+ * Drops malformed non-string/non-boolean note values so invalid data never reaches JSX.
  * Current active IDs are never mutated.
  */
 export const migrateFavoriteSections = (rawFavorites = {}) => {
-  if (!rawFavorites || typeof rawFavorites !== 'object') return { migrated: {}, changed: false };
+  if (!rawFavorites || typeof rawFavorites !== 'object' || Array.isArray(rawFavorites)) {
+    return { migrated: {}, changed: false };
+  }
   const migrated = {};
   let changed = false;
 
   Object.entries(rawFavorites).forEach(([secId, note]) => {
+    const cleanNote = sanitizeFavoriteNote(note);
+    if (cleanNote === null) {
+      changed = true;
+      return;
+    }
     if (OBSOLETE_SECTION_ID_MAP[secId]) {
       const newId = OBSOLETE_SECTION_ID_MAP[secId];
-      migrated[newId] = note;
+      migrated[newId] = cleanNote;
       changed = true;
     } else {
-      migrated[secId] = note;
+      migrated[secId] = cleanNote;
     }
   });
 
@@ -117,10 +135,14 @@ export const isSectionCompleted = (completedMap, section) => {
  * Never cross-contaminates between active sections (e.g. 2.4 and 2.5).
  */
 export const getSectionFavoriteNote = (favoritesMap, section) => {
-  if (!favoritesMap || !section || !section.id) return null;
-  if (favoritesMap[section.id]) return favoritesMap[section.id];
-  if (section.legacyId && OBSOLETE_SECTION_ID_MAP[section.legacyId] && favoritesMap[section.legacyId]) {
-    return favoritesMap[section.legacyId];
+  if (!favoritesMap || typeof favoritesMap !== 'object' || Array.isArray(favoritesMap) || !section || !section.id) {
+    return null;
+  }
+  const directNote = sanitizeFavoriteNote(favoritesMap[section.id]);
+  if (directNote !== null) return directNote;
+  if (section.legacyId && OBSOLETE_SECTION_ID_MAP[section.legacyId]) {
+    const legacyNote = sanitizeFavoriteNote(favoritesMap[section.legacyId]);
+    if (legacyNote !== null) return legacyNote;
   }
   return null;
 };

@@ -1,4 +1,4 @@
-import { calculateOverallProgress } from './progress';
+import { calculateOverallProgress, CHAPTER_INFO } from './progress';
 import { vocabulary } from '../data';
 import { quizQuestions } from '../data/quizData';
 
@@ -219,7 +219,7 @@ describe('Experience and Progress System Robustness & Scoring Engine Tests', () 
       if (ch.summarySection) completed[ch.summarySection.id] = true;
     });
 
-    // 2. 1.066 müfredat kelimesinin hepsini biliniyor yap
+    // 2. 1.114 müfredat kelimesinin hepsini biliniyor yap
     const pool = {};
     for (let ch = 1; ch <= 18; ch++) {
       const chVocab = {};
@@ -280,7 +280,7 @@ describe('Experience and Progress System Robustness & Scoring Engine Tests', () 
 
   test('TC10: 2 Chapters User Scenario - Studying vocabulary and reading in 2 chapters awards proportional progress (~3.5% - 4.5%), NOT 14%', () => {
     // Kullanıcı senaryosu: Kullanıcı yalnızca Chapter 1 ve Chapter 2'nin kelimelerini ve okuma parçalarını tamamlar.
-    // Chapter 1'de 89 kelime, Chapter 2'de 75 kelime = toplam 164 müfredat kelimesi.
+    // Chapter 1'de 90 kelime, Chapter 2'de 76 kelime = toplam 166 müfredat kelimesi.
     // Okuma metinlerinden de yaklaşık 150 ek metin kelimesi işaretlenir.
     const pool = {};
     const ch1Vocab = {};
@@ -314,9 +314,9 @@ describe('Experience and Progress System Robustness & Scoring Engine Tests', () 
     const completed = { '1.2': true, 'Reading-1': true, '2.2': true, 'Reading-2': true };
     const stats = calculateOverallProgress({ completed });
 
-    // 1. Müfredat kelimeleri sayısı tam 164 olmalı, asla 317 veya başka bir şişme olmamalıdır!
-    expect(stats.totalCurriculumLearned).toBe(164);
-    expect(stats.totalLearnedWords).toBe(164);
+    // 1. Müfredat kelimeleri sayısı tam 166 olmalı, asla 317 veya başka bir şişme olmamalıdır!
+    expect(stats.totalCurriculumLearned).toBe(166);
+    expect(stats.totalLearnedWords).toBe(166);
 
     // 2. Metin kelimeleri 150 olmalıdır
     expect(stats.totalExtraLearned).toBe(150);
@@ -364,7 +364,258 @@ describe('Experience and Progress System Robustness & Scoring Engine Tests', () 
 
     // Eşleştirme sorusunun kazandırdığı ağırlık tam olarak 5 katıdır
     expect(statsMatching.weightedUniqueCorrect).toBe(statsMC.weightedUniqueCorrect * 5);
-    expect(statsMatching.questionsSubBreakdown.baseQuestionsXP).toBe(3); // round(5/4171 * 2200) = 3
-    expect(statsMC.questionsSubBreakdown.baseQuestionsXP).toBe(1); // round(1/4171 * 2200) = 1
+    expect(statsMC.totalWeightedQuizQuestions).toBe(2600);
+    expect(statsMC.totalQuizQuestions).toBe(1600);
+    expect(statsMatching.questionsSubBreakdown.baseQuestionsXP).toBe(4); // round(5/2600 * 2200) = 4
+    expect(statsMC.questionsSubBreakdown.baseQuestionsXP).toBe(1); // round(1/2600 * 2200) = 1
+  });
+
+  test('TC12: All 5 question types (1x vs 5x weighting) and empty quizQuestions fallbacks', () => {
+    const baseline = calculateOverallProgress();
+    expect(quizQuestions.length).toBe(1600);
+    expect(baseline.totalQuizQuestions).toBe(1600);
+    expect(baseline.totalWeightedQuizQuestions).toBe(2600);
+
+    const singleTypes = ['multiple_choice', 'fill_in', 'image_multiple_choice', 'image_fill_in'];
+    const pickedSingle = {};
+
+    singleTypes.forEach(qType => {
+      const q = quizQuestions.find(item => item.type === qType);
+      expect(q).toBeDefined();
+      pickedSingle[qType] = q;
+
+      localStorage.setItem('quizHistory', JSON.stringify({
+        [q.id]: { correct: 1, incorrect: 0 }
+      }));
+      const stats = calculateOverallProgress();
+      expect(stats.weightedUniqueCorrect).toBe(1);
+      expect(stats.weightedMastered).toBe(1);
+      expect(stats.questionsSubBreakdown.baseQuestionsXP).toBe(1);
+    });
+
+    const matchingQ = quizQuestions.find(item => item.type === 'matching');
+    expect(matchingQ).toBeDefined();
+    localStorage.setItem('quizHistory', JSON.stringify({
+      [matchingQ.id]: { correct: 1, incorrect: 0 }
+    }));
+    const matchStats = calculateOverallProgress();
+    expect(matchStats.weightedUniqueCorrect).toBe(5);
+    expect(matchStats.weightedMastered).toBe(5);
+    expect(matchStats.questionsSubBreakdown.baseQuestionsXP).toBe(4);
+
+    // Solving all 5 types together: 4 * 1 + 5 = 9 weighted unique correct
+    const combinedHistory = { [matchingQ.id]: { correct: 1, incorrect: 0 } };
+    singleTypes.forEach(qType => {
+      combinedHistory[pickedSingle[qType].id] = { correct: 1, incorrect: 0 };
+    });
+    localStorage.setItem('quizHistory', JSON.stringify(combinedHistory));
+    const combinedStats = calculateOverallProgress();
+    expect(combinedStats.weightedUniqueCorrect).toBe(9);
+
+    // Empty quizQuestions fallback check
+    localStorage.clear();
+    const fallbackStats = calculateOverallProgress({ quizQuestions: [] });
+    expect(fallbackStats.totalWeightedQuizQuestions).toBe(2600);
+    expect(fallbackStats.totalQuizQuestions).toBe(1600);
+  });
+
+  test('TC13: Individual pillar and sub-breakdown XP caps under over-saturation (3500/3500/3000/10000)', () => {
+    // 1. Over-saturate Sections pillar only
+    const completed = {};
+    const initial = calculateOverallProgress();
+    initial.chapterSectionStats.forEach(ch => {
+      ch.sections.forEach(s => {
+        if (s && s.id) completed[s.id] = true;
+      });
+      if (ch.dialogueSection) completed[ch.dialogueSection.id] = true;
+      if (ch.vocabSection) completed[ch.vocabSection.id] = true;
+      if (ch.readingSection) completed[ch.readingSection.id] = true;
+      if (ch.summarySection) completed[ch.summarySection.id] = true;
+    });
+    const favorites = {};
+    for (let i = 1; i <= 20; i++) {
+      favorites[`fav_${i}`] = true; // 20 * 30 = 600 -> capped at 300
+    }
+
+    const secOnly = calculateOverallProgress({ completed, favorites });
+    expect(secOnly.sectionsSubBreakdown.completedSectionsXP).toBe(2800);
+    expect(secOnly.sectionsSubBreakdown.chapterMasteryXP).toBe(400);
+    expect(secOnly.sectionsSubBreakdown.grammarXP).toBe(300);
+    expect(secOnly.sectionsXP).toBe(3500);
+    expect(secOnly.wordsXP).toBe(0);
+    expect(secOnly.questionsXP).toBe(0);
+
+    // 2. Over-saturate Words pillar only
+    localStorage.clear();
+    const pool = {};
+    for (let ch = 1; ch <= 18; ch++) {
+      const chVocab = {};
+      vocabulary.filter(w => w.chapter === ch).forEach(w => {
+        chVocab[(w.nl || '').toLowerCase()] = 'known';
+        pool[(w.nl || '').toLowerCase()] = { ...w, status: 'known', chapter: ch };
+      });
+      localStorage.setItem(`vocabularyWordStatuses_${ch}`, JSON.stringify(chVocab));
+    }
+    for (let i = 0; i < 2000; i++) {
+      pool[`extra_word_${i}`] = { nl: `extra_word_${i}`, status: 'known', chapter: (i % 18) + 1 };
+    }
+    localStorage.setItem('globalWordPool', JSON.stringify(pool));
+
+    const fc = {};
+    for (let i = 0; i < 500; i++) {
+      fc[`fc_${i}`] = { known: 10, unknown: 0, lastStatus: 'known' };
+    }
+    localStorage.setItem('flashcardStats', JSON.stringify(fc));
+    localStorage.setItem('starredIrregularVerbs', JSON.stringify(Array.from({ length: 150 }, (_, i) => `verb_${i}`)));
+
+    const wordsOnly = calculateOverallProgress();
+    expect(wordsOnly.wordsSubBreakdown.curriculumVocabXP).toBe(2000);
+    expect(wordsOnly.wordsSubBreakdown.flashcardsXP).toBe(800);
+    expect(wordsOnly.wordsSubBreakdown.readingContextXP).toBe(500);
+    expect(wordsOnly.wordsSubBreakdown.verbsAndStarredXP).toBe(200);
+    expect(wordsOnly.wordsXP).toBe(3500);
+    // Completing all 18 chapters' vocabulary auto-completes the 18 ".2" vocab sections (18/169 * 2800 = 298)
+    expect(wordsOnly.completedSectionsCount).toBe(18);
+    expect(wordsOnly.sectionsXP).toBe(298);
+    expect(wordsOnly.questionsXP).toBe(0);
+
+    // 3. Over-saturate Questions pillar only
+    localStorage.clear();
+    const qh = {};
+    quizQuestions.forEach(q => {
+      qh[q.id] = { correct: 50, incorrect: 0 };
+    });
+    localStorage.setItem('quizHistory', JSON.stringify(qh));
+
+    const qOnly = calculateOverallProgress();
+    expect(qOnly.questionsSubBreakdown.baseQuestionsXP).toBe(2200);
+    expect(qOnly.questionsSubBreakdown.masteryXP).toBe(400);
+    expect(qOnly.questionsSubBreakdown.accuracyBonus).toBe(250);
+    expect(qOnly.questionsSubBreakdown.extraQuestionsXP).toBe(150);
+    expect(qOnly.questionsXP).toBe(3000);
+    expect(qOnly.sectionsXP).toBe(0);
+    expect(qOnly.wordsXP).toBe(0);
+
+    // 4. Combined saturation caps at 10,000 XP and 100%
+    localStorage.setItem('globalWordPool', JSON.stringify(pool));
+    for (let ch = 1; ch <= 18; ch++) {
+      const chVocab = {};
+      vocabulary.filter(w => w.chapter === ch).forEach(w => {
+        chVocab[(w.nl || '').toLowerCase()] = 'known';
+      });
+      localStorage.setItem(`vocabularyWordStatuses_${ch}`, JSON.stringify(chVocab));
+    }
+    localStorage.setItem('flashcardStats', JSON.stringify(fc));
+    localStorage.setItem('starredIrregularVerbs', JSON.stringify(Array.from({ length: 150 }, (_, i) => `verb_${i}`)));
+
+    const allMax = calculateOverallProgress({ completed, favorites });
+    expect(allMax.sectionsXP).toBe(3500);
+    expect(allMax.wordsXP).toBe(3500);
+    expect(allMax.questionsXP).toBe(3000);
+    expect(allMax.totalXP).toBe(10000);
+    expect(allMax.overallProgress).toBe(100);
+  });
+
+  test('TC14: CHAPTER_INFO integrity for all 18 chapters and Chapter 11 Dutch title regression', () => {
+    for (let ch = 1; ch <= 18; ch++) {
+      const info = CHAPTER_INFO[ch];
+      expect(info).toBeDefined();
+      expect(typeof info.tr).toBe('string');
+      expect(info.tr.trim().length).toBeGreaterThan(0);
+      expect(typeof info.en).toBe('string');
+      expect(info.en.trim().length).toBeGreaterThan(0);
+      expect(typeof info.nl).toBe('string');
+      expect(info.nl.trim().length).toBeGreaterThan(0);
+      expect(typeof info.icon).toBe('string');
+      expect(info.icon.trim().length).toBeGreaterThan(0);
+    }
+
+    expect(CHAPTER_INFO[11].nl).toBe('Op een verjaardag');
+    const stats = calculateOverallProgress();
+    expect(stats.chapterVocabStats[10].chapterNum).toBe(11);
+    expect(stats.chapterVocabStats[10].nlTitle).toBe('Op een verjaardag');
+    expect(stats.chapterSectionStats[10].chapterNum).toBe(11);
+    expect(stats.chapterSectionStats[10].nlTitle).toBe('Op een verjaardag');
+  });
+
+  test('TC15: Corrupt localStorage isolation - one corrupt key never wipes valid XP pillars or crashes calculation', () => {
+    // Corrupt quizHistory alongside valid starredIrregularVerbs, flashcardStats, and completed sections
+    localStorage.setItem('quizHistory', '{broken_json');
+    localStorage.setItem('starredIrregularVerbs', JSON.stringify(
+      Array.from({ length: 10 }, (_, i) => `verb_${i}`)
+    ));
+    const fc = {};
+    for (let i = 0; i < 20; i++) {
+      fc[`fc_${i}`] = { known: 3, unknown: 0, lastStatus: 'known' };
+    }
+    localStorage.setItem('flashcardStats', JSON.stringify(fc));
+
+    const stats = calculateOverallProgress({ completed: { '1.1': true } });
+    expect(stats.questionsXP).toBe(0);
+    expect(stats.wordsSubBreakdown.verbsAndStarredXP).toBe(15);
+    expect(stats.wordsSubBreakdown.flashcardsXP).toBeGreaterThan(0);
+    expect(stats.wordsXP).toBeGreaterThan(15);
+    expect(stats.sectionsXP).toBeGreaterThan(0);
+    expect(stats.totalXP).toBe(stats.sectionsXP + stats.wordsXP);
+
+    // Wrong-type JSON across multiple storage keys should also be tolerated gracefully
+    localStorage.setItem('globalWordPool', JSON.stringify(['wrong', 'type']));
+    localStorage.setItem('flashcardStats', JSON.stringify('wrong_type'));
+    localStorage.setItem('starredIrregularVerbs', JSON.stringify({ not: 'an_array' }));
+    localStorage.setItem('dialogueWordStatuses_1', '{bad');
+    localStorage.setItem('readingWordStatuses_1', '123');
+    localStorage.setItem('vocabularyWordStatuses_1', 'null');
+
+    const safeStats = calculateOverallProgress({ completed: { '1.1': true } });
+    expect(safeStats.wordsXP).toBe(0);
+    expect(safeStats.questionsXP).toBe(0);
+    expect(safeStats.sectionsXP).toBeGreaterThan(0);
+  });
+
+  test('TC16: Non-string nl in globalWordPool and malformed nested elements never crash calculation', () => {
+    localStorage.setItem('globalWordPool', JSON.stringify({
+      nonStringNl: { nl: 99, status: 'known' },
+      arrNl: { nl: ['bad'], status: 'known' },
+      valid: { nl: 'huis', status: 'known' }
+    }));
+    localStorage.setItem('starredIrregularVerbs', JSON.stringify([null, 123, { bad: true }, 'zijn']));
+    localStorage.setItem('quizHistory', JSON.stringify({
+      q_null: null,
+      q_str: 'bad',
+      q_arr: [1, 2],
+      q_valid: { correct: 2, incorrect: 0 }
+    }));
+    localStorage.setItem('flashcardStats', JSON.stringify({
+      w_null: null,
+      w_str: 'bad',
+      w_valid: { known: 3, unknown: 0, lastStatus: 'known' }
+    }));
+
+    const stats = calculateOverallProgress({ completed: { '1.1': true } });
+    expect(stats.totalPoolWords).toBe(1);
+    expect(stats.uniqueCorrect).toBe(1);
+    expect(stats.questionsXP).toBeGreaterThan(0);
+    expect(stats.wordsXP).toBeGreaterThan(0);
+    expect(stats.sectionsXP).toBeGreaterThan(0);
+    expect(stats.totalXP).toBe(stats.sectionsXP + stats.wordsXP + stats.questionsXP);
+  });
+
+  test('TC17: All 1,600 quizQuestions have integer quality in {1, 2, 3} with all 3 levels represented', () => {
+    expect(quizQuestions).toHaveLength(1600);
+    const counts = { 1: 0, 2: 0, 3: 0 };
+    const invalid = [];
+
+    quizQuestions.forEach((q) => {
+      if (Number.isInteger(q?.quality) && q.quality >= 1 && q.quality <= 3) {
+        counts[q.quality] += 1;
+      } else {
+        invalid.push({ id: q?.id, quality: q?.quality });
+      }
+    });
+
+    expect(invalid).toEqual([]);
+    expect(counts[1]).toBeGreaterThan(0);
+    expect(counts[2]).toBeGreaterThan(0);
+    expect(counts[3]).toBeGreaterThan(0);
   });
 });

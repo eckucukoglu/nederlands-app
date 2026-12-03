@@ -12,6 +12,8 @@ import {
 } from '../data/quizData';
 import QuizModule from './QuizModule';
 import { calculateOverallProgress, LEVEL_TIERS } from '../utils/progress';
+import { useLanguage } from '../contexts/LanguageContext';
+import { safeParseJsonObject } from '../utils/safeStorage';
 
 // Ünite Başlıkları ve Anlamları
 const CHAPTER_INFO = {
@@ -25,7 +27,7 @@ const CHAPTER_INFO = {
   8: { tr: "Bij de makelaar (Emlakçıda & Konut)", en: "Bij de makelaar (Real Estate)", nl: "Bij de makelaar", icon: "fa-solid fa-house" },
   9: { tr: "Bij de huisarts (Doktorda & Sağlık)", en: "Bij de huisarts (At the Doctor)", nl: "Bij de huisarts", icon: "fa-solid fa-user-doctor" },
   10: { tr: "Bij de fietsenmaker (Bisiklet & Ulaşım)", en: "Bij de fietsenmaker (Bike Repair)", nl: "Bij de fietsenmaker", icon: "fa-solid fa-bicycle" },
-  11: { tr: "Op een verjaardag (Doğum Günü & İş)", en: "Op een verjaardag (Birthday & Work)", nl: "Op bir verjaardag", icon: "fa-solid fa-cake-candles" },
+  11: { tr: "Op een verjaardag (Doğum Günü & İş)", en: "Op een verjaardag (Birthday & Work)", nl: "Op een verjaardag", icon: "fa-solid fa-cake-candles" },
   12: { tr: "Naar de Evenementenhal (Etkinlikler)", en: "Naar de Evenementenhal (Events & Fairs)", nl: "Naar de Evenementenhal", icon: "fa-solid fa-ticket" },
   13: { tr: "Bij vrienden (Arkadaşlarda & Ziyaret)", en: "Bij vrienden (With Friends)", nl: "Bij vrienden", icon: "fa-solid fa-users" },
   14: { tr: "In de sportschool (Spor & Yaşam)", en: "In de sportschool (In the Gym)", nl: "In de sportschool", icon: "fa-solid fa-dumbbell" },
@@ -40,6 +42,7 @@ export default function HomeView({
   completed = {},
   goToSection,
   lang = 'tr',
+  setLang,
   bookSections = [],
   lastTabBeforeHome,
   onReturn,
@@ -49,7 +52,20 @@ export default function HomeView({
   setIsFullQuizOpen,
   GuideContent
 }) {
+  const languageCtx = useLanguage();
+  const effectiveSetLang = setLang || languageCtx?.setLang;
   const isTr = lang === 'tr';
+
+  const handleLangToggleClick = (e) => {
+    if (typeof effectiveSetLang !== 'function') return;
+    const choiceEl = e.target?.closest?.('[data-lang-choice]');
+    const chosen = choiceEl?.getAttribute('data-lang-choice');
+    if (chosen === 'tr' || chosen === 'en') {
+      effectiveSetLang(chosen);
+    } else {
+      effectiveSetLang(isTr ? 'en' : 'tr');
+    }
+  };
 
   // Kullanıcının kılavuz ve ilerleme kartını manuel açıp/kapatma tercihleri (null = varsayılan kural geçerli)
   const [guideUserOverride, setGuideUserOverride] = useState(() => {
@@ -104,10 +120,7 @@ export default function HomeView({
 
     const baseStats = calculateOverallProgress({ completed, favorites, bookSections });
 
-    let quizHistory = {};
-    try {
-      quizHistory = JSON.parse(localStorage.getItem('quizHistory')) || {};
-    } catch (e) {}
+    const quizHistory = safeParseJsonObject('quizHistory', {});
 
     // Set'ler ile O(1) Hızlı Gramer/Beceri Kontrolü
     const grammarTensesSet = new Set(grammarTenses.map(q => q.id));
@@ -136,8 +149,7 @@ export default function HomeView({
             const tags = q.tags || [];
             return tags.includes(`summary_ch${ch}`) || 
                    tags.includes(`dialogue_ch${ch}`) || 
-                   tags.includes(`ch${ch}`) || 
-                   (q.id && (q.id.startsWith(`sum_ch${ch}_`) || q.id.startsWith(`ch${ch}_`)));
+                   tags.includes(`ch${ch}`);
           }
         };
       }),
@@ -150,7 +162,8 @@ export default function HomeView({
         nlTitle: 'Grammatica: Werkwoordstijden',
         icon: 'fa-solid fa-clock-rotate-left',
         tags: ['grammar_tenses', 'tenses_perfectum', 'tenses_imperfectum', 'verbs_present'],
-        matcher: (q) => grammarTensesSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => grammarTensesSet.has(q.id) || (q.tags || []).includes('grammar_tenses')
       },
       {
         id: 'grammar_syntax',
@@ -160,7 +173,8 @@ export default function HomeView({
         nlTitle: 'Grammatica: Woordvolgorde',
         icon: 'fa-solid fa-diagram-project',
         tags: ['grammar_syntax', 'word_order', 'inversion', 'bijzin'],
-        matcher: (q) => grammarSyntaxSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => grammarSyntaxSet.has(q.id) || (q.tags || []).includes('grammar_syntax')
       },
       {
         id: 'grammar_forms',
@@ -170,7 +184,8 @@ export default function HomeView({
         nlTitle: 'Grammatica: Lidwoorden & Vormen',
         icon: 'fa-solid fa-spell-check',
         tags: ['grammar_forms', 'articles', 'plural', 'adjectives', 'pronouns'],
-        matcher: (q) => grammarFormsSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => grammarFormsSet.has(q.id) || (q.tags || []).includes('grammar_forms')
       },
       {
         id: 'irregular_verbs',
@@ -180,7 +195,8 @@ export default function HomeView({
         nlTitle: 'Onregelmatige Werkwoorden',
         icon: 'fa-solid fa-bolt',
         tags: ['irregular_verbs'],
-        matcher: (q) => irregularVerbsSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => irregularVerbsSet.has(q.id) || (q.tags || []).includes('irregular_verbs')
       },
       {
         id: 'dialogues_reading',
@@ -190,7 +206,8 @@ export default function HomeView({
         nlTitle: 'Lezen & Dialogen',
         icon: 'fa-solid fa-comments',
         tags: ['dialogues_reading'],
-        matcher: (q) => dialoguesReadingSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => dialoguesReadingSet.has(q.id) || (q.tags || []).includes('dialogues_reading')
       },
       {
         id: 'matching',
@@ -200,7 +217,8 @@ export default function HomeView({
         nlTitle: 'Matching Oefeningen',
         icon: 'fa-solid fa-link',
         tags: ['matching'],
-        matcher: (q) => matchingSet.has(q.id)
+        useCustomDeck: true,
+        matcher: (q) => matchingSet.has(q.id) || q.type === 'matching' || (q.tags || []).includes('matching')
       },
       // 18 Ünite Kelime Sınavları (Vocabulary Quizzes)
       ...Array.from({ length: 18 }, (_, idx) => {
@@ -257,6 +275,7 @@ export default function HomeView({
 
       return {
         ...topic,
+        customQuestions: topic.useCustomDeck ? topicQuestions : null,
         total,
         attempted,
         correct,
@@ -320,6 +339,17 @@ export default function HomeView({
       nextTierTitle: stats?.nextTier ? (isTurkish ? stats.nextTier.titleTr : stats.nextTier.titleEn) : null
     };
   }, [stats?.currentTier, stats?.nextTier, stats?.totalXP, stats?.tierProgressPercent, stats?.xpToNextLevel, isTr]);
+
+  const totalBookWordsCount = stats?.totalBookWords || 1114;
+  const totalBookSectionsCount = stats?.totalBookSections || 169;
+  const totalWeightedQuizCount = stats?.totalWeightedQuizQuestions || 2600;
+  const wordXpPerItem = (2000 / totalBookWordsCount).toFixed(2);
+  const sectionXpPerItem = (2800 / totalBookSectionsCount).toFixed(2);
+  const chapterXpPerItem = (400 / 18).toFixed(1);
+  const questionSingleXp = (2200 / totalWeightedQuizCount).toFixed(2);
+  const questionMatchingXp = ((2200 * 5) / totalWeightedQuizCount).toFixed(2);
+  const formattedBookWordsTr = totalBookWordsCount.toLocaleString('tr-TR');
+  const formattedBookWordsEn = totalBookWordsCount.toLocaleString('en-US');
 
   // Soru Konu Filtreleme
   const filteredTopics = useMemo(() => {
@@ -469,7 +499,7 @@ export default function HomeView({
                 <span className="block text-[11px] font-semibold text-slate-400 font-mono">
                   {isProgressExpanded 
                     ? (isTr ? 'Ortalama İlerleme' : 'Average Progress')
-                    : `${stats.totalXP.toLocaleString()} / 10.000 XP`}
+                    : `${stats.totalXP.toLocaleString()} / ${isTr ? '10.000' : '10,000'} XP`}
                 </span>
               </div>
 
@@ -565,7 +595,7 @@ export default function HomeView({
                       ? `Dersler: %${stats.sectionsProgressPercent} (${stats.sectionsXP.toLocaleString()}/3.500 XP) + Kelimeler: %${stats.wordsProgressPercent} (${stats.wordsXP.toLocaleString()}/3.500 XP) + Sorular: %${stats.questionsProgressPercent} (${stats.questionsXP.toLocaleString()}/3.000 XP) = %${stats.overallProgress} (${stats.totalXP.toLocaleString()}/10.000 XP)`
                       : `Sections: %${stats.sectionsProgressPercent} (${stats.sectionsXP.toLocaleString()}/3,500 XP) + Vocab: %${stats.wordsProgressPercent} (${stats.wordsXP.toLocaleString()}/3,500 XP) + Quizzes: %${stats.questionsProgressPercent} (${stats.questionsXP.toLocaleString()}/3,000 XP) = %${stats.overallProgress} (${stats.totalXP.toLocaleString()}/10,000 XP)`}
                   </span>
-                  <span>100% {isTr ? 'A2 Yetkinlik' : 'A2 Mastery'} (10.000 XP)</span>
+                  <span>100% {isTr ? 'A2 Yetkinlik (10.000 XP)' : 'A2 Mastery (10,000 XP)'}</span>
                 </div>
               </div>
 
@@ -597,11 +627,11 @@ export default function HomeView({
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <span>{isTr ? 'Bölüm Puanı:' : 'Section Score:'}</span>
-                    <span className="font-bold text-slate-200">{stats.sectionsXP.toLocaleString()} / 3.500 XP</span>
+                    <span className="font-bold text-slate-200">{stats.sectionsXP.toLocaleString()} / {isTr ? '3.500 XP' : '3,500 XP'}</span>
                   </div>
                   <div className="mt-1 text-[10px] text-indigo-300/80 flex items-center justify-between">
                     <span>{stats.completedSectionsCount}/{stats.totalBookSections} {isTr ? 'bölüm' : 'secs'}</span>
-                    <span>{isTr ? `+${stats.completedChaptersCount} tam ünite (${Math.round((stats.completedChaptersCount/18)*500)} XP)` : `+${stats.completedChaptersCount} chapters (${Math.round((stats.completedChaptersCount/18)*500)} XP)`}</span>
+                    <span>{isTr ? `+${stats.completedChaptersCount} tam ünite (${stats.sectionsSubBreakdown?.chapterMasteryXP ?? Math.round((stats.completedChaptersCount / 18) * 400)} XP)` : `+${stats.completedChaptersCount} chapters (${stats.sectionsSubBreakdown?.chapterMasteryXP ?? Math.round((stats.completedChaptersCount / 18) * 400)} XP)`}</span>
                   </div>
                 </div>
 
@@ -631,7 +661,7 @@ export default function HomeView({
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <span>{isTr ? 'Kelime Puanı:' : 'Vocab Score:'}</span>
-                    <span className="font-bold text-slate-200">{stats.wordsXP.toLocaleString()} / 3.500 XP (%{stats.wordsProgressPercent})</span>
+                    <span className="font-bold text-slate-200">{stats.wordsXP.toLocaleString()} / {isTr ? '3.500 XP' : '3,500 XP'} (%{stats.wordsProgressPercent})</span>
                   </div>
                   <div className="mt-1 text-[10px] text-emerald-300/90 flex items-center justify-between flex-wrap gap-1">
                     <span>{stats.totalCurriculumLearned || stats.totalLearnedWords} / {stats.totalBookWords} {isTr ? 'müfredat' : 'curriculum'}</span>
@@ -665,7 +695,7 @@ export default function HomeView({
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <span>{isTr ? 'Soru Puanı:' : 'Quiz Score:'}</span>
-                    <span className="font-bold text-slate-200">{stats.questionsXP.toLocaleString()} / 3.000 XP</span>
+                    <span className="font-bold text-slate-200">{stats.questionsXP.toLocaleString()} / {isTr ? '3.000 XP' : '3,000 XP'}</span>
                   </div>
                   <div className="mt-1 text-[10px] text-teal-300/80 flex items-center justify-between">
                     <span>{stats.uniqueCorrect || 0}/{stats.totalQuizQuestions} {isTr ? 'doğru' : 'correct'}</span>
@@ -682,7 +712,7 @@ export default function HomeView({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold text-slate-200 truncate">{isTr ? '1 Soru Çözümü' : '1 Question'}</div>
-                    <div className="text-[10px] text-teal-300 font-mono">{isTr ? '+0.6 - 3.1 XP (Matching 5x)' : '+0.6 - 3.1 XP (Matching 5x)'}</div>
+                    <div className="text-[10px] text-teal-300 font-mono">{`+${questionSingleXp} - ${questionMatchingXp} XP (Matching 5x)`}</div>
                   </div>
                 </div>
 
@@ -692,7 +722,7 @@ export default function HomeView({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold text-slate-200 truncate">{isTr ? '1 Kelime (Biliyorum)' : '1 Word (Known)'}</div>
-                    <div className="text-[10px] text-emerald-300 font-mono">+3.28 XP • 3.500 XP</div>
+                    <div className="text-[10px] text-emerald-300 font-mono">{isTr ? `~${wordXpPerItem} XP • 2.000 XP` : `~${wordXpPerItem} XP • 2,000 XP`}</div>
                   </div>
                 </div>
 
@@ -702,7 +732,7 @@ export default function HomeView({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold text-slate-200 truncate">{isTr ? 'Bölüm Bitirme' : 'Section Done'}</div>
-                    <div className="text-[10px] text-indigo-300 font-mono">+17.8 XP • 3.000 XP</div>
+                    <div className="text-[10px] text-indigo-300 font-mono">{isTr ? `+${sectionXpPerItem} XP • 2.800 XP` : `+${sectionXpPerItem} XP • 2,800 XP`}</div>
                   </div>
                 </div>
 
@@ -712,7 +742,7 @@ export default function HomeView({
                   </span>
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold text-slate-200 truncate">{isTr ? 'Ünite Bitirme' : 'Chapter Done'}</div>
-                    <div className="text-[10px] text-amber-300 font-mono">+27.8 XP • 500 XP</div>
+                    <div className="text-[10px] text-amber-300 font-mono">{`+${chapterXpPerItem} XP • 400 XP`}</div>
                   </div>
                 </div>
               </div>
@@ -723,15 +753,22 @@ export default function HomeView({
     );
   };
 
+  const activeCustomQuestions = useMemo(() => {
+    if (!activeQuizTopic) return null;
+    if (Array.isArray(activeQuizTopic.customQuestions)) return activeQuizTopic.customQuestions;
+    if (typeof activeQuizTopic.getCustomQuestions === 'function') return activeQuizTopic.getCustomQuestions();
+    return null;
+  }, [activeQuizTopic]);
+
   return (
     <div className="space-y-8 max-w-6xl mx-auto w-full pb-10">
       
       {/* 0. ÖZEL KONU QUIZ MODALI */}
       {activeQuizTopic && (
         <QuizModule 
-          tags={activeQuizTopic.tags || []}
+          tags={activeCustomQuestions ? [] : (activeQuizTopic.tags || [])}
           tagFilterMode={activeQuizTopic.tagFilterMode || 'some'}
-          customQuestions={activeQuizTopic.customQuestions || (typeof activeQuizTopic.getCustomQuestions === 'function' ? activeQuizTopic.getCustomQuestions() : null)}
+          customQuestions={activeCustomQuestions}
           title={isTr ? `${activeQuizTopic.titleTr}` : `${activeQuizTopic.titleEn}`}
           onClose={() => {
             setActiveQuizTopic(null);
@@ -760,7 +797,7 @@ export default function HomeView({
                   <h3 className="text-lg sm:text-xl font-black text-slate-100 flex items-center gap-2 flex-wrap">
                     <span>{isTr ? '10.000 XP İlerleme & Puanlama Sistemi' : '10,000 XP Progress & Scoring System'}</span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-950 border border-teal-600/50 text-teal-300 font-mono font-bold">
-                      100% = 10.000 XP
+                      100% = {isTr ? '10.000' : '10,000'} XP
                     </span>
                   </h3>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -801,7 +838,7 @@ export default function HomeView({
 
               <div className="text-left sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 w-full sm:w-auto">
                 <div className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-indigo-300 font-mono">
-                  {stats.totalXP.toLocaleString()} / 10.000 XP
+                  {stats.totalXP.toLocaleString()} / {isTr ? '10.000' : '10,000'} XP
                 </div>
                 <div className="text-[11px] font-bold text-teal-400">
                   %{stats.overallProgress} {isTr ? 'Genel İlerleme Oranı' : 'Overall Progress'}
@@ -829,18 +866,18 @@ export default function HomeView({
                       </span>
                     </div>
                     <span className="text-xs font-mono font-black text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded-md border border-indigo-800/60">
-                      {stats.sectionsXP.toLocaleString()} / 3.500 XP (%35)
+                      {stats.sectionsXP.toLocaleString()} / {isTr ? '3.500' : '3,500'} XP (%35)
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     {isTr 
-                      ? '18 ünitedeki 169 bölümün tamamlanması (Maks 2.800 XP), tüm bölümleri eksiksiz bitirilen 18 ünitenin Ustalık Rozeti (Maks 400 XP) ve Gramer notları/favorileri (Maks 300 XP) puanlanır.'
-                      : 'Completing 169 sections across 18 chapters (Max 2,800 XP), Chapter Mastery badges for fully completed chapters (Max 400 XP), and Grammar notes/favorites (Max 300 XP).'}
+                      ? `18 ünitedeki ${totalBookSectionsCount} bölümün tamamlanması (Maks 2.800 XP), tüm bölümleri eksiksiz bitirilen 18 ünitenin Ustalık Rozeti (Maks 400 XP) ve Gramer notları/favorileri (Maks 300 XP) puanlanır.`
+                      : `Completing ${totalBookSectionsCount} sections across 18 chapters (Max 2,800 XP), Chapter Mastery badges for fully completed chapters (Max 400 XP), and Grammar notes/favorites (Max 300 XP).`}
                   </p>
                   <div className="grid grid-cols-3 gap-1.5 pt-1 text-[11px] font-mono text-slate-400">
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
-                      <span className="block text-[10px] text-slate-400">{isTr ? 'Bölümler (169)' : 'Sections (169)'}</span>
-                      <strong className="text-indigo-300">{(stats.sectionsSubBreakdown?.completedSectionsXP || 0).toLocaleString()} / 2.800</strong>
+                      <span className="block text-[10px] text-slate-400">{isTr ? `Bölümler (${totalBookSectionsCount})` : `Sections (${totalBookSectionsCount})`}</span>
+                      <strong className="text-indigo-300">{(stats.sectionsSubBreakdown?.completedSectionsXP || 0).toLocaleString()} / {isTr ? '2.800' : '2,800'}</strong>
                     </div>
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
                       <span className="block text-[10px] text-slate-400">{isTr ? 'Ünite Ustalığı' : 'Unit Mastery'}</span>
@@ -869,18 +906,18 @@ export default function HomeView({
                       </span>
                     </div>
                     <span className="text-xs font-mono font-black text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-md border border-emerald-800/60">
-                      {stats.wordsXP.toLocaleString()} / 3.500 XP (%35)
+                      {stats.wordsXP.toLocaleString()} / {isTr ? '3.500' : '3,500'} XP (%35)
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     {isTr 
-                      ? 'Dört bağımsız alt kotaya ayrılmıştır: 1.066 Resmi Müfredat Kelimesi (Maks 2.000 XP), Flashcards Pratiği & Hatırlama (Maks 800 XP), 18 Ünite Okuma & Diyalog Metin Kelimeleri (Maks 500 XP, kelime başı ~0.33 XP) ve Düzensiz Fiiller (Maks 200 XP). Yalnızca okuma metinlerini işaretlemek müfredat sözlüğünü veya puanı şişiremez.'
-                      : 'Divided into 4 independent quotas: 1,066 Core Curriculum Words (Max 2,000 XP), Flashcard Practice & Recall (Max 800 XP), Reading & Dialogue Context Words across 18 units (Max 500 XP, ~0.33 XP/word), and Irregular Verbs (Max 200 XP). Tagging reading passages alone cannot inflate core vocabulary.'}
+                      ? `Dört bağımsız alt kotaya ayrılmıştır: ${formattedBookWordsTr} Resmi Müfredat Kelimesi (Maks 2.000 XP), Flashcards Pratiği & Hatırlama (Maks 800 XP), 18 Ünite Okuma & Diyalog Metin Kelimeleri (Maks 500 XP, kelime başı ~0.33 XP) ve Düzensiz Fiiller (Maks 200 XP). Yalnızca okuma metinlerini işaretlemek müfredat sözlüğünü veya puanı şişiremez.`
+                      : `Divided into 4 independent quotas: ${formattedBookWordsEn} Core Curriculum Words (Max 2,000 XP), Flashcard Practice & Recall (Max 800 XP), Reading & Dialogue Context Words across 18 units (Max 500 XP, ~0.33 XP/word), and Irregular Verbs (Max 200 XP). Tagging reading passages alone cannot inflate core vocabulary.`}
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 text-[11px] font-mono text-slate-400">
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
-                      <span className="block text-[10px] text-slate-400">{isTr ? 'Müfredat (1.066)' : 'Core (1,066)'}</span>
-                      <strong className="text-emerald-300">{(stats.wordsSubBreakdown?.curriculumVocabXP || 0).toLocaleString()} / 2.000</strong>
+                      <span className="block text-[10px] text-slate-400">{isTr ? `Müfredat (${formattedBookWordsTr})` : `Core (${formattedBookWordsEn})`}</span>
+                      <strong className="text-emerald-300">{(stats.wordsSubBreakdown?.curriculumVocabXP || 0).toLocaleString()} / {isTr ? '2.000' : '2,000'}</strong>
                     </div>
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
                       <span className="block text-[10px] text-slate-400">{isTr ? 'Flashcards' : 'Flashcards'}</span>
@@ -913,7 +950,7 @@ export default function HomeView({
                       </span>
                     </div>
                     <span className="text-xs font-mono font-black text-teal-400 bg-teal-950/80 px-2 py-0.5 rounded-md border border-teal-800/60">
-                      {stats.questionsXP.toLocaleString()} / 3.000 XP (%30)
+                      {stats.questionsXP.toLocaleString()} / {isTr ? '3.000' : '3,000'} XP (%30)
                     </span>
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed">
@@ -924,7 +961,7 @@ export default function HomeView({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 text-[11px] font-mono text-slate-400">
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
                       <span className="block text-[10px] text-slate-400">{isTr ? 'Doğru Sorular' : 'Correct Qs'}</span>
-                      <strong className="text-teal-300">{(stats.questionsSubBreakdown?.baseQuestionsXP || 0).toLocaleString()} / 2.200</strong>
+                      <strong className="text-teal-300">{(stats.questionsSubBreakdown?.baseQuestionsXP || 0).toLocaleString()} / {isTr ? '2.200' : '2,200'}</strong>
                     </div>
                     <div className="bg-slate-900/60 rounded px-2 py-1 border border-slate-700/30">
                       <span className="block text-[10px] text-slate-400">{isTr ? 'Hatasız Ustalık' : 'Mastery (0 err)'}</span>
@@ -959,9 +996,9 @@ export default function HomeView({
                   : 'Single activities (such as marking reading passages alone) cannot artificially inflate overall progress. A learner who finishes vocabulary and reading in 2 units has covered ~11% of chapters and roughly a third of those units; this translates to a fair and honest ~3.5% - 4.0% overall progress rather than an inflated 14%.'}
               </p>
               <div className="flex items-center justify-between flex-wrap gap-2 text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
-                <span>{isTr ? '1 Müfredat Kelimesi: ~1.88 XP' : '1 Core Word: ~1.88 XP'}</span>
-                <span>{isTr ? '1 Bölüm: ~16.57 XP' : '1 Section: ~16.57 XP'}</span>
-                <span>{isTr ? '1 Doğru Soru: ~0.72 XP' : '1 Correct Q: ~0.72 XP'}</span>
+                <span>{isTr ? `1 Müfredat Kelimesi: ~${wordXpPerItem} XP` : `1 Core Word: ~${wordXpPerItem} XP`}</span>
+                <span>{isTr ? `1 Bölüm: ~${sectionXpPerItem} XP` : `1 Section: ~${sectionXpPerItem} XP`}</span>
+                <span>{isTr ? `1 Doğru Soru: ~${questionSingleXp} XP` : `1 Correct Q: ~${questionSingleXp} XP`}</span>
                 <span>{isTr ? '1 Metin Kelimesi: ~0.33 XP' : '1 Context Word: ~0.33 XP'}</span>
               </div>
             </div>
@@ -1015,16 +1052,41 @@ export default function HomeView({
           </p>
         </div>
 
-        {lastTabBeforeHome && lastTabBeforeHome !== 'home' && onReturn && (
+        <div className="flex items-center gap-2 flex-wrap">
           <button
-            onClick={onReturn}
-            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-300 hover:text-white border border-slate-700 hover:border-brand-500/50 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
-            title={isTr ? 'Kaldığın ekrana geri dön' : 'Return to previous screen'}
+            type="button"
+            data-testid="dashboard-lang-toggle"
+            onClick={handleLangToggleClick}
+            aria-label={isTr ? 'Dil değiştir (TR / EN)' : 'Switch language (TR / EN)'}
+            title={isTr ? 'Dili değiştir: Türkçe / English' : 'Switch language: Turkish / English'}
+            className="inline-flex items-center bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-brand-500/60 rounded-xl p-1 gap-1 text-xs font-extrabold transition-all shadow-sm cursor-pointer"
           >
-            <i className="fa-solid fa-arrow-left"></i>
-            <span>{isTr ? 'Kaldığın Yere Dön' : 'Return'}{getSectionTitle ? `: ${getSectionTitle(lastTabBeforeHome)}` : ''}</span>
+            <span
+              data-lang-choice="tr"
+              className={`px-2 py-1 rounded-lg transition-colors ${isTr ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              TR
+            </span>
+            <span className="text-slate-600 select-none">|</span>
+            <span
+              data-lang-choice="en"
+              className={`px-2 py-1 rounded-lg transition-colors ${!isTr ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              EN
+            </span>
           </button>
-        )}
+
+          {lastTabBeforeHome && lastTabBeforeHome !== 'home' && onReturn && (
+            <button
+              onClick={onReturn}
+              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-300 hover:text-white border border-slate-700 hover:border-brand-500/50 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
+              title={isTr ? 'Kaldığın ekrana geri dön' : 'Return to previous screen'}
+            >
+              <i className="fa-solid fa-arrow-left"></i>
+              <span>{isTr ? 'Kaldığın Yere Dön' : 'Return'}{getSectionTitle ? `: ${getSectionTitle(lastTabBeforeHome)}` : ''}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 2. KILAVUZ & BİRLEŞİK İLERLEME KARTLARI */}
@@ -1683,7 +1745,8 @@ export default function HomeView({
 
                       <button
                         onClick={() => {
-                          setActiveQuizTopic({
+                          const topic = stats.topicStats.find(t => t.id === `vocab_ch${ch.chapterNum}`);
+                          setActiveQuizTopic(topic || {
                             id: `vocab_ch${ch.chapterNum}`,
                             titleTr: `${ch.titleTr} - Kelime Sınavı`,
                             titleEn: `${ch.titleEn} - Vocab Quiz`,
@@ -1907,7 +1970,8 @@ export default function HomeView({
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => {
-                          setActiveQuizTopic({
+                          const topic = stats.topicStats.find(t => t.id === `vocab_ch${ch.chapterNum}`);
+                          setActiveQuizTopic(topic || {
                             id: `vocab_ch${ch.chapterNum}`,
                             titleTr: `${ch.titleTr} - Kelime Sınavı`,
                             titleEn: `${ch.titleEn} - Vocab Quiz`,
@@ -1945,44 +2009,52 @@ export default function HomeView({
       {/* ======================================================== */}
       {/* 5. FAVORİLERİM (NOTLARIYLA BİRLİKTE)                      */}
       {/* ======================================================== */}
-      {Object.keys(favorites).length > 0 && (
-        <div className="bg-slate-800/50 border border-slate-700/60 rounded-3xl p-5 sm:p-6 shadow-md">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-bold text-amber-400 flex items-center gap-2">
-              <i className="fa-solid fa-star"></i> 
-              {isTr ? 'Favorilerim & Özel Notlarım' : 'Favorites & Notes'}
-            </h3>
-            <span className="text-xs text-amber-300/80 font-semibold bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-800/40">
-              {Object.keys(favorites).length} {isTr ? 'Kayıt' : 'Items'}
-            </span>
-          </div>
+      {(() => {
+        const safeFavoriteEntries = (favorites && typeof favorites === 'object' && !Array.isArray(favorites))
+          ? Object.entries(favorites).filter(([, note]) => (typeof note === 'string' && note.length > 0) || note === true)
+          : [];
+        if (safeFavoriteEntries.length === 0) return null;
+        return (
+          <div className="bg-slate-800/50 border border-slate-700/60 rounded-3xl p-5 sm:p-6 shadow-md">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-amber-400 flex items-center gap-2">
+                <i className="fa-solid fa-star"></i> 
+                {isTr ? 'Favorilerim & Özel Notlarım' : 'Favorites & Notes'}
+              </h3>
+              <span className="text-xs text-amber-300/80 font-semibold bg-amber-950/60 px-2.5 py-1 rounded-full border border-amber-800/40">
+                {safeFavoriteEntries.length} {isTr ? 'Kayıt' : 'Items'}
+              </span>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {Object.entries(favorites).map(([secId, note]) => (
-              <div 
-                key={secId} 
-                onClick={() => goToSection(secId)} 
-                className="cursor-pointer bg-slate-800 p-4 rounded-xl border border-amber-500/30 hover:border-amber-400 hover:shadow-[0_0_15px_rgba(251,191,36,0.15)] hover:-translate-y-1 transition-all shadow-md group flex flex-col gap-3"
-              >
-                <div className="flex justify-between items-start gap-2">
-                  <h4 className="font-bold text-slate-200 text-[15px] leading-snug group-hover:text-white transition-colors">
-                    {getSecTitle(secId)}
-                  </h4>
-                  <div className="bg-amber-900/30 p-1.5 rounded-lg flex items-center justify-center border border-amber-500/20 flex-shrink-0">
-                    <i className="fa-solid fa-star text-amber-400 text-xs"></i>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {safeFavoriteEntries.map(([secId, note]) => (
+                <div 
+                  key={secId} 
+                  onClick={() => goToSection(secId)} 
+                  className="cursor-pointer bg-slate-800 p-4 rounded-xl border border-amber-500/30 hover:border-amber-400 hover:shadow-[0_0_15px_rgba(251,191,36,0.15)] hover:-translate-y-1 transition-all shadow-md group flex flex-col gap-3"
+                >
+                  <div className="flex justify-between items-start gap-2">
+                    <h4 className="font-bold text-slate-200 text-[15px] leading-snug group-hover:text-white transition-colors">
+                      {getSecTitle(secId)}
+                    </h4>
+                    <div className="bg-amber-900/30 p-1.5 rounded-lg flex items-center justify-center border border-amber-500/20 flex-shrink-0">
+                      <i className="fa-solid fa-star text-amber-400 text-xs"></i>
+                    </div>
                   </div>
+                  {typeof note === 'string' && (
+                    <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-700/50 flex-1 relative overflow-hidden">
+                      <i className="fa-solid fa-quote-left absolute top-2 left-2 text-slate-700 text-xl opacity-30"></i>
+                      <p className="text-[13px] text-amber-200/90 italic line-clamp-3 leading-relaxed relative z-10 pl-4">
+                        {note}
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div className="bg-slate-900/60 p-3 rounded-lg border border-slate-700/50 flex-1 relative overflow-hidden">
-                  <i className="fa-solid fa-quote-left absolute top-2 left-2 text-slate-700 text-xl opacity-30"></i>
-                  <p className="text-[13px] text-amber-200/90 italic line-clamp-3 leading-relaxed relative z-10 pl-4">
-                    {note}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ======================================================== */}
       {/* 6. TAMAMLANAN BÖLÜMLER LİSTESİ                            */}

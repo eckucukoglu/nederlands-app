@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Apotheekbalie waar een apotheker een tube huidmedicijn tegen jeuk aangeeft" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" fill="#0f172a" />
+  <rect x="20" y="18" width="600" height="344" rx="14" fill="#f8fafc" stroke="#0f766e" stroke-width="2.5" />
+
+  <!-- Apotheek header + green cross -->
+  <rect x="20" y="18" width="600" height="54" rx="14" fill="#0f766e" />
+  <rect x="20" y="56" width="600" height="16" fill="#0f766e" />
+  <rect x="44" y="29" width="32" height="32" rx="6" fill="#ffffff" />
+  <rect x="56" y="34" width="8" height="22" fill="#16a34a" />
+  <rect x="49" y="41" width="22" height="8" fill="#16a34a" />
+  <text x="90" y="52" font-size="21" font-weight="700" fill="#ffffff">APOTHEEK</text>
+
+  <!-- Counter surface -->
+  <rect x="36" y="252" width="568" height="92" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+
+  <!-- Squeeze tube on counter (no word 'zalf'!) -->
+  <g transform="translate(88, 124)">
+    <polygon points="10,46 138,24 146,68 18,90" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" />
+    <rect x="142" y="34" width="22" height="24" rx="3" fill="#0f766e" />
+    <rect x="42" y="48" width="76" height="16" rx="4" fill="#ccfbf1" />
+    <!-- Wavy cream dollop -->
+    <path d="M170 46 Q184 32 192 44 Q200 56 212 46 Q204 60 186 58 Q174 56 170 46 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  </g>
+
+  <!-- Magnifying-glass skin-itch icon (red dots on arm) -->
+  <circle cx="478" cy="146" r="48" fill="#fff1f2" stroke="#334155" stroke-width="4" />
+  <line x1="512" y1="180" x2="544" y2="212" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+  <!-- Arm section inside lens -->
+  <path d="M442 152 Q478 134 514 152 L514 176 Q478 158 442 176 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5" />
+  <!-- Red itch dots -->
+  <circle cx="464" cy="154" r="3.5" fill="#dc2626" />
+  <circle cx="478" cy="149" r="3.5" fill="#dc2626" />
+  <circle cx="490" cy="156" r="3.5" fill="#dc2626" />
+  <circle cx="472" cy="162" r="3" fill="#dc2626" />
+  <circle cx="486" cy="146" r="3" fill="#dc2626" />
+
+  <!-- Instruction label -->
+  <rect x="64" y="214" width="322" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="225" y="235" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">2x per dag smeren op de huid tegen de jeuk</text>
+
+  <!-- Pharmacist bubble on counter -->
+  <rect x="116" y="272" width="408" height="54" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+  <text x="320" y="305" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">Apotheker: "Hier is uw ___ tegen de jeuk."</text>
+</svg>

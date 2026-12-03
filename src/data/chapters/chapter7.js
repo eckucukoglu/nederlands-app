@@ -1,6 +1,5 @@
 // src/data/chapters/chapter7.js
 import React from 'react';
-import { generateSmartQuestions } from '../questionGenerator';
 
 export const chapter7Vocab = [
   { id: "7_1", chapter: 7, nl: "de kledingzaak", en: "clothes shop", example: "Sandra is in een kledingzaak." },
@@ -56,7 +55,11 @@ export const chapter7Vocab = [
   { id: "7_51", chapter: 7, nl: "beslissen", en: "decide", example: "Ik kan altijd zo moeilijk beslissen." },
   { id: "7_52", chapter: 7, nl: "staat me het best (staan)", en: "suits me best", example: "Dit shirt staat me het best." },
   { id: "7_53", chapter: 7, nl: "het best (goed)", en: "best", example: "Dat is het best." },
-  { id: "7_54", chapter: 7, nl: "pinnen", en: "pay by debit card", example: "Kan ik pinnen?" }
+  { id: "7_54", chapter: 7, nl: "pinnen", en: "pay by debit card", example: "Kan ik pinnen?" },
+  { id: "7_55", chapter: 7, nl: "jullie (object)", en: "you", example: "Kan ik jullie helpen?" },
+  { id: "7_56", chapter: 7, nl: "ze", en: "them", example: "Probeert u ze allebei maar even." },
+  { id: "7_57", chapter: 7, nl: "maar even", en: "just", example: "Probeert u ze allebei maar even." },
+  { id: "7_58", chapter: 7, nl: "zo", en: "so", example: "Ik kan altijd zo moeilijk beslissen." }
 ];
 
 export const chapter7Dialogues = {
@@ -68,7 +71,7 @@ export const chapter7Dialogues = {
     { speaker: "Verkoopster", text: "Welke maat hebt u?", translation: { tr: "Bedeniniz nedir? (Hangi bedene sahipsiniz?)", en: "What is your size?" } },
     { speaker: "Sandra", text: "Ik heb normaal maat 40, soms groter.", translation: { tr: "Normalde 40 bedenim, bazen daha büyük.", en: "I normally wear size 40, sometimes larger." } },
     { speaker: "Verkoopster", text: "Welke kleur en wat voor model wilt u?", translation: { tr: "Hangi renk ve nasıl bir model istiyorsunuz?", en: "What color and what kind of style do you want?" } },
-    { speaker: "Sandra", text: "Ik wil graag een lichte spijkerbroek, een laag model.", translation: { tr: "Açık renkli, düşük bel (düşük model) bir kot pantolon istiyorum lütfen.", en: "I would like light blue jeans, a low-rise style." } },
+    { speaker: "Sandra", text: "Ik wil graag een lichte spijkerbroek, een laag model.", translation: { tr: "Açık renkli, düşük bel (düşük model) bir kot pantolon istiyorum lütfen.", en: "I would like light-coloured jeans, a low-rise style." } },
     { speaker: "Verkoopster", text: "Ik geef u twee spijkerbroeken van twee verschillende merken. Probeert u ze allebei maar even.", translation: { tr: "Size iki farklı markadan iki kot pantolon veriyorum. İkisini de bir deneyin.", en: "I'll give you two pairs of jeans from two different brands. Just try them both on." } },
     { speaker: "Sandra", text: "Waar kan ik ze ergens passen?", translation: { tr: "Bunları nerede deneyebilirim?", en: "Where can I try them on?" } },
     { speaker: "Verkoopster", text: "Daar zijn de paskamers.", translation: { tr: "Deneme kabinleri orada.", en: "The fitting rooms are over there." } },
@@ -116,24 +119,31 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 1: Kies het goede vervolg: a of b. (Choose the correct continuation: a or b.)",
+        instructionTr: "Alıştırma 1: Diyaloğa göre doğru devamı seçin (a veya b).",
+        instructionEn: "Exercise 1: Choose the correct continuation according to the dialogue (a or b).",
         isExtra: false,
         questions: [
-          { id: "7.1_opd1_1", type: "multiple_choice", question: "1. Sandra wil...", options: ["a) een spijkerbroek kopen.", "b) alleen even kijken."], correctAnswer: "a) een spijkerbroek kopen." },
+          { id: "7.1_opd1_1", type: "multiple_choice", question: "1. Sandra wil...", options: ["a) een spijkerbroek kopen.", "b) alleen even kijken."], correctAnswer: "a) een spijkerbroek kopen.", explanationTr: "Diyaloğun başında anlatıcı Sandra'nın pantolon/kot pantolon almak için giyim mağazasında olduğunu ve Sandra'nın da 'Ik zoek een spijkerbroek' dediğini görürüz. ('alleen even kijken' diyenler kız ve erkek çocuktur.)", explanationEn: "At the start of the dialogue, Sandra says 'Ik zoek een spijkerbroek' (I'm looking for jeans). The girl and boy are the ones who say they are just looking." },
 
 
-{ id: "7.1_opd1_2", type: "multiple_choice", question: "2. Sandra heeft...", options: ["a) maat 42.", "b) maat 40."], correctAnswer: "b) maat 40." },
-          { id: "7.1_opd1_3", type: "multiple_choice", question: "3. Sandra past...", options: ["a) twee spijkerbroeken.", "b) een lichte spijkerbroek."], correctAnswer: "a) twee spijkerbroeken." },
-          { id: "7.1_opd1_4", type: "multiple_choice", question: "4. Sandra vindt de tweede broek...", options: ["a) een beetje wijd.", "b) een beetje klein."], correctAnswer: "a) een beetje wijd." },
-          { id: "7.1_opd1_5", type: "multiple_choice", question: "5. Sandra koopt uiteindleijk...", options: ["a) een wit en een roze T-shirt.", "b) een wit, een rood en een roze T-shirt."], correctAnswer: "a) een wit en een roze T-shirt." }
+{ id: "7.1_opd1_2", type: "multiple_choice", question: "2. Sandra heeft...", options: ["a) maat 42.", "b) maat 40."], correctAnswer: "b) maat 40.", explanationTr: "Satıcı 'Welke maat hebt u?' diye sorduğunda Sandra 'Ik heb normaal maat 40, soms groter' diye cevap verir.", explanationEn: "When asked 'Welke maat hebt u?' (What size do you wear?), Sandra replies 'Ik heb normaal maat 40, soms groter.'" },
+          { id: "7.1_opd1_3", type: "multiple_choice", question: "3. Sandra past...", options: ["a) twee spijkerbroeken.", "b) een lichte spijkerbroek."], correctAnswer: "a) twee spijkerbroeken.", explanationTr: "Satıcı Sandra'ya iki farklı markadan iki kot pantolon verir ('twee spijkerbroeken van twee verschillende merken') ve ikisini de denemesini ister.", explanationEn: "The saleswoman gives Sandra two pairs of jeans from two different brands and asks her to try both on." },
+          { id: "7.1_opd1_4", type: "multiple_choice", question: "4. Sandra vindt de tweede broek...", options: ["a) een beetje wijd.", "b) een beetje klein."], correctAnswer: "a) een beetje wijd.", explanationTr: "Sandra denedikten sonra pantolonu biraz bol bulduğunu söyler: 'Ik vind hem wel een beetje wijd.' ('wijd' = bol/geniş).", explanationEn: "After trying them on, Sandra says 'Ik vind hem wel een beetje wijd' (I find them a bit loose/wide)." },
+          { id: "7.1_opd1_5", type: "multiple_choice", question: "5. Sandra koopt uiteindelijk...", options: ["a) een wit en een roze T-shirt.", "b) een wit, een rood en een roze T-shirt."], correctAnswer: "a) een wit en een roze T-shirt.", explanationTr: "Sandra önce beyaz ve kırmızı tişört alacak gibi olur ama sonra kırmızı yerine pembe tişörtü seçer ('Of toch een roze?... Dit roze shirt staat me het best'). Sonuçta 1 kot, 1 beyaz ve 1 pembe tişört alır.", explanationEn: "Sandra initially considers white and red, then switches the red one for pink ('Dit roze shirt staat me het best'), so she ends up buying a white and a pink T-shirt." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Woorden in de context",
+        instructionTr: "Akıllı Alıştırmalar: Bağlam içinde mağaza ve alışveriş kelimeleri.",
+        instructionEn: "Smart Exercises: Store and shopping words in context.",
         isExtra: true,
         questions: [
-          { id: "7.1_smart_1", type: "fill_in", question: "Als je iets terug naar de winkel wilt brengen, vraag je: Kan ik hem eventueel nog ________? (exchange)", correctAnswer: "ruilen" },
-          { id: "7.1_smart_2", type: "fill_in", question: "Als je gaat ruilen, moet je het papiertje laten zien. Dat is de ________. (receipt)", correctAnswer: "bon" },
-          ...generateSmartQuestions(7, "Woordenlijst", 4, chapter7Vocab)
+          { id: "7.1_smart_1", type: "fill_in", question: "Als je iets terug naar de winkel wilt brengen, vraag je: Kan ik hem eventueel nog ________? (exchange)", correctAnswer: "ruilen", hintTr: "‘değiştirmek / iade edip yenisini almak’ anlamındaki fiil.", hintEn: "Dutch verb meaning ‘to exchange’.", explanationTr: "‘ruilen’ (değiştirmek), mağazadan alınan bir ürünü başka beden veya ürünle değiştirmek için kullanılan fiildir.", explanationEn: "‘ruilen’ means ‘to exchange’ an item at a shop for another size or product." },
+          { id: "7.1_smart_2", type: "fill_in", question: "Als je gaat ruilen, moet je het papiertje laten zien. Dat is de ________. (receipt)", correctAnswer: "bon", hintTr: "‘de ...’ artikelli, ‘fiş / makbuz’ anlamına gelen kısa isim.", hintEn: "Short Dutch noun (de-word) meaning ‘receipt’.", explanationTr: "‘de bon’ (kasa fişi / makbuz), Hollanda'da ürün değişimi veya iadesi yaparken göstermeniz gereken belgedir.", explanationEn: "‘de bon’ means ‘receipt’, which you need to show when exchanging an item." },
+          { id: "7.1_smart_3", type: "multiple_choice", question: "De verkoopster geeft twee spijkerbroeken en zegt: 'Probeert u ze ________ maar even.' Wat betekent dat? (both)", options: ["allebei", "ergens", "binnen"], correctAnswer: "allebei", explanationTr: "‘allebei’ iki şeyin ‘ikisi birden / her ikisi’ anlamına gelir (‘Probeert u ze allebei maar even’ = İkisini de bir deneyin). ‘ergens’ bir yerde, ‘binnen’ içinde/içeride demektir.", explanationEn: "‘allebei’ means ‘both’. ‘ergens’ means ‘somewhere’ and ‘binnen’ means ‘inside/within’." },
+          { id: "7.1_smart_4", type: "fill_in", question: "Kan ik hem ________ nog ruilen? (if necessary / gerekirse)", correctAnswer: "eventueel", hintTr: "‘gerekirse / icabında’ anlamındaki zarf.", hintEn: "Dutch adverb meaning ‘if necessary / possibly’.", explanationTr: "‘eventueel’ ‘gerekirse / olursa’ anlamına gelir. ‘Kan ik hem eventueel nog ruilen?’ = ‘Gerekirse onu daha sonra değiştirebilir miyim?’", explanationEn: "‘eventueel’ means ‘if necessary / possibly’. ‘Kan ik hem eventueel nog ruilen?’ asks whether an exchange is possible later." },
+          { id: "7.1_smart_5", type: "fill_in", question: "Sandra wil de broeken aantrekken en vraagt: Waar zijn de ________? (changing rooms)", correctAnswer: "paskamers", hintTr: "‘deneme kabinleri’ kelimesinin çoğul hali (‘de paskamer’ -> ...).", hintEn: "Plural Dutch noun for ‘changing/fitting rooms’.", explanationTr: "‘de paskamers’ ‘deneme / soyunma kabinleri’ demektir (‘passen’ = denemek, ‘kamer’ = oda). Soruda çoğul fiil ‘zijn’ olduğu için çoğul hali kullanılır.", explanationEn: "‘de paskamers’ means ‘changing/fitting rooms’ (plural, matching the verb ‘zijn’)." },
+          { id: "7.1_smart_6", type: "fill_in", question: "Sandra wil met haar bankpas betalen en vraagt: Kan ik ________? (pay by debit card)", correctAnswer: "pinnen", hintTr: "‘banka kartıyla ödemek’ anlamındaki fiil.", hintEn: "Dutch verb meaning ‘to pay by debit card’.", explanationTr: "Hollanda'da banka kartıyla ödeme yapmak için ‘pinnen’ fiili kullanılır (‘Kan ik pinnen?’ = Kartla ödeyebilir miyim?).", explanationEn: "In Dutch, ‘pinnen’ means ‘to pay by debit card’ (‘Kan ik pinnen?’)." }
         ]
       }
     ]
@@ -163,7 +173,7 @@ export const chapter7Sections = [
                 <li><strong>geel</strong> (sarı), <strong>oranje</strong> (turuncu)</li>
                 <li><strong>groen</strong> (yeşil)</li>
               </ul>
-              <p className="mt-3 text-xs text-purple-200"><strong>Extra:</strong> donkerblauw (koyu mavi), lichtgeel (açık sarı), effen (düz renk), geruit (kareli), gestreept (çizgili).</p>
+              <p className="mt-3 text-xs text-purple-200"><strong>Extra:</strong> donkerblauw (koyu mavi), donkerbruin (koyu kahverengi), lichtgeel (açık sarı), lichtgroen (açık yeşil), effen (düz renk), geruit (kareli), gebloemd (çiçekli), gestreept (çizgili).</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #ec4899' }}>
@@ -171,12 +181,13 @@ export const chapter7Sections = [
               <ul style={{ color: '#cbd5e1', listStyleType: 'none', padding: 0, margin: 0 }}>
                 <li><strong>de broek / de spijkerbroek</strong> (pantolon / kot)</li>
                 <li><strong>het T-shirt / het overhemd</strong> (tişört / gömlek)</li>
-                <li><strong>de trui</strong> (kazak / kazak)</li>
+                <li><strong>de trui</strong> (kazak / süveter)</li>
                 <li><strong>de bloes</strong> (bluz)</li>
                 <li><strong>de rok / de jurk</strong> (etek / elbise)</li>
                 <li><strong>de jas / het pak</strong> (mont / takım elbise)</li>
                 <li><strong>de schoenen</strong> (ayakkabılar)</li>
               </ul>
+              <p className="mt-3 text-xs text-pink-200"><strong>Konuşma Pratiği (Opdracht 3):</strong> <em>Wat draagt hij / zij? Wat heeft hij / zij aan?</em> (O ne giyiyor?)</p>
             </div>
           </div>
         ) : (
@@ -191,7 +202,7 @@ export const chapter7Sections = [
                 <li><strong>geel</strong> (yellow), <strong>oranje</strong> (orange)</li>
                 <li><strong>groen</strong> (green)</li>
               </ul>
-              <p className="mt-3 text-xs text-purple-200"><strong>Extra:</strong> donkerblauw (dark blue), lichtgeel (light yellow), effen (plain/solid), geruit (checkered), gestreept (striped).</p>
+              <p className="mt-3 text-xs text-purple-200"><strong>Extra:</strong> donkerblauw (dark blue), donkerbruin (dark brown), lichtgeel (light yellow), lichtgroen (light green), effen (plain/solid), geruit (checkered), gebloemd (flowered), gestreept (striped).</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #ec4899' }}>
@@ -199,12 +210,13 @@ export const chapter7Sections = [
               <ul style={{ color: '#cbd5e1', listStyleType: 'none', padding: 0, margin: 0 }}>
                 <li><strong>de broek / de spijkerbroek</strong> (trousers / jeans)</li>
                 <li><strong>het T-shirt / het overhemd</strong> (T-shirt / button-up shirt)</li>
-                <li><strong>de trui</strong> (sweater)</li>
+                <li><strong>de trui</strong> (sweater / jumper)</li>
                 <li><strong>de bloes</strong> (blouse)</li>
                 <li><strong>de rok / de jurk</strong> (skirt / dress)</li>
                 <li><strong>de jas / het pak</strong> (coat / suit)</li>
                 <li><strong>de schoenen</strong> (shoes)</li>
               </ul>
+              <p className="mt-3 text-xs text-pink-200"><strong>Speaking Practice (Opdracht 3):</strong> <em>Wat draagt hij / zij? Wat heeft hij / zij aan?</em> (What is he/she wearing?)</p>
             </div>
           </div>
         )}
@@ -213,14 +225,16 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Kleur en Kleding",
+        instructionTr: "Akıllı Alıştırmalar: Renkler ve kıyafetler.",
+        instructionEn: "Smart Exercises: Colours and clothing.",
         isExtra: true,
         questions: [
-          { id: "7.3_smart_1", type: "fill_in", question: "Vertaal (Translate): 'Ben pembe bir elbise arıyorum. / I'm looking for a pink dress.' -> Ik zoek een ________ jurk.", correctAnswer: "roze" },
-          { id: "7.3_smart_2", type: "multiple_choice", question: "Wat is 'de jas' in het Engels of Turks?", options: ["the dress / elbise", "the coat / mont", "the skirt / etek"], correctAnswer: "the coat / mont" },
-          { id: "7.3_smart_3", type: "multiple_choice", question: "Welke kleding draag je op je benen? (Which clothing do you wear on your legs?)", options: ["De spijkerbroek", "De trui", "De bloes", "De jas"], correctAnswer: "De spijkerbroek" },
-          { id: "7.3_smart_4", type: "multiple_choice", question: "Welk kledingstuk draag je als het buiten koud en winderig is?", options: ["Een warme jas en een sjaal", "Alleen een T-shirt", "Een zwembroek", "Een korte rok"], correctAnswer: "Een warme jas en een sjaal" },
-          { id: "7.3_smart_5", type: "multiple_choice", question: "Wat betekent de kleur 'oranje' voor Nederland?", options: ["Het is de nationale kleur van het koningshuis en de nationale teams.", "Het is de kleur van het openbaar vervoer.", "Het betekent dat winkels gesloten zijn.", "Het is de traditionele kleur voor bruiloften."], correctAnswer: "Het is de nationale kleur van het koningshuis en de nationale teams." },
-          { id: "7.3_smart_6", type: "multiple_choice", question: "Wat is het meervoud van 'de schoen'?", options: ["de schoenen", "de schoens", "de schoenenen", "de schoen"], correctAnswer: "de schoenen" }
+          { id: "7.3_smart_1", type: "fill_in", question: "Vertaal (Translate): 'Ben pembe bir elbise arıyorum. / I'm looking for a pink dress.' -> Ik zoek een ________ jurk.", correctAnswer: "roze", hintTr: "‘pembe’ renginin Hollandacası (değişken -e eki almaz).", hintEn: "Dutch colour word for ‘pink’ (does not add -e).", explanationTr: "‘roze’ ‘pembe’ demektir. Sonu zaten -e ile bittiği için isim önünde ekstra -e eki almaz: ‘een roze jurk’.", explanationEn: "‘roze’ means ‘pink’. Because it already ends in -e, it stays ‘roze’ before a noun (‘een roze jurk’)." },
+          { id: "7.3_smart_2", type: "multiple_choice", question: "Wat is 'de jas' in het Engels of Turks?", options: ["the dress / elbise", "the coat / mont", "the skirt / etek"], correctAnswer: "the coat / mont", explanationTr: "‘de jas’ Türkçe ‘mont / kaban / ceket’, İngilizce ‘coat’ demektir. Elbise ‘de jurk’, etek ise ‘de rok’tur.", explanationEn: "‘de jas’ means ‘coat’ (TR: mont). ‘the dress’ is ‘de jurk’ and ‘the skirt’ is ‘de rok’." },
+          { id: "7.3_smart_3", type: "multiple_choice", question: "Welke kleding draag je op je benen? (Which clothing do you wear on your legs?)", options: ["De spijkerbroek", "De trui", "De bloes", "De jas"], correctAnswer: "De spijkerbroek", explanationTr: "‘de spijkerbroek’ (kot pantolon) bacaklara giyilir. ‘de trui’ (kazak), ‘de bloes’ (bluz) ve ‘de jas’ (mont) üst bedene giyilir.", explanationEn: "‘De spijkerbroek’ (jeans) is worn on your legs, whereas a sweater (trui), blouse (bloes), and coat (jas) are worn on the upper body." },
+          { id: "7.3_smart_4", type: "multiple_choice", question: "Welk kledingstuk draag je als het buiten koud en winderig is?", options: ["Een warme jas en een sjaal", "Alleen een T-shirt", "Een zwembroek", "Een korte rok"], correctAnswer: "Een warme jas en een sjaal", explanationTr: "Dışarısı soğuk ve rüzgarlı olduğunda sıcak tutan bir mont ve atkı (‘een warme jas en een sjaal’) giyilir. Tişört, mayo (zwembroek) ve kısa etek soğuk havaya uygun değildir.", explanationEn: "In cold, windy weather you wear a warm coat and a scarf (‘een warme jas en een sjaal’)." },
+          { id: "7.3_smart_5", type: "multiple_choice", question: "Wat betekent de kleur 'oranje' voor Nederland?", options: ["Het is de nationale kleur van het koningshuis en de nationale teams.", "Het is de kleur van het openbaar vervoer.", "Het betekent dat winkels gesloten zijn.", "Het is de traditionele kleur voor bruiloften."], correctAnswer: "Het is de nationale kleur van het koningshuis en de nationale teams.", explanationTr: "Turuncu (‘oranje’), Hollanda kraliyet ailesinin (Huis van Oranje) ve milli spor takımlarının ulusal rengidir (örneğin Kral Günü'nde ve maçlarda herkes turuncu giyer).", explanationEn: "Orange (‘oranje’) is the national colour of the Dutch royal family (House of Orange) and Dutch national sports teams." },
+          { id: "7.3_smart_6", type: "multiple_choice", question: "Wat is het meervoud van 'de schoen'?", options: ["de schoenen", "de schoens", "de schoenenen", "de schoen"], correctAnswer: "de schoenen", explanationTr: "‘de schoen’ (ayakkabı) kelimesinin çoğulu ‘-en’ eklenerek ‘de schoenen’ olur.", explanationEn: "The plural of ‘de schoen’ is formed regularly with -en: ‘de schoenen’." }
         ]
       }
     ]
@@ -238,6 +252,8 @@ export const chapter7Sections = [
             <p className="text-sm text-slate-300">Mağazada kendinizi ifade etmek için bu kalıpları mutlaka bilin:</p>
             <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
               <li><strong>Welke maat hebt u?</strong> ➔ Ik heb maat 40.</li>
+              <li><strong>Welk merk zoekt u?</strong> (Hangi markayı arıyorsunuz?)</li>
+              <li><strong>een laag model / een strak model</strong> (düşük bel / dar kesim model)</li>
               <li><strong>Hebt u hem in een kleinere / grotere maat?</strong> (Bunun daha küçük/büyük bedeni var mı?)</li>
               <li><strong>Hebt u deze broek ook in het zwart?</strong> (Bu pantolonun siyahı da var mı?)</li>
               <li><strong>Waar kan ik ze passen?</strong> (Bunları nerede deneyebilirim?) ➔ Daar zijn de <strong>paskamers</strong>.</li>
@@ -258,6 +274,8 @@ export const chapter7Sections = [
             <p className="text-sm text-slate-300">You must know these phrases to express yourself in a store:</p>
             <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
               <li><strong>Welke maat hebt u?</strong> ➔ Ik heb maat 40.</li>
+              <li><strong>Welk merk zoekt u?</strong> (Which brand are you looking for?)</li>
+              <li><strong>een laag model / een strak model</strong> (a low-rise style / a tight style)</li>
               <li><strong>Hebt u hem in een kleinere / grotere maat?</strong> (Do you have it in a smaller/larger size?)</li>
               <li><strong>Hebt u deze broek ook in het zwart?</strong> (Do you also have these pants in black?)</li>
               <li><strong>Waar kan ik ze passen?</strong> (Where can I try them on?) ➔ Daar zijn de <strong>paskamers</strong> (fitting rooms).</li>
@@ -278,24 +296,32 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 4: Bedenk vragen bij de volgende antwoorden. (Think of questions for the following answers.)",
+        instructionTr: "Alıştırma 4: Verilen cevaplara uygun soruları seçin.",
+        instructionEn: "Exercise 4: Choose the matching question for each answer.",
         isExtra: false,
         questions: [
-          { id: "7.6_opd4_1", type: "multiple_choice", question: "Antwoord: 'Ik heb maat 42.' Wat was de vraag?", options: ["Waar kan ik dit passen?", "Welke maat hebt u?", "Hebt u deze ook in het zwart?"], correctAnswer: "Welke maat hebt u?" },
-          { id: "7.6_opd4_2", type: "multiple_choice", question: "Antwoord: 'Nee, het spijt me, dit is de grootste maat.' Wat was de vraag?", options: ["Hebt u deze in een grotere maat?", "Hoe zit de broek?", "Wat voor model zoekt u?"], correctAnswer: "Hebt u deze in een grotere maat?" },
-          { id: "7.6_opd4_3", type: "multiple_choice", question: "Antwoord: 'De paskamers zijn daar, bij het raam.' Wat was de vraag?", options: ["Waar kan ik dit passen?", "Kan ik pinnen?", "Welk merk zoekt u?"], correctAnswer: "Waar kan ik dit passen?" },
-          { id: "7.6_opd4_4", type: "multiple_choice", question: "Antwoord: 'Nee, de jurk zit niet goed, hij is te klein.' Wat was de vraag?", options: ["Welke kleur jurk wilt u?", "Zit de jurk goed? / Hoe zit hij?", "Hebt u hem in een kleinere maat?"], correctAnswer: "Zit de jurk goed? / Hoe zit hij?" }
+          { id: "7.6_opd4_1", type: "multiple_choice", question: "1. Antwoord: 'Ik heb maat 42.' Wat was de vraag?", options: ["Waar kan ik dit passen?", "Welke maat hebt u?", "Hebt u deze ook in het zwart?"], correctAnswer: "Welke maat hebt u?", explanationTr: "Cevapta beden (‘Ik heb maat 42’) söylendiği için soru beden soran ‘Welke maat hebt u?’ olmalıdır.", explanationEn: "Since the answer gives a clothing size (‘Ik heb maat 42’), the matching question is ‘Welke maat hebt u?’ (What size do you wear?)." },
+          { id: "7.6_opd4_2", type: "multiple_choice", question: "2. Antwoord: 'Nee, het spijt me, dit is de grootste maat van deze rok.' Wat was de vraag?", options: ["Hebt u deze rok in een grotere maat?", "Hoe zit de rok?", "Wat voor model zoekt u?"], correctAnswer: "Hebt u deze rok in een grotere maat?", explanationTr: "Cevapta ‘Üzgünüm, bu eteğin en büyük bedeni bu’ dendiğine göre müşteri daha büyük bir beden sormuştur: ‘Hebt u deze rok in een grotere maat?’", explanationEn: "The reply states it is the largest size available, so the customer asked ‘Hebt u deze rok in een grotere maat?’ (Do you have this skirt in a larger size?)." },
+          { id: "7.6_opd4_3", type: "multiple_choice", question: "5. Antwoord: 'De paskamers zijn daar, bij het raam.' Wat was de vraag?", options: ["Waar kan ik dit passen?", "Kan ik pinnen?", "Welk merk zoekt u?"], correctAnswer: "Waar kan ik dit passen?", explanationTr: "Cevap ‘Deneme kabinleri orada, pencerenin yanında’ olduğu için soru ‘Bunu nerede deneyebilirim?’ (‘Waar kan ik dit passen?’) olmalıdır.", explanationEn: "Because the answer tells where the fitting rooms are, the question was ‘Waar kan ik dit passen?’ (Where can I try this on?)." },
+          { id: "7.6_opd4_4", type: "multiple_choice", question: "6. Antwoord: 'Nee, de jurk zit niet goed, hij is te klein.' Wat was de vraag?", options: ["Welke kleur jurk wilt u?", "Zit de jurk goed? / Hoe zit hij?", "Hebt u hem in een kleinere maat?"], correctAnswer: "Zit de jurk goed? / Hoe zit hij?", explanationTr: "Cevapta elbisenin iyi oturmadığı ve çok küçük olduğu söyleniyor (‘zit niet goed, hij is te klein’), dolayısıyla soru ‘Elbise iyi oturdu mu / nasıl oldu?’dur.", explanationEn: "The answer says the dress doesn't fit well (‘zit niet goed’), which directly answers ‘Zit de jurk goed? / Hoe zit hij?’." },
+          { id: "7.6_opd4_5", type: "multiple_choice", question: "3. Antwoord: 'Ja, ik heb de broek in het zwart, wit en blauw.' Wat was de vraag?", options: ["Hebt u de broek ook in andere kleuren?", "Welke maat hebt u?", "Hoe zit de broek?"], correctAnswer: "Hebt u de broek ook in andere kleuren?", explanationTr: "Cevapta pantolonun siyah, beyaz ve mavi renklerinin olduğu belirtiliyor; bu yüzden soru başka renkleri soran ‘Hebt u de broek ook in andere kleuren?’dır.", explanationEn: "The reply lists available colours (black, white, blue), so the question asked about other colours (‘Hebt u de broek ook in andere kleuren?’)." },
+          { id: "7.6_opd4_6", type: "multiple_choice", question: "4. Antwoord: 'Nee, van dat merk hebben we geen kleding.' Wat was de vraag?", options: ["Hebt u ook kleding van dat merk?", "Waar zijn de paskamers?", "Kan ik pinnen?"], correctAnswer: "Hebt u ook kleding van dat merk?", explanationTr: "Cevap ‘Hayır, o markadan kıyafetimiz yok’ şeklindedir; doğru soru belirli bir markayı soran ‘Hebt u ook kleding van dat merk?’dır.", explanationEn: "The reply says they carry no clothes of that brand, matching the question ‘Hebt u ook kleding van dat merk?’." }
         ]
       },
       {
         instruction: "Opdracht 5: Modale werkwoorden invullen (kan, wil, zal, kunt, enz. / Fill in modal verbs)",
+        instructionTr: "Alıştırma 5: Boşlukları uygun kip fiiliyle (kan, wil, zal, kunt vb.) doldurun.",
+        instructionEn: "Exercise 5: Fill in the blanks with the appropriate modal verb (kan, wil, zal, kunt, etc.).",
         isExtra: false,
         questions: [
-          { id: "7.6_opd5_1", type: "fill_in", question: "________ ik u helpen? Nee, wij kijken alleen even.", correctAnswer: "Kan" },
-          { id: "7.6_opd5_2", type: "fill_in", question: "________ u een donkere of lichte spijkerrok? Liever een lichte.", correctAnswer: "Wilt" },
-          { id: "7.6_opd5_3", type: "fill_in", question: "Dat is dan €44,90. ________ ik pinnen?", correctAnswer: "Kan" },
-          { id: "7.6_opd5_4", type: "fill_in", question: "Hebt u deze broek in het zwart? Ik ________ even kijken. (Ik ga kijken)", correctAnswer: "zal" },
-          { id: "7.6_opd5_5", type: "fill_in", question: "Zit deze broek goed? Nee, ik ________ een kleinere maat hebben. (I want to have)", correctAnswer: "wil" },
-          { id: "7.6_opd5_6", type: "fill_in", question: "________ ik deze trui in maat 38 bestellen? Ja, dat kan. (U)", correctAnswer: "Kunt" }
+          { id: "7.6_opd5_1", type: "fill_in", question: "1. ________ ik u helpen? Nee, ik kijk alleen even.", correctAnswer: "Kan", hintTr: "‘ik’ öznesi ile ‘yardım edebilir miyim?’ anlamındaki ‘kunnen’ fiili (cümlenin başında büyük harfle).", hintEn: "Present tense of ‘kunnen’ with ‘ik’ (capitalized at the start of the sentence).", explanationTr: "Mağazada yardım teklif ederken ‘Kan ik u helpen?’ kalıbı kullanılır. ‘kunnen’ fiilinin ‘ik’ çekimi ‘kan’dır.", explanationEn: "‘Kan ik u helpen?’ is the standard shop offer (‘Can I help you?’). With ‘ik’, ‘kunnen’ is conjugated as ‘kan’." },
+          { id: "7.6_opd5_2", type: "fill_in", question: "2. ________ u een donkere of lichte spijkerrok? Liever een lichte.", correctAnswer: "Wilt", hintTr: "Resmi ‘u’ öznesi ile ‘istemek’ (‘willen’) fiilinin soru cümlesindeki biçimi (büyük harfle).", hintEn: "Present tense of ‘willen’ with formal ‘u’ (capitalized).", explanationTr: "‘u’ (siz) öznesi ile ‘willen’ fiili soru cümlesinde genellikle ‘Wilt u...?’ şeklinde -t alır (Cevapta da ‘Liever een lichte’ tercih belirtilir).", explanationEn: "With formal ‘u’, ‘willen’ takes -t: ‘Wilt u...?’ (Do you want...?)." },
+          { id: "7.6_opd5_3", type: "fill_in", question: "3. Dat is dan €44,90. ________ ik pinnen?", correctAnswer: "Kan", hintTr: "‘ik’ öznesi ile ‘kunnen’ (‘...abilir miyim?’) fiili, cümle başında büyük harfle.", hintEn: "Modal verb ‘kunnen’ for ‘ik’ (capitalized).", explanationTr: "Kartla ödeme izni isterken ‘Kan ik pinnen?’ denir. ‘kunnen’ fiilinin ‘ik’ çekimi ‘kan’dır.", explanationEn: "‘Kan ik pinnen?’ means ‘Can I pay by card?’. ‘kunnen’ conjugates to ‘kan’ with ‘ik’." },
+          { id: "7.6_opd5_4", type: "fill_in", question: "4. Hebt u deze broek in het zwart? Ik ________ even kijken. (Ik ga kijken / zullen)", correctAnswer: "zal", hintTr: "‘zullen’ fiilinin ‘ik’ öznesi için şimdiki zaman çekimi (küçük harfle).", hintEn: "Present tense of ‘zullen’ with ‘ik’ (lowercase).", explanationTr: "Bir şeyi hemen yapacağınıza söz verirken ‘Ik zal even kijken’ (Bir bakayım) kalıbı kullanılır. ‘zullen’ fiilinin ‘ik’ çekimi ‘zal’dır.", explanationEn: "To offer to do something right away (‘I will have a look’), Dutch uses ‘zullen’: ‘Ik zal even kijken.’" },
+          { id: "7.6_opd5_5", type: "fill_in", question: "6. Zit deze broek goed? Nee, ik ________ een kleinere maat hebben. (I want to have)", correctAnswer: "wil", hintTr: "‘willen’ (istemek) fiilinin ‘ik’ öznesiyle çekimi (küçük harfle).", hintEn: "Present tense of ‘willen’ with ‘ik’ (lowercase).", explanationTr: "‘willen’ (istemek) fiili ‘ik’ öznesiyle ‘wil’ olur: ‘ik wil een kleinere maat hebben’ (Daha küçük bir beden istiyorum).", explanationEn: "With ‘ik’, ‘willen’ becomes ‘wil’: ‘ik wil een kleinere maat hebben’ (I want a smaller size)." },
+          { id: "7.6_opd5_6", type: "fill_in", question: "8. ________ u deze trui in maat 38 bestellen? Ja, dat kan. (kunnen)", correctAnswer: "Kunt", hintTr: "‘kunnen’ fiilinin ‘u’ öznesi için kibar biçimi (cümle başında büyük harfle).", hintEn: "Polite form of ‘kunnen’ with ‘u’ (capitalized).", explanationTr: "Resmi ‘u’ öznesi ile ‘kunnen’ fiili ‘kunt’ (veya ‘kan’) olarak çekimlenir; parantezdeki ipucu ve cevap (‘Ja, dat kan’) ‘kunnen’ gerektirir: ‘Kunt u...?’.", explanationEn: "With formal ‘u’, ‘kunnen’ is conjugated as ‘Kunt’ in polite questions: ‘Kunt u deze trui... bestellen?’" },
+          { id: "7.6_opd5_7", type: "fill_in", question: "5. Misschien is dit shirt te groot. U ________ het wel even passen. (kunnen)", correctAnswer: "kunt", hintTr: "‘kunnen’ fiilinin ‘u’ öznesi ile çekimi (küçük harfle).", hintEn: "Form of ‘kunnen’ matching ‘u’ (lowercase).", explanationTr: "‘U kunt het wel even passen’ (Bir deneyebilirsiniz) cümlesinde ‘u’ öznesinden sonra ‘kunnen’ fiili ‘kunt’ şeklinde çekimlenir.", explanationEn: "After formal ‘u’, ‘kunnen’ takes ‘kunt’: ‘U kunt het wel even passen’ (You can just try it on)." },
+          { id: "7.6_opd5_8", type: "fill_in", question: "7. ________ ik deze trui nemen? Hij staat je goed. (zullen)", correctAnswer: "Zal", hintTr: "Öneri/danışma sorusu için ‘zullen’ fiilinin ‘ik’ çekimi (büyük harfle).", hintEn: "First-person singular of ‘zullen’ for making a suggestion (capitalized).", explanationTr: "‘... alayım mı?’ anlamında kendi niyetini danışırken ‘Zal ik deze trui nemen?’ (‘zullen’ -> ‘zal’) kalıbı kullanılır.", explanationEn: "For ‘Shall I...?’ questions, Dutch uses ‘Zal ik...?’ (‘zullen’ conjugated for ‘ik’)." }
         ]
       }
     ]
@@ -316,10 +342,11 @@ export const chapter7Sections = [
             <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
               <li>klein ➔ klein<strong>er</strong> (dan) ➔ het klein<strong>st</strong></li>
               <li>groot ➔ grot<strong>er</strong> (dan) ➔ het groot<strong>st</strong></li>
-              <li>duur ➔ duurd<strong>er</strong> (dan) ➔ het duur<strong>st</strong></li>
+              <li>duur ➔ duur<strong>der</strong> (dan) ➔ het duur<strong>st</strong> <em>(-r ile biten sıfatlara -der eklenir: lekker ➔ lekkerder)</em></li>
             </ul>
-            <p className="text-sm text-amber-200 italic mt-1">"Deze broek is <strong>duurder dan</strong> die broek."</p>
-            <p className="text-sm text-amber-200 italic">"Deze broek is <strong>even duur als</strong> het t-shirt." (Eşitlik durumunda 'even...als' kullanılır).</p>
+            <p className="text-sm text-amber-200 italic mt-2">"Deze broek is <strong>duurder dan</strong> die broek."</p>
+            <p className="text-sm text-amber-200 italic">"Deze broek is <strong>even duur als</strong> het t-shirt." / "Ik ben <strong>net zo groot als</strong> jij." (Eşitlikte 'even ... als' veya 'net zo ... als' kullanılır).</p>
+            <p className="text-xs text-slate-300 mt-2"><strong>Konum Kuralı:</strong> İsimden önce gelebilir (<em>een mooiere kleur</em>, <em>de oudste man</em>). Fiilden sonra gelir (<em>Ik eet het liefst spaghetti</em>), ancak <strong>vinden</strong> fiilinde de kullanılır (<em>Peter vindt biefstuk het lekkerst</em>).</p>
 
             <h4 className="font-bold text-rose-400 mt-4">Onregelmatig (Düzensiz - EZBERLE!):</h4>
             <table className="w-full text-sm text-slate-200 mt-2">
@@ -341,10 +368,11 @@ export const chapter7Sections = [
             <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
               <li>klein ➔ klein<strong>er</strong> (dan) ➔ het klein<strong>st</strong></li>
               <li>groot ➔ grot<strong>er</strong> (dan) ➔ het groot<strong>st</strong></li>
-              <li>duur ➔ duurd<strong>er</strong> (dan) ➔ het duur<strong>st</strong></li>
+              <li>duur ➔ duur<strong>der</strong> (dan) ➔ het duur<strong>st</strong> <em>(Adjectives ending in -r take -der: lekker ➔ lekkerder)</em></li>
             </ul>
-            <p className="text-sm text-amber-200 italic mt-1">"Deze broek is <strong>duurder dan</strong> die broek."</p>
-            <p className="text-sm text-amber-200 italic">"Deze broek is <strong>even duur als</strong> het t-shirt." (In cases of equality, 'even...als' (as...as) is used).</p>
+            <p className="text-sm text-amber-200 italic mt-2">"Deze broek is <strong>duurder dan</strong> die broek."</p>
+            <p className="text-sm text-amber-200 italic">"Deze broek is <strong>even duur als</strong> het t-shirt." / "Ik ben <strong>net zo groot als</strong> jij." (For equality, use 'even ... als' or 'net zo ... als').</p>
+            <p className="text-xs text-slate-300 mt-2"><strong>Placement Rule:</strong> Can precede a noun (<em>een mooiere kleur</em>, <em>de oudste man</em>) or follow the verb (<em>Ik eet het liefst spaghetti</em>; with <strong>vinden</strong>: <em>Peter vindt biefstuk het lekkerst</em>).</p>
 
             <h4 className="font-bold text-rose-400 mt-4">Onregelmatig (Irregular - MEMORIZE!):</h4>
             <table className="w-full text-sm text-slate-200 mt-2">
@@ -363,26 +391,30 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 6: Kies het goede woord. (Choose the correct word.)",
+        instructionTr: "Alıştırma 6: Cümleye uygun doğru sıfat biçimini (yalın, comparatief veya superlatief) seçin.",
+        instructionEn: "Exercise 6: Choose the correct adjective form (base, comparative, or superlative).",
         isExtra: false,
         questions: [
-          { id: "7.7_opd6_1", type: "multiple_choice", question: "1. Vind je rood ________ dan blauw?", options: ["mooi", "mooier"], correctAnswer: "mooier" },
-          { id: "7.7_opd6_2", type: "multiple_choice", question: "2. Is les 6 ________ dan les 7?", options: ["leuker", "het leukst"], correctAnswer: "leuker" },
-          { id: "7.7_opd6_3", type: "multiple_choice", question: "3. Vind je paella ________ ?", options: ["lekker", "lekkerder"], correctAnswer: "lekker" },
-          { id: "7.7_opd6_4", type: "multiple_choice", question: "4. Welke cursist is ________ in de les?", options: ["vaker", "het vaakst"], correctAnswer: "het vaakst" },
-          { id: "7.7_opd6_5", type: "multiple_choice", question: "5. Welke spijkerbroek is ________ ?", options: ["goedkoop", "het goedkoopst"], correctAnswer: "het goedkoopst" },
-          { id: "7.7_opd6_6", type: "multiple_choice", question: "6. Zijn de tomaten op de markt ________ dan in de winkel?", options: ["rood", "roder"], correctAnswer: "roder" },
-          { id: "7.7_opd6_7", type: "multiple_choice", question: "7. Vind je een laag model ________ dan een hoog model?", options: ["prettiger", "het prettigst"], correctAnswer: "prettiger" },
-          { id: "7.7_opd6_8", type: "multiple_choice", question: "8. Is de cappuccino ________ of ________?", options: ["duurder", "het duurst"], correctAnswer: "het duurst" },
-          { id: "7.7_opd6_9", type: "multiple_choice", question: "9. Spreek je ________ Engels dan Nederlands?", options: ["beter", "het best"], correctAnswer: "beter" },
-          { id: "7.7_opd6_10", type: "multiple_choice", question: "10. Houd je ________ van groente dan van fruit?", options: ["meer", "het meest"], correctAnswer: "meer" }
+          { id: "7.7_opd6_1", type: "multiple_choice", question: "1. Vind je rood ________ dan blauw?", options: ["mooi", "mooier"], correctAnswer: "mooier", explanationTr: "Cümlede ‘dan’ (kırmızı mı maviden daha güzel?) bulunduğu için karşılaştırma (comparatief) gerekir: ‘mooi’ -> ‘mooier’.", explanationEn: "Because ‘dan’ (than) compares red to blue, you need the comparative form: ‘mooier’." },
+          { id: "7.7_opd6_2", type: "multiple_choice", question: "2. Is les 6 ________ dan les 7?", options: ["leuker", "het leukst"], correctAnswer: "leuker", explanationTr: "İki dersi (‘les 6’ ve ‘les 7’) ‘dan’ ile karşılaştırdığımız için comparatief olan ‘leuker’ (daha eğlenceli) kullanılır.", explanationEn: "Comparing two lessons with ‘dan’ requires the comparative: ‘leuker’ (more fun)." },
+          { id: "7.7_opd6_3", type: "multiple_choice", question: "3. Vind je paella ________ ?", options: ["lekker", "lekkerder"], correctAnswer: "lekker", explanationTr: "Burada başka bir yemekle karşılaştırma (‘dan’) yoktur; sadece ‘Paellayı lezzetli buluyor musun?’ diye sorulduğu için yalın sıfat ‘lekker’ kullanılır.", explanationEn: "There is no comparison with another dish here, so the base adjective ‘lekker’ is used." },
+          { id: "7.7_opd6_4", type: "multiple_choice", question: "4. Welke cursist is ________ in de les?", options: ["vaker", "het vaakst"], correctAnswer: "het vaakst", explanationTr: "‘Hangi kursiyer derste EN sık bulunuyor?’ anlamında tüm grup içindeki en üstünlüğü sorduğu için superlatief ‘het vaakst’ kullanılır.", explanationEn: "Asking which student attends most often out of everyone requires the superlative: ‘het vaakst’." },
+          { id: "7.7_opd6_5", type: "multiple_choice", question: "5. Welke spijkerbroek is ________ ?", options: ["goedkoop", "het goedkoopst"], correctAnswer: "het goedkoopst", explanationTr: "‘Welke spijkerbroek is het goedkoopst?’ (Hangi kot pantolon en ucuz?) sorusunda mağazadakiler arasından ‘en’ ucuzu sorulduğu için superlatief ‘het goedkoopst’ seçilir.", explanationEn: "Asking which pair of jeans is the cheapest overall uses the superlative: ‘het goedkoopst’." },
+          { id: "7.7_opd6_6", type: "multiple_choice", question: "6. Zijn de tomaten op de markt ________ dan in de winkel?", options: ["rood", "roder"], correctAnswer: "roder", explanationTr: "Pazardaki ve dükkandaki domatesler ‘dan’ ile karşılaştırıldığı için ‘rood’ sıfatının comparatief hali ‘roder’ kullanılır (açık hecede çift oo tek o'ya düşer).", explanationEn: "Comparing market tomatoes to shop tomatoes with ‘dan’ requires the comparative ‘roder’ (double ‘oo’ becomes single ‘o’ in the open syllable)." },
+          { id: "7.7_opd6_7", type: "multiple_choice", question: "7. Vind je een laag model ________ dan een hoog model?", options: ["prettiger", "het prettigst"], correctAnswer: "prettiger", explanationTr: "‘een laag model’ ve ‘een hoog model’ kelimeleri ‘dan’ ile karşılaştırıldığı için comparatief ‘prettiger’ (daha rahat/hoş) kullanılır.", explanationEn: "Comparing two styles with ‘dan’ requires the comparative: ‘prettiger’." },
+          { id: "7.7_opd6_8", type: "multiple_choice", question: "8. Is de cappuccino ________ van allemaal? (superlatief)", options: ["duurder", "het duurst"], correctAnswer: "het duurst", explanationTr: "‘van allemaal’ (hepsinin arasında en...) ifadesi superlatief gerektirir: ‘duur’ -> ‘het duurst’.", explanationEn: "‘van allemaal’ (of all) signals the superlative form: ‘het duurst’ (the most expensive)." },
+          { id: "7.7_opd6_9", type: "multiple_choice", question: "9. Spreek je ________ Engels dan Nederlands?", options: ["beter", "het best"], correctAnswer: "beter", explanationTr: "İki dil (‘Engels’ ve ‘Nederlands’) ‘dan’ ile karşılaştırıldığı için ‘goed’ sıfatının düzensiz comparatief hali olan ‘beter’ (daha iyi) kullanılır.", explanationEn: "Comparing English and Dutch with ‘dan’ takes the irregular comparative of ‘goed’: ‘beter’ (better)." },
+          { id: "7.7_opd6_10", type: "multiple_choice", question: "10. Houd je ________ van groente dan van fruit?", options: ["meer", "het meest"], correctAnswer: "meer", explanationTr: "Sebze ve meyve ‘dan’ ile karşılaştırıldığı için ‘veel’ kelimesinin düzensiz comparatief hali olan ‘meer’ (daha çok) kullanılır.", explanationEn: "Comparing vegetables and fruit with ‘dan’ uses the irregular comparative of ‘veel’: ‘meer’ (more)." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises: Irregulars Test)",
+        instructionTr: "Akıllı Alıştırmalar: Düzensiz karşılaştırma ve üstünlük dereceleri (graag).",
+        instructionEn: "Smart Exercises: Irregular comparatives and superlatives (graag).",
         isExtra: true,
         questions: [
-          { id: "7.7_smart_1", type: "fill_in", question: "Wat eet je ________, stamppot of spaghetti? (graag -> comparatief)", correctAnswer: "liever" },
-          { id: "7.7_smart_2", type: "fill_in", question: "Naar welk land ga je ________ op vakantie? (graag -> superlatief)", correctAnswer: "het liefst" }
+          { id: "7.7_smart_1", type: "fill_in", question: "Wat eet je ________, stamppot of spaghetti? (graag -> comparatief)", correctAnswer: "liever", hintTr: "‘graag’ kelimesinin düzensiz karşılaştırma (comparatief) biçimi.", hintEn: "Irregular comparative form of ‘graag’.", explanationTr: "‘graag’ (severek) kelimesinin comparatief hali düzensizdir ve ‘liever’ (tercihen / daha çok severek) olur.", explanationEn: "The irregular comparative of ‘graag’ is ‘liever’ (prefer / rather)." },
+          { id: "7.7_smart_2", type: "fill_in", question: "Naar welk land ga je ________ op vakantie? (graag -> superlatief)", correctAnswer: "het liefst", hintTr: "‘graag’ kelimesinin düzensiz en üstünlük (superlatief) biçimi (2 kelime).", hintEn: "Irregular superlative form of ‘graag’ (2 words).", explanationTr: "‘graag’ kelimesinin superlatief hali ‘het liefst’tir (en çok severek / en tercih ederek).", explanationEn: "The irregular superlative of ‘graag’ is ‘het liefst’ (most preferably)." }
         ]
       }
     ]
@@ -411,7 +443,7 @@ export const chapter7Sections = [
                 <tr className="bg-white/5"><td className="font-bold text-emerald-300">Meervoud (Tüm Çoğullar)</td><td><strong>deze</strong> (deze broeken)</td><td><strong>die</strong> (die broeken)</td></tr>
               </tbody>
             </table>
-            <p className="text-xs text-slate-400 mt-3">İpucu: 'de' artikeli alan kelimeler her zaman D harfiyle başlayan işaret zamirlerini alır (deze/die). 'het' artikeli alan kelimeler ise T ile bitenleri alır (dit/dat).</p>
+            <p className="text-xs text-slate-400 mt-3">İpucu (Son harf kuralı): <strong>de</strong> gibi <strong>-e</strong> ile biten kelimeler <strong>deze / die</strong> alır. <strong>het</strong> gibi <strong>-t</strong> ile biten kelimeler ise <strong>dit / dat</strong> alır.</p>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #0ea5e9', marginBottom: '20px' }}>
@@ -430,7 +462,7 @@ export const chapter7Sections = [
                 <tr className="bg-white/5"><td className="font-bold text-emerald-300">Meervoud (All Plurals)</td><td><strong>deze</strong> (deze broeken)</td><td><strong>die</strong> (die broeken)</td></tr>
               </tbody>
             </table>
-            <p className="text-xs text-slate-400 mt-3">Tip: Words with the article 'de' always take demonstrative pronouns starting with the letter D (deze/die). Words with the article 'het' take the ones ending in T (dit/dat).</p>
+            <p className="text-xs text-slate-400 mt-3">Memory trick (Last-letter rule): Just like <strong>de</strong> ends in <strong>-e</strong>, use <strong>deze / die</strong>. Just like <strong>het</strong> ends in <strong>-t</strong>, use <strong>dit / dat</strong>.</p>
           </div>
         )}
       </>
@@ -438,18 +470,20 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 8 & 9: Vul in: deze, die, dit of dat. (Let op het artikel van het woord!)",
+        instructionTr: "Alıştırma 8 & 9: Kelimenin artikeline (de/het) ve mesafeye göre deze, die, dit veya dat seçin.",
+        instructionEn: "Exercise 8 & 9: Choose deze, die, dit, or dat based on the noun's article (de/het) and distance.",
         isExtra: false,
         questions: [
-          { id: "7.8_opd8_1", type: "multiple_choice", question: "Neem je _______ rode paprika (de) of _______ groene?", options: ["deze / die", "dit / dat"], correctAnswer: "deze / die" },
-          { id: "7.8_opd8_2", type: "multiple_choice", question: "Ober, _______ biefstuk (de) is niet vers!", options: ["deze", "dit"], correctAnswer: "deze" },
-          { id: "7.8_opd8_3", type: "multiple_choice", question: "Wie is _______ docent (de), daar in de kantine?", options: ["die", "dat"], correctAnswer: "die" },
-          { id: "7.8_opd8_4", type: "multiple_choice", question: "Ik houd van ijs, maar _______ ijs (het) vind ik niet lekker.", options: ["dit / dat", "deze / die"], correctAnswer: "dit / dat" },
-          { id: "7.8_opd8_5", type: "multiple_choice", question: "Kijk, _______ boek (het) vind ik leuker.", options: ["dit", "deze"], correctAnswer: "dit" },
-          { id: "7.8_opd8_6", type: "multiple_choice", question: "Ik betaal _______ rondje (het). Wat wil je drinken?", options: ["dit", "deze"], correctAnswer: "dit" },
-          { id: "7.8_opd8_7", type: "multiple_choice", question: "_______ spijkerbroek (de) is te wijd.", options: ["Deze", "Dit"], correctAnswer: "Deze" },
-          { id: "7.8_opd8_8", type: "multiple_choice", question: "Waarom is _______ T-shirt (het) goedkoper dan _______ T-shirt?", options: ["dit / dat", "deze / die"], correctAnswer: "dit / dat" },
-          { id: "7.8_opd8_9", type: "multiple_choice", question: "Hebt u _______ schoenen (meervoud) daar ook een maat groter?", options: ["die", "dat"], correctAnswer: "die" },
-          { id: "7.8_opd8_10", type: "multiple_choice", question: "Ik koop _______ jurk (de) en _______ bloesje (het).", options: ["deze / dit", "dit / deze"], correctAnswer: "deze / dit" }
+          { id: "7.8_opd8_1", type: "multiple_choice", question: "Neem je _______ rode paprika (de) of _______ groene?", options: ["deze / die", "dit / dat"], correctAnswer: "deze / die", explanationTr: "‘paprika’ bir ‘de-woord’dur (de paprika). Bu nedenle yakındaki için ‘deze’, uzaktaki/diğeri için ‘die’ kullanılır.", explanationEn: "‘paprika’ is a de-word (de paprika), so we use ‘deze’ (this) and ‘die’ (that)." },
+          { id: "7.8_opd8_2", type: "multiple_choice", question: "Ober, _______ biefstuk (de) is niet vers!", options: ["deze", "dit"], correctAnswer: "deze", explanationTr: "‘biefstuk’ bir ‘de-woord’dur (de biefstuk) ve konuşan kişinin önündeki yakın nesnedir; bu yüzden ‘deze’ kullanılır.", explanationEn: "‘biefstuk’ is a de-word (de biefstuk) and refers to the steak right in front of the speaker, so ‘deze’ is correct." },
+          { id: "7.8_opd8_3", type: "multiple_choice", question: "Wie is _______ docent (de), daar in de kantine?", options: ["die", "dat"], correctAnswer: "die", explanationTr: "‘docent’ bir ‘de-woord’dur (de docent) ve ‘daar’ (orada) uzakta olduğu için işaret zamiri ‘die’ seçilir.", explanationEn: "‘docent’ is a de-word (de docent) and ‘daar’ (over there) indicates distance, so ‘die’ is used." },
+          { id: "7.8_opd8_4", type: "multiple_choice", question: "Ik houd van ijs, maar _______ ijs (het) vind ik niet lekker.", options: ["dit / dat", "deze / die"], correctAnswer: "dit / dat", explanationTr: "‘ijs’ bir ‘het-woord’dur (het ijs). Bu yüzden yakındaki için ‘dit’, uzaktaki için ‘dat’ kullanılır.", explanationEn: "‘ijs’ is a het-word (het ijs), so the demonstratives are ‘dit’ (this) and ‘dat’ (that)." },
+          { id: "7.8_opd8_5", type: "multiple_choice", question: "Kijk, _______ boek (het) vind ik leuker.", options: ["dit", "deze"], correctAnswer: "dit", explanationTr: "‘boek’ bir ‘het-woord’dur (het boek). Yakındaki nesneyi gösterirken ‘dit’ kullanılır (‘dit boek’).", explanationEn: "‘boek’ is a het-word (het boek). For a nearby het-word, use ‘dit’ (‘dit boek’)." },
+          { id: "7.8_opd8_6", type: "multiple_choice", question: "Ik betaal _______ rondje (het). Wat wil je drinken?", options: ["dit", "deze"], correctAnswer: "dit", explanationTr: "‘rondje’ (-je küçültme ekiyle biten tüm kelimeler gibi) bir ‘het-woord’dur (het rondje); bu nedenle ‘dit rondje’ denir.", explanationEn: "‘rondje’ (a diminutive ending in -je) is always a het-word (het rondje), so it takes ‘dit’." },
+          { id: "7.8_opd8_7", type: "multiple_choice", question: "_______ spijkerbroek (de) is te wijd.", options: ["Deze", "Dit"], correctAnswer: "Deze", explanationTr: "‘spijkerbroek’ bir ‘de-woord’dur (de spijkerbroek); yakındaki kot pantolon için ‘Deze’ kullanılır.", explanationEn: "‘spijkerbroek’ is a de-word (de spijkerbroek), so it takes ‘Deze’." },
+          { id: "7.8_opd8_8", type: "multiple_choice", question: "Waarom is _______ T-shirt (het) goedkoper dan _______ T-shirt?", options: ["dit / dat", "deze / die"], correctAnswer: "dit / dat", explanationTr: "‘T-shirt’ bir ‘het-woord’dur (het T-shirt). Yakındaki ile uzaktakini kıyaslarken ‘dit’ ve ‘dat’ kullanılır.", explanationEn: "‘T-shirt’ is a het-word (het T-shirt), so we compare ‘dit T-shirt’ (this) and ‘dat T-shirt’ (that)." },
+          { id: "7.8_opd8_9", type: "multiple_choice", question: "Hebt u _______ schoenen (meervoud) daar ook een maat groter?", options: ["die", "dat"], correctAnswer: "die", explanationTr: "‘schoenen’ çoğul (meervoud) bir isimdir ve ‘daar’ (orada) uzakta olduğu için tüm çoğullarda olduğu gibi ‘die’ kullanılır.", explanationEn: "‘schoenen’ is plural and ‘daar’ indicates distance; all plural nouns use ‘deze’ (near) or ‘die’ (far)." },
+          { id: "7.8_opd8_10", type: "multiple_choice", question: "Ik koop _______ jurk (de) en _______ bloesje (het).", options: ["deze / dit", "dit / deze"], correctAnswer: "deze / dit", explanationTr: "‘de jurk’ bir de-woord olduğu için ‘deze’, ‘het bloesje’ (-je küçültmeli het-woord) olduğu için ‘dit’ alır.", explanationEn: "‘de jurk’ is a de-word (takes ‘deze’), while ‘het bloesje’ is a diminutive het-word (takes ‘dit’)." }
         ]
       }
     ]
@@ -477,6 +511,7 @@ export const chapter7Sections = [
                 <tr><td>zij / ze (onlar)</td><td>hen / ze / hun</td></tr>
               </tbody>
             </table>
+            <p className="text-xs text-indigo-200 mb-4"><strong>Vurgu Kuralı:</strong> <strong>mij</strong> ve <strong>jou</strong> vurgulu (accent) formlardır: <em>Hij heeft jou en mij in Utrecht gezien.</em> Vurgusuz halde <em>me / je</em> kullanılır.</p>
 
             <div className="bg-indigo-900/40 p-4 rounded-xl border border-indigo-500/50">
               <h4 className="font-bold text-indigo-300 mb-2">🚨 ÇOK ÖNEMLİ KURAL: Cansız Nesnelerde "O" Nasıl Denir?</h4>
@@ -511,6 +546,7 @@ export const chapter7Sections = [
                 <tr><td>zij / ze (they)</td><td>hen / ze / hun</td></tr>
               </tbody>
             </table>
+            <p className="text-xs text-indigo-200 mb-4"><strong>Stress Rule:</strong> <strong>mij</strong> and <strong>jou</strong> are the stressed forms (with accent): <em>Hij heeft jou en mij in Utrecht gezien.</em> Unstressed forms are <em>me / je</em>.</p>
 
             <div className="bg-indigo-900/40 p-4 rounded-xl border border-indigo-500/50">
               <h4 className="font-bold text-indigo-300 mb-2">🚨 VERY IMPORTANT RULE: How to say "It" for Inanimate Objects?</h4>
@@ -535,24 +571,29 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 11: Vul een personaal pronomen in (mij, hem, haar, het, ons, jullie, ze).",
+        instructionTr: "Alıştırma 11: Doğru nesne zamirini (mij, jou, hem, haar, het, ons, ze) seçin veya yazın.",
+        instructionEn: "Exercise 11: Fill in or choose the correct object pronoun (mij, jou, hem, haar, het, ons, ze).",
         isExtra: false,
         questions: [
-          { id: "7.9_opd11_1", type: "multiple_choice", question: "1. Wat een leuke broek (de)! Kan ik ________ even passen?", options: ["het", "hem", "haar"], correctAnswer: "hem" },
-          { id: "7.9_opd11_2", type: "fill_in", question: "2. Mevrouw, ik heb een vraag. Kunt u ________ helpen?", correctAnswer: "mij / me" },
-          { id: "7.9_opd11_3", type: "multiple_choice", question: "3. Patricia woont hier ook. Ik kom ________ vaak tegen.", options: ["hem", "haar", "ze"], correctAnswer: "haar" },
-          { id: "7.9_opd11_4", type: "multiple_choice", question: "4. Ik heb dit shirt (het) nog in een kleinere maat. Ik zal ________ halen.", options: ["hem", "het", "ze"], correctAnswer: "het" },
-          { id: "7.9_opd11_5", type: "multiple_choice", question: "5. Waar zijn Jenny en Johan? Ik haal ________ uit de kantine.", options: ["hem", "ze", "het"], correctAnswer: "ze" },
-          { id: "7.9_opd11_6", type: "multiple_choice", question: "6. Ik houd van tomaten (meervoud). Ik koop ________ op de markt.", options: ["hem", "ze", "het"], correctAnswer: "ze" },
-          { id: "7.9_opd11_7", type: "multiple_choice", question: "7. Wij spreken geen Nederlands! Wie kan ________ helpen?", options: ["ons", "jullie", "mij"], correctAnswer: "ons" },
-          { id: "7.9_opd11_8", type: "fill_in", question: "8. Ja, Simon is thuis. Ik zal ________ even roepen.", correctAnswer: "hem" },
-          { id: "7.9_opd11_9", type: "multiple_choice", question: "9. Wat een leuk boek (het)! Ik ga ________ ook kopen.", options: ["hem", "het", "ze"], correctAnswer: "het" }
+          { id: "7.9_opd11_1", type: "multiple_choice", question: "1. Wat een leuke broek (de)! Kan ik ________ even passen?", options: ["het", "hem", "haar"], correctAnswer: "hem", explanationTr: "‘de broek’ bir de-woord olduğu için cansız nesnelerde nesne konumunda ‘hem’ zamiriyle karşılanır.", explanationEn: "Because ‘de broek’ is a de-word, it is referred to in object position with ‘hem’." },
+          { id: "7.9_opd11_2", type: "multiple_choice", question: "2. Mevrouw, ik heb een vraag. Kunt u ________ helpen?", options: ["mij", "ik", "hem"], correctAnswer: "mij", explanationTr: "Özne ‘ik’ (ben) olduğunda yardım isteyen kişi ‘bana’ diye sorar; ‘ik’ zamirinin nesne hali ‘mij’dır.", explanationEn: "The object pronoun corresponding to ‘ik’ (I) is ‘mij’ (me): ‘Kunt u mij helpen?’" },
+          { id: "7.9_opd11_3", type: "multiple_choice", question: "3. Patricia woont hier ook. Ik kom ________ vaak tegen.", options: ["hem", "haar", "ze"], correctAnswer: "haar", explanationTr: "Patricia kadın olduğu için tekil kadın nesne zamiri ‘haar’ (onu / onunla) kullanılır.", explanationEn: "Patricia is female (singular), so the object pronoun is ‘haar’ (her)." },
+          { id: "7.9_opd11_4", type: "multiple_choice", question: "4. Ik heb dit shirt (het) nog in een kleinere maat. Ik zal ________ halen.", options: ["hem", "het", "ze"], correctAnswer: "het", explanationTr: "‘het shirt’ bir het-woord olduğu için nesne olarak yerine yine ‘het’ zamiri kullanılır.", explanationEn: "‘het shirt’ is a het-word, so the object pronoun referring to it is ‘het’." },
+          { id: "7.9_opd11_5", type: "multiple_choice", question: "5. Waar zijn Jenny en Johan? Ik haal ________ uit de kantine.", options: ["hem", "ze", "het"], correctAnswer: "ze", explanationTr: "‘Jenny en Johan’ iki kişi (çoğul) olduğu için nesne zamiri olarak çoğul ‘ze’ (onları) kullanılır.", explanationEn: "‘Jenny en Johan’ is plural (they), so the object pronoun is ‘ze’ (them)." },
+          { id: "7.9_opd11_6", type: "multiple_choice", question: "6. Ik houd van tomaten (meervoud). Ik koop ________ op de markt.", options: ["hem", "ze", "het"], correctAnswer: "ze", explanationTr: "‘tomaten’ çoğul (meervoud) olduğu için cansız/canlı tüm çoğul isimlerin nesne zamiri ‘ze’dir.", explanationEn: "‘tomaten’ is plural; all plural nouns take ‘ze’ as the object pronoun." },
+          { id: "7.9_opd11_7", type: "multiple_choice", question: "8. Wij spreken geen Nederlands! Wie kan ________ helpen?", options: ["ons", "jullie", "mij"], correctAnswer: "ons", explanationTr: "Özne ‘Wij’ (biz) olduğu için ‘bize kim yardım edebilir?’ sorusunda ‘ons’ (bizi/bize) zamiri kullanılır.", explanationEn: "Since the subject is ‘Wij’ (we), the matching object pronoun is ‘ons’ (us)." },
+          { id: "7.9_opd11_8", type: "fill_in", question: "9. Ja, Simon is thuis. Ik zal ________ even roepen.", correctAnswer: "hem", hintTr: "Erkek bir kişi (Simon) için ‘onu’ anlamındaki tekil nesne zamiri.", hintEn: "Singular masculine object pronoun referring to Simon.", explanationTr: "Simon erkek olduğu için ‘onu çağıracağım’ cümlesinde ‘hij’ öznesinin nesne hali olan ‘hem’ kullanılır.", explanationEn: "Simon is male, so the object pronoun for ‘hij’ is ‘hem’ (him)." },
+          { id: "7.9_opd11_9", type: "multiple_choice", question: "10. Wat een leuk boek (het)! Ik ga ________ ook kopen.", options: ["hem", "het", "ze"], correctAnswer: "het", explanationTr: "‘het boek’ bir het-woord olduğu için nesne zamiri olarak ‘het’ kullanılır.", explanationEn: "‘het boek’ is a het-word, so it is replaced by the object pronoun ‘het’." },
+          { id: "7.9_opd11_10", type: "multiple_choice", question: "7. Ik vind ________ leuk. Zullen we samen iets drinken? (jij - object)", options: ["jou", "jij", "hem"], correctAnswer: "jou", explanationTr: "‘jij’ zamirinin vurgulu nesne (object) hali ‘jou’dur (‘Ik vind jou leuk’ = Senden hoşlanıyorum). ‘jij’ sadece özne olarak kullanılır.", explanationEn: "The stressed object pronoun for ‘jij’ is ‘jou’ (‘Ik vind jou leuk’). ‘jij’ is only a subject pronoun." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Objectvorm Uitzonderingen",
+        instructionTr: "Akıllı Alıştırmalar: Cansız nesnelerde nesne zamiri (de-woord / het-woord).",
+        instructionEn: "Smart Exercises: Object pronouns for inanimate objects (de-word / het-word).",
         isExtra: true,
         questions: [
-          { id: "7.9_smart_1", type: "multiple_choice", question: "Je ziet een mooie tas (de tas). Je wilt de tas kopen. Wat zeg je? (You see a nice bag (de tas). You want to buy it. What do you say?)", options: ["Ik koop het.", "Ik koop hem.", "Ik koop ze."], correctAnswer: "Ik koop hem." }
+          { id: "7.9_smart_1", type: "multiple_choice", question: "Je ziet een mooie tas (de tas). Je wilt de tas kopen. Wat zeg je? (You see a nice bag (de tas). You want to buy it. What do you say?)", options: ["Ik koop het.", "Ik koop hem.", "Ik koop ze."], correctAnswer: "Ik koop hem.", explanationTr: "‘de tas’ bir de-woord (tekil) olduğu için ‘onu satın alıyorum’ derken ‘hem’ kullanılır: ‘Ik koop hem.’", explanationEn: "Because ‘de tas’ is a singular de-word, you refer to it as an object with ‘hem’: ‘Ik koop hem.’" }
         ]
       }
     ]
@@ -566,21 +607,35 @@ export const chapter7Sections = [
       <>
         {lang === 'tr' ? (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>📄 Tekst: Oud & Fijn - Dunne, zachte en warme trui</h3>
-            <p className="text-sm text-slate-300">Erkek modası direktörü Jos Schomaker anlatıyor:</p>
-            <p className="text-sm text-slate-200 mt-2 italic bg-rose-900/20 p-3 rounded border border-rose-500/20">"Ik heb deze trui al twintig jaar. Hij is eigenlijk van m'n vader. Het is zo'n lekkere trui. Hij is van angorawol en daarom is hij dun, zacht en warm. Ik draag de trui nu een week, na een week is hij heel wijd. In de wasmachine komt hij weer mooi in model... Mensen moeten hun kleren niet te lang dragen. Dat is niet goed voor mijn winkel. Ze moeten vaak iets nieuws kopen."</p>
+            <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>📄 Tekst: Oud &amp; Fijn – Dunne, zachte en warme trui</h3>
+            <p className="text-sm text-slate-300">Jos Schomaker (48), Emmen, directeur Schomaker Mannenmode:</p>
+            <p className="text-sm text-slate-200 mt-2 italic bg-rose-900/20 p-3 rounded border border-rose-500/20">"Ik heb deze trui al twintig jaar. Hij is eigenlijk van m'n vader. Het is zo'n lekkere trui. Hij is van angorawol en daarom is hij dun, zacht én warm. Ik draag de trui nu een week, na een week is hij heel wijd. In de wasmachine komt hij weer mooi in model. Op het moment moet ik de collectie voor het najaar kopen. Dat is moeilijk. Daarbij wil ik me goed concentreren. Mijn kleren moeten dan absoluut comfortabel zijn. Bijvoorbeeld deze trui en een stretch corduroy broek. Ik weet het, de trui is niet erg mooi meer. Als ik een belangrijke afspraak heb, draag ik hem niet. Trouwens, mensen moeten hun kleren niet te lang dragen. Dat is niet goed voor mijn winkel. Ze moeten vaak iets nieuws kopen."</p>
             
-            <h3 style={{ margin: '20px 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Eindklank -e</h3>
-            <p className="text-sm text-slate-300">Hollandacada kelimenin sonundaki -e harfi (de grot<strong>e</strong>, de mooi<strong>e</strong>) genellikle zayıf, yutulan bir 'ı / uh' (Sjwa) sesi gibi okunur. Asla net bir "E" sesi çıkarılmaz.</p>
+            <h3 style={{ margin: '20px 0 10px 0', color: '#fb7185' }}>🗣️ 7.11 Uitspraak: Eindklank -e (Opdracht 15)</h3>
+            <p className="text-sm text-slate-300 mb-2">Hollandacada kelimenin sonundaki <strong>-e</strong> harfi (de grot<strong>e</strong>, de mooi<strong>e</strong>) zayıf, yutulan bir 'ı / uh' (Sjwa / Schwa) sesi gibi okunur. Asla net bir "E" sesi çıkarılmaz:</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-rose-100 bg-rose-950/30 p-3 rounded-lg border border-rose-500/20">
+              <span>1. de grote kantine</span><span>2. het gele kopje</span><span>3. hetzelfde type</span>
+              <span>4. de mooie lente</span><span>5. het kleine biertje</span><span>6. de halve pauze</span>
+              <span>7. de rode bladzijde</span><span>8. het korte weekje</span><span>9. het tweede bakje</span>
+              <span>10. het andere bosje</span><span>11. het verse boontje</span><span>12. het volgende rondje</span>
+              <span>13. het lekkere toetje</span><span>14. de blonde docente</span>
+            </div>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>📄 Text: Oud & Fijn - Thin, soft and warm sweater</h3>
-            <p className="text-sm text-slate-300">Men's fashion director Jos Schomaker says:</p>
-            <p className="text-sm text-slate-200 mt-2 italic bg-rose-900/20 p-3 rounded border border-rose-500/20">"I've had this sweater for twenty years. It's actually from my father. It's such a nice sweater. It's made of angora wool and therefore it is thin, soft and warm. I wear the sweater for a week now, after a week it is very loose. In the washing machine it gets back into shape... People shouldn't wear their clothes too long. That's not good for my shop. They should often buy something new."</p>
+            <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>📄 Text: Oud &amp; Fijn – Thin, soft and warm sweater</h3>
+            <p className="text-sm text-slate-300">Jos Schomaker (48), Emmen, director of Schomaker Men's Fashion:</p>
+            <p className="text-sm text-slate-200 mt-2 italic bg-rose-900/20 p-3 rounded border border-rose-500/20">"I've had this sweater for twenty years. It's actually my father's. It's such a nice sweater. It's made of angora wool, so it is thin, soft and warm. I've been wearing the sweater for a week now; after a week it is very loose. In the washing machine it gets nicely back into shape. At the moment I have to buy the autumn collection (collectie voor het najaar). That is difficult. I need to concentrate well on that, so my clothes have to be completely comfortable—for example this sweater and stretch corduroy trousers. I know, the sweater isn't very pretty anymore. When I have an important appointment, I don't wear it. By the way, people shouldn't wear their clothes too long. That's not good for my shop. They need to buy something new often."</p>
             
-            <h3 style={{ margin: '20px 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Eindklank -e (Pronunciation: Final -e)</h3>
-            <p className="text-sm text-slate-300">In Dutch, the -e at the end of a word (de grot<strong>e</strong>, de mooi<strong>e</strong>) is usually pronounced as a weak, swallowed 'uh' sound (Schwa). It is never pronounced as a clear "E" sound.</p>
+            <h3 style={{ margin: '20px 0 10px 0', color: '#fb7185' }}>🗣️ 7.11 Uitspraak: Eindklank -e (Pronunciation: Final -e, Opdracht 15)</h3>
+            <p className="text-sm text-slate-300 mb-2">In Dutch, the <strong>-e</strong> at the end of a word (de grot<strong>e</strong>, de mooi<strong>e</strong>) is pronounced as a weak, unstressed 'uh' sound (Schwa), never as a sharp "E":</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-rose-100 bg-rose-950/30 p-3 rounded-lg border border-rose-500/20">
+              <span>1. de grote kantine</span><span>2. het gele kopje</span><span>3. hetzelfde type</span>
+              <span>4. de mooie lente</span><span>5. het kleine biertje</span><span>6. de halve pauze</span>
+              <span>7. de rode bladzijde</span><span>8. het korte weekje</span><span>9. het tweede bakje</span>
+              <span>10. het andere bosje</span><span>11. het verse boontje</span><span>12. het volgende rondje</span>
+              <span>13. het lekkere toetje</span><span>14. de blonde docente</span>
+            </div>
           </div>
         )}
       </>
@@ -588,14 +643,16 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 14: Zijn de volgende zinnen over de tekst waar of niet waar? (True or False?)",
+        instructionTr: "Alıştırma 14: Metne ve alışveriş kültürüne göre ifadelerin doğru (waar) mu yanlış (niet waar) mı olduğunu ve terimleri seçin.",
+        instructionEn: "Exercise 14: Decide whether statements about the text are true (waar) or false (niet waar) and answer shopping vocabulary questions.",
         isExtra: false,
         questions: [
-          { id: "7.10_opd14_1", type: "multiple_choice", question: "1. De trui is oud (twintig jaar).", options: ["waar", "niet waar"], correctAnswer: "waar" },
-          { id: "7.10_opd14_2", type: "multiple_choice", question: "2. Na het wassen zit de trui niet goed.", options: ["waar", "niet waar"], correctAnswer: "niet waar" },
-          { id: "7.10_opd14_3", type: "multiple_choice", question: "3. Jos Schomaker wil dat mensen vaak nieuwe kleren kopen (anders is het niet goed voor zijn winkel).", options: ["waar", "niet waar"], correctAnswer: "waar" },
-          { id: "7.10_opd14_4", type: "multiple_choice", question: "Wat is belangrijk als je een kledingstuk wilt ruilen in een Nederlandse winkel?", options: ["Je moet het aankoopbewijs (de kassa-bon) meenemen en het kaartje moet eraan zitten.", "Je mag het kledingstuk pas na een jaar ruilen.", "Je moet altijd de winkelmanager bellen.", "Kleren kunnen in Nederland nooit geruild worden."], correctAnswer: "Je moet het aankoopbewijs (de kassa-bon) meenemen en het kaartje moet eraan zitten." },
-          { id: "7.10_opd14_5", type: "multiple_choice", question: "Wat betekent het woord 'korting' op een etalage?", options: ["İndirim / Discount (je betaalt minder)", "Uitverkocht / Sold out", "Nieuwe collectie", "Alleen voor leden"], correctAnswer: "İndirim / Discount (je betaalt minder)" },
-          { id: "7.10_opd14_6", type: "multiple_choice", question: "Wat betekent 'uitverkoop' of 'opruiming' in een kledingwinkel?", options: ["Sezon sonu indirimi / Sale", "Mağaza kapalı", "Pahalı ürünler", "Toptan satış"], correctAnswer: "Sezon sonu indirimi / Sale" }
+          { id: "7.10_opd14_1", type: "multiple_choice", question: "1. De trui is oud (twintig jaar).", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "Metinde Jos Schomaker ‘Ik heb deze trui al twintig jaar’ (Bu kazağa yirmi yıldır sahibim) der; bu yüzden ifade doğrudur (waar).", explanationEn: "In the text, Jos says ‘Ik heb deze trui al twintig jaar’ (I have had this sweater for twenty years), so it is true (waar)." },
+          { id: "7.10_opd14_2", type: "multiple_choice", question: "2. Na het wassen zit de trui niet goed.", options: ["waar", "niet waar"], correctAnswer: "niet waar", explanationTr: "Metinde ‘In de wasmachine komt hij weer mooi in model’ (Çamaşır makinesinde tekrar güzelce formuna giriyor) yazar; yani yıkandıktan sonra kötü değil iyi oturur (niet waar).", explanationEn: "The text says ‘In de wasmachine komt hij weer mooi in model’ (it gets nicely back into shape in the washing machine), so the statement is false (niet waar)." },
+          { id: "7.10_opd14_3", type: "multiple_choice", question: "3. Jos Schomaker moet de collectie voor de lente kopen.", options: ["waar", "niet waar"], correctAnswer: "niet waar", explanationTr: "Metinde ‘Op het moment moet ik de collectie voor het najaar kopen’ (sonbahar koleksiyonu) deniyor, ilkbahar (‘lente’) değil; bu yüzden ‘niet waar’dır.", explanationEn: "The text says he has to buy the autumn collection (‘het najaar’), not spring (‘de lente’), so it is false (niet waar)." },
+          { id: "7.10_opd14_4", type: "multiple_choice", question: "Wat is belangrijk als je een kledingstuk wilt ruilen in een Nederlandse winkel?", options: ["Je moet het aankoopbewijs (de kassa-bon) meenemen en het kaartje moet eraan zitten.", "Je mag het kledingstuk pas na een jaar ruilen.", "Je moet altijd de winkelmanager bellen.", "Kleren kunnen in Nederland nooit geruild worden."], correctAnswer: "Je moet het aankoopbewijs (de kassa-bon) meenemen en het kaartje moet eraan zitten.", explanationTr: "Hollanda'da kıyafet değiştirirken veya iade ederken fiş/kasa makbuzu (‘de kassa-bon’) ve ürün etiketi (‘het kaartje’) mutlaka bulunmalıdır.", explanationEn: "In Dutch shops, you need the receipt (‘de kassabon’) and the tag still attached to exchange clothes." },
+          { id: "7.10_opd14_5", type: "multiple_choice", question: "Wat betekent het woord 'korting' op een etalage?", options: ["İndirim / Discount (je betaalt minder)", "Uitverkocht / Sold out", "Nieuwe collectie", "Alleen voor leden"], correctAnswer: "İndirim / Discount (je betaalt minder)", explanationTr: "Vitrinlerde görülen ‘korting’ kelimesi ‘indirim’ (normalden daha az ödeme) anlamına gelir. ‘Uitverkoop’ tükendi değil sezon sonu indirimi/tasfiye satışıdır.", explanationEn: "‘korting’ means ‘discount’ (paying less than the regular price)." },
+          { id: "7.10_opd14_6", type: "multiple_choice", question: "Wat betekent 'uitverkoop' of 'opruiming' in een kledingwinkel?", options: ["Sezon sonu indirimi / Sale", "Mağaza kapalı", "Pahalı ürünler", "Toptan satış"], correctAnswer: "Sezon sonu indirimi / Sale", explanationTr: "‘uitverkoop’ veya ‘opruiming’ mağazalarda sezon sonu indirimi / büyük indirim (sale) anlamında kullanılır.", explanationEn: "‘uitverkoop’ and ‘opruiming’ both mean ‘sale / clearance sale’ in clothing stores." }
         ]
       }
     ]
@@ -654,6 +711,8 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "Deel 1: Direct Begrip & Kleding (1-7: Doğrudan Bilgi ve Kıyafet / Direct Facts)",
+        instructionTr: "Bölüm 1: Okuma parçasındaki doğrudan bilgiler ve kıyafet detayları (1-7).",
+        instructionEn: "Part 1: Direct facts and clothing details from the reading passage (1-7).",
         isExtra: false,
         questions: [
           {
@@ -666,7 +725,9 @@ export const chapter7Sections = [
               "Omdat ze een verjaardagscadeau voor meneer De Vries kopen",
               "Omdat Edit een winterjas zoekt"
             ],
-            correctAnswer: "Omdat Selin een feestelijke outfit zoekt voor de bruiloft van haar collega"
+            correctAnswer: "Omdat Selin een feestelijke outfit zoekt voor de bruiloft van haar collega",
+            explanationTr: "İlk paragrafta Selin'in gelecek ay bir iş arkadaşının düğününe davetli olduğu ve şık bir kıyafet aradığı (‘feestelijke bruiloft van haar collega’) açıkça belirtilir.",
+            explanationEn: "Paragraph 1 states that Selin is invited to a colleague's wedding next month and is looking for a festive outfit."
           },
           {
             id: "reading_7_2",
@@ -678,7 +739,9 @@ export const chapter7Sections = [
               "Een witte zijden blouse",
               "Een zwarte spijkerbroek"
             ],
-            correctAnswer: "Een prachtige donkerblauwe jurk"
+            correctAnswer: "Een prachtige donkerblauwe jurk",
+            explanationTr: "İlk paragrafın sonunda ‘Selin ziet direct een prachtige donkerblauwe jurk op een paspop’ (cansız mankende koyu mavi güzel bir elbise görür) yazar.",
+            explanationEn: "The end of paragraph 1 says Selin immediately spots a beautiful dark-blue dress on a mannequin."
           },
           {
             id: "reading_7_3",
@@ -690,7 +753,9 @@ export const chapter7Sections = [
               "Maat 40",
               "Maat 42"
             ],
-            correctAnswer: "Maat 38"
+            correctAnswer: "Maat 38",
+            explanationTr: "İkinci paragrafta satıcı etikete bakıp ‘Dit is maat 38’ der ve Selin önce bu bedeni kabine götürüp dener.",
+            explanationEn: "In paragraph 2, the saleswoman checks the label (‘Dit is maat 38’) and Selin tries it on first."
           },
           {
             id: "reading_7_4",
@@ -702,7 +767,9 @@ export const chapter7Sections = [
               "Omdat maat 38 een beetje te strak om haar middel zat",
               "Omdat de kleur haar niet beviel"
             ],
-            correctAnswer: "Omdat maat 38 een beetje te strak om haar middel zat"
+            correctAnswer: "Omdat maat 38 een beetje te strak om haar middel zat",
+            explanationTr: "Metinde 38 bedenin bel kısmının biraz dar geldiği (‘De jurk zit een beetje te strak om haar middel’) yazdığı için Selin 40 beden ister.",
+            explanationEn: "Paragraph 2 says size 38 was a bit too tight around her waist (‘te strak om haar middel’), so she asks for size 40."
           },
           {
             id: "reading_7_5",
@@ -714,7 +781,9 @@ export const chapter7Sections = [
               "Witte sportsneakers",
               "Bruine winterlaarzen"
             ],
-            correctAnswer: "Zwarte leren schoenen met een lagere hak"
+            correctAnswer: "Zwarte leren schoenen met een lagere hak",
+            explanationTr: "Üçüncü paragrafta Selin kırmızı yüksek topuklu yerine tüm akşam dans edebilmek için daha alçak topuklu siyah deri ayakkabıları seçer.",
+            explanationEn: "In paragraph 3, Selin chooses the black leather shoes with a lower heel because they are much more comfortable for dancing."
           },
           {
             id: "reading_7_6",
@@ -726,7 +795,9 @@ export const chapter7Sections = [
               "Een leren riem",
               "Een zwarte paraplu"
             ],
-            correctAnswer: "Een lichtgrijze wollen jas"
+            correctAnswer: "Een lichtgrijze wollen jas",
+            explanationTr: "Üçüncü paragrafın sonunda Selin'in serin sonbahar akşamları için açık gri yün bir ceket/kaban (‘een lichtgrijze wollen jas’) daha aldığı belirtilir.",
+            explanationEn: "At the end of paragraph 3, Selin also buys a light-grey wool coat for cooler autumn evenings."
           },
           {
             id: "reading_7_7",
@@ -738,12 +809,16 @@ export const chapter7Sections = [
               "\"De jurk is veel te duur.\"",
               "\"Blauw is niet modieus dit seizoen.\""
             ],
-            correctAnswer: "\"Wauw Selin, deze donkerblauwe kleur staat jou fantastisch!\""
+            correctAnswer: "\"Wauw Selin, deze donkerblauwe kleur staat jou fantastisch!\"",
+            explanationTr: "İkinci paragrafta Edit hayranlıkla ‘Wauw Selin, deze donkerblauwe kleur staat jou fantastisch!’ (Bu koyu mavi renk sana harika yakıştı!) der.",
+            explanationEn: "In paragraph 2, Edit admiringly says: ‘Wauw Selin, deze donkerblauwe kleur staat jou fantastisch!’"
           }
         ]
       },
       {
         instruction: "Deel 2: Prijzen, Maten & Vergelijkingen (8-13: Fiyatlar ve Karşılaştırmalar / Sizes & Comparatives)",
+        instructionTr: "Bölüm 2: Fiyatlar, bedenler ve karşılaştırmalar (8-13).",
+        instructionEn: "Part 2: Prices, sizes, and comparatives (8-13).",
         isExtra: false,
         questions: [
           {
@@ -756,7 +831,9 @@ export const chapter7Sections = [
               "Omdat de rode schoenen uitverkocht waren",
               "Omdat rood verboden is op een bruiloft"
             ],
-            correctAnswer: "Omdat de zwarte schoenen veel comfortabeler zijn om de hele avond op te dansen"
+            correctAnswer: "Omdat de zwarte schoenen veel comfortabeler zijn om de hele avond op te dansen",
+            explanationTr: "Edit, siyah ayakkabıların hem elbiseyle en iyi uyumu sağladığını hem de tüm gece dans etmek için çok daha rahat (‘veel comfortabeler’) olduğunu söyler.",
+            explanationEn: "Paragraph 3 explains that the black shoes are much more comfortable (‘veel comfortabeler’) for dancing all evening."
           },
           {
             id: "reading_7_9",
@@ -768,7 +845,9 @@ export const chapter7Sections = [
               "€ 119,00",
               "€ 150,00"
             ],
-            correctAnswer: "€ 119,00"
+            correctAnswer: "€ 119,00",
+            explanationTr: "Son paragrafta kasiyer üç ürünü taradıktan sonra toplam tutarın 119 euro (‘honderdnegentien euro’) olduğunu söyler.",
+            explanationEn: "In paragraph 4, the cashier scans the three items and announces the total is €119 (‘honderdnegentien euro’)."
           },
           {
             id: "reading_7_10",
@@ -780,7 +859,9 @@ export const chapter7Sections = [
               "Met een creditcard van haar bedrijf",
               "Achteraf op factuur"
             ],
-            correctAnswer: "Contactloos met haar bankpas (pinnen)"
+            correctAnswer: "Contactloos met haar bankpas (pinnen)",
+            explanationTr: "Selin ‘Kan ik hier contactloos pinnen?’ diye sorar ve banka kartını ekrana tutarak temassız kartla öder.",
+            explanationEn: "Selin asks ‘Kan ik hier contactloos pinnen?’ and pays contactlessly with her debit card."
           },
           {
             id: "reading_7_11",
@@ -792,7 +873,9 @@ export const chapter7Sections = [
               "mooiste-est",
               "meest mooi"
             ],
-            correctAnswer: "het mooist / de mooiste"
+            correctAnswer: "het mooist / de mooiste",
+            explanationTr: "‘mooi’ sıfatının karşılaştırması ‘mooier’, en üstünlük (superlatief) biçimi ise ‘het mooist / de mooiste’dir.",
+            explanationEn: "The superlative of ‘mooi’ (beautiful) is ‘het mooist’ (or ‘de mooiste’ before a noun)."
           },
           {
             id: "reading_7_12",
@@ -804,7 +887,9 @@ export const chapter7Sections = [
               "best",
               "meer goed"
             ],
-            correctAnswer: "beter"
+            correctAnswer: "beter",
+            explanationTr: "‘goed’ düzensiz bir sıfattır: goed (iyi) -> beter (daha iyi, comparatief) -> het best (en iyi, superlatief).",
+            explanationEn: "‘goed’ is irregular: comparative is ‘beter’ (better) and superlative is ‘het best’ (best)."
           },
           {
             id: "reading_7_13",
@@ -816,12 +901,16 @@ export const chapter7Sections = [
               "Een kortingsbon voor de supermarkt",
               "Een lidmaatschapspas"
             ],
-            correctAnswer: "Haar aankoopbewijs (de kassabon)"
+            correctAnswer: "Haar aankoopbewijs (de kassabon)",
+            explanationTr: "Kasiyer kıyafetleri kağıt torbaya koyduktan sonra fişi/satın alma belgesini (‘de bon / uw aankoopbewijs’) verir.",
+            explanationEn: "Along with the paper bag, the cashier hands Selin her receipt (‘de bon / aankoopbewijs’)."
           }
         ]
       },
       {
         instruction: "Deel 3: Aanwijzende & Persoonlijke Voornaamwoorden (14-20: Zamirler ve Dilbilgisi / Pronouns & Grammar)",
+        instructionTr: "Bölüm 3: İşaret ve kişi zamirleri ile okuma dilbilgisi (14-20).",
+        instructionEn: "Part 3: Demonstrative & personal pronouns and grammar from the passage (14-20).",
         isExtra: false,
         questions: [
           {
@@ -834,7 +923,9 @@ export const chapter7Sections = [
               "Het is willekeurig in het Nederlands.",
               "Omdat de jurk donkerblauw van kleur is."
             ],
-            correctAnswer: "Omdat 'jurk' een de-woord is (de jurk)."
+            correctAnswer: "Omdat 'jurk' een de-woord is (de jurk).",
+            explanationTr: "‘jurk’ kelimesi ‘de jurk’ (de-woord) olduğu için yakındaki nesnede ‘dit’ değil ‘deze’ işaret zamiri kullanılır.",
+            explanationEn: "Because ‘jurk’ is a de-word (‘de jurk’), it takes ‘deze’ for ‘this’, not ‘dit’."
           },
           {
             id: "reading_7_15",
@@ -846,7 +937,9 @@ export const chapter7Sections = [
               "die",
               "dat"
             ],
-            correctAnswer: "dit"
+            correctAnswer: "dit",
+            explanationTr: "‘het pashokje’ (deneme kabini) bir het-woord olduğu için yakındaki nesnede ‘dit’ kullanılır (‘dit pashokje’).",
+            explanationEn: "‘het pashokje’ is a het-word, so the demonstrative for ‘this’ (nearby) is ‘dit’."
           },
           {
             id: "reading_7_16",
@@ -858,7 +951,9 @@ export const chapter7Sections = [
               "Naar de verkoper van de winkel",
               "Naar het pashokje"
             ],
-            correctAnswer: "Naar de donkerblauwe jurk (objectvorm voor een de-woord)"
+            correctAnswer: "Naar de donkerblauwe jurk (objectvorm voor een de-woord)",
+            explanationTr: "‘de jurk’ tekil bir de-woord olduğundan cümlede onun yerine geçen nesne zamiri ‘hem’dir (‘om hem te passen’ = onu denemek için).",
+            explanationEn: "‘de jurk’ is a singular de-word, so it is referred to in object position by ‘hem’."
           },
           {
             id: "reading_7_17",
@@ -870,7 +965,9 @@ export const chapter7Sections = [
               "uwer",
               "zijn"
             ],
-            correctAnswer: "jou / je"
+            correctAnswer: "jou / je",
+            explanationTr: "‘jij / je’ öznesinin nesne (sana) hali ‘jou / je’dir (‘staat jou fantastisch’). ‘jouw’ iyelik (‘senin’) zamiridir.",
+            explanationEn: "The object pronoun of ‘jij / je’ is ‘jou / je’ (‘staat jou fantastisch’). ‘jouw’ is possessive (‘your’)."
           },
           {
             id: "reading_7_18",
@@ -882,7 +979,9 @@ export const chapter7Sections = [
               "Het is veel te groot en slobberig.",
               "Het is gemaakt van vloeibare stof."
             ],
-            correctAnswer: "Het kledingstuk past werkelijk perfect qua maat en pasvorm."
+            correctAnswer: "Het kledingstuk past werkelijk perfect qua maat en pasvorm.",
+            explanationTr: "‘Het zit gegoten’ deyimi bir kıyafetin bedene tam oturduğunu, kalıbının ve bedeninin mükemmel uyduğunu ifade eder.",
+            explanationEn: "‘Het zit gegoten’ is a Dutch idiom meaning an item of clothing fits like a glove (perfect fit and size)."
           },
           {
             id: "reading_7_19",
@@ -894,7 +993,9 @@ export const chapter7Sections = [
               "Ze gaan direct naar de bruiloft.",
               "Ze gaan naar de schoenmaker om schoenen te repareren."
             ],
-            correctAnswer: "Ze gaan ergens een kopje koffie drinken om na te praten."
+            correctAnswer: "Ze gaan ergens een kopje koffie drinken om na te praten.",
+            explanationTr: "Son cümlede Selin ve Edit'in mağazadan çıkıp sohbet etmek için bir yerlerde bir fincan kahve içmeye (‘een kopje koffie drinken’) gittikleri yazar.",
+            explanationEn: "The last sentence says Selin and Edit leave the department store to go have a cup of coffee together."
           },
           {
             id: "reading_7_20",
@@ -906,7 +1007,9 @@ export const chapter7Sections = [
               "De totale aankoop kost honderdnegentien euro (€ 119).",
               "Edit vindt dat de donkerblauwe kleur Selin fantastisch staat."
             ],
-            correctAnswer: "Selin koopt rode pumps met een hele hoge hak."
+            correctAnswer: "Selin koopt rode pumps met een hele hoge hak.",
+            explanationTr: "Selin kırmızı yüksek topuklu ayakkabıları (‘rode pumps’) değil, rahat olan alçak topuklu siyah deri ayakkabıları satın almıştır; bu ifade yanlıştır.",
+            explanationEn: "This statement is false because Selin decided against the red high heels and bought the comfortable black leather shoes instead."
           }
         ]
       }
@@ -981,6 +1084,7 @@ export const chapter7Sections = [
                 <li><strong>de schoenen:</strong> ayakkabı</li>
                 <li><strong>het pak:</strong> takım elbise</li>
               </ul>
+              <p className="mt-3 text-xs text-purple-200"><strong>Sınıf İçi Soru (On-Class):</strong> <em>Welke kleur t-shirt draagt zij?</em> = O hangi renk tişört giyiyor?</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #10b981', marginBottom: '20px' }}>
@@ -1179,6 +1283,7 @@ export const chapter7Sections = [
                 <li><strong>de schoenen:</strong> shoes</li>
                 <li><strong>het pak:</strong> suit</li>
               </ul>
+              <p className="mt-3 text-xs text-purple-200"><strong>On-Class Question:</strong> <em>Welke kleur t-shirt draagt zij?</em> = What color t-shirt is she wearing?</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #10b981', marginBottom: '20px' }}>
@@ -1320,54 +1425,64 @@ export const chapter7Sections = [
     exerciseGroups: [
       {
         instruction: "On-Class Oefening 1: Kleding & Winkelen (Clothes & Shopping)",
+        instructionTr: "Sınıf İçi Tekrar 1: Kıyafet ve alışveriş kalıpları.",
+        instructionEn: "On-Class Practice 1: Clothes and shopping phrases.",
         isExtra: false,
         questions: [
-          { id: "7_onclass_1_1", type: "multiple_choice", question: "Wat is 'de spijkerbroek' in het Engels of Turks?", options: ["the suit / takım", "jeans / kot pantolon", "the skirt / etek"], correctAnswer: "jeans / kot pantolon" },
-          { id: "7_onclass_1_2", type: "fill_in", question: "Ik wil deze broek aandoen (try on). Waar zijn de ________? (fitting rooms)", correctAnswer: "paskamers" },
-          { id: "7_onclass_1_3", type: "fill_in", question: "De broek is te klein. Hebt u hem in een ________ maat? (larger)", correctAnswer: "grotere" },
-          { id: "7_onclass_1_4", type: "multiple_choice", question: "Hoe zeg je 'It is too wide / O çok bol'?", options: ["Hij is te strak.", "Hij is te wijd.", "Hij zit goed."], correctAnswer: "Hij is te wijd." },
-          { id: "7_onclass_1_5", type: "fill_in", question: "Kan ik ________ betalen? (to pay by cash)", correctAnswer: "contant" }
+          { id: "7_onclass_1_1", type: "multiple_choice", question: "Wat is 'de spijkerbroek' in het Engels of Turks?", options: ["the suit / takım", "jeans / kot pantolon", "the skirt / etek"], correctAnswer: "jeans / kot pantolon", explanationTr: "‘de spijkerbroek’ ‘kot pantolon / jeans’ demektir (‘spijker’ çivi demektir; kot pantolonlardaki perçinlerden gelir).", explanationEn: "‘de spijkerbroek’ means ‘jeans’." },
+          { id: "7_onclass_1_2", type: "fill_in", question: "Ik wil deze broek aandoen (try on). Waar zijn de ________? (fitting rooms)", correctAnswer: "paskamers", hintTr: "Mağazada kıyafet denenen kabinler (çoğul, ‘de ...’).", hintEn: "Plural Dutch noun for ‘fitting rooms’.", explanationTr: "‘de paskamers’ ‘deneme kabinleri’ anlamına gelir. Çoğul fiil ‘zijn’ ile çoğul isim ‘paskamers’ kullanılır.", explanationEn: "‘paskamers’ means ‘fitting rooms’ (plural, matching ‘zijn’)." },
+          { id: "7_onclass_1_3", type: "fill_in", question: "De broek is te klein. Hebt u hem in een ________ maat? (larger)", correctAnswer: "grotere", hintTr: "‘groot’ sıfatının ‘een ... maat’ tamlamasındaki karşılaştırma hali (+er + e).", hintEn: "Comparative form of ‘groot’ with adjective ending -e before ‘maat’.", explanationTr: "‘een grotere maat’ = ‘daha büyük bir beden’. ‘groot’ -> ‘groter’ olur ve ‘maat’ (de maat) öncesinde -e eki alarak ‘grotere’ biçimini alır.", explanationEn: "‘groter’ is the comparative of ‘groot’; before ‘de maat’ with ‘een’, it takes the -e ending: ‘grotere’." },
+          { id: "7_onclass_1_4", type: "multiple_choice", question: "Hoe zeg je 'It is too wide / O çok bol'?", options: ["Hij is te strak.", "Hij is te wijd.", "Hij zit goed."], correctAnswer: "Hij is te wijd.", explanationTr: "‘te wijd’ = ‘çok bol / geniş’. ‘te strak’ çok dar, ‘zit goed’ ise iyi oturuyor demektir.", explanationEn: "‘Hij is te wijd’ means ‘It is too wide/loose’. ‘te strak’ means too tight." },
+          { id: "7_onclass_1_5", type: "fill_in", question: "Kan ik ________ betalen? (to pay by cash)", correctAnswer: "contant", hintTr: "‘nakit’ anlamına gelen Hollandaca zarf.", hintEn: "Dutch word for ‘in cash’.", explanationTr: "‘contant betalen’ ‘nakit ödemek’ demektir (kartla ödemek ise ‘pinnen’dir).", explanationEn: "‘contant’ means ‘cash’ (‘Kan ik contant betalen?’ = Can I pay in cash?)." }
         ]
       },
       {
         instruction: "On-Class Oefening 2: Comparatief en Superlatief (Comparative & Superlative)",
+        instructionTr: "Sınıf İçi Tekrar 2: Comparatief (daha) ve Superlatief (en) pratikleri.",
+        instructionEn: "On-Class Practice 2: Comparative and superlative practice.",
         isExtra: false,
         questions: [
-          { id: "7_onclass_2_1", type: "fill_in", question: "klein - kleiner - het ________", correctAnswer: "kleinst" },
-          { id: "7_onclass_2_2", type: "fill_in", question: "duur - ________ - het duurst", correctAnswer: "duurder" },
-          { id: "7_onclass_2_3", type: "fill_in", question: "goed - beter - het ________ (irregular!)", correctAnswer: "best" },
-          { id: "7_onclass_2_4", type: "fill_in", question: "graag - liever - het ________ (irregular!)", correctAnswer: "liefst" },
-          { id: "7_onclass_2_5", type: "multiple_choice", question: "Welke zin is correct voor 'I prefer to drink tea'?", options: ["Ik drink het liefst thee.", "Ik drink graag thee.", "Ik drink liever thee."], correctAnswer: "Ik drink liever thee." },
-          { id: "7_onclass_2_6", type: "fill_in", question: "De broek is ________ duur als het T-shirt. (as expensive as)", correctAnswer: "even" }
+          { id: "7_onclass_2_1", type: "fill_in", question: "klein - kleiner - het ________", correctAnswer: "kleinst", hintTr: "‘klein’ sıfatının ‘het ...’ ile kurulan superlatief hali.", hintEn: "Superlative form of ‘klein’ following ‘het’.", explanationTr: "Düzenli superlatief yapımında sıfatın sonuna ‘-st’ eklenir: klein - kleiner - het kleinst.", explanationEn: "Regular superlatives add -st to the adjective: klein - kleiner - het kleinst." },
+          { id: "7_onclass_2_2", type: "fill_in", question: "duur - ________ - het duurst", correctAnswer: "duurder", hintTr: "‘duur’ sıfatının comparatief hali (-r ile bittiği için -der eklenir).", hintEn: "Comparative of ‘duur’ (adjectives ending in -r add -der).", explanationTr: "Sonu ‘-r’ harfiyle biten sıfatlar comparatief yaparken ‘-er’ yerine ‘-der’ alır: duur -> duurder.", explanationEn: "Adjectives ending in -r add -der in the comparative: duur -> duurder." },
+          { id: "7_onclass_2_3", type: "fill_in", question: "goed - beter - het ________ (irregular!)", correctAnswer: "best", hintTr: "‘goed’ sıfatının düzensiz superlatief hali (‘het ...’).", hintEn: "Irregular superlative of ‘goed’ following ‘het’.", explanationTr: "‘goed’ düzensiz bir sıfattır: goed - beter - het best.", explanationEn: "‘goed’ is irregular: goed - beter - het best." },
+          { id: "7_onclass_2_4", type: "fill_in", question: "graag - liever - het ________ (irregular!)", correctAnswer: "liefst", hintTr: "‘graag’ zarfının düzensiz superlatief hali (‘het ...’).", hintEn: "Irregular superlative of ‘graag’ following ‘het’.", explanationTr: "‘graag’ (severek) düzensizdir: graag - liever (tercihen) - het liefst (en çok severek).", explanationEn: "‘graag’ is irregular: graag - liever - het liefst." },
+          { id: "7_onclass_2_5", type: "multiple_choice", question: "Welke zin is correct voor 'I prefer to drink tea'?", options: ["Ik drink het liefst thee.", "Ik drink graag thee.", "Ik drink liever thee."], correctAnswer: "Ik drink liever thee.", explanationTr: "‘tercih ederim / daha çok severim’ anlamı comparatief olan ‘liever’ ile verilir: ‘Ik drink liever thee.’ (‘het liefst’ = en çok).", explanationEn: "‘I prefer to drink tea’ uses the comparative ‘liever’: ‘Ik drink liever thee.’" },
+          { id: "7_onclass_2_6", type: "fill_in", question: "De broek is ________ duur als het T-shirt. (as expensive as)", correctAnswer: "even", hintTr: "‘... kadar’ eşitlik karşılaştırması için ‘als’ ile birlikte kullanılan kelime.", hintEn: "Word paired with ‘als’ to express equality (‘as ... as’).", explanationTr: "Hollandacada eşitlik karşılaştırması ‘even + sıfat + als’ kalıbıyla yapılır: ‘even duur als’ = ‘... kadar pahalı’.", explanationEn: "Equality comparisons in Dutch use ‘even + adjective + als’: ‘even duur als’ (as expensive as)." }
         ]
       },
       {
         instruction: "On-Class Oefening 3: Aanwijzende Voornaamwoorden (Dit, Dat, Deze, Die)",
+        instructionTr: "Sınıf İçi Tekrar 3: İşaret zamirleri (dit, dat, deze, die).",
+        instructionEn: "On-Class Practice 3: Demonstrative pronouns (dit, dat, deze, die).",
         isExtra: true,
         questions: [
-          { id: "7_onclass_3_1", type: "multiple_choice", question: "Het woord is 'de broek' (dichtbij / close). Welk woord gebruik je?", options: ["deze", "die", "dit"], correctAnswer: "deze" },
-          { id: "7_onclass_3_2", type: "multiple_choice", question: "Het woord is 'het overhemd' (verder weg / far away). Welk woord gebruik je?", options: ["dat", "dit", "die"], correctAnswer: "dat" },
-          { id: "7_onclass_3_3", type: "multiple_choice", question: "Het woord is 'de schoenen' (meervoud / plural / dichtbij). Welk woord gebruik je?", options: ["deze", "die", "dit"], correctAnswer: "deze" },
-          { id: "7_onclass_3_4", type: "fill_in", question: "Mag ik ________ broek even passen? (die/dat - far away)", correctAnswer: "die" }
+          { id: "7_onclass_3_1", type: "multiple_choice", question: "Het woord is 'de broek' (dichtbij / close). Welk woord gebruik je?", options: ["deze", "die", "dit"], correctAnswer: "deze", explanationTr: "‘de broek’ bir de-woorddur ve yakında olduğu için ‘deze’ kullanılır (‘die’ uzaktaki de-woord içindir).", explanationEn: "‘de broek’ is a de-word and close by, so we use ‘deze’." },
+          { id: "7_onclass_3_2", type: "multiple_choice", question: "Het woord is 'het overhemd' (verder weg / far away). Welk woord gebruik je?", options: ["dat", "dit", "die"], correctAnswer: "dat", explanationTr: "‘het overhemd’ bir het-woorddur ve uzakta olduğu için ‘dat’ kullanılır (‘dit’ yakındaki het-woord içindir).", explanationEn: "‘het overhemd’ is a het-word and far away, so we use ‘dat’." },
+          { id: "7_onclass_3_3", type: "multiple_choice", question: "Het woord is 'de schoenen' (meervoud / plural / dichtbij). Welk woord gebruik je?", options: ["deze", "die", "dit"], correctAnswer: "deze", explanationTr: "‘de schoenen’ çoğul (meervoud) bir kelimedir; yakındaki tüm çoğullar ‘deze’ alır.", explanationEn: "‘de schoenen’ is plural and close by; all nearby plurals use ‘deze’." },
+          { id: "7_onclass_3_4", type: "fill_in", question: "Mag ik ________ broek even passen? (die/dat - far away)", correctAnswer: "die", hintTr: "‘de broek’ (de-woord) için uzaktakini gösteren işaret zamiri.", hintEn: "Demonstrative pronoun for a distant de-word (‘de broek’).", explanationTr: "‘broek’ kelimesi ‘de broek’ olduğu için uzaktakini işaret ederken ‘dat’ değil ‘die’ kullanılır.", explanationEn: "Since ‘broek’ is a de-word, ‘that’ (far away) is ‘die’, not ‘dat’." }
         ]
       },
       {
         instruction: "On-Class Oefening 4: Objecten Verwijzen (Hij/Hem, Het, Ze)",
+        instructionTr: "Sınıf İçi Tekrar 4: Nesnelere zamirle gönderme (hij/hem, het, ze).",
+        instructionEn: "On-Class Practice 4: Referring to objects with pronouns (hij/hem, het, ze).",
         isExtra: true,
         questions: [
-          { id: "7_onclass_4_1", type: "multiple_choice", question: "Waar is de deur? Waar is ________?", options: ["hij", "het", "ze"], correctAnswer: "hij" },
-          { id: "7_onclass_4_2", type: "multiple_choice", question: "Ik zoek het huis. Ik kan ________ niet vinden.", options: ["hem", "het", "ze"], correctAnswer: "het" },
-          { id: "7_onclass_4_3", type: "fill_in", question: "Ik zie de glazen (plural). Waar zijn ________?", correctAnswer: "ze" },
-          { id: "7_onclass_4_4", type: "fill_in", question: "Dit is mijn nieuwe telefoon (de-woord). Ik heb ________ in mijn hand.", correctAnswer: "hem" }
+          { id: "7_onclass_4_1", type: "multiple_choice", question: "Waar is de deur? Waar is ________?", options: ["hij", "het", "ze"], correctAnswer: "hij", explanationTr: "‘de deur’ tekil bir de-woorddur; özne konumunda onun yerine ‘hij’ (eril/de-woord özne zamiri) kullanılır.", explanationEn: "‘de deur’ is a singular de-word, so as a subject it is replaced by ‘hij’." },
+          { id: "7_onclass_4_2", type: "multiple_choice", question: "Ik zoek het huis. Ik kan ________ niet vinden.", options: ["hem", "het", "ze"], correctAnswer: "het", explanationTr: "‘het huis’ bir het-woorddur; nesne konumunda da yerine ‘het’ zamiri gelir.", explanationEn: "‘het huis’ is a het-word, so its pronoun is ‘het’." },
+          { id: "7_onclass_4_3", type: "fill_in", question: "Ik zie de glazen (plural). Waar zijn ________?", correctAnswer: "ze", hintTr: "Çoğul isimler (‘de glazen’) için kullanılan özne zamiri.", hintEn: "Subject pronoun for plural nouns (‘de glazen’).", explanationTr: "‘de glazen’ çoğul olduğu için hem özne hem nesne olarak yerine ‘ze’ zamiri kullanılır.", explanationEn: "‘de glazen’ is plural, so it is referred to with ‘ze’." },
+          { id: "7_onclass_4_4", type: "fill_in", question: "Dit is mijn nieuwe telefoon (de-woord). Ik heb ________ in mijn hand.", correctAnswer: "hem", hintTr: "‘de telefoon’ (de-woord) için nesne zamiri.", hintEn: "Object pronoun for a singular de-word (‘de telefoon’).", explanationTr: "‘de telefoon’ bir de-woorddur ve cümlede nesne (‘heb ... in mijn hand’) konumunda olduğu için ‘hem’ kullanılır.", explanationEn: "‘de telefoon’ is a de-word; in object position (‘Ik heb hem...’), it takes ‘hem’." }
         ]
       },
       {
         instruction: "On-Class Oefening 5: Dagelijkse Gesprekken (Repetitie / Review)",
+        instructionTr: "Sınıf İçi Tekrar 5: Günlük konuşma kalıpları tekrarı.",
+        instructionEn: "On-Class Practice 5: Daily conversation review.",
         isExtra: true,
         questions: [
-          { id: "7_onclass_5_1", type: "multiple_choice", question: "Iemand vraagt: 'Hoe was jouw dag vandaag?'. Wat is een goed antwoord?", options: ["Ik vind de soep lekker.", "Niks speciaals.", "Hier is jouw lepel."], correctAnswer: "Niks speciaals." },
-          { id: "7_onclass_5_2", type: "fill_in", question: "Vertaal: 'Can I pay by card?' -> Mag ik ________?", correctAnswer: "pinnen" },
-          { id: "7_onclass_5_3", type: "multiple_choice", question: "Hoe zeg je 'I love...' in het Nederlands?", options: ["Ik vind...", "Ik haat...", "Ik hou van..."], correctAnswer: "Ik hou van..." }
+          { id: "7_onclass_5_1", type: "multiple_choice", question: "Iemand vraagt: 'Hoe was jouw dag vandaag?'. Wat is een goed antwoord?", options: ["Ik vind de soep lekker.", "Niks speciaals.", "Hier is jouw lepel."], correctAnswer: "Niks speciaals.", explanationTr: "‘Hoe was jouw dag vandaag?’ (Bugün günün nasıldı?) sorusuna ‘Niks speciaals’ (Özel bir şey yok / her zamanki gibi) doğal bir cevaptır.", explanationEn: "‘Niks speciaals’ (Nothing special) is a natural reply to ‘Hoe was jouw dag vandaag?’." },
+          { id: "7_onclass_5_2", type: "fill_in", question: "Vertaal: 'Can I pay by card?' -> Mag ik ________?", correctAnswer: "pinnen", hintTr: "‘banka kartıyla ödemek’ anlamındaki fiil.", hintEn: "Dutch verb for ‘to pay by debit card’.", explanationTr: "‘Mag ik pinnen?’ (Kartla ödeyebilir miyim?), kasada ödeme yaparken en sık kullanılan ifadedir.", explanationEn: "‘Mag ik pinnen?’ means ‘Can I pay by card?’." },
+          { id: "7_onclass_5_3", type: "multiple_choice", question: "Hoe zeg je 'I love...' in het Nederlands?", options: ["Ik vind...", "Ik haat...", "Ik hou van..."], correctAnswer: "Ik hou van...", explanationTr: "‘Ik hou van...’ ‘... seviyorum / bayılırım’ demektir. ‘Ik vind...’ bence/buluyorum, ‘Ik haat...’ ise nefret ediyorum anlamına gelir.", explanationEn: "‘Ik hou van...’ means ‘I love...’. ‘Ik haat...’ means ‘I hate...’." }
         ]
       }
     ]

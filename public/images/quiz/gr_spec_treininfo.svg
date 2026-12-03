@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#0f172a"/>
+  <rect x="36" y="36" width="568" height="328" rx="14" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/>
+  <rect x="36" y="36" width="568" height="64" rx="12" fill="#facc15"/>
+  <rect x="36" y="80" width="568" height="20" fill="#facc15"/>
+  <text x="320" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="#1e3a8a">STATION LEIDEN CENTRAAL</text>
+  <text x="76" y="158" font-size="20" fill="#cbd5e1">Trein uit:</text>
+  <text x="240" y="158" font-size="28" font-weight="700" fill="#ffffff">Haarlem</text>
+  <line x1="76" y1="190" x2="564" y2="190" stroke="#3b82f6" stroke-width="2"/>
+  <text x="76" y="246" font-size="22" fill="#fde047" font-weight="700">AANKOMST:</text>
+  <rect x="240" y="208" width="170" height="58" rx="10" fill="#ffffff"/>
+  <text x="325" y="248" text-anchor="middle" font-size="32" font-weight="900" fill="#1e3a8a">09:10</text>
+  <rect x="434" y="208" width="130" height="58" rx="10" fill="#1e293b" stroke="#93c5fd" stroke-width="2"/>
+  <text x="499" y="244" text-anchor="middle" font-size="22" font-weight="800" fill="#fde047">Spoor 3</text>
+  <rect x="76" y="292" width="180" height="44" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+  <text x="166" y="321" text-anchor="middle" font-size="22" font-weight="800" fill="#38bdf8">Nu: 08:55</text>
+</svg>

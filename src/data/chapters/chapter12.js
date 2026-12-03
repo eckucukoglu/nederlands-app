@@ -46,7 +46,17 @@ export const chapter12Vocab = [
   { id: "12_42", chapter: 12, nl: "vanzelf", en: "automatically / as a matter of course", example: "Dan ziet u de toiletten vanzelf." },
   { id: "12_43", chapter: 12, nl: "bordjes (het bordje)", en: "signs", example: "U kunt ook de bordjes volgen." },
   { id: "12_44", chapter: 12, nl: "volgen", en: "follow", example: "Volg de bordjes." },
-  { id: "12_45", chapter: 12, nl: "makkelijker (gemakkelijk)", en: "easier", example: "Dat is misschien makkelijker." }
+  { id: "12_45", chapter: 12, nl: "makkelijker (gemakkelijk)", en: "easier", example: "Dat is misschien makkelijker." },
+  { id: "12_46", chapter: 12, nl: "afrekenen", en: "pay / settle the bill", example: "Ik heb de koffie al afgerekend." },
+  { id: "12_47", chapter: 12, nl: "samenwonen", en: "live together", example: "We hebben in de Verenigde Staten ook samengewoond." },
+  { id: "12_48", chapter: 12, nl: "afspreken", en: "arrange to meet / agree", example: "Hoe laat spreken we af?" },
+  { id: "12_49", chapter: 12, nl: "tegenkomen", en: "bump into / meet", example: "Gisteren kwam ik Peter in de supermarkt tegen." },
+  { id: "12_50", chapter: 12, nl: "verdergaan", en: "continue", example: "We gingen met opdracht 14 verder." },
+  { id: "12_51", chapter: 12, nl: "opendoen", en: "open", example: "Ik doe de fles open." },
+  { id: "12_52", chapter: 12, nl: "de linkerkant", en: "left side", example: "De toiletten zijn aan de linkerkant." },
+  { id: "12_53", chapter: 12, nl: "de rechterkant", en: "right side", example: "Het restaurant is aan de rechterkant." },
+  { id: "12_54", chapter: 12, nl: "de richting", en: "direction", example: "U gaat in die richting." },
+  { id: "12_55", chapter: 12, nl: "toegestaan", en: "allowed / permitted", example: "Honden zijn toegestaan, mits aangelijnd." }
 ];
 
 export const chapter12Dialogues = {
@@ -99,18 +109,31 @@ export const chapter12Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 1: Bedenk zelf vragen bij de dialoog (Eşleştirme / Matching).",
+        instruction: "Opdracht 1: Vragen en begrip bij de dialoog (Comprehension & questions about the dialogue).",
+        instructionTr: "Alıştırma 1: Yol tarifi diyaloğunu anlama ve soru-cevap alıştırmaları.",
+        instructionEn: "Exercise 1: Comprehension questions about the directions dialogue.",
         isExtra: false,
         questions: [
-          { id: "12.1_opd1_1", type: "multiple_choice", question: "Waar is Kirsten aan het begin van de dialoog?", options: ["Op de Wandelbeurs", "Op het station in Amsterdam", "In het restaurant"], correctAnswer: "Op het station in Amsterdam" },
+          { id: "12.1_opd1_1", type: "multiple_choice", question: "Waar is Kirsten aan het begin van de dialoog?", options: ["Op de Wandelbeurs", "Op het station in Amsterdam", "In het restaurant"], correctAnswer: "Op het station in Amsterdam", explanationTr: "Diyaloğun girişinde anlatıcı Kirsten'ın Amsterdam'daki tren istasyonunda (‘op het station in Amsterdam’) olduğunu söyler.", explanationEn: "The narrator introduces Kirsten as being at the station in Amsterdam (‘op het station in Amsterdam’)." },
 
 
-{ id: "12.1_opd1_2", type: "multiple_choice", question: "Wat vraagt Kirsten aan de buschauffeur?", options: ["Of de tram stopt.", "Of ze naar de Evenementenhal kan lopen of dat het te ver is.", "Waar ze de plattegrond kan vinden."], correctAnswer: "Of ze naar de Evenementenhal kan lopen of dat het te ver is." },
-          { id: "12.1_opd1_3", type: "multiple_choice", question: "Hoe gaat ze naar de Evenementenhal?", options: ["Met de bus", "Lopend", "Met de tram (lijn 25)"], correctAnswer: "Met de tram (lijn 25)" },
-          { id: "12.1_opd1_4", type: "multiple_choice", question: "Waar stopt lijn 25?", options: ["Ver weg van de hal.", "Tegenover de ingang van de Evenementenhal.", "Bij het restaurant."], correctAnswer: "Tegenover de ingang van de Evenementenhal." },
-          { id: "12.1_opd1_5", type: "multiple_choice", question: "Waar is de Wandelbeurs precies?", options: ["Beneden in hal 1.", "Boven, op de eerste verdieping, in hal 3.", "Buiten het gebouw."], correctAnswer: "Boven, op de eerste verdieping, in hal 3." },
-          { id: "12.1_opd1_6", type: "multiple_choice", question: "Wat geeft de portier aan Kirsten?", options: ["Een ticket.", "Een plattegrond (harita / map).", "Geld."], correctAnswer: "Een plattegrond (harita / map)." },
-          { id: "12.1_opd1_7", type: "multiple_choice", question: "Waar zijn de toiletten?", options: ["Beneden.", "Naast het restaurant.", "Boven, bij hal 3."], correctAnswer: "Beneden." }
+{ id: "12.1_opd1_2", type: "multiple_choice", question: "Wat vraagt Kirsten aan de buschauffeur?", options: ["Of de tram stopt.", "Of ze naar de Evenementenhal kan lopen of dat het te ver is.", "Waar ze de plattegrond kan vinden."], correctAnswer: "Of ze naar de Evenementenhal kan lopen of dat het te ver is.", explanationTr: "Kirsten otobüs şoförüne ‘Kan ik dat lopen of is dat te ver?’ (Oraya yürüyebilir miyim yoksa çok mu uzak?) diye sorar.", explanationEn: "Kirsten asks the bus driver whether she can walk to the Evenementenhal or if it is too far." },
+          { id: "12.1_opd1_3", type: "multiple_choice", question: "Hoe gaat ze naar de Evenementenhal?", options: ["Met de bus", "Lopend", "Met de tram (lijn 25)"], correctAnswer: "Met de tram (lijn 25)", explanationTr: "Otobüs şoförü yürüyerek bir saat süreceğini söyleyip 25 numaralı tramvaya (‘de tram, lijn 25’) binmesini önerir ve Kirsten doğrudan tramvaya biner.", explanationEn: "The bus driver advises her to take tram line 25 (‘lijn 25’), which is just arriving." },
+          { id: "12.1_opd1_4", type: "multiple_choice", question: "Waar stopt lijn 25?", options: ["Ver weg van de hal.", "Tegenover de ingang van de Evenementenhal.", "Bij het restaurant."], correctAnswer: "Tegenover de ingang van de Evenementenhal.", explanationTr: "Şoför ‘De tram stopt tegenover de ingang van de Evenementenhal’ (Tramvay girişin tam karşısında duruyor) der.", explanationEn: "The driver explains that tram 25 stops right opposite the entrance of the Evenementenhal." },
+          { id: "12.1_opd1_5", type: "multiple_choice", question: "Waar is de Wandelbeurs precies?", options: ["Beneden in hal 1.", "Boven, op de eerste verdieping, in hal 3.", "Buiten het gebouw."], correctAnswer: "Boven, op de eerste verdieping, in hal 3.", explanationTr: "Danışmadaki görevli ‘Ja, boven, op de eerste verdieping, in hal 3’ (Yukarıda, birinci katta, 3 numaralı salonda) cevabını verir.", explanationEn: "The receptionist tells her the Walking Fair is upstairs on the first floor in hall 3." },
+          { id: "12.1_opd1_6", type: "multiple_choice", question: "Wat geeft de portier aan Kirsten?", options: ["Een ticket.", "Een plattegrond (harita / map).", "Geld."], correctAnswer: "Een plattegrond (harita / map).", explanationTr: "Görevli yolunu kolayca bulması için ‘Neemt u deze plattegrond maar mee’ diyerek bir bina haritası/krokisi (‘een plattegrond’) verir.", explanationEn: "The receptionist hands Kirsten a floor map (‘een plattegrond’)." },
+          { id: "12.1_opd1_7", type: "multiple_choice", question: "Waar zijn de toiletten?", options: ["Beneden.", "Naast het restaurant.", "Boven, bij hal 3."], correctAnswer: "Beneden.", explanationTr: "Görevli ‘De toiletten zijn beneden’ (Tuvaletler aşağı katta) der.", explanationEn: "The receptionist says the toilets are downstairs (‘Beneden’)." }
+        ]
+      },
+      {
+        instruction: "Slimme Oefeningen: Zelf vragen bedenken (Opdracht 1 – Form questions from cues)",
+        instructionTr: "Akıllı Alıştırmalar: Verilen ipuçlarından doğru soruyu seçin (Alıştırma 1).",
+        instructionEn: "Smart Exercises: Choose the correct question formed from the cues (Exercise 1).",
+        isExtra: true,
+        questions: [
+          { id: "12.1_smart_1", type: "multiple_choice", question: "Maak een goede vraag met de woorden: 'Lijn – Evenementenhal?'", options: ["Welke lijn gaat naar de Evenementenhal?", "Waar is de buschauffeur?", "Hoe laat is de Evenementenhal open?"], correctAnswer: "Welke lijn gaat naar de Evenementenhal?", explanationTr: "Verilen ‘Lijn – Evenementenhal?’ ipuçlarından ‘Evenementenhal'e hangi hat gidiyor?’ anlamına gelen ‘Welke lijn gaat naar de Evenementenhal?’ sorusu kurulur.", explanationEn: "From the cues ‘Lijn – Evenementenhal?’, the logical question is ‘Welke lijn gaat naar de Evenementenhal?’ (Which line goes to the Evenementenhal?)." },
+          { id: "12.1_smart_2", type: "multiple_choice", question: "Maak een goede vraag met de woorden: 'Wat – geven – portier?'", options: ["Wat geeft de portier aan Kirsten?", "Waar woont de portier?", "Hoe heet de portier?"], correctAnswer: "Wat geeft de portier aan Kirsten?", explanationTr: "‘Wat – geven – portier?’ ipuçlarıyla ‘Görevli Kirsten'a ne veriyor?’ anlamındaki ‘Wat geeft de portier aan Kirsten?’ sorusu oluşturulur.", explanationEn: "From ‘Wat – geven – portier?’, the matching question is ‘Wat geeft de portier aan Kirsten?’." },
+          { id: "12.1_smart_3", type: "multiple_choice", question: "Maak een goede vraag met de woorden: 'Evenementenhal – lopen – tram?'", options: ["Kan zij naar de Evenementenhal lopen of moet zij met de tram gaan?", "Waar koopt zij een tramkaartje?", "Hoe heet het station?"], correctAnswer: "Kan zij naar de Evenementenhal lopen of moet zij met de tram gaan?", explanationTr: "‘Evenementenhal – lopen – tram?’ ipuçları yürümek ile tramvaya binmek arasındaki seçimi sorar: ‘Kan zij naar de Evenementenhal lopen of moet zij met de tram gaan?’.", explanationEn: "The cues ‘Evenementenhal – lopen – tram?’ form the question asking whether she can walk or has to take the tram." }
         ]
       }
     ]
@@ -134,12 +157,13 @@ export const chapter12Sections = [
               <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4' }}>
                 <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>❓ De weg vragen (Yol Sormak)</h3>
                 <ul className="text-xs text-slate-200 space-y-1.5 list-disc pl-5">
-                  <li><strong>Mag ik u iets vragen?</strong> (Size bir şey sorabilir miyim?)</li>
+                  <li><strong>Mag ik u iets vragen? / Kunt u mij helpen?</strong> (Size bir şey sorabilir miyim? / Yardım edebilir misiniz?)</li>
                   <li><strong>Bent u hier bekend?</strong> (Buraları biliyor musunuz?)</li>
                   <li><strong>Weet u waar ... is?</strong> (... nerede biliyor musunuz?)</li>
                   <li><strong>Ik zoek de toiletten / hal 3.</strong> (Tuvaletleri / 3. holü arıyorum.)</li>
                   <li><strong>Zijn er / is er ook ergens ...?</strong> (Buralarda bir yerde ... var mı?)</li>
-                  <li><strong>Kunt u dat nog een keer zeggen?</strong> (Bunu bir kez daha söyler misiniz?)</li>
+                  <li><strong>Kunt u dat nog een keer zeggen? / Wilt u dat herhalen?</strong> (Tekrar eder misiniz?)</li>
+                  <li><strong>Sorry, ik versta u niet. / Sorry, ik begrijp het niet.</strong> (Sizi duyamıyorum / anlamıyorum.)</li>
                 </ul>
               </div>
 
@@ -149,9 +173,11 @@ export const chapter12Sections = [
                   <li><strong>U gaat hier rechtdoor.</strong> (Buradan dümdüz gidin.)</li>
                   <li><strong>U steekt de straat over.</strong> (Karşıdan karşıya geçin.)</li>
                   <li><strong>U gaat linksaf / rechtsaf.</strong> (Sola / Sağa dönün.)</li>
-                  <li><strong>U neemt de eerste / tweede straat rechts.</strong> (1./2. sokaktan sağa dönün.)</li>
-                  <li><strong>Aan het eind van de straat...</strong> (Sokağın sonunda...)</li>
+                  <li><strong>Aan het eind van de straat gaat u linksaf / rechtsaf.</strong> (Sokağın sonunda sola / sağa dönün.)</li>
+                  <li><strong>U neemt de eerste / tweede / derde straat rechts / links.</strong> (1./2./3. sokaktan sağa / sola dönün.)</li>
+                  <li><strong>Het restaurant is aan de rechterkant. / De toiletten zijn aan de linkerkant.</strong> (Sağ tarafta / Sol tarafta.)</li>
                   <li><strong>De tram stopt tegenover de ingang.</strong> (Tramvay girişin tam karşısında durur.)</li>
+                  <li><strong>U gaat in die richting.</strong> (Bu yöne doğru gidin.)</li>
                 </ul>
               </div>
             </div>
@@ -180,12 +206,13 @@ export const chapter12Sections = [
               <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4' }}>
                 <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>❓ Asking for directions (De weg vragen)</h3>
                 <ul className="text-xs text-slate-200 space-y-1.5 list-disc pl-5">
-                  <li><strong>Mag ik u iets vragen?</strong> (May I ask you something?)</li>
+                  <li><strong>Mag ik u iets vragen? / Kunt u mij helpen?</strong> (May I ask you something? / Can you help me?)</li>
                   <li><strong>Bent u hier bekend?</strong> (Do you know your way around here?)</li>
                   <li><strong>Weet u waar ... is?</strong> (Do you know where ... is?)</li>
                   <li><strong>Ik zoek de toiletten / hal 3.</strong> (I'm looking for the restrooms / hall 3.)</li>
                   <li><strong>Zijn er / is er ook ergens ...?</strong> (Is there / are there also ... anywhere?)</li>
-                  <li><strong>Kunt u dat nog een keer zeggen?</strong> (Could you say that once more?)</li>
+                  <li><strong>Kunt u dat nog een keer zeggen? / Wilt u dat herhalen?</strong> (Could you say that once more / repeat that?)</li>
+                  <li><strong>Sorry, ik versta u niet. / Sorry, ik begrijp het niet.</strong> (Sorry, I can't hear you / I don't understand.)</li>
                 </ul>
               </div>
 
@@ -195,9 +222,11 @@ export const chapter12Sections = [
                   <li><strong>U gaat hier rechtdoor.</strong> (You go straight ahead here.)</li>
                   <li><strong>U steekt de straat over.</strong> (You cross the street.)</li>
                   <li><strong>U gaat linksaf / rechtsaf.</strong> (You turn left / right.)</li>
-                  <li><strong>U neemt de eerste / tweede straat rechts.</strong> (Take the 1st / 2nd street right.)</li>
-                  <li><strong>Aan het eind van de straat...</strong> (At the end of the street...)</li>
+                  <li><strong>Aan het eind van de straat gaat u linksaf / rechtsaf.</strong> (At the end of the street turn left / right.)</li>
+                  <li><strong>U neemt de eerste / tweede / derde straat rechts / links.</strong> (Take the 1st / 2nd / 3rd street right / left.)</li>
+                  <li><strong>Het restaurant is aan de rechterkant. / De toiletten zijn aan de linkerkant.</strong> (On the right side / left side.)</li>
                   <li><strong>De tram stopt tegenover de ingang.</strong> (The tram stops opposite the entrance.)</li>
+                  <li><strong>U gaat in die richting.</strong> (You go in that direction.)</li>
                 </ul>
               </div>
             </div>
@@ -226,22 +255,26 @@ export const chapter12Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 2: De weg vragen en wijzen (Kies de juiste reactie / Choose the right reaction)",
+        instructionTr: "Alıştırma 2: Yol sorma ve yol tarif etmede doğru tepkiyi seçin.",
+        instructionEn: "Exercise 2: Choose the right reaction when asking for and giving directions.",
         isExtra: false,
         questions: [
-          { id: "12.3_opd2_1", type: "multiple_choice", question: "Kirsten zoekt de toiletten in het gebouw. Wat antwoordt de portier?", options: ["De toiletten zijn beneden, ga hier de trap af.", "U moet direct instappen in de tram.", "Kirsten steekt de straat over."], correctAnswer: "De toiletten zijn beneden, ga hier de trap af." },
-          { id: "12.3_opd2_2", type: "multiple_choice", question: "Kirsten vraagt: 'Kunt u mij vertellen in welke hal de Wandelbeurs is?' Wat zegt de portier?", options: ["Boven op de eerste verdieping, in hal 3.", "U hoeft alleen maar de straat over te steken.", "Dat kunt u beter aan de buschauffeur vragen."], correctAnswer: "Boven op de eerste verdieping, in hal 3." },
-          { id: "12.3_opd2_3", type: "multiple_choice", question: "Wat betekent: 'Loop rechtdoor tot het restaurant'?", options: ["Restorana kadar dümdüz yürüyün / Walk straight until the restaurant", "Restoranın önünden sağa dönün", "Restorana hiç gitmeyin"], correctAnswer: "Restorana kadar dümdüz yürüyün / Walk straight until the restaurant" }
+          { id: "12.3_opd2_1", type: "multiple_choice", question: "Kirsten zoekt de toiletten in het gebouw. Wat antwoordt de portier?", options: ["De toiletten zijn beneden, ga hier de trap af.", "U moet direct instappen in de tram.", "Kirsten steekt de straat over."], correctAnswer: "De toiletten zijn beneden, ga hier de trap af.", explanationTr: "Kirsten tuvaletleri sorduğunda görevli ‘De toiletten zijn beneden. Ga hier rechts de hoek om en dan de trap af’ (Tuvaletler aşağıda, merdivenden inin) yanıtını verir.", explanationEn: "When Kirsten looks for the toilets, the receptionist replies that they are downstairs via the stairs (‘beneden, ga hier de trap af’)." },
+          { id: "12.3_opd2_2", type: "multiple_choice", question: "Kirsten vraagt: 'Kunt u mij vertellen in welke hal de Wandelbeurs is?' Wat zegt de portier?", options: ["Boven op de eerste verdieping, in hal 3.", "U hoeft alleen maar de straat over te steken.", "Dat kunt u beter aan de buschauffeur vragen."], correctAnswer: "Boven op de eerste verdieping, in hal 3.", explanationTr: "Wandelbeurs'ün hangi salonda olduğunu sorduğunda görevli ‘boven, op de eerste verdieping, in hal 3’ der.", explanationEn: "To answer which hall the Walking Fair is in, the receptionist says ‘Boven op de eerste verdieping, in hal 3.’" },
+          { id: "12.3_opd2_3", type: "multiple_choice", question: "Wat betekent: 'Loop rechtdoor tot het restaurant'?", options: ["Restorana kadar dümdüz yürüyün / Walk straight until the restaurant", "Restoranın önünden sağa dönün", "Restorana hiç gitmeyin"], correctAnswer: "Restorana kadar dümdüz yürüyün / Walk straight until the restaurant", explanationTr: "‘Loop rechtdoor tot het restaurant’ = ‘Restorana kadar dümdüz yürüyün’ (‘rechtdoor’ = dümdüz, ‘tot’ = ...’e kadar).", explanationEn: "‘Loop rechtdoor tot het restaurant’ means ‘Walk straight until the restaurant’." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): De Weg Vragen & Wijzen",
+        instructionTr: "Akıllı Alıştırmalar: Yol sorma ve tarif etme kalıpları.",
+        instructionEn: "Smart Exercises: Asking for and giving directions.",
         isExtra: true,
         questions: [
-          { id: "12.3_smart_1", type: "multiple_choice", question: "Je bent op straat en je bent verdwaald (lost). Wat is de meest beleefde manier om iemand aan te spreken?", options: ["Waar is het station?", "Mag ik u iets vragen? Bent u hier bekend?", "Ik zoek het station."], correctAnswer: "Mag ik u iets vragen? Bent u hier bekend?" },
-          { id: "12.3_smart_2", type: "multiple_choice", question: "Je begrijpt niet wat de man zegt. Wat zeg je?", options: ["Kunt u dat nog een keer zeggen?", "Wat is dit?", "Ik zoek het niet."], correctAnswer: "Kunt u dat nog een keer zeggen?" },
-          { id: "12.3_smart_3", type: "fill_in", question: "Vertaal 'Dümdüz gidin / Go straight': U gaat hier ________.", correctAnswer: "rechtdoor" },
-          { id: "12.3_smart_4", type: "fill_in", question: "Vertaal 'İlk sokaktan sağa dönün / Take the first street right': U neemt de ________ straat rechts.", correctAnswer: "eerste" },
-          { id: "12.3_smart_5", type: "fill_in", question: "Vertaal 'Karşıdan karşıya geçmek / To cross': U hoeft alleen maar de straat ________ te steken.", correctAnswer: "over" }
+          { id: "12.3_smart_1", type: "multiple_choice", question: "Je bent op straat en je bent verdwaald (lost). Wat is de meest beleefde manier om iemand aan te spreken?", options: ["Waar is het station?", "Mag ik u iets vragen? Bent u hier bekend?", "Ik zoek het station."], correctAnswer: "Mag ik u iets vragen? Bent u hier bekend?", explanationTr: "Yabancı birine yol sorarken önce kibarca izin isteyip burayı bilip bilmediğini sormak en uygun yoldur: ‘Mag ik u iets vragen? Bent u hier bekend?’.", explanationEn: "The politest way to approach a stranger on the street is ‘Mag ik u iets vragen? Bent u hier bekend?’ (May I ask you something? Do you know this area?)." },
+          { id: "12.3_smart_2", type: "multiple_choice", question: "Je begrijpt niet wat de man zegt. Wat zeg je?", options: ["Kunt u dat nog een keer zeggen?", "Wat is dit?", "Ik zoek het niet."], correctAnswer: "Kunt u dat nog een keer zeggen?", explanationTr: "Tarifi anlamadığınızda veya duymadığınızda tekrar etmesini rica edersiniz: ‘Kunt u dat nog een keer zeggen?’.", explanationEn: "When you didn't catch what someone said, politely ask them to repeat it: ‘Kunt u dat nog een keer zeggen?’." },
+          { id: "12.3_smart_3", type: "fill_in", question: "Vertaal 'Dümdüz gidin / Go straight': U gaat hier ________.", correctAnswer: "rechtdoor", hintTr: "‘dümdüz / dosdoğru’ anlamına gelen yön zarfı.", hintEn: "Dutch adverb meaning ‘straight ahead’.", explanationTr: "‘Go straight’ = ‘rechtdoor’: ‘U gaat hier rechtdoor.’", explanationEn: "‘rechtdoor’ means ‘straight ahead’." },
+          { id: "12.3_smart_4", type: "fill_in", question: "Vertaal 'İlk sokaktan sağa dönün / Take the first street right': U neemt de ________ straat rechts.", correctAnswer: "eerste", hintTr: "‘ilk / birinci’ anlamına gelen sıra sayısı.", hintEn: "Dutch ordinal number for ‘first’.", explanationTr: "‘the first street’ = ‘de eerste straat’: ‘U neemt de eerste straat rechts.’", explanationEn: "‘eerste’ means ‘first’: ‘de eerste straat rechts’." },
+          { id: "12.3_smart_5", type: "fill_in", question: "Vertaal 'Karşıdan karşıya geçmek / To cross': U hoeft alleen maar de straat ________ te steken.", correctAnswer: "over", hintTr: "‘oversteken’ ayrılabilen fiilinin ‘te’den önce gelen öneki.", hintEn: "Separable prefix of ‘oversteken’ placed before ‘te’.", explanationTr: "‘oversteken’ ayrılabilen fiili ‘te’ ile kullanıldığında ‘te’ araya girer: ‘over te steken’.", explanationEn: "With ‘te’, the separable verb ‘oversteken’ splits with ‘te’ in the middle: ‘over te steken’." }
         ]
       }
     ]
@@ -270,7 +303,7 @@ export const chapter12Sections = [
 
               <div className="bg-amber-900/20 p-3 rounded-lg border border-amber-500/30">
                 <h4 className="text-amber-300 font-bold mb-1">2. Modal Fiillerle (Kan, Wil, Moet...)</h4>
-                <p className="text-xs text-amber-100 mb-2">Eğer cümlede bir modal fiil varsa, ayrılabilen fiil <strong>ayrılmaz</strong> ve mastar halinde <strong>cümleninen sonuna</strong> gider.</p>
+                <p className="text-xs text-amber-100 mb-2">Eğer cümlede bir modal fiil varsa, ayrılabilen fiil <strong>ayrılmaz</strong> ve mastar halinde <strong>cümlenin en sonuna</strong> gider.</p>
                 <ul className="text-sm text-slate-200 list-disc pl-5">
                   <li>U <strong>kunt</strong> direct <strong>instappen</strong>.</li>
                   <li>Ik <strong>wil</strong> de plattegrond <strong>meenemen</strong>.</li>
@@ -283,17 +316,31 @@ export const chapter12Sections = [
                 <ul className="text-sm text-slate-200 list-disc pl-5">
                   <li>(in + stappen) Hij is <strong>ingestapt</strong>.</li>
                   <li>(mee + nemen) Ik heb het <strong>meegenomen</strong>.</li>
+                  <li>(af + rekenen) We hebben het eten <strong>afgerekend</strong>.</li>
                 </ul>
               </div>
 
               <div className="bg-cyan-900/20 p-3 rounded-lg border border-cyan-500/30">
                 <h4 className="text-cyan-300 font-bold mb-1">4. 'Te' ile kullanım</h4>
-                <p className="text-xs text-cyan-100 mb-2">Eğer fiil 'te' (İngilizcedeki 'to') alması gerekiyorsa, 'te' kelimesi önek ile fiilin arasına girer. Hepsi ayrı yazılır (veya bazen bitişik).</p>
+                <p className="text-xs text-cyan-100 mb-2">Eğer fiil 'te' (İngilizcedeki 'to') alması gerekiyorsa, 'te' kelimesi önek ile fiilin arasına girer. Hepsi ayrı yazılır.</p>
                 <ul className="text-sm text-slate-200 list-disc pl-5">
                   <li>U hoeft nog niet <strong>in te stappen</strong>.</li>
                   <li>...de straat <strong>over te steken</strong>.</li>
                 </ul>
               </div>
+
+              <div className="bg-purple-900/20 p-3 rounded-lg border border-purple-500/30 md:col-span-2">
+                <h4 className="text-purple-300 font-bold mb-1">5. Hikaye Geçmiş Zaman (Imperfectum)</h4>
+                <p className="text-xs text-purple-100 mb-2">Imperfectum'da da aynı Şimdiki Zaman (Presens) gibi ayrılır: çekimli fiil 2. sırada, önek ise <strong>cümlenin en sonunda</strong> yer alır!</p>
+                <ul className="text-sm text-slate-200 list-disc pl-5">
+                  <li>Hij <strong>stapte</strong> bij het Centraal Station <strong>in</strong>.</li>
+                  <li>Ik <strong>nam</strong> de plattegrond <strong>mee</strong>.</li>
+                  <li>We <strong>rekenden</strong> het eten <strong>af</strong>.</li>
+                </ul>
+              </div>
+            </div>
+            <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-700 mt-4 text-xs text-slate-300 space-y-1">
+              <div><strong>Konuşma &amp; Yazma (Opdracht 5 &amp; 8):</strong> <em>meenemen, opendoen, verdergaan, tegenkomen, oversteken, afrekenen, afspreken</em> fiilleriyle cümleler kurun; ayrıca trenle gelecek bir arkadaşa istasyondan eve yol tarifi e-postası yazın (<em>Waar moet ik uitstappen? Wat is de route naar je huis?</em>).</div>
             </div>
           </div>
         ) : (
@@ -327,17 +374,31 @@ export const chapter12Sections = [
                 <ul className="text-sm text-slate-200 list-disc pl-5">
                   <li>(in + stappen) Hij is <strong>ingestapt</strong>.</li>
                   <li>(mee + nemen) Ik heb het <strong>meegenomen</strong>.</li>
+                  <li>(af + rekenen) We hebben het eten <strong>afgerekend</strong>.</li>
                 </ul>
               </div>
 
               <div className="bg-cyan-900/20 p-3 rounded-lg border border-cyan-500/30">
                 <h4 className="text-cyan-300 font-bold mb-1">4. Use with 'te'</h4>
-                <p className="text-xs text-cyan-100 mb-2">If the verb needs to take 'te' (like 'to' in English), the word 'te' goes between the prefix and the verb. They are written separately (or sometimes attached).</p>
+                <p className="text-xs text-cyan-100 mb-2">If the verb needs to take 'te' (like 'to' in English), the word 'te' goes between the prefix and the verb. They are written separately.</p>
                 <ul className="text-sm text-slate-200 list-disc pl-5">
                   <li>U hoeft nog niet <strong>in te stappen</strong>.</li>
                   <li>...de straat <strong>over te steken</strong>.</li>
                 </ul>
               </div>
+
+              <div className="bg-purple-900/20 p-3 rounded-lg border border-purple-500/30 md:col-span-2">
+                <h4 className="text-purple-300 font-bold mb-1">5. Simple Past (Imperfectum)</h4>
+                <p className="text-xs text-purple-100 mb-2">Just like in the present tense, the verb separates: the conjugated past verb takes position 2, and the prefix moves to the <strong>end of the sentence</strong>!</p>
+                <ul className="text-sm text-slate-200 list-disc pl-5">
+                  <li>Hij <strong>stapte</strong> bij het Centraal Station <strong>in</strong>.</li>
+                  <li>Ik <strong>nam</strong> de plattegrond <strong>mee</strong>.</li>
+                  <li>We <strong>rekenden</strong> het eten <strong>af</strong>.</li>
+                </ul>
+              </div>
+            </div>
+            <div className="bg-slate-900/50 p-3 rounded-lg border border-slate-700 mt-4 text-xs text-slate-300 space-y-1">
+              <div><strong>Speaking &amp; Writing (Opdracht 5 &amp; 8):</strong> Practice answering with <em>meenemen, opendoen, verdergaan, tegenkomen, oversteken, afrekenen, afspreken</em>, and write an email reply explaining where to get off the train and the route to your house.</div>
             </div>
           </div>
         )}
@@ -345,30 +406,34 @@ export const chapter12Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 4: Maak de zinnen compleet. Gebruik de goede vorm van het werkwoord. Let op de tijd! (Complete the sentences. Use the correct form of the verb. Pay attention to the tense!)",
+        instruction: "Opdracht 4: Maak de zinnen compleet (Let op de tijd! İki boşluk varsa ', ' virgül+boşluk ile ayırın / Separate two blanks with ', ')",
+        instructionTr: "Alıştırma 4: Ayrılabilen fiillerle cümleleri doğru zamanda tamamlayın (iki boşluk varsa ‘, ’ ile ayırın).",
+        instructionEn: "Exercise 4: Complete the sentences with separable verbs in the right tense (separate two blanks with ‘, ’).",
         isExtra: false,
         questions: [
-          { id: "12.4_opd4_1", type: "fill_in", question: "1. oversteken (presens) - Kirsten ________ de straat ________.", correctAnswer: "steekt, over" },
-          { id: "12.4_opd4_2", type: "fill_in", question: "2. meenemen (presens) - Ik ________ een plattegrond ________.", correctAnswer: "neem, mee" },
-          { id: "12.4_opd4_3", type: "fill_in", question: "3. samenwonen (presens) - Patricia ________ ________.", correctAnswer: "woont, samen" },
-          { id: "12.4_opd4_4", type: "fill_in", question: "4. afspreken (presens) - Hoe laat ________ we ________?", correctAnswer: "spreken, af" },
-          { id: "12.4_opd4_5", type: "fill_in", question: "5. afgaan (presens) - U ________ hier de trap ________.", correctAnswer: "gaat, af" },
-          { id: "12.4_opd4_6", type: "fill_in", question: "6. tegenkomen (imperfectum / dı'lı geçmiş / past simple) - Gisteren ________ ik Peter in de supermarkt ________.", correctAnswer: "kwam, tegen" },
-          { id: "12.4_opd4_7", type: "fill_in", question: "7. verdergaan (imperfectum / dı'lı geçmiş / past simple) - We ________ met opdracht 14 ________.", correctAnswer: "gingen, verder" },
-          { id: "12.4_opd4_8", type: "fill_in", question: "8. meenemen (perfectum / miş'li geçmiş / present perfect) - Wie heeft een cadeau voor Marit ________?", correctAnswer: "meegenomen" },
-          { id: "12.4_opd4_9", type: "fill_in", question: "9. aankomen (perfectum) - Kirsten is om 11.00 uur in Amsterdam ________.", correctAnswer: "aangekomen" },
-          { id: "12.4_opd4_10", type: "fill_in", question: "10. instappen (perfectum) - Waar ben je ________?", correctAnswer: "ingestapt" },
-          { id: "12.4_opd4_11", type: "fill_in", question: "11. afrekenen (perfectum) - Ik heb de koffie al ________.", correctAnswer: "afgerekend" },
-          { id: "12.4_opd4_12", type: "fill_in", question: "12. samenwonen (perfectum) - We hebben in de Verenigde Staten ook ________.", correctAnswer: "samengewoond" }
+          { id: "12.4_opd4_1", type: "fill_in", question: "1. oversteken (presens) - Kirsten ________ de straat ________.", correctAnswer: "steekt, over", hintTr: "İki boşluk (‘, ’ ile): ‘oversteken’ şimdiki zaman (Kirsten = zij) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘oversteken’ in present tense for Kirsten -> verb, prefix.", explanationTr: "‘oversteken’ şimdiki zamanda ayrılır: kök ‘steek’ + -t = ‘steekt’ 2. sırada, önek ‘over’ ise cümlenin sonunda yer alır (‘steekt, over’).", explanationEn: "In the present tense, ‘oversteken’ splits: conjugated ‘steekt’ goes 2nd and prefix ‘over’ goes to the end." },
+          { id: "12.4_opd4_2", type: "fill_in", question: "2. meenemen (presens) - Ik ________ een plattegrond ________.", correctAnswer: "neem, mee", hintTr: "İki boşluk (‘, ’ ile): ‘meenemen’ şimdiki zaman (Ik) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘meenemen’ in present tense for ‘Ik’ -> verb, prefix.", explanationTr: "‘meenemen’ şimdiki zamanda ‘Ik’ için ‘neem’ + cümle sonunda ‘mee’ şeklinde ayrılır (‘neem, mee’).", explanationEn: "In the present tense, ‘meenemen’ splits into ‘neem’ (for ‘Ik’) and ‘mee’ at the end." },
+          { id: "12.4_opd4_3", type: "fill_in", question: "3. samenwonen (presens) - Patricia ________ ________.", correctAnswer: "woont, samen", hintTr: "İki boşluk (‘, ’ ile): ‘samenwonen’ şimdiki zaman (Patricia = zij) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘samenwonen’ in present tense for Patricia -> verb, prefix.", explanationTr: "‘samenwonen’ şimdiki zamanda ayrılır: ‘woon’ + -t = ‘woont’ 2. sırada, ‘samen’ cümle sonunda (‘woont, samen’).", explanationEn: "‘samenwonen’ splits into ‘woont’ (3rd-person singular) and ‘samen’ at the end." },
+          { id: "12.4_opd4_4", type: "fill_in", question: "4. afspreken (presens) - Hoe laat ________ we ________?", correctAnswer: "spreken, af", hintTr: "İki boşluk (‘, ’ ile): ‘afspreken’ şimdiki zaman (we) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘afspreken’ in present tense for ‘we’ -> verb, prefix.", explanationTr: "‘afspreken’ şimdiki zamanda ‘we’ öznesi için ‘spreken’ + cümle sonunda ‘af’ olarak ayrılır (‘spreken, af’).", explanationEn: "For ‘we’, ‘afspreken’ splits into ‘spreken’ and ‘af’ at the end." },
+          { id: "12.4_opd4_5", type: "fill_in", question: "5. afgaan (presens) - U ________ hier de trap ________.", correctAnswer: "gaat, af", hintTr: "İki boşluk (‘, ’ ile): ‘afgaan’ şimdiki zaman (U) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘afgaan’ in present tense for ‘U’ -> verb, prefix.", explanationTr: "‘afgaan’ şimdiki zamanda ‘U’ için ‘gaat’ + cümle sonunda ‘af’ olur: ‘U gaat hier de trap af.’", explanationEn: "For ‘U’, ‘afgaan’ splits into ‘gaat’ and ‘af’ at the end." },
+          { id: "12.4_opd4_6", type: "fill_in", question: "6. tegenkomen (imperfectum / dı'lı geçmiş / past simple) - Gisteren ________ ik Peter in de supermarkt ________.", correctAnswer: "kwam, tegen", hintTr: "İki boşluk (‘, ’ ile): ‘tegenkomen’ Imperfectum (ik -> kwam) + önek.", hintEn: "Two blanks (‘, ’): ‘tegenkomen’ in Imperfectum (‘ik’) -> past verb, prefix.", explanationTr: "‘tegenkomen’ Imperfectum'da da ayrılır; ‘komen’in geçmiş zamanı ‘kwam’ 2. sırada, ‘tegen’ ise cümle sonundadır (‘kwam, tegen’).", explanationEn: "Separable verbs also split in the Imperfectum: ‘kwam’ (past of ‘komen’) in 2nd position and ‘tegen’ at the end." },
+          { id: "12.4_opd4_7", type: "fill_in", question: "7. verdergaan (imperfectum / dı'lı geçmiş / past simple) - We ________ met opdracht 14 ________.", correctAnswer: "gingen, verder", hintTr: "İki boşluk (‘, ’ ile): ‘verdergaan’ Imperfectum (We -> gingen) + önek.", hintEn: "Two blanks (‘, ’): ‘verdergaan’ in Imperfectum (‘We’) -> past verb, prefix.", explanationTr: "‘verdergaan’ Imperfectum'da ayrılır; ‘gaan’ fiilinin ‘We’ için geçmiş zamanı ‘gingen’, önek ‘verder’ cümlenin sonuna gider (‘gingen, verder’).", explanationEn: "In the Imperfectum for ‘We’, ‘verdergaan’ splits into ‘gingen’ and ‘verder’ at the end." },
+          { id: "12.4_opd4_8", type: "fill_in", question: "8. meenemen (perfectum / miş'li geçmiş / present perfect) - Wie heeft een cadeau voor Marit ________?", correctAnswer: "meegenomen", hintTr: "‘meenemen’ Perfectum ortacı (tek kelime: önek + ge + ...).", hintEn: "Perfectum past participle of ‘meenemen’ (one word: mee + ge + ...).", explanationTr: "Ayrılabilen fiillerin Perfectum ortacında ‘ge-’ eki önekle fiil kökünün arasına girer ve bitişik yazılır: mee + ge + nomen = ‘meegenomen’.", explanationEn: "In the Perfectum of separable verbs, ‘ge-’ goes between the prefix and the stem as one word: ‘meegenomen’." },
+          { id: "12.4_opd4_9", type: "fill_in", question: "9. aankomen (perfectum) - Kirsten is om 11.00 uur in Amsterdam ________.", correctAnswer: "aangekomen", hintTr: "‘aankomen’ Perfectum ortacı (aan + ge + ...).", hintEn: "Perfectum past participle of ‘aankomen’ (aan + ge + ...).", explanationTr: "‘aankomen’ fiilinin Perfectum ortacında ‘ge-’ araya girer: aan + ge + komen = ‘aangekomen’.", explanationEn: "‘aankomen’ inserts ‘ge-’ between ‘aan’ and ‘komen’: ‘aangekomen’." },
+          { id: "12.4_opd4_10", type: "fill_in", question: "10. instappen (perfectum) - Waar ben je ________?", correctAnswer: "ingestapt", hintTr: "‘instappen’ Perfectum ortacı (in + ge + ...).", hintEn: "Perfectum past participle of ‘instappen’ (in + ge + ...).", explanationTr: "‘instappen’ fiilinde ‘ge-’ araya girer ve ‘stappen’ kökü ‘stap’ (-p Soft Ketchup'ta) olduğu için ‘-t’ alır: ‘ingestapt’.", explanationEn: "‘instappen’ inserts ‘ge-’ and ends in -t (stem ‘stap’ in ’t kofschip): ‘ingestapt’." },
+          { id: "12.4_opd4_11", type: "fill_in", question: "11. afrekenen (perfectum) - Ik heb de koffie al ________.", correctAnswer: "afgerekend", hintTr: "‘afrekenen’ Perfectum ortacı (af + ge + ...).", hintEn: "Perfectum past participle of ‘afrekenen’ (af + ge + ...).", explanationTr: "‘afrekenen’ fiilinin kökü ‘reken’ (-n Soft Ketchup'ta yoktur -> -d) ve ‘ge-’ önekle fiil arasına girer: ‘afgerekend’.", explanationEn: "‘afrekenen’ inserts ‘ge-’ and adds -d to stem ‘reken’: ‘afgerekend’." },
+          { id: "12.4_opd4_12", type: "fill_in", question: "12. samenwonen (perfectum) - We hebben in de Verenigde Staten ook ________.", correctAnswer: "samengewoond", hintTr: "‘samenwonen’ Perfectum ortacı (samen + ge + ...).", hintEn: "Perfectum past participle of ‘samenwonen’ (samen + ge + ...).", explanationTr: "‘samenwonen’ fiilinde ‘ge-’ önekle fiil arasına girer: samen + ge + woond = ‘samengewoond’.", explanationEn: "‘samenwonen’ inserts ‘ge-’ between ‘samen’ and ‘woond’: ‘samengewoond’." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Test Je Kennis over Scheidbare Werkwoorden (Test Your Knowledge on Separable Verbs)",
+        instructionTr: "Akıllı Alıştırmalar: Ayrılabilen fiiller (scheidbare werkwoorden) bilginizi test edin.",
+        instructionEn: "Smart Exercises: Test your knowledge on separable verbs.",
         isExtra: true,
         questions: [
-          { id: "12.4_smart_1", type: "multiple_choice", question: "Welke zin is correct? (Werkwoord: meenemen)", options: ["Ik meeneem de plattegrond.", "Ik neem de plattegrond mee.", "Ik neem mee de plattegrond."], correctAnswer: "Ik neem de plattegrond mee." },
-          { id: "12.4_smart_2", type: "multiple_choice", question: "Welke zin is correct? (Met modaal werkwoord: 'kan')", options: ["Ik kan de plattegrond meenemen.", "Ik kan meeneem de plattegrond.", "Ik kan neem de plattegrond mee."], correctAnswer: "Ik kan de plattegrond meenemen." },
-          { id: "12.4_smart_3", type: "multiple_choice", question: "Wat is het perfectum (past tense) van 'instappen'?", options: ["geinstapt", "ingestapt", "ingestapen"], correctAnswer: "ingestapt" }
+          { id: "12.4_smart_1", type: "multiple_choice", question: "Welke zin is correct? (Werkwoord: meenemen)", options: ["Ik meeneem de plattegrond.", "Ik neem de plattegrond mee.", "Ik neem mee de plattegrond."], correctAnswer: "Ik neem de plattegrond mee.", explanationTr: "Şimdiki zamanda ayrılabilen fiilin ana kısmı 2. sırada çekimlenir (‘neem’), öneki (‘mee’) ise cümlenin en sonuna gider: ‘Ik neem de plattegrond mee.’", explanationEn: "In the present tense, the conjugated verb (‘neem’) stays in 2nd position and the prefix (‘mee’) moves to the very end." },
+          { id: "12.4_smart_2", type: "multiple_choice", question: "Welke zin is correct? (Met modaal werkwoord: 'kan')", options: ["Ik kan de plattegrond meenemen.", "Ik kan meeneem de plattegrond.", "Ik kan neem de plattegrond mee."], correctAnswer: "Ik kan de plattegrond meenemen.", explanationTr: "Cümlede kip fiili (‘kan’) varsa ayrılabilen fiil ayrılmaz ve mastar halinde cümlenin sonuna gider: ‘Ik kan de plattegrond meenemen.’", explanationEn: "With a modal verb (‘kan’), the separable verb stays together as an infinitive at the end: ‘Ik kan de plattegrond meenemen.’" },
+          { id: "12.4_smart_3", type: "multiple_choice", question: "Wat is het perfectum (past tense) van 'instappen'?", options: ["geinstapt", "ingestapt", "ingestapen"], correctAnswer: "ingestapt", explanationTr: "Ayrılabilen fiillerde ‘ge-’ başa değil, önekle fiil kökünün arasına girer: ‘in + ge + stapt = ingestapt’ (‘geinstapt’ yanlıştır).", explanationEn: "For separable verbs, ‘ge-’ is placed between the prefix and the verb: ‘ingestapt’." }
         ]
       }
     ]
@@ -384,12 +449,14 @@ export const chapter12Sections = [
             <h3 style={{ margin: '0 0 10px 0', color: '#fbbf24' }}>📄 Tekst: Fiets en Wandelbeurs Nederland</h3>
             <p className="text-sm text-slate-300 mb-2">Hollanda'nın en büyük etkinliklerinden biri olan Bisiklet ve Yürüyüş Fuarı (Fiets en Wandelbeurs) hakkında pratik bilgiler:</p>
             <ul className="text-sm text-slate-200 bg-amber-900/20 p-4 rounded-xl border border-amber-500/30 space-y-1">
-              <li><strong>Wanneer:</strong> 11 februari tot en met 12 februari (11 Şubat'tan 12 Şubat'a kadar).</li>
-              <li><strong>Locatie:</strong> Jaarbeurs Utrecht.</li>
+              <li><strong>Wanneer:</strong> 11 februari tot en met 12 februari (11–12 Şubat).</li>
+              <li><strong>Locatie &amp; Adres:</strong> Jaarbeurs Utrecht, Jaarbeursplein 6 in Utrecht.</li>
               <li><strong>Openingstijden:</strong> Beide dagen geopend van 10.00 tot 17.00.</li>
-              <li><strong>Entreeprijs:</strong> Kassa € 15,00. Jongeren (13-25 jaar): € 7,50. Kinderen (tot 12 jaar onder begeleiding): gratis.</li>
+              <li><strong>Entreeprijs:</strong> Kassa € 15,00. Jongeren (13 tot en met 25 jaar): € 7,50. Kinderen (tot en met 12 jaar onder begeleiding): gratis.</li>
               <li><strong>Parkeren:</strong> € 3,50 per uur tot een maximum van € 14,00 per dag.</li>
-              <li><strong>Honden:</strong> Toegestaan mits aangelijnd (Tasmalı olması şartıyla izinli).</li>
+              <li><strong>Honden toegestaan:</strong> Sakin davranan köpekler tasmalı olmak şartıyla kabul edilir (<em>Honden met een rustig gedrag zijn toegelaten, mits aangelijnd</em>).</li>
+              <li><strong>Omschrijving:</strong> Bisikletçiler ve yürüyüşçüler için Hollanda'nın en büyük fuarı; tatil, rekreasyon ve uzak, keşfedilmemiş bölgelerde macera dolu turlar hakkında bilgi sunar.</li>
+              <li><strong>Website:</strong> www.fietsenwandelbeurs.nl</li>
             </ul>
           </div>
         ) : (
@@ -397,12 +464,14 @@ export const chapter12Sections = [
             <h3 style={{ margin: '0 0 10px 0', color: '#fbbf24' }}>📄 Text: Fiets en Wandelbeurs Nederland</h3>
             <p className="text-sm text-slate-300 mb-2">Practical information about the Bicycle and Walking Fair (Fiets en Wandelbeurs), one of the biggest events in the Netherlands:</p>
             <ul className="text-sm text-slate-200 bg-amber-900/20 p-4 rounded-xl border border-amber-500/30 space-y-1">
-              <li><strong>Wanneer:</strong> 11 februari tot en met 12 februari (from February 11th up to and including February 12th).</li>
-              <li><strong>Locatie:</strong> Jaarbeurs Utrecht.</li>
+              <li><strong>Wanneer:</strong> 11 februari tot en met 12 februari (February 11 up to and including February 12).</li>
+              <li><strong>Locatie &amp; Adres:</strong> Jaarbeurs Utrecht, Jaarbeursplein 6 in Utrecht.</li>
               <li><strong>Openingstijden:</strong> Beide dagen geopend van 10.00 tot 17.00 (Both days open from 10:00 to 17:00).</li>
-              <li><strong>Entreeprijs:</strong> Kassa € 15,00. Jongeren (13-25 jaar): € 7,50. Kinderen (tot 12 jaar onder begeleiding): gratis (free under supervision).</li>
+              <li><strong>Entreeprijs:</strong> Kassa € 15,00. Jongeren (13 tot en met 25 jaar): € 7,50. Kinderen (tot en met 12 jaar onder begeleiding): gratis.</li>
               <li><strong>Parkeren:</strong> € 3,50 per uur tot een maximum van € 14,00 per dag.</li>
-              <li><strong>Honden:</strong> Toegestaan mits aangelijnd (Allowed provided they are on a leash).</li>
+              <li><strong>Honden toegestaan:</strong> Calm dogs are admitted if kept on a leash (<em>Honden met een rustig gedrag zijn toegelaten, mits aangelijnd</em>).</li>
+              <li><strong>Omschrijving:</strong> The largest fair in the Netherlands for cyclists and hikers, covering holidays, leisure, and adventurous travel in remote, unfamiliar areas.</li>
+              <li><strong>Website:</strong> www.fietsenwandelbeurs.nl</li>
             </ul>
           </div>
         )}
@@ -411,13 +480,16 @@ export const chapter12Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 9: Geef een reactie op de vragen over de tekst. (Respond to the questions about the text.)",
+        instructionTr: "Alıştırma 9: ‘Fiets en Wandelbeurs’ metniyle ilgili soruları cevaplayın.",
+        instructionEn: "Exercise 9: Answer the questions about the ‘Fiets en Wandelbeurs’ text.",
         isExtra: false,
         questions: [
-          { id: "12.5_opd9_1", type: "multiple_choice", question: "1. Vanaf welke leeftijd moet je een kaartje (ticket) kopen?", options: ["Vanaf 12 jaar", "Vanaf 13 jaar (daarvoor is het gratis onder begeleiding)", "Voor iedereen is het gratis"], correctAnswer: "Vanaf 13 jaar (daarvoor is het gratis onder begeleiding)" },
-          { id: "12.5_opd9_2", type: "multiple_choice", question: "2. Kun je bij de Fiets en Wandelbeurs parkeren?", options: ["Ja, voor € 3,50 per uur.", "Nee, er is geen parkeerplaats.", "Ja, het is gratis."], correctAnswer: "Ja, voor € 3,50 per uur." },
-          { id: "12.5_opd9_3", type: "multiple_choice", question: "3. Hoelang duurt de Fiets en Wandelbeurs?", options: ["Twee dagen (11 t/m 12 februari).", "Een hele week.", "Slechts één ochtend.", "Een maand."], correctAnswer: "Twee dagen (11 t/m 12 februari)." },
-          { id: "12.5_opd9_4", type: "multiple_choice", question: "4. Mogen honden mee naar de Fiets en Wandelbeurs volgens de regels?", options: ["Ja, mits aangelijnd (tasmalı olmak şartıyla)", "Nee, honden zijn ten strengste verboden", "Alleen honden kleiner dan 5 kilo", "Alleen buiten op het parkeerterrein"], correctAnswer: "Ja, mits aangelijnd (tasmalı olmak şartıyla)" },
-          { id: "12.5_opd9_5", type: "multiple_choice", question: "5. Wat is het maximale parkeertarief per dag bij de beurslocatie Jaarbeurs?", options: ["€ 14,00 per dag", "€ 3,50 per dag", "Gratis voor alle automobilisten", "€ 50,00 per dag"], correctAnswer: "€ 14,00 per dag" }
+          { id: "12.5_opd9_1", type: "multiple_choice", question: "1. Vanaf welke leeftijd moet je een kaartje (ticket) kopen?", options: ["Vanaf 12 jaar", "Vanaf 13 jaar (daarvoor is het gratis onder begeleiding)", "Voor iedereen is het gratis"], correctAnswer: "Vanaf 13 jaar (daarvoor is het gratis onder begeleiding)", explanationTr: "Metindeki ‘Entreeprijs’ bölümünde 12 yaş ve altı çocukların (‘tot en met 12 jaar onder begeleiding’) ücretsiz olduğu, 13 yaşından itibaren (‘Jongeren 13 t/m 25 jaar’) bilet gerektiği yazar.", explanationEn: "Children up to and including age 12 enter free when accompanied; tickets are required starting at age 13." },
+          { id: "12.5_opd9_2", type: "multiple_choice", question: "2. Kun je bij de Fiets en Wandelbeurs parkeren?", options: ["Ja, voor € 3,50 per uur.", "Nee, er is geen parkeerplaats.", "Ja, het is gratis."], correctAnswer: "Ja, voor € 3,50 per uur.", explanationTr: "‘Parkeren’ maddesinde ‘€ 3,50 per uur tot een maximum van € 14,00 per dag’ yazdığı için saatlik 3,50 euro karşılığında park edilebilir.", explanationEn: "The ‘Parkeren’ section states parking is available for €3.50 per hour (up to €14.00 per day)." },
+          { id: "12.5_opd9_3", type: "multiple_choice", question: "3. Hoelang duurt de Fiets en Wandelbeurs?", options: ["Twee dagen (11 t/m 12 februari).", "Een hele week.", "Slechts één ochtend.", "Een maand."], correctAnswer: "Twee dagen (11 t/m 12 februari).", explanationTr: "‘Wanneer’ satırında ‘11 februari tot en met 12 februari’ (11 ve 12 Şubat dahil, yani iki gün) yazılıdır.", explanationEn: "‘11 februari tot en met 12 februari’ means the fair lasts two days." },
+          { id: "12.5_opd9_4", type: "multiple_choice", question: "4. Mogen honden mee naar de Fiets en Wandelbeurs volgens de regels?", options: ["Ja, mits aangelijnd (tasmalı olmak şartıyla)", "Nee, honden zijn ten strengste verboden", "Alleen honden kleiner dan 5 kilo", "Alleen buiten op het parkeerterrein"], correctAnswer: "Ja, mits aangelijnd (tasmalı olmak şartıyla)", explanationTr: "‘Honden toegestaan’ bölümünde sakin köpeklerin tasmalı olmak şartıyla (‘mits aangelijnd’) içeri alınacağı belirtilir.", explanationEn: "Calm dogs are permitted provided they are kept on a leash (‘mits aangelijnd’)." },
+          { id: "12.5_opd9_5", type: "multiple_choice", question: "5. Wat is het maximale parkeertarief per dag bij de beurslocatie Jaarbeurs?", options: ["€ 14,00 per dag", "€ 3,50 per dag", "Gratis voor alle automobilisten", "€ 50,00 per dag"], correctAnswer: "€ 14,00 per dag", explanationTr: "Metindeki otopark bilgisinde günlük tavan ücret ‘tot een maximum van € 14,00 per dag’ olarak belirtilmiştir.", explanationEn: "The maximum daily parking fee listed is €14.00 per day." },
+          { id: "12.5_opd9_6", type: "multiple_choice", question: "6. Je wil graag gaan fietsen in Nieuw-Zeeland. Is de Fiets en Wandelbeurs dan interessant voor jou?", options: ["Ja, want in de omschrijving staan ook avontuurlijke reizen in onbekende afgelegen gebieden.", "Nee, de beurs gaat alleen over wandelen in Utrecht.", "Nee, je mag er alleen honden kopen."], correctAnswer: "Ja, want in de omschrijving staan ook avontuurlijke reizen in onbekende afgelegen gebieden.", explanationTr: "Metindeki ‘Omschrijving’ (Açıklama) kısmında fuarın uzak ve bilinmeyen bölgelerdeki macera dolu seyahatleri (‘avontuurlijke reizen in onbekende afgelegen gebieden’) de kapsadığı yazar.", explanationEn: "Yes, because the description states the fair covers adventurous travel in remote, unfamiliar areas." }
         ]
       }
     ]
@@ -432,36 +504,44 @@ export const chapter12Sections = [
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: ou / au - ui</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 10 & 11:</strong> Hollandacada <strong>ou</strong> ve <strong>au</strong> harfleri tamamen aynı sesi verir (İngilizcedeki 'ow' gibi, örn: now/how). Ancak <strong>ui</strong> sesi farklıdır; dudaklar hafif büzülerek çıkarılan, Türkçede tam karşılığı olmayan bir sestir (Örn: huis, uit, buiten).</p>
+              <p className="text-sm text-slate-300 mb-2"><strong>Opdracht 10 &amp; 11:</strong> Hollandacada <strong>ou</strong> ve <strong>au</strong> harfleri aynı sesi verir ('ow'). <strong>ui</strong> sesi ise dudaklar öne yuvarlanarak çıkarılan ayrı bir seslidir.</p>
+              <p className="text-xs text-rose-200"><strong>ou / au:</strong> eenvoudig, houden, nou, mevrouw, schouder, oud, blauw, augustus, pauze, wauw</p>
+              <p className="text-xs text-rose-200 mt-1"><strong>ou / au – ui:</strong> bruin, houd, huid, fruit, trui, nou, mevrouw, buik, thuis, blauw</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Beurzen (Fuarlar)</h3>
-              <p className="text-sm text-slate-300">In Nederland zijn veel soorten beurzen (Hollanda'da birçok fuar çeşidi vardır):</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Beurzen (Fuarlar) &amp; In de praktijk</h3>
+              <p className="text-sm text-slate-300">Hollanda'da birçok fuar vardır:</p>
               <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
                 <li><strong>De Fiets en Wandelbeurs:</strong> Bisiklet ve Yürüyüş Fuarı.</li>
                 <li><strong>De Woonbeurs:</strong> Ev/Dekorasyon Fuarı.</li>
                 <li><strong>De Vakantiebeurs:</strong> Tatil/Turizm Fuarı.</li>
-                <li><strong>De Huishoudbeurs:</strong> Ev Eşyaları/Ev İşleri Fuarı.</li>
+                <li><strong>De Huishoudbeurs:</strong> Ev Eşyaları Fuarı.</li>
+                <li><strong>De Hobbybeurs:</strong> Hobi Fuarı.</li>
               </ul>
+              <p className="text-xs text-blue-200 mt-3"><strong>In de praktijk:</strong> Günlük hayatta birine yol sorun (örn. <em>Hoi, mag ik je iets vragen? Ik zoek de toiletten. ➔ Daar, aan het eind van de gang links.</em>).</p>
             </div>
           </>
         ) : (
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: ou / au - ui (Pronunciation)</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 10 & 11:</strong> In Dutch, the letters <strong>ou</strong> and <strong>au</strong> produce exactly the same sound (like 'ow' in English, e.g.: now/how). However, the <strong>ui</strong> sound is different; it's a sound produced with slightly pursed lips that doesn't have an exact equivalent in many languages (e.g.: huis, uit, buiten).</p>
+              <p className="text-sm text-slate-300 mb-2"><strong>Opdracht 10 &amp; 11:</strong> In Dutch, <strong>ou</strong> and <strong>au</strong> share the same sound, whereas <strong>ui</strong> is a distinct rounded diphthong.</p>
+              <p className="text-xs text-rose-200"><strong>ou / au:</strong> eenvoudig, houden, nou, mevrouw, schouder, oud, blauw, augustus, pauze, wauw</p>
+              <p className="text-xs text-rose-200 mt-1"><strong>ou / au – ui:</strong> bruin, houd, huid, fruit, trui, nou, mevrouw, buik, thuis, blauw</p>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Beurzen (Fairs)</h3>
-              <p className="text-sm text-slate-300">In Nederland zijn veel soorten beurzen (There are many types of fairs in the Netherlands):</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Beurzen (Fairs) &amp; In de praktijk</h3>
+              <p className="text-sm text-slate-300">There are many kinds of fairs in the Netherlands:</p>
               <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
                 <li><strong>De Fiets en Wandelbeurs:</strong> Bicycle and Walking Fair.</li>
                 <li><strong>De Woonbeurs:</strong> Home/Decoration Fair.</li>
                 <li><strong>De Vakantiebeurs:</strong> Holiday/Tourism Fair.</li>
                 <li><strong>De Huishoudbeurs:</strong> Household Fair.</li>
+                <li><strong>De Hobbybeurs:</strong> Hobby Fair.</li>
               </ul>
+              <p className="text-xs text-blue-200 mt-3"><strong>In de praktijk:</strong> Ask someone for directions in real life (e.g., <em>Hoi, mag ik je iets vragen? Ik zoek de toiletten. ➔ Daar, aan het eind van de gang links.</em>).</p>
             </div>
           </>
         )}
@@ -470,13 +550,15 @@ export const chapter12Sections = [
     exerciseGroups: [
       {
         instruction: "Cultuur Oefening: Welke beurs? (Culture Exercise: Which fair?)",
+        instructionTr: "Kültür Alıştırması: Hangi fuar? ve telaffuz (‘ou/au’ - ‘ui’) soruları.",
+        instructionEn: "Culture Exercise: Which fair? and pronunciation (‘ou/au’ - ‘ui’) questions.",
         isExtra: true,
         questions: [
-          { id: "12.6_cult_1", type: "multiple_choice", question: "Je wilt volgend jaar naar Spanje op vakantie en zoekt inspiratie. Naar welke beurs ga je?", options: ["De Woonbeurs", "De Vakantiebeurs", "De Huishoudbeurs"], correctAnswer: "De Vakantiebeurs" },
-          { id: "12.6_cult_2", type: "multiple_choice", question: "Je zoekt nieuwe meubels en inspiratie voor je woonkamer. Naar welke beurs ga je?", options: ["De Woonbeurs", "De Vakantiebeurs", "De Fiets en Wandelbeurs", "De Boekenbeurs"], correctAnswer: "De Woonbeurs" },
-          { id: "12.6_cult_3", type: "multiple_choice", question: "Welke twee Nederlandse klankcombinaties klinken exact hetzelfde?", options: ["'ou' en 'au' (bijv. koud en blauw)", "'ui' en 'eu'", "'oe' en 'uu'", "'ei' en 'ie'"], correctAnswer: "'ou' en 'au' (bijv. koud en blauw)" },
-          { id: "12.6_cult_4", type: "multiple_choice", question: "Welk woord bevat de typisch Nederlandse diftong 'ui'?", options: ["buiten", "auto", "koud", "groen"], correctAnswer: "buiten" },
-          { id: "12.6_cult_5", type: "multiple_choice", question: "Wat is 'de Jaarbeurs' in Utrecht?", options: ["Een groot conferentie- en evenementencentrum voor beurzen en congressen", "Een jaarlijkse kermis op het plein", "Een grote supermarktketen", "Een treinstation"], correctAnswer: "Een groot conferentie- en evenementencentrum voor beurzen en congressen" }
+          { id: "12.6_cult_1", type: "multiple_choice", question: "Je wilt volgend jaar naar Spanje op vakantie en zoekt inspiratie. Naar welke beurs ga je?", options: ["De Woonbeurs", "De Vakantiebeurs", "De Huishoudbeurs"], correctAnswer: "De Vakantiebeurs", explanationTr: "Tatil planları ve seyahat ilhamı için ‘De Vakantiebeurs’ (Tatil/Turizm Fuarı) ziyaret edilir.", explanationEn: "For holiday destinations and travel inspiration, you visit ‘De Vakantiebeurs’ (Holiday Fair)." },
+          { id: "12.6_cult_2", type: "multiple_choice", question: "Je zoekt nieuwe meubels en inspiratie voor je woonkamer. Naar welke beurs ga je?", options: ["De Woonbeurs", "De Vakantiebeurs", "De Fiets en Wandelbeurs", "De Boekenbeurs"], correctAnswer: "De Woonbeurs", explanationTr: "Ev dekorasyonu ve yeni mobilyalar için ‘De Woonbeurs’ (Ev ve Yaşam Fuarı) uygundur.", explanationEn: "For furniture and living-room decoration inspiration, you go to ‘De Woonbeurs’ (Home Fair)." },
+          { id: "12.6_cult_3", type: "multiple_choice", question: "Welke twee Nederlandse klankcombinaties klinken exact hetzelfde?", options: ["'ou' en 'au' (bijv. koud en blauw)", "'ui' en 'eu'", "'oe' en 'uu'", "'ei' en 'ie'"], correctAnswer: "'ou' en 'au' (bijv. koud en blauw)", explanationTr: "Hollandacada ‘ou’ ve ‘au’ harf ikilileri tamamen aynı sesi verir (örneğin ‘koud’ ve ‘blauw’).", explanationEn: "In Dutch, ‘ou’ and ‘au’ represent the exact same diphthong sound (as in ‘koud’ and ‘blauw’)." },
+          { id: "12.6_cult_4", type: "multiple_choice", question: "Welk woord bevat de typisch Nederlandse diftong 'ui'?", options: ["buiten", "auto", "koud", "groen"], correctAnswer: "buiten", explanationTr: "‘buiten’ kelimesinde ‘ui’ ikili ünlüsü bulunur (‘auto’ -> au, ‘koud’ -> ou, ‘groen’ -> oe).", explanationEn: "‘buiten’ contains the ‘ui’ diphthong (‘auto’ has ‘au’, ‘koud’ has ‘ou’, ‘groen’ has ‘oe’)." },
+          { id: "12.6_cult_5", type: "multiple_choice", question: "Wat is 'de Jaarbeurs' in Utrecht?", options: ["Een groot conferentie- en evenementencentrum voor beurzen en congressen", "Een jaarlijkse kermis op het plein", "Een grote supermarktketen", "Een treinstation"], correctAnswer: "Een groot conferentie- en evenementencentrum voor beurzen en congressen", explanationTr: "Utrecht'teki ‘de Jaarbeurs’, fuarların, sergilerin ve kongrelerin düzenlendiği büyük bir konferans ve fuar merkezidir.", explanationEn: "‘de Jaarbeurs’ in Utrecht is a major conference and exhibition centre for fairs and conventions." }
         ]
       }
     ]
@@ -537,6 +619,8 @@ export const chapter12Sections = [
     exerciseGroups: [
       {
         instruction: "Deel 1: Direct Begrip & Route (1-7: Doğrudan Bilgi ve Güzergah / Direct Facts)",
+        instructionTr: "Bölüm 1: Okuma parçasındaki doğrudan bilgiler ve rota detayları (1-7).",
+        instructionEn: "Part 1: Direct facts and route details from the reading passage (1-7).",
         isExtra: false,
         questions: [
           {
@@ -549,7 +633,9 @@ export const chapter12Sections = [
               "Om een nieuwe kledingwinkel te openen",
               "Om te studeren in de universiteitsbibliotheek"
             ],
-            correctAnswer: "Om naar de Fiets- en Wandelbeurs in de Jaarbeurs te gaan"
+            correctAnswer: "Om naar de Fiets- en Wandelbeurs in de Jaarbeurs te gaan",
+            explanationTr: "İlk cümlede Mateo'nun Cumartesi sabahı Utrecht'teki Jaarbeurs fuar kompleksinde düzenlenen ünlü Bisiklet ve Yürüyüş Fuarı'na (‘Fiets- en Wandelbeurs’) gitmek için geldiği yazar.",
+            explanationEn: "Paragraph 1 says Mateo visits Utrecht to attend the ‘Fiets- en Wandelbeurs’ at the Jaarbeurs complex."
           },
           {
             id: "reading_12_2",
@@ -561,7 +647,9 @@ export const chapter12Sections = [
               "De politie stuurt hem de verkeerde kant op.",
               "Hij is in slaap gevallen in de bus."
             ],
-            correctAnswer: "Hij verlaat het centrale station via de verkeerde uitgang."
+            correctAnswer: "Hij verlaat het centrale station via de verkeerde uitgang.",
+            explanationTr: "İlk paragrafın ikinci cümlesinde Mateo'nun merkez istasyondan yanlış çıkıştan çıktığı için (‘verlaat hij het centrale station via de verkeerde uitgang’) eski şehirde kaybolduğu yazar.",
+            explanationEn: "Paragraph 1 explains Mateo gets lost because he leaves Utrecht Central Station through the wrong exit."
           },
           {
             id: "reading_12_3",
@@ -573,7 +661,9 @@ export const chapter12Sections = [
               "Aan een toerist uit Frankrijk",
               "Aan meneer De Vries"
             ],
-            correctAnswer: "Aan een vriendelijke oudere dame die haar hondje uitlaat"
+            correctAnswer: "Aan een vriendelijke oudere dame die haar hondje uitlaat",
+            explanationTr: "İlk paragrafın sonunda Mateo köpeğini gezdiren güler yüzlü yaşlı bir hanıma (‘een vriendelijke oudere dame die haar hondje uitlaat’) kibarca yol sorar.",
+            explanationEn: "Mateo politely asks an older lady who is walking her little dog."
           },
           {
             id: "reading_12_4",
@@ -585,7 +675,9 @@ export const chapter12Sections = [
               "Meteen omdraaien",
               "Wachten op de stadsbus"
             ],
-            correctAnswer: "Linksaf de Vredenburgstraat in slaan"
+            correctAnswer: "Linksaf de Vredenburgstraat in slaan",
+            explanationTr: "İkinci paragrafta yaşlı hanım ‘Bij dat kruispunt slaat u linksaf de drukke Vredenburgstraat in’ (O kavşakta Vredenburgstraat'a doğru sola dönün) der.",
+            explanationEn: "Paragraph 2 says at the traffic-light junction he must turn left into Vredenburgstraat."
           },
           {
             id: "reading_12_5",
@@ -597,7 +689,9 @@ export const chapter12Sections = [
               "Een drukke autosnelweg",
               "Een parkeerterrein"
             ],
-            correctAnswer: "Het water bij de witte ophaalbrug"
+            correctAnswer: "Het water bij de witte ophaalbrug",
+            explanationTr: "İkinci paragrafın sonunda ‘steekt u bij de witte brug het water over’ (beyaz köprüden suyu/kanalı karşıya geçin) ifadesi yer alır.",
+            explanationEn: "After walking along Vredenburgstraat, he has to cross the water at the white bridge."
           },
           {
             id: "reading_12_6",
@@ -609,7 +703,9 @@ export const chapter12Sections = [
               "Recht achter zich",
               "Het gebouw is niet zichtbaar"
             ],
-            correctAnswer: "Aan zijn rechterhand"
+            correctAnswer: "Aan zijn rechterhand",
+            explanationTr: "Üçüncü paragrafta demiryolu viyadüğünün altından geçtikten sonra Jaarbeurs'un modern cam binasını sağ elinde (‘aan uw rechterhand’) göreceği belirtilir.",
+            explanationEn: "Paragraph 3 says after walking under the railway viaduct, the glass Jaarbeurs building is on his right-hand side (‘aan uw rechterhand’)."
           },
           {
             id: "reading_12_7",
@@ -621,12 +717,16 @@ export const chapter12Sections = [
               "Hij neemt de trein terug naar huis.",
               "Hij vraagt om zijn geld terug."
             ],
-            correctAnswer: "Hij koopt een toegangskaartje, stapt naar binnen en belt zijn vriend Lucas op."
+            correctAnswer: "Hij koopt een toegangskaartje, stapt naar binnen en belt zijn vriend Lucas op.",
+            explanationTr: "Son paragrafta Mateo'nun giriş bileti aldığı, fuar salonuna girdiği ve ardından ev arkadaşı Lucas'ı aradığı (‘koopt een toegangskaartje, stapt de beurshal binnen... belt zijn huisgenoot Lucas op’) yazar.",
+            explanationEn: "Paragraph 4 says Mateo buys a ticket, steps inside the hall, and calls his housemate Lucas."
           }
         ]
       },
       {
         instruction: "Deel 2: Afslagen, Tijd & Locaties (8-13: Dönüşler, Zaman ve Konumlar / Directions & Turns)",
+        instructionTr: "Bölüm 2: Dönüşler, süre ve mekanlar (8-13).",
+        instructionEn: "Part 2: Turns, time, and locations (8-13).",
         isExtra: false,
         questions: [
           {
@@ -639,7 +739,9 @@ export const chapter12Sections = [
               "De derde afslag",
               "Hij moet de hele rotonde rondlopen"
             ],
-            correctAnswer: "De tweede afslag naar rechts"
+            correctAnswer: "De tweede afslag naar rechts",
+            explanationTr: "Üçüncü paragrafta ‘Bij die rotonde neemt u de tweede afslag naar rechts’ (O döner kavşakta sağa doğru ikinci çıkışı alın) yazmaktadır.",
+            explanationEn: "Paragraph 3 states he should take the second exit to the right (‘de tweede afslag naar rechts’) at the roundabout."
           },
           {
             id: "reading_12_9",
@@ -651,7 +753,9 @@ export const chapter12Sections = [
               "Onder de Domtoren",
               "Onder een parkeergarage"
             ],
-            correctAnswer: "Onder het brede spoorviaduct door"
+            correctAnswer: "Onder het brede spoorviaduct door",
+            explanationTr: "Üçüncü paragrafta ‘Vervolgens loopt u onder het brede spoorviaduct door’ (Ardından geniş demiryolu viyadüğünün altından geçin) denir.",
+            explanationEn: "Paragraph 3 instructs him to walk under the wide railway viaduct (‘het brede spoorviaduct’)."
           },
           {
             id: "reading_12_10",
@@ -663,7 +767,9 @@ export const chapter12Sections = [
               "Binnen vijfenveertig minuten",
               "Het kostte hem twee uur"
             ],
-            correctAnswer: "Binnen vijftien minuten"
+            correctAnswer: "Binnen vijftien minuten",
+            explanationTr: "Son paragrafta ‘Binnen vijftien minuten staat hij voor de hoofdingang’ (On beş dakika içinde ana girişin önünde durur) yazar.",
+            explanationEn: "Paragraph 4 says Mateo reaches the main entrance within fifteen minutes (‘Binnen vijftien minuten’)."
           },
           {
             id: "reading_12_11",
@@ -675,7 +781,9 @@ export const chapter12Sections = [
               "Een autobeursshow",
               "Een kunsttentoonstelling"
             ],
-            correctAnswer: "De Fiets- en Wandelbeurs"
+            correctAnswer: "De Fiets- en Wandelbeurs",
+            explanationTr: "İlk paragrafta ve metin boyunca fuarın ‘De Fiets- en Wandelbeurs’ (Bisiklet ve Yürüyüş Fuarı) olduğu belirtilir.",
+            explanationEn: "The fair taking place at Jaarbeurs is ‘De Fiets- en Wandelbeurs’."
           },
           {
             id: "reading_12_12",
@@ -687,7 +795,9 @@ export const chapter12Sections = [
               "Een stoplicht",
               "Een voetgangersoversteekplaats"
             ],
-            correctAnswer: "Een cirkelvormig kruispunt (döner kavşak)"
+            correctAnswer: "Een cirkelvormig kruispunt (döner kavşak)",
+            explanationTr: "‘de rotonde’ trafiğin ortadaki bir ada etrafında döndüğü dairesel kavşak (‘döner kavşak’) anlamına gelir.",
+            explanationEn: "‘de rotonde’ means a circular traffic intersection (roundabout)."
           },
           {
             id: "reading_12_13",
@@ -699,12 +809,16 @@ export const chapter12Sections = [
               "Het gebouw is gesloten.",
               "Je mag het gebouw niet betreden."
             ],
-            correctAnswer: "Het gebouw is zo opvallend en groot dat je er vanzelf tegenaan loopt."
+            correctAnswer: "Het gebouw is zo opvallend en groot dat je er vanzelf tegenaan loopt.",
+            explanationTr: "‘U kunt het gebouw onmogelijk missen’ deyimi binanın çok büyük ve göze çarpan olması nedeniyle fark etmemenin imkansız olduğunu (‘kesinlikle görürsünüz’) ifade eder.",
+            explanationEn: "‘You cannot possibly miss it’ means the building is so large and prominent that you are sure to spot it."
           }
         ]
       },
       {
         instruction: "Deel 3: Scheidbare Werkwoorden & Grammatica (14-20: Ayrılabilen Fiiller ve Dil / Separable Verbs)",
+        instructionTr: "Bölüm 3: Ayrılabilen fiiller ve yol tarifi dilbilgisi (14-20).",
+        instructionEn: "Part 3: Separable verbs and directions grammar (14-20).",
         isExtra: false,
         questions: [
           {
@@ -717,7 +831,9 @@ export const chapter12Sections = [
               "inslaan",
               "verslaan"
             ],
-            correctAnswer: "afslaan (scheidbaar werkwoord)"
+            correctAnswer: "afslaan (scheidbaar werkwoord)",
+            explanationTr: "Cümlede ‘slaat ... af’ olarak ayrılan fiilin mastarı ayrılabilen fiil olan ‘afslaan’ (sapmak/dönmek)tır.",
+            explanationEn: "‘slaat ... af’ is the conjugated form of the separable verb ‘afslaan’ (to turn off)."
           },
           {
             id: "reading_12_15",
@@ -729,7 +845,9 @@ export const chapter12Sections = [
               "Het valt helemaal weg.",
               "Het verandert in een voorzetsel."
             ],
-            correctAnswer: "Het verhuist helemaal naar het einde van de zin of zinsdeel."
+            correctAnswer: "Het verhuist helemaal naar het einde van de zin of zinsdeel.",
+            explanationTr: "Şimdiki zamanlı bir ana cümlede ayrılabilen fiilin öneki (‘af-’) fiilden koparak cümlenin veya yan cümleciğin en sonuna taşınır.",
+            explanationEn: "In a main clause in the present tense, the separable prefix moves to the end of the clause."
           },
           {
             id: "reading_12_16",
@@ -741,7 +859,9 @@ export const chapter12Sections = [
               "doorsteken",
               "uitsteken"
             ],
-            correctAnswer: "oversteken"
+            correctAnswer: "oversteken",
+            explanationTr: "‘STEEKT ... OVER’ parçaları birleştirildiğinde ‘karşıya geçmek’ anlamındaki ‘oversteken’ ayrılabilen fiilini verir.",
+            explanationEn: "Combining ‘steekt’ and ‘over’ gives the separable verb ‘oversteken’ (to cross)."
           },
           {
             id: "reading_12_17",
@@ -753,7 +873,9 @@ export const chapter12Sections = [
               "binnenstappen",
               "overstappen"
             ],
-            correctAnswer: "binnenstappen"
+            correctAnswer: "binnenstappen",
+            explanationTr: "‘STAPT ... BINNEN’ parçalarının mastar hali ‘içeri adım atmak / girmek’ anlamına gelen ‘binnenstappen’dır.",
+            explanationEn: "‘stapt ... binnen’ comes from the separable infinitive ‘binnenstappen’ (to step inside)."
           },
           {
             id: "reading_12_18",
@@ -765,7 +887,9 @@ export const chapter12Sections = [
               "\"Breng mij naar de Jaarbeurs!\"",
               "\"Ga weg, ik zoek de weg zelf.\""
             ],
-            correctAnswer: "\"Weet u misschien hoe ik bij de Jaarbeurs kom?\""
+            correctAnswer: "\"Weet u misschien hoe ik bij de Jaarbeurs kom?\"",
+            explanationTr: "İlk paragrafın sonunda Mateo ‘Weet u misschien hoe ik bij de Jaarbeurs kom?’ (Jaarbeurs'e nasıl gideceğimi biliyor musunuz acaba?) diyerek kibar bir dolaylı soru sorar.",
+            explanationEn: "Mateo asks politely using an indirect question: ‘Weet u misschien hoe ik bij de Jaarbeurs kom?’."
           },
           {
             id: "reading_12_19",
@@ -777,7 +901,9 @@ export const chapter12Sections = [
               "boven",
               "achteruit"
             ],
-            correctAnswer: "rechtsaf"
+            correctAnswer: "rechtsaf",
+            explanationTr: "‘linksaf’ (sola doğru) yönünün zıt anlamlısı ‘rechtsaf’ (sağa doğru)tır.",
+            explanationEn: "The opposite of ‘linksaf’ (left) is ‘rechtsaf’ (right)."
           },
           {
             id: "reading_12_20",
@@ -789,7 +915,9 @@ export const chapter12Sections = [
               "Mateo moet bij het stoplicht linksaf slaan.",
               "Binnen vijftien minuten bereikt Mateo de hoofdingang van de beurs."
             ],
-            correctAnswer: "De oudere dame weigert hem te helpen en loopt zwijgend door."
+            correctAnswer: "De oudere dame weigert hem te helpen en loopt zwijgend door.",
+            explanationTr: "Yaşlı hanım yardım etmeyi reddetmemiştir; tam tersine durup gülümsemiş ve Mateo'ya adım adım çok net bir yol tarifi vermiştir.",
+            explanationEn: "This statement is false because the older lady kindly stops, smiles, and gives Mateo detailed step-by-step directions."
           }
         ]
       }
@@ -926,6 +1054,13 @@ export const chapter12Sections = [
                   </tr>
                 </tbody>
               </table>
+              <div className="bg-amber-900/20 p-3 rounded-lg border border-amber-500/30 mt-3 text-xs sm:text-sm text-amber-100 space-y-1">
+                <div className="font-bold text-amber-300">Model Diyalog (Rota Teyit Etme):</div>
+                <div><strong>A:</strong> Pardon, mag ik u iets vragen? Ik zoek het station.</div>
+                <div><strong>B:</strong> Ga hier rechtdoor en neem de tweede straat links.</div>
+                <div><strong>A:</strong> De tweede straat rechts? ➔ <strong>B:</strong> Nee, links.</div>
+                <div><strong>A:</strong> Dus rechtdoor en dan de tweede straat links? ➔ <strong>B:</strong> Ja, dat klopt. ➔ <strong>A:</strong> Dank u wel.</div>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1' }}>
@@ -933,7 +1068,8 @@ export const chapter12Sections = [
               <ul className="text-sm text-slate-200 space-y-2 list-disc pl-5">
                 <li><strong>Waar is Kirsten?</strong> ➔ Kirsten is op het station.</li>
                 <li><strong>Wat vraagt Kirsten aan de buschauffeur?</strong> ➔ Zij vraagt of zij kan lopen.</li>
-                <li><strong>Kan zij naar de evenementenhal lopen of moet zij met de tram gaan?</strong> ➔ (Zij moet met de tram gaan/het is te ver).</li>
+                <li><strong>Kan zij naar de evenementenhal lopen of moet zij met de tram gaan?</strong> ➔ Zij moet met de tram gaan (het is te ver).</li>
+                <li><strong>Welke lijn gaat naar de Evenementenhal?</strong> ➔ Lijn 25.</li>
                 <li><strong>Waar is de wandelbeurs?</strong> ➔ De wandelbeurs is in hal drie.</li>
               </ul>
             </div>
@@ -1063,6 +1199,13 @@ export const chapter12Sections = [
                   </tr>
                 </tbody>
               </table>
+              <div className="bg-amber-900/20 p-3 rounded-lg border border-amber-500/30 mt-3 text-xs sm:text-sm text-amber-100 space-y-1">
+                <div className="font-bold text-amber-300">Model Dialogue (Checking a Route):</div>
+                <div><strong>A:</strong> Pardon, mag ik u iets vragen? Ik zoek het station.</div>
+                <div><strong>B:</strong> Ga hier rechtdoor en neem de tweede straat links.</div>
+                <div><strong>A:</strong> De tweede straat rechts? ➔ <strong>B:</strong> Nee, links.</div>
+                <div><strong>A:</strong> Dus rechtdoor en dan de tweede straat links? ➔ <strong>B:</strong> Ja, dat klopt. ➔ <strong>A:</strong> Dank u wel.</div>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1' }}>
@@ -1070,7 +1213,8 @@ export const chapter12Sections = [
               <ul className="text-sm text-slate-200 space-y-2 list-disc pl-5">
                 <li><strong>Waar is Kirsten?</strong> ➔ Kirsten is op het station.</li>
                 <li><strong>Wat vraagt Kirsten aan de buschauffeur?</strong> ➔ Zij vraagt of zij kan lopen.</li>
-                <li><strong>Kan zij naar de evenementenhal lopen of moet zij met de tram gaan?</strong> ➔ (Zij moet met de tram gaan/het is te ver).</li>
+                <li><strong>Kan zij naar de evenementenhal lopen of moet zij met de tram gaan?</strong> ➔ Zij moet met de tram gaan (het is te ver).</li>
+                <li><strong>Welke lijn gaat naar de Evenementenhal?</strong> ➔ Lijn 25.</li>
                 <li><strong>Waar is de wandelbeurs?</strong> ➔ De wandelbeurs is in hal drie.</li>
               </ul>
             </div>
@@ -1081,56 +1225,67 @@ export const chapter12Sections = [
     exerciseGroups: [
       {
         instruction: "On-Class Oefening 1: Zich Vergissen (Reflexive Verbs)",
+        instructionTr: "Sınıf İçi Tekrar 1: ‘zich vergissen’ ve dönüşlü fiiller.",
+        instructionEn: "On-Class Practice 1: ‘zich vergissen’ and reflexive verbs.",
         isExtra: false,
         questions: [
-          { id: "12_onclass_1_1", type: "fill_in", question: "Ik vergis ________. (I am mistaken)", correctAnswer: "me" },
-          { id: "12_onclass_1_2", type: "fill_in", question: "Hij vergist ________. (He is mistaken)", correctAnswer: "zich" },
-          { id: "12_onclass_1_3", type: "fill_in", question: "Wij vergissen ________. (We are mistaken)", correctAnswer: "ons" },
-          { id: "12_onclass_1_4", type: "fill_in", question: "Ik bereid ________ voor. (I get prepared)", correctAnswer: "me" }
+          { id: "12_onclass_1_1", type: "fill_in", question: "Ik vergis ________. (I am mistaken)", correctAnswer: "me", hintTr: "‘Ik’ öznesi için dönüşlü zamir.", hintEn: "Reflexive pronoun for ‘Ik’.", explanationTr: "‘zich vergissen’ dönüşlü fiilinde ‘Ik’ öznesi ‘me’ alır: ‘Ik vergis me.’", explanationEn: "With ‘Ik’, ‘zich vergissen’ takes ‘me’: ‘Ik vergis me.’" },
+          { id: "12_onclass_1_2", type: "fill_in", question: "Hij vergist ________. (He is mistaken)", correctAnswer: "zich", hintTr: "‘Hij’ öznesi için dönüşlü zamir.", hintEn: "Reflexive pronoun for ‘Hij’.", explanationTr: "‘Hij’ öznesi için dönüşlü zamir ‘zich’tir: ‘Hij vergist zich.’", explanationEn: "With ‘Hij’, the reflexive pronoun is ‘zich’." },
+          { id: "12_onclass_1_3", type: "fill_in", question: "Wij vergissen ________. (We are mistaken)", correctAnswer: "ons", hintTr: "‘Wij’ öznesi için dönüşlü zamir.", hintEn: "Reflexive pronoun for ‘Wij’.", explanationTr: "‘Wij’ (biz) öznesi için dönüşlü zamir ‘ons’tur: ‘Wij vergissen ons.’", explanationEn: "With ‘Wij’, the reflexive pronoun is ‘ons’." },
+          { id: "12_onclass_1_4", type: "fill_in", question: "Ik bereid ________ voor. (I get prepared)", correctAnswer: "me", hintTr: "‘zich voorbereiden’ fiilinde ‘Ik’ için dönüşlü zamir.", hintEn: "Reflexive pronoun for ‘Ik’ in ‘zich voorbereiden’.", explanationTr: "‘Ik bereid me voor’ (Hazırlanıyorum) cümlesinde ‘Ik’ için ‘me’ kullanılır.", explanationEn: "With ‘Ik’, ‘zich voorbereiden’ takes ‘me’: ‘Ik bereid me voor.’" }
         ]
       },
       {
         instruction: "On-Class Oefening 2: Plaats of Beweging? (Location or Movement?)",
+        instructionTr: "Sınıf İçi Tekrar 2: Konum (plaats) mı yoksa hareket (beweging) mi?",
+        instructionEn: "On-Class Practice 2: Location (plaats) or movement (beweging)?",
         isExtra: false,
         questions: [
-          { id: "12_onclass_2_1", type: "multiple_choice", question: "Is 'tegenover de ingang' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Plaats (Location)" },
-          { id: "12_onclass_2_2", type: "multiple_choice", question: "Is 'de bordjes volgen' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Beweging (Movement)" },
-          { id: "12_onclass_2_3", type: "multiple_choice", question: "Is 'aan het eind van de gang' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Plaats (Location)" },
-          { id: "12_onclass_2_4", type: "multiple_choice", question: "Is 'de hoek om gaan' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Beweging (Movement)" }
+          { id: "12_onclass_2_1", type: "multiple_choice", question: "Is 'tegenover de ingang' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Plaats (Location)", explanationTr: "‘tegenover de ingang’ (girişin karşısında) bir nesnenin/yerin nerede bulunduğunu gösterir, yani konumdur (‘Plaats’).", explanationEn: "‘tegenover de ingang’ (opposite the entrance) indicates a static location (‘Plaats’)." },
+          { id: "12_onclass_2_2", type: "multiple_choice", question: "Is 'de bordjes volgen' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Beweging (Movement)", explanationTr: "‘de bordjes volgen’ (tabelaları takip etmek) bir yerden bir yere gidiş eylemi/yönelimi bildirdiği için harekettir (‘Beweging’).", explanationEn: "‘de bordjes volgen’ (following the signs) describes an action/movement (‘Beweging’)." },
+          { id: "12_onclass_2_3", type: "multiple_choice", question: "Is 'aan het eind van de gang' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Plaats (Location)", explanationTr: "‘aan het eind van de gang’ (koridorun sonunda) bir yerin sabit konumunu belirtir (‘Plaats’).", explanationEn: "‘aan het eind van de gang’ (at the end of the hall) specifies a location (‘Plaats’)." },
+          { id: "12_onclass_2_4", type: "multiple_choice", question: "Is 'de hoek om gaan' een plaats of een beweging?", options: ["Plaats (Location)", "Beweging (Movement)"], correctAnswer: "Beweging (Movement)", explanationTr: "‘de hoek om gaan’ (köşeyi dönmek) hareket ve yön değişimi bildirdiği için ‘Beweging’dir.", explanationEn: "‘de hoek om gaan’ (going around the corner) indicates movement (‘Beweging’)." }
         ]
       },
       {
-        instruction: "On-Class Oefening 3: Separable Verbs (Ayrılabilen Fiiller / Separable Verbs - Opdracht 4)",
+        instruction: "On-Class Oefening 3: Separable Verbs (İki boşluk varsa ', ' virgül+boşluk ile ayırın / Separate two blanks with ', ')",
+        instructionTr: "Sınıf İçi Tekrar 3: Ayrılabilen fiiller (iki boşluk varsa ‘, ’ ile ayırın).",
+        instructionEn: "On-Class Practice 3: Separable verbs (separate two blanks with ‘, ’).",
         isExtra: false,
         questions: [
-          { id: "12_onclass_3_1", type: "fill_in", question: "Kirsten ________ de straat ________. (oversteken - to cross)", correctAnswer: "steekt, over" },
-          { id: "12_onclass_3_2", type: "fill_in", question: "Ik ________ een plattegrond ________. (meenemen - to take along)", correctAnswer: "neem, mee" },
-          { id: "12_onclass_3_3", type: "fill_in", question: "Hoe laat ________ we ________? (afspreken - to meet up)", correctAnswer: "spreken, af" },
-          { id: "12_onclass_3_4", type: "fill_in", question: "Gisteren ________ ik Peter in de supermarkt ________. (tegenkomen - to bump into / past tense)", correctAnswer: "kwam, tegen" },
-          { id: "12_onclass_3_5", type: "fill_in", question: "Waar ben je ________? (instappen - perfectum)", correctAnswer: "ingestapt" },
-          { id: "12_onclass_3_6", type: "fill_in", question: "Ik heb de koffie al ________. (afrekenen - perfectum)", correctAnswer: "afgerekend" },
-          { id: "12_onclass_3_7", type: "multiple_choice", question: "Kies de juiste zin met 'opendoen':", options: ["Ik opendoe de fles.", "Ik doe de fles open.", "Ik doe open de fles."], correctAnswer: "Ik doe de fles open." }
+          { id: "12_onclass_3_1", type: "fill_in", question: "Kirsten ________ de straat ________. (oversteken - to cross)", correctAnswer: "steekt, over", hintTr: "İki boşluk (‘, ’ ile): ‘oversteken’ (Kirsten) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘oversteken’ for Kirsten -> verb, prefix.", explanationTr: "‘oversteken’ şimdiki zamanda ayrılır: ‘Kirsten steekt de straat over.’ (‘steekt, over’).", explanationEn: "In the present tense, ‘oversteken’ splits into ‘steekt’ and ‘over’ at the end." },
+          { id: "12_onclass_3_2", type: "fill_in", question: "Ik ________ een plattegrond ________. (meenemen - to take along)", correctAnswer: "neem, mee", hintTr: "İki boşluk (‘, ’ ile): ‘meenemen’ (Ik) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘meenemen’ for ‘Ik’ -> verb, prefix.", explanationTr: "‘meenemen’ şimdiki zamanda ‘Ik’ için ‘neem’ + cümle sonunda ‘mee’ olur (‘neem, mee’).", explanationEn: "For ‘Ik’, ‘meenemen’ splits into ‘neem’ and ‘mee’." },
+          { id: "12_onclass_3_3", type: "fill_in", question: "Hoe laat ________ we ________? (afspreken - to meet up)", correctAnswer: "spreken, af", hintTr: "İki boşluk (‘, ’ ile): ‘afspreken’ (we) -> çekimli fiil, önek.", hintEn: "Two blanks (‘, ’): ‘afspreken’ for ‘we’ -> verb, prefix.", explanationTr: "‘afspreken’ şimdiki zamanda ‘we’ ile ‘spreken’ + sonda ‘af’ olarak ayrılır (‘spreken, af’).", explanationEn: "For ‘we’, ‘afspreken’ splits into ‘spreken’ and ‘af’." },
+          { id: "12_onclass_3_4", type: "fill_in", question: "Gisteren ________ ik Peter in de supermarkt ________. (tegenkomen - to bump into / past tense)", correctAnswer: "kwam, tegen", hintTr: "İki boşluk (‘, ’ ile): ‘tegenkomen’ Imperfectum (ik -> kwam) + önek.", hintEn: "Two blanks (‘, ’): ‘tegenkomen’ in past tense (‘ik’) -> verb, prefix.", explanationTr: "‘tegenkomen’ Imperfectum'da ‘kwam’ (2. sırada) ve ‘tegen’ (cümle sonunda) şeklinde ayrılır (‘kwam, tegen’).", explanationEn: "In the Imperfectum, ‘tegenkomen’ splits into ‘kwam’ and ‘tegen’." },
+          { id: "12_onclass_3_5", type: "fill_in", question: "Waar ben je ________? (instappen - perfectum)", correctAnswer: "ingestapt", hintTr: "‘instappen’ Perfectum ortacı (in + ge + ...).", hintEn: "Perfectum past participle of ‘instappen’.", explanationTr: "Ayrılabilen ‘instappen’ fiilinde ‘ge-’ araya girer: ‘ingestapt’.", explanationEn: "In ‘instappen’, ‘ge-’ goes between ‘in’ and ‘stapt’: ‘ingestapt’." },
+          { id: "12_onclass_3_6", type: "fill_in", question: "Ik heb de koffie al ________. (afrekenen - perfectum)", correctAnswer: "afgerekend", hintTr: "‘afrekenen’ Perfectum ortacı (af + ge + ...).", hintEn: "Perfectum past participle of ‘afrekenen’.", explanationTr: "Ayrılabilen ‘afrekenen’ fiilinde ‘ge-’ araya girer ve kök ‘reken’ (-n) nedeniyle -d alır: ‘afgerekend’.", explanationEn: "‘afrekenen’ inserts ‘ge-’ and ends in -d: ‘afgerekend’." },
+          { id: "12_onclass_3_7", type: "multiple_choice", question: "Kies de juiste zin met 'opendoen':", options: ["Ik opendoe de fles.", "Ik doe de fles open.", "Ik doe open de fles."], correctAnswer: "Ik doe de fles open.", explanationTr: "‘opendoen’ şimdiki zamanda ayrılır: çekimli fiil ‘doe’ 2. sırada, önek ‘open’ ise nesneden sonra cümlenin sonunda yer alır: ‘Ik doe de fles open.’", explanationEn: "‘opendoen’ splits in the present tense: ‘doe’ goes 2nd and ‘open’ moves to the end: ‘Ik doe de fles open.’" }
         ]
       },
       {
         instruction: "On-Class Oefening 4: De weg vragen en controleren (Asking and checking directions)",
+        instructionTr: "Sınıf İçi Tekrar 4: Yol sorma ve tarifi kontrol etme.",
+        instructionEn: "On-Class Practice 4: Asking for and checking directions.",
         isExtra: true,
         questions: [
-          { id: "12_onclass_4_1", type: "fill_in", question: "Pardon, ________ ik u iets vragen? (May I ask you something?)", correctAnswer: "mag" },
-          { id: "12_onclass_4_2", type: "fill_in", question: "Zijn er hier ook ________ toiletten? (somewhere)", correctAnswer: "ergens" },
-          { id: "12_onclass_4_3", type: "multiple_choice", question: "Je verstaat het niet goed. Wat zeg je? (You didn't hear it well. What do you say?)", options: ["Kunt u dat nog een keer zeggen?", "Is dat ver?", "Bedankt voor uw hulp."], correctAnswer: "Kunt u dat nog een keer zeggen?" },
-          { id: "12_onclass_4_4", type: "fill_in", question: "________ u de eerste straat links? (Do you mean...)", correctAnswer: "Bedoelt" },
-          { id: "12_onclass_4_5", type: "multiple_choice", question: "Je checkt de route: 'Dus eerst rechtdoor en dan rechts?' De persoon antwoordt: 'Ja, dat ________.'", options: ["loopt", "klopt", "is"], correctAnswer: "klopt" },
-          { id: "12_onclass_4_6", type: "fill_in", question: "Bedankt ________ uw hulp. (Thank you for your help)", correctAnswer: "voor" }
+          { id: "12_onclass_4_1", type: "fill_in", question: "Pardon, ________ ik u iets vragen? (May I ask you something?)", correctAnswer: "mag", hintTr: "‘...abilir miyim?’ izin isteme kip fiili (‘mogen’ -> ik).", hintEn: "Modal verb ‘mogen’ (may I) for ‘ik’.", explanationTr: "Kibarca soru sormak için izin isterken ‘Pardon, mag ik u iets vragen?’ (‘mogen’ -> ‘mag’) kullanılır.", explanationEn: "‘Pardon, mag ik u iets vragen?’ uses ‘mag’ (‘mogen’ = may I)." },
+          { id: "12_onclass_4_2", type: "fill_in", question: "Zijn er hier ook ________ toiletten? (somewhere)", correctAnswer: "ergens", hintTr: "‘bir yerlerde’ anlamına gelen belirsiz yer zarfı.", hintEn: "Dutch adverb meaning ‘somewhere’.", explanationTr: "‘Zijn er hier ook ergens toiletten?’ = ‘Buralarda bir yerlerde tuvalet var mı?’ (‘ergens’ = bir yerde).", explanationEn: "‘ergens’ means ‘somewhere’: ‘Zijn er hier ook ergens toiletten?’." },
+          { id: "12_onclass_4_3", type: "multiple_choice", question: "Je verstaat het niet goed. Wat zeg je? (You didn't hear it well. What do you say?)", options: ["Kunt u dat nog een keer zeggen?", "Is dat ver?", "Bedankt voor uw hulp."], correctAnswer: "Kunt u dat nog een keer zeggen?", explanationTr: "Söyleneni iyi duymadığınızda tekrar edilmesini istemek için ‘Kunt u dat nog een keer zeggen?’ denir.", explanationEn: "If you didn't hear clearly, ask: ‘Kunt u dat nog een keer zeggen?’ (Could you say that again?)." },
+          { id: "12_onclass_4_4", type: "fill_in", question: "________ u de eerste straat links? (Do you mean...)", correctAnswer: "Bedoelt", hintTr: "‘... mı demek istiyorsunuz?’ anlamında ‘bedoelen’ çekimi (u öznesi, büyük harfle).", hintEn: "Present tense of ‘bedoelen’ for ‘u’ (capitalized).", explanationTr: "Karşımızdaki kişinin (‘u’) kastettiği sokağı doğrularken ‘Bedoelt u de eerste straat links?’ denir.", explanationEn: "To check what someone means, use ‘Bedoelt u...?’ (‘bedoelen’ for ‘u’)." },
+          { id: "12_onclass_4_5", type: "multiple_choice", question: "Je checkt de route: 'Dus eerst rechtdoor en dan rechts?' De persoon antwoordt: 'Ja, dat ________.'", options: ["loopt", "klopt", "is"], correctAnswer: "klopt", explanationTr: "Bir bilginin veya yol tarifinin doğru olduğunu onaylarken ‘Ja, dat klopt’ (Evet, doğru / aynen öyle) kalıbı kullanılır.", explanationEn: "‘Ja, dat klopt’ is the standard Dutch phrase for ‘Yes, that is correct’." },
+          { id: "12_onclass_4_6", type: "fill_in", question: "Bedankt ________ uw hulp. (Thank you for your help)", correctAnswer: "voor", hintTr: "‘yardımınız için teşekkürler’ cümlesinde ‘için’ anlamındaki edat.", hintEn: "Preposition meaning ‘for’ in ‘Thank you ... your help’.", explanationTr: "‘bedankt’ kelimesiyle sebep belirtirken ‘voor’ edatı kullanılır: ‘Bedankt voor uw hulp.’", explanationEn: "‘Bedankt voor...’ means ‘Thank you for...’: ‘Bedankt voor uw hulp.’" }
         ]
       },
       {
         instruction: "On-Class Oefening 5: Dialogue Q&A",
+        instructionTr: "Sınıf İçi Tekrar 5: 12. Bölüm diyaloğu soru-cevap pratiği.",
+        instructionEn: "On-Class Practice 5: Chapter 12 dialogue Q&A.",
         isExtra: true,
         questions: [
-          { id: "12_onclass_5_1", type: "multiple_choice", question: "Waar is Kirsten aan het begin van de dialoog?", options: ["In hal drie", "Op het station", "In de trein"], correctAnswer: "Op het station" },
-          { id: "12_onclass_5_2", type: "multiple_choice", question: "Wat vraagt Kirsten aan de buschauffeur?", options: ["Hoe laat het is.", "Waar de toiletten zijn.", "Of zij kan lopen naar de evenementenhal."], correctAnswer: "Of zij kan lopen naar de evenementenhal." },
-          { id: "12_onclass_5_3", type: "fill_in", question: "Waar is de wandelbeurs? -> De wandelbeurs is in ________ drie.", correctAnswer: "hal" }
+          { id: "12_onclass_5_1", type: "multiple_choice", question: "Waar is Kirsten aan het begin van de dialoog?", options: ["In hal drie", "Op het station", "In de trein"], correctAnswer: "Op het station", explanationTr: "Diyaloğun başında Kirsten Amsterdam'daki tren istasyonundadır (‘Op het station’).", explanationEn: "At the start of the dialogue, Kirsten is at the station (‘Op het station’)." },
+          { id: "12_onclass_5_2", type: "multiple_choice", question: "Wat vraagt Kirsten aan de buschauffeur?", options: ["Hoe laat het is.", "Waar de toiletten zijn.", "Of zij kan lopen naar de evenementenhal."], correctAnswer: "Of zij kan lopen naar de evenementenhal.", explanationTr: "Kirsten otobüs şoförüne ‘Kan ik dat lopen of is dat te ver?’ diyerek Evenementenhal'e yürüyüp yürüyemeyeceğini sorar.", explanationEn: "Kirsten asks the bus driver whether she can walk to the Evenementenhal (‘Of zij kan lopen naar de evenementenhal’)." },
+          { id: "12_onclass_5_3", type: "fill_in", question: "Waar is de wandelbeurs? -> De wandelbeurs is in ________ drie.", correctAnswer: "hal", hintTr: "‘salon / hol’ anlamına gelen kelime (‘... drie’).", hintEn: "Dutch noun for ‘hall’ (‘in ... drie’).", explanationTr: "Görevli fuarın 3 numaralı salonda (‘in hal drie’) olduğunu söyler.", explanationEn: "The fair is in ‘hal drie’ (hall 3)." },
+          { id: "12_onclass_5_4", type: "multiple_choice", question: "Welke lijn gaat naar de Evenementenhal?", options: ["Lijn 15", "Lijn 25", "Lijn 35"], correctAnswer: "Lijn 25", explanationTr: "Otobüs şoförü Evenementenhal'e giden tramvay hattının 25 numara (‘Lijn 25’) olduğunu söyler.", explanationEn: "The bus driver tells Kirsten to take tram line 25 (‘Lijn 25’)." }
         ]
       }
     ]

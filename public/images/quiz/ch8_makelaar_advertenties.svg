@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Drie woningadvertenties in de etalage van een makelaar met huurprijs en kenmerken" font-family="system-ui, sans-serif">
+  <rect width="640" height="420" fill="#f1f5f9" />
+  <rect x="20" y="18" width="600" height="384" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" />
+
+  <!-- Header -->
+  <rect x="20" y="18" width="600" height="54" rx="16" fill="#0f766e" />
+  <rect x="20" y="54" width="600" height="18" fill="#0f766e" />
+  <text x="320" y="52" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">Makelaardij Centrum — Te huur</text>
+
+  <!-- Card 1: Woning 1 -->
+  <rect x="34" y="92" width="180" height="292" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+  <rect x="34" y="92" width="180" height="40" rx="12" fill="#1e293b" />
+  <rect x="34" y="118" width="180" height="14" fill="#1e293b" />
+  <text x="124" y="118" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Woning 1</text>
+  <text x="124" y="158" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Bovenwoning</text>
+  <text x="124" y="180" font-size="13" fill="#475569" text-anchor="middle">2e verdieping</text>
+  <rect x="52" y="196" width="144" height="34" rx="8" fill="#dbeafe" />
+  <text x="124" y="218" font-size="16" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 950 / mnd</text>
+  <text x="124" y="256" font-size="13" fill="#1e293b" text-anchor="middle">Balkon op het westen</text>
+  <text x="124" y="286" font-size="13" font-weight="600" fill="#b45309" text-anchor="middle">Ongemeubileerd</text>
+  <text x="124" y="316" font-size="13" font-weight="600" fill="#dc2626" text-anchor="middle">Geen tuin</text>
+
+  <!-- Card 2: Woning 2 -->
+  <rect x="230" y="92" width="180" height="292" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <rect x="230" y="92" width="180" height="40" rx="12" fill="#15803d" />
+  <rect x="230" y="118" width="180" height="14" fill="#15803d" />
+  <text x="320" y="118" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Woning 2</text>
+  <text x="320" y="158" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Benedenwoning</text>
+  <text x="320" y="180" font-size="13" fill="#475569" text-anchor="middle">Begane grond</text>
+  <rect x="248" y="196" width="144" height="34" rx="8" fill="#dcfce7" />
+  <text x="320" y="218" font-size="16" font-weight="800" fill="#166534" text-anchor="middle">€ 1.150 / mnd</text>
+  <text x="320" y="256" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Grote tuin</text>
+  <text x="320" y="286" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle">Gemeubileerd</text>
+  <text x="320" y="316" font-size="13" fill="#334155" text-anchor="middle">2 slaapkamers</text>
+
+  <!-- Card 3: Woning 3 -->
+  <rect x="426" y="92" width="180" height="292" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+  <rect x="426" y="92" width="180" height="40" rx="12" fill="#1e293b" />
+  <rect x="426" y="118" width="180" height="14" fill="#1e293b" />
+  <text x="516" y="118" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Woning 3</text>
+  <text x="516" y="158" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Studio</text>
+  <text x="516" y="180" font-size="13" fill="#475569" text-anchor="middle">4e verdieping</text>
+  <rect x="444" y="196" width="144" height="34" rx="8" fill="#dbeafe" />
+  <text x="516" y="218" font-size="16" font-weight="800" fill="#1d4ed8" text-anchor="middle">€ 780 / mnd</text>
+  <text x="516" y="256" font-size="12" fill="#1e293b" text-anchor="middle">Geen aparte slaapkamer</text>
+  <text x="516" y="286" font-size="13" font-weight="600" fill="#b45309" text-anchor="middle">Gestoffeerd</text>
+  <text x="516" y="316" font-size="13" font-weight="600" fill="#dc2626" text-anchor="middle">Geen tuin</text>
+</svg>

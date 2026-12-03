@@ -7,7 +7,7 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "pronouns_demonstrative",
-      "vocabulary"
+      "grammar"
     ],
     "questionNl": "— In de kledingwinkel wijs je naar een winterjas:\n'Wat vind je van die jas daar?' — '___ jas vind ik echt geweldig!'",
     "options": [
@@ -20,7 +20,7 @@ export const chapters16_18 = [
     "explanationTr": "Hollandacada 'de-woord' olan isimler veya kişiler için 'die' kullanılır.",
     "explanationEn": "In Dutch, 'die' is used for 'de-words' or people.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_002",
@@ -28,9 +28,9 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "pronouns_demonstrative",
-      "vocabulary"
+      "grammar"
     ],
-    "questionNl": "— Wat vind je van het nieuwe appartement van Fatima?\n— '___ huis vind ik echt prachtig en zonnig!'",
+    "questionNl": "— Wat vind je van dat nieuwe appartement van Fatima daar?\n— '___ huis vind ik echt prachtig en zonnig!'",
     "options": [
       "Dat",
       "Die",
@@ -41,46 +41,6 @@ export const chapters16_18 = [
     "explanationTr": "'het-woord', bir fikir veya bütün bir cümle için 'dat' kullanılır.",
     "explanationEn": "'dat' is used to refer back to a 'het-word', an idea, or an entire sentence.",
     "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_003",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe presenteer je meerdere personen in het Nederlands? (Bijv. '... zijn mijn ouders.')",
-    "options": [
-      "Dit zijn / Dat zijn",
-      "Dit is / Dat is",
-      "Deze is",
-      "Die zijn / Deze zijn niet"
-    ],
-    "correctAnswer": "Dit zijn / Dat zijn",
-    "explanationTr": "Birden fazla kişiyi sunarken 'Dit zijn' veya 'Dat zijn' kalıbı kullanılır.",
-    "explanationEn": "To present multiple people, the structure 'Dit zijn / Dat zijn' is used.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_004",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe presenteer je een mannelijk familielid in het enkelvoud? (Bijv. '... is mijn broer.')",
-    "options": [
-      "Dat is / Dit is",
-      "Dat zijn",
-      "Dit zijn",
-      "Die zijn"
-    ],
-    "correctAnswer": "Dat is / Dit is",
-    "explanationTr": "Tekil kişileri tanıtırken 'Dat is' veya 'Dit is' kullanılır.",
-    "explanationEn": "To present singular persons, 'Dat is / Dit is' is used.",
-    "difficulty": 4,
     "quality": 2
   },
   {
@@ -89,7 +49,7 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "grammar",
-      "object_pronouns"
+      "pronouns_object"
     ],
     "questionNl": "— Wat vind je van deze Goudse kaas?\n— 'Die vind ik heerlijk' of 'Ik vind ___ heel erg lekker.'",
     "options": [
@@ -102,48 +62,6 @@ export const chapters16_18 = [
     "explanationTr": "'de kaas' de-woord olduğu için nesne konumunda 'hem' ile karşılanır.",
     "explanationEn": "Since 'de kaas' is a de-word, its object form is 'hem'.",
     "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_006",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "conjunctions",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Kies de correcte samengestelde zin waarin twee hoofdzinnen natuurlijk verbonden worden:",
-    "options": [
-      "Ik blijf vandaag lekker binnen, want het regent buiten.",
-      "Ik blijf vandaag lekker binnen, want het buiten regent.",
-      "Ik blijf vandaag lekker binnen, want regent het buiten.",
-      "Ik blijf vandaag lekker binnen, want buiten regent het."
-    ],
-    "correctAnswer": "Ik blijf vandaag lekker binnen, want het regent buiten.",
-    "explanationTr": "Voegwoorden iki cümleyi birbirine bağlayan 'tutkal' görevini görür.",
-    "explanationEn": "Conjunctions join two sentences together; they are the 'glue' of sentences.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_007",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "conjunctions",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Welke zin gebruikt het voegwoord 'en' correct om twee acties te combineren?",
-    "options": [
-      "Ik drink koffie en ik lees de ochtendkrant.",
-      "Ik drink koffie en lees ik de ochtendkrant.",
-      "Ik drink koffie en de ochtendkrant ik lees.",
-      "Ik drink koffie en gelezen ik de ochtendkrant."
-    ],
-    "correctAnswer": "Ik drink koffie en ik lees de ochtendkrant.",
-    "explanationTr": "'en' bağlacı ekleme/toevoeging (and) bildirir.",
-    "explanationEn": "The conjunction 'en' indicates addition (toevoeging / and).",
-    "difficulty": 4,
     "quality": 2
   },
   {
@@ -152,9 +70,9 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "conjunctions",
-      "vocabulary"
+      "grammar"
     ],
-    "questionNl": "— In het gesprek:\n'In het restaurant vraagt de ober:\n'Wilt u bij het ontbijt thee ___ drinkt u liever koffie?''",
+    "questionNl": "— In het restaurant vraagt de ober:\n'Wilt u bij het ontbijt thee ___ drinkt u liever koffie?'",
     "options": [
       "of",
       "maar",
@@ -165,7 +83,7 @@ export const chapters16_18 = [
     "explanationTr": "'of' bağlacı seçenek veya alternatif (keuze/alternatief) sunar.",
     "explanationEn": "The conjunction 'of' indicates a choice or alternative.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_009",
@@ -173,7 +91,7 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "conjunctions",
-      "vocabulary"
+      "grammar"
     ],
     "questionNl": "— Kom je vanavond mee naar de verjaardag van Thomas?\n— Ik wil heel graag komen, ___ ik moet helaas overwerken tot laat.",
     "options": [
@@ -186,7 +104,7 @@ export const chapters16_18 = [
     "explanationTr": "'maar' bağlacı zıtlık (tegenstelling) bildirir.",
     "explanationEn": "The conjunction 'maar' indicates contrast (tegenstelling / but).",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_010",
@@ -194,7 +112,7 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "conjunctions",
-      "vocabulary"
+      "grammar"
     ],
     "questionNl": "— Waarom neem je een warme trui mee?\n— Ik neem een trui mee, ___ het wordt vanavond erg koud buiten.",
     "options": [
@@ -207,7 +125,7 @@ export const chapters16_18 = [
     "explanationTr": "'want' bağlacı sebep/gerekçe (reden) bildirir.",
     "explanationEn": "The conjunction 'want' indicates a reason (reden).",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_011",
@@ -215,7 +133,7 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch16",
       "conjunctions",
-      "vocabulary"
+      "grammar"
     ],
     "questionNl": "— Er rijden vanmiddag geen treinen door een storing op het spoor.\n— Er rijden geen treinen, ___ ik neem vandaag de bus naar huis.",
     "options": [
@@ -227,68 +145,6 @@ export const chapters16_18 = [
     "correctAnswer": "dus",
     "explanationTr": "'dus' bağlacı sonuç veya netice (gevolg/conclusie) bildirir.",
     "explanationEn": "The conjunction 'dus' indicates a consequence or conclusion (gevolg/conclusie).",
-    "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_013",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "conjunctions",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Welke zin met 'dus' behoudt de normale hoofdzinvolgorde (onderwerp + persoonsvorm)?",
-    "options": [
-      "Het regende hard, dus hij bleef de hele middag thuis.",
-      "Het regende hard, dus bleef hij de hele middag thuis.",
-      "Het regende hard, dus hij thuis bleef.",
-      "Het regende hard, dus thuis hij bleef."
-    ],
-    "correctAnswer": "Het regende hard, dus hij bleef de hele middag thuis.",
-    "explanationTr": "Bu voegwoorden ana cümleleri bağladığı için kelime dizilimi değişmez (Hoofdzin + Hoofdzin).",
-    "explanationEn": "These conjunctions connect main clauses, so the word order does not change.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_014",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "perfectum",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Kies de zin waarin het lijdend voorwerp (de film) op de juiste plek staat vóór het voltooid deelwoord:",
-    "options": [
-      "Ik heb gisterenavond een hele spannende film gezien.",
-      "Ik heb gezien gisterenavond een hele spannende film.",
-      "Ik een hele spannende film heb gisterenavond gezien.",
-      "Ik gezien heb gisterenavond een hele spannende film."
-    ],
-    "correctAnswer": "Ik heb gisterenavond een hele spannende film gezien.",
-    "explanationTr": "Perfectum yapısında nesne, doğrudan 3. haldeki fiilin (voltooid deelwoord) önüne gelir.",
-    "explanationEn": "In the perfectum, objects come right before the past participle.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_015",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "perfectum"
-    ],
-    "questionNl": "Hoe zeg je 'I have eaten pizza' in het perfectum?",
-    "options": [
-      "Ik heb pizza gegeten.",
-      "Ik heb gegeten pizza.",
-      "Ik ben pizza gegeten.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik heb pizza gegeten.",
-    "explanationTr": "Nesne olan 'pizza', voltooid deelwoord 'gegeten' kelimesinin hemen önünde yer alır.",
-    "explanationEn": "The object 'pizza' comes right before the past participle 'gegeten'.",
     "difficulty": 4,
     "quality": 2
   },
@@ -311,7 +167,7 @@ export const chapters16_18 = [
     "explanationTr": "'werken' kökü 'k' (soft ketchup) ile bittiği için imperfectumda '+te' alır (ik werkte).",
     "explanationEn": "Stem of 'werken' ends in 'k' (soft ketchup), so it takes '+te' in the imperfectum.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_019",
@@ -324,13 +180,13 @@ export const chapters16_18 = [
     "questionNl": "— Hoe was jullie vorige baan?\n— Vroeger ___ samen bij hetzelfde internationale bedrijf in Rotterdam.",
     "options": [
       "werkten wij",
-      "werkten",
+      "werken wij",
       "wij werkten",
       "hebben gewerkt"
     ],
-    "correctAnswer": "wij werkten",
-    "explanationTr": "Çoğul özneler için imperfectum kuralı gereği '-ten' eklenir (wij werkten).",
-    "explanationEn": "For plural subjects, the imperfectum rule adds '-ten' (wij werkten).",
+    "correctAnswer": "werkten wij",
+    "explanationTr": "Cümle zaman zarfı (Vroeger) ile başladığı için devrik yapı (inversie) gerekir ve çoğul imperfectum eki '-ten' alır: 'werkten wij'.",
+    "explanationEn": "Because the sentence starts with a time phrase (Vroeger), V2 inversion is required, and plural imperfectum adds '-ten': 'werkten wij'.",
     "difficulty": 4,
     "quality": 3
   },
@@ -342,7 +198,7 @@ export const chapters16_18 = [
       "past_tenses",
       "imperfectum"
     ],
-    "questionNl": "In het dagelijks leven: Welke zin gebruikt het onregelmatige werkwoord 'lopen' in het imperfectum (verleden tijd) correct?",
+    "questionNl": "Welke zin gebruikt het onregelmatige werkwoord 'lopen' in het imperfectum (verleden tijd) correct?",
     "options": [
       "Hij liep gisteren rustig door het park.",
       "Hij loopte gisteren rustig door het park.",
@@ -350,8 +206,8 @@ export const chapters16_18 = [
       "Hij loopt gisteren rustig door het park."
     ],
     "correctAnswer": "Hij liep gisteren rustig door het park.",
-    "explanationTr": "Özet notlarında açıkça belirtildiği gibi onregelmatige (düzensiz) fiillere '-te' veya '-ten' eklenmez.",
-    "explanationEn": "As stated in the summary notes, for irregular verbs we do not add '-te' or '-ten'.",
+    "explanationTr": "Düzensiz (onregelmatige) fiillerin imperfectum çekimine '-te' veya '-ten' eklenmez; 'lopen' fiilinin geçmiş zamanı 'liep'tir.",
+    "explanationEn": "For irregular verbs, we do not add '-te' or '-ten' in the imperfectum; the simple past of 'lopen' is 'liep'.",
     "difficulty": 4,
     "quality": 2
   },
@@ -366,7 +222,7 @@ export const chapters16_18 = [
     "questionNl": "— Heb je gisteren nog boodschappen gedaan op de markt?\n— Ja, ___ verse groenten en fruit bij de groenteboer.",
     "options": [
       "ik kocht",
-      "vragen",
+      "ik koopte",
       "ik gekocht",
       "ik koop"
     ],
@@ -374,7 +230,7 @@ export const chapters16_18 = [
     "explanationTr": "'kopen' düzensiz bir fiildir; geçmiş zaman tekil hali 'kocht'tur.",
     "explanationEn": "'kopen' is irregular; its simple past singular form is 'kocht'.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_022",
@@ -386,14 +242,14 @@ export const chapters16_18 = [
     ],
     "questionNl": "— Waar haalden jullie die mooie meubels vandaan?\n— Vorig jaar ___ die meubels in een antiekwinkel in Utrecht.",
     "options": [
+      "kochten wij",
+      "koopten wij",
       "wij kochten",
-      "wij koopten",
-      "wij gekocht",
       "wij koopt"
     ],
-    "correctAnswer": "wij kochten",
-    "explanationTr": "'kopen' düzensiz fiilinin çoğul geçmiş zaman hali 'kochten'dir.",
-    "explanationEn": "The plural simple past of the irregular verb 'kopen' is 'kochten'.",
+    "correctAnswer": "kochten wij",
+    "explanationTr": "'kopen' düzensiz fiilinin çoğul geçmiş zamanı 'kochten'dir ve cümle 'Vorig jaar' ile başladığı için devrik yapı (inversie) kullanılır: 'kochten wij'.",
+    "explanationEn": "The plural simple past of irregular 'kopen' is 'kochten', and starting with 'Vorig jaar' requires V2 inversion: 'kochten wij'.",
     "difficulty": 4,
     "quality": 3
   },
@@ -407,14 +263,14 @@ export const chapters16_18 = [
     ],
     "questionNl": "— Wat dronk je gisteren bij het diner?\n— Omdat het zo warm was, ___ twee grote glazen koud water.",
     "options": [
+      "dronk ik",
       "ik dronk",
-      "ik gedronken",
-      "ik drink",
-      "een interessante cursus"
+      "drink ik",
+      "gedronken ik"
     ],
-    "correctAnswer": "ik dronk",
-    "explanationTr": "'drinken' düzensiz bir fiildir; 'ik dronk' şeklindedir.",
-    "explanationEn": "'drinken' is irregular, becoming 'ik dronk' in the simple past.",
+    "correctAnswer": "dronk ik",
+    "explanationTr": "'Omdat het zo warm was,' yan cümlesinden sonra ana cümlede devrik yapı (inversie) gerekir ve 'drinken' fiilinin geçmiş zamanı 'dronk'tur: 'dronk ik'.",
+    "explanationEn": "After the subclause 'Omdat het zo warm was,', the main clause requires V2 inversion, and the simple past of 'drinken' is 'dronk': 'dronk ik'.",
     "difficulty": 4,
     "quality": 3
   },
@@ -437,7 +293,7 @@ export const chapters16_18 = [
     "explanationTr": "Özet notlarına göre yönelme/hareket durumunda 'naar' (to) kullanılır.",
     "explanationEn": "According to the summary notes, movement towards a place uses 'naar'.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_025",
@@ -447,7 +303,7 @@ export const chapters16_18 = [
       "separable_verbs",
       "grammar"
     ],
-    "questionNl": "In het dagelijks leven: Kies de zin waarin het scheidbare werkwoord 'meenemen' correct gebruikt wordt in de tegenwoordige tijd:",
+    "questionNl": "Kies de zin waarin het scheidbare werkwoord 'meenemen' correct gebruikt wordt in de tegenwoordige tijd:",
     "options": [
       "Ik neem elke ochtend mijn lunchpakket mee naar mijn werk.",
       "Ik meeneem elke ochtend mijn lunchpakket naar mijn werk.",
@@ -457,69 +313,6 @@ export const chapters16_18 = [
     "correctAnswer": "Ik neem elke ochtend mijn lunchpakket mee naar mijn werk.",
     "explanationTr": "Ayrılabilen fiillerin şimdiki zamanında prefix ('mee') cümlenin sonuna gider, çekimli fiil özneden hemen sonradır.",
     "explanationEn": "In the present tense of separable verbs, the prefix ('mee') goes to the end.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_026",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "separable_verbs",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Waar staat het object in een zin met een gesplitst scheidbaar werkwoord?",
-    "options": [
-      "Het object staat tussen de gesplitste delen van het werkwoord in.",
-      "Het object staat altijd helemaal vooraan.",
-      "Het object staat achter het losse prefix.",
-      "Het object wordt altijd weggelaten."
-    ],
-    "correctAnswer": "Het object staat tussen de gesplitste delen van het werkwoord in.",
-    "explanationTr": "Notlarda belirtildiği gibi nesne, ayrılan fiil parçalarının ARASINDA yer alır ('The object is between the split parts of the verb').",
-    "explanationEn": "As noted, the object is between the split parts of the verb.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_027",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "separable_verbs",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de juiste zin met 'meenemen' volgens het patroon?",
-    "options": [
-      "Ik neem een vriend mee.",
-      "Ik neem mee een vriend.",
-      "Ik meeneem een vriend.",
-      "Ik meenam een vriend."
-    ],
-    "correctAnswer": "Ik neem een vriend mee.",
-    "explanationTr": "Nesne ('een vriend') fiilin çekimli kısmı ile prefixi ('mee') arasında yer alır.",
-    "explanationEn": "The object ('een vriend') is placed between the conjugated verb part and the prefix ('mee').",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_028",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "separable_verbs",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe is de imperfectum vorm van het scheidbare werkwoord 'instappen' voor 'ik'?",
-    "options": [
-      "ik stapte de bus in.",
-      "ik instapte de bus.",
-      "ik stapte in de bus.",
-      "ik ben ingestapt de bus."
-    ],
-    "correctAnswer": "ik stapte de bus in.",
-    "explanationTr": "İmperfectum da olsa ayrılabilen fiilin prefixi ('in') cümlenin en sonundadır.",
-    "explanationEn": "In the imperfectum, the prefix ('in') of the separable verb is at the end.",
     "difficulty": 4,
     "quality": 2
   },
@@ -542,14 +335,14 @@ export const chapters16_18 = [
     "explanationTr": "'aankomen' hareket fiilidir, 'zijn' ile kullanılır ve perfectum hali 'aangekomen'dir.",
     "explanationEn": "'aankomen' uses 'zijn' and forms 'aangekomen' in the perfectum.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_030",
     "type": "multiple_choice",
     "tags": [
       "summary_ch16",
-      "vocabulary"
+      "dialogue"
     ],
     "questionNl": "Hoe vraag je in een gesprek beleefd naar iemands hobby's of vrijetijdsbesteding?",
     "options": [
@@ -559,8 +352,8 @@ export const chapters16_18 = [
       "Hoeveel kost jouw huis?"
     ],
     "correctAnswer": "Wat doe je graag in je vrije tijd?",
-    "explanationTr": "Özet notlarının 'Other important things' kısmında hobilerden bahsetmeyi öğrenmek yer alır.",
-    "explanationEn": "The summary notes include learning to talk about your hobbies.",
+    "explanationTr": "Birinin hobileri veya boş zaman aktiviteleri hakkında kibar bir şekilde soru sormak için 'Wat doe je graag in je vrije tijd?' denir.",
+    "explanationEn": "To politely ask about someone's hobbies or free-time activities, say 'Wat doe je graag in je vrije tijd?'.",
     "difficulty": 4,
     "quality": 2
   },
@@ -571,7 +364,7 @@ export const chapters16_18 = [
       "summary_ch16",
       "future_tense"
     ],
-    "questionNl": "In het dagelijks leven: Welke zin drukt een toekomstplan uit met 'gaan' of 'zullen'?",
+    "questionNl": "Welke zin drukt een toekomstplan uit met 'gaan' of 'zullen'?",
     "options": [
       "Volgende maand gaan we verhuizen naar een nieuw appartement.",
       "Vorige maand verhuisden we naar een nieuw appartement.",
@@ -579,31 +372,10 @@ export const chapters16_18 = [
       "We woonden in een klein appartement."
     ],
     "correctAnswer": "Volgende maand gaan we verhuizen naar een nieuw appartement.",
-    "explanationTr": "Gelecek zamanda kendinizi ifade etmeyi (zullen/zal, gaat/gaan) öğrenmek özetin ana konularındandır.",
-    "explanationEn": "Learning how to express yourself in the future tense is a key topic.",
+    "explanationTr": "Gelecek zaman planlarını ifade etmek için 'gaan' + mastar (ör. 'gaan we verhuizen') veya 'zullen' kullanılır.",
+    "explanationEn": "To express future plans, use 'gaan' + infinitive (e.g. 'gaan we verhuizen') or 'zullen'.",
     "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_035",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "past_tenses",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Welke tijdsvorm gebruik je om een gewoonte of situatie van vroeger te beschrijven (bijv. 'Toen ik kind was...')?",
-    "options": [
-      "Het imperfectum (verleden tijd)",
-      "Het presens (tegenwoordige tijd)",
-      "Het futurum (toekomende tijd)",
-      "De imperatief (gebiedende wijs)"
-    ],
-    "correctAnswer": "Het imperfectum (verleden tijd)",
-    "explanationTr": "Geçmişteki durumları ve alışkanlıkları anlatmak için imperfectum kullanılır.",
-    "explanationEn": "To express how things used to be in the past, the imperfectum is used.",
-    "difficulty": 4,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch16_037",
@@ -612,7 +384,7 @@ export const chapters16_18 = [
       "summary_ch16",
       "perfectum"
     ],
-    "questionNl": "In het dagelijks leven: Hoe vertel je in het perfectum wat je gisteren hebt gedaan?",
+    "questionNl": "Hoe vertel je in het perfectum wat je gisteren hebt gedaan?",
     "options": [
       "Ik heb gisteren mijn hele huis schoongemaakt.",
       "Ik maak gisteren mijn huis schoon.",
@@ -620,8 +392,8 @@ export const chapters16_18 = [
       "Schoonmaken ik gisteren mijn huis."
     ],
     "correctAnswer": "Ik heb gisteren mijn hele huis schoongemaakt.",
-    "explanationTr": "Geçmişi perfectum ile ifade etmek de özet başlıkları arasındadır.",
-    "explanationEn": "Expressing yourself in the perfectum is also a study objective.",
+    "explanationTr": "Dün yaptığınız tamamlanmış bir eylemi anlatırken perfectum (hebben/zijn + voltooid deelwoord) kullanılır.",
+    "explanationEn": "To express a completed past action from yesterday, use the perfectum ('hebben/zijn' + past participle).",
     "difficulty": 4,
     "quality": 2
   },
@@ -644,7 +416,7 @@ export const chapters16_18 = [
     "explanationTr": "'dus' bağlacı sonuç veya netice / gevolg / conclusie (so) bildirir.",
     "explanationEn": "The conjunction 'dus' indicates a consequence or conclusion (gevolg / conclusie).",
     "difficulty": 4,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch16_042",
@@ -665,149 +437,6 @@ export const chapters16_18 = [
     "explanationTr": "'of' bağlacı seçenek veya alternatif / keuze / alternatief (or) sunar.",
     "explanationEn": "The conjunction 'of' indicates a choice or alternative (keuze / alternatief).",
     "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_043",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "dialogue",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe vraag je in het Nederlands 'Which film did you watch most recently?'",
-    "options": [
-      "Welke film heb je het laatst gezien?",
-      "Waar ging die film over?",
-      "Wat is je favoriete film?",
-      "Kunt u dat nog een keer herhalen, alstublieft?"
-    ],
-    "correctAnswer": "Welke film heb je het laatst gezien?",
-    "explanationTr": "Özet girişindeki örnek cümlede 'Welke film heb je het laatst gezien?' sorusu yer alır.",
-    "explanationEn": "The summary opening lists 'Welke film heb je het laatst gezien?'.",
-    "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_044",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "dialogue",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe vraag je 'What was that film about?'",
-    "options": [
-      "Waar ging die film over?",
-      "Welke film was dat?",
-      "Wie speelde in die film?",
-      "Kunt u dat nog een keer herhalen, alstublieft?"
-    ],
-    "correctAnswer": "Waar ging die film over?",
-    "explanationTr": "Film konusunu sormak için 'Waar ging die film over?' denir.",
-    "explanationEn": "To ask about the film's topic, use 'Waar ging die film over?'.",
-    "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_045",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "dialogue",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een voorbeeldantwoord op 'Waar ging die film over?' uit de les?",
-    "options": [
-      "Die/De film ging over natuur.",
-      "Het was erg duur.",
-      "Ik ben naar de bioscoop gegaan.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Die/De film ging over natuur.",
-    "explanationTr": "Örnek cevap olarak 'Die/De film ging over natuur' verilmiştir.",
-    "explanationEn": "The provided answer example is 'Die/De film ging over natuur'.",
-    "difficulty": 4,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch16_046",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe zeg je 'These are my parents' in het Nederlands?",
-    "options": [
-      "Dit zijn mijn ouders.",
-      "Dat is mijn broer.",
-      "Dit is mijn zus.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Dit zijn mijn ouders.",
-    "explanationTr": "Çoğul sunumlar için 'Dit zijn mijn ouders' kullanılır.",
-    "explanationEn": "For plural presentations, use 'Dit zijn mijn ouders'.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_047",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe zeg je 'That is my brother' in het Nederlands?",
-    "options": [
-      "Dat is mijn broer.",
-      "Dit zijn mijn ouders.",
-      "Dat zijn mijn zussen.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Dat is mijn broer.",
-    "explanationTr": "Tekil erkek kardeş sunumu için 'Dat is mijn broer' denir.",
-    "explanationEn": "To present a brother, say 'Dat is mijn broer'.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_048",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Hoe zeg je 'Those are my sisters' in het Nederlands?",
-    "options": [
-      "Dat zijn mijn zussen.",
-      "Dit is mijn broer.",
-      "Dit zijn mijn ouders.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Dat zijn mijn zussen.",
-    "explanationTr": "Çoğul kız kardeşler için 'Dat zijn mijn zussen' kullanılır.",
-    "explanationEn": "For sisters in plural, use 'Dat zijn mijn zussen'.",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_050",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary"
-    ],
-    "questionNl": "Wat is een natuurlijk antwoord op de bevestigingsvraag 'Jij hebt koffie meegenomen, toch?'?",
-    "options": [
-      "Natuurlijk heb ik dat gedaan.",
-      "Nee, dat is niet zo.",
-      "Ik drink geen koffie.",
-      "Nee, helaas heb ik vandaag geen tijd."
-    ],
-    "correctAnswer": "Natuurlijk heb ik dat gedaan.",
-    "explanationTr": "Özet görselindeki diyalog örneğinde 'Natuurlijk heb ik dat gedaan' yanıtı verilmiştir.",
-    "explanationEn": "The summary dialogue example gives the response 'Natuurlijk heb ik dat gedaan'.",
-    "difficulty": 4,
     "quality": 2
   },
   {
@@ -818,18 +447,18 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Vroeger werkte ik bij een bank.\nWelke uitgang (-te / -de) hoort bij de verleden tijd van de stam 'werk' (k zit in 't kofschip)?",
+    "questionNl": "— Wat deed je vorig jaar?\n'Vroeger ___ ik bij een bank in Utrecht.' (werken, verleden tijd)",
     "options": [
-      "-te (ik werkte)",
-      "-de (regel met -de)",
-      "-t (tegenwoordige tijd)",
-      "-en (infinitiefvorm)"
+      "werkte",
+      "werkde",
+      "werkten",
+      "werk"
     ],
-    "correctAnswer": "-te (ik werkte)",
-    "explanationTr": "Özet tablosuna göre düzenli fiillerin imperfectum (geçmiş zaman) çekiminde 'ik' için '-te' eklenir.",
-    "explanationEn": "According to the summary table, regular verbs take '-te' for 'ik' in the imperfectum.",
+    "correctAnswer": "werkte",
+    "explanationTr": "'werken' fiilinin kökü 'werk'tir ve 'k' harfi ('t kofschip) ile bittiği için tekil imperfectum (geçmiş zaman) çekiminde '-te' alır: 'ik werkte'.",
+    "explanationEn": "The stem of 'werken' is 'werk', ending in 'k' ('t kofschip), so the singular imperfectum takes '-te': 'ik werkte'.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch17_002",
@@ -839,18 +468,18 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Jij kookte gisteren een heerlijke maaltijd!\nWelke uitgang hoort bij het imperfectum van 'koken' voor 'jij'?",
+    "questionNl": "— Wat heb je gisteravond gedaan?\n'Jij ___ gisteren een heerlijke maaltijd voor ons!' (koken, verleden tijd)",
     "options": [
-      "-te (jij kookte)",
-      "-de (jij kookde)",
-      "-ten (jij kookten)",
-      "-den (jij kookden)"
+      "kookte",
+      "kookde",
+      "kookten",
+      "kookden"
     ],
-    "correctAnswer": "-te (jij kookte)",
-    "explanationTr": "Özet tablosuna göre 'jij' için düzenli fiillerde '-te' kullanılır.",
-    "explanationEn": "According to the summary table, regular verbs take '-te' for 'jij' in the imperfectum.",
+    "correctAnswer": "kookte",
+    "explanationTr": "'koken' fiilinin kökü 'kook'tur ve 'k' harfi ('t kofschip) ile biter; bu nedenle tekil ('jij') imperfectumda '-te' alır: 'jij kookte'.",
+    "explanationEn": "The stem of 'koken' is 'kook', ending in 'k' ('t kofschip), so the singular imperfectum for 'jij' takes '-te': 'jij kookte'.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch17_003",
@@ -860,18 +489,18 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Hij tenniste vroeger op hoog niveau.\nWelke uitgang hoort bij het imperfectum van 'tennissen' voor 'hij'?",
+    "questionNl": "— Wat voor sport deed je broer vroeger?\n'Hij ___ vroeger elke zaterdag op de sportclub.' (tennissen, verleden tijd)",
     "options": [
-      "-te (hij tenniste)",
-      "-de (hij tennisde)",
-      "-ten (hij tennisten)",
-      "-den (hij tennisden)"
+      "tenniste",
+      "tennisde",
+      "tennisten",
+      "tennisden"
     ],
-    "correctAnswer": "-te (hij tenniste)",
-    "explanationTr": "Özet tablosuna göre 'hij' için düzenli fiillerde '-te' kullanılır.",
-    "explanationEn": "According to the summary table, regular verbs take '-te' for 'hij' in the imperfectum.",
+    "correctAnswer": "tenniste",
+    "explanationTr": "'tennissen' fiilinin kökü 'tennis'tir ve 's' harfi ('t kofschip) ile biter; tekil ('hij') imperfectumda '-te' alır: 'hij tenniste'.",
+    "explanationEn": "The stem of 'tennissen' is 'tennis', ending in 's' ('t kofschip), so the singular imperfectum for 'hij' takes '-te': 'hij tenniste'.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch17_004",
@@ -881,18 +510,18 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Wij fietsten vroeger elke dag naar school.\nWelke uitgang hoort bij het meervoud (wij) in het imperfectum voor 'fietsen'?",
+    "questionNl": "— Hoe gingen jullie vroeger naar school?\n'Wij ___ vroeger elke dag samen naar school.' (fietsen, verleden tijd)",
     "options": [
-      "-ten (wij fietsten)",
-      "-den (wij fietsden)",
-      "-te (wij fietste)",
-      "-de (wij fietsde)"
+      "fietsten",
+      "fietsden",
+      "fietste",
+      "fietsde"
     ],
-    "correctAnswer": "-ten (wij fietsten)",
-    "explanationTr": "Özet tablosuna göre 'wij' (çoğul) için düzenli fiillerde '-ten' eklenir.",
-    "explanationEn": "According to the summary table, regular verbs take '-ten' for 'wij' in the imperfectum.",
+    "correctAnswer": "fietsten",
+    "explanationTr": "'fietsen' kökü 's' ('t kofschip) ile biter ve çoğul ('wij') imperfectum çekiminde '-ten' alır: 'wij fietsten'.",
+    "explanationEn": "The stem of 'fietsen' ends in 's' ('t kofschip), and the plural ('wij') imperfectum takes '-ten': 'wij fietsten'.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch17_005",
@@ -902,18 +531,18 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Jullie dansten vrolijk op het bruiloftsfeest.\nWelke uitgang hoort bij het meervoud 'jullie' in het imperfectum voor 'dansen'?",
+    "questionNl": "— Hoe was het feest van vorige week?\n'Jullie ___ de hele avond vrolijk op de muziek.' (dansen, verleden tijd)",
     "options": [
-      "-ten (jullie dansten)",
-      "-den (jullie dansden)",
-      "-te (jullie danste)",
-      "-de (jullie dansde)"
+      "dansten",
+      "dansden",
+      "danste",
+      "dansde"
     ],
-    "correctAnswer": "-ten (jullie dansten)",
-    "explanationTr": "Özet tablosuna göre 'jullie' için düzenli fiillerde '-ten' kullanılır.",
-    "explanationEn": "According to the summary table, regular verbs take '-ten' for 'jullie' in the imperfectum.",
+    "correctAnswer": "dansten",
+    "explanationTr": "'dansen' fiilinin kökü 'dans'tır ('s' harfi 't kofschip içinde) ve çoğul ('jullie') imperfectumda '-ten' alır: 'jullie dansten'.",
+    "explanationEn": "The stem of 'dansen' is 'dans' ('s' is in 't kofschip), and the plural ('jullie') imperfectum takes '-ten': 'jullie dansten'.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "sum_ch17_006",
@@ -923,163 +552,16 @@ export const chapters16_18 = [
       "imperfectum",
       "grammar"
     ],
-    "questionNl": "— Zij misten vorige week de laatste trein naar Utrecht.\nWelke uitgang hoort bij het meervoud 'zij' in het imperfectum voor 'missen'?",
+    "questionNl": "— Waarom kwamen jullie vrienden zo laat thuis?\n'Zij ___ vorige week met z'n allen de laatste trein naar Utrecht.' (missen, verleden tijd)",
     "options": [
-      "-ten (zij misten)",
-      "-den (zij misden)",
-      "-te (zij miste)",
-      "-de (zij misde)"
+      "misten",
+      "misden",
+      "miste",
+      "misde"
     ],
-    "correctAnswer": "-ten (zij misten)",
-    "explanationTr": "Özet tablosuna göre 'zij' (onlar) için düzenli fiillerde '-ten' eklenir.",
-    "explanationEn": "According to the summary table, regular verbs take '-ten' for plural 'zij' in the imperfectum.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_007",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "conjunctions",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Welke woorden worden in het overzicht genoemd als conjuncties ?",
-    "options": [
-      "en, of, want, dus en maar",
-      "omdat, als, terwijl",
-      "niet, geen, wel",
-      "Omdat hij al andere afspraken heeft."
-    ],
-    "correctAnswer": "en, of, want, dus en maar",
-    "explanationTr": "Özet metninde geçen ana conjuncties (bağlaçlar) 'en, of, want, dus en maar' olarak sıralanmıştır.",
-    "explanationEn": "The main conjunctions listed in the summary are 'en, of, want, dus en maar'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_013",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wanneer gebruiken we 'er' als voorlopig onderwerp in een Nederlandse zin?",
-    "options": [
-      "Als het werkelijke onderwerp onbepaald (indefiniet) is, zoals bij 'een' of een getal.",
-      "Als het onderwerp bepaald is met 'de' of 'het'.",
-      "Als er helemaal geen echt onderwerp in de zin voorkomt.",
-      "Alleen in ontkennende zinnen met 'geen'."
-    ],
-    "correctAnswer": "Als het werkelijke onderwerp onbepaald (indefiniet) is, zoals bij 'een' of een getal.",
-    "explanationTr": "Özet kuralına göre İngilizcede 'a' veya 'an' ile başlayan özneler Hollandacada 'er' ile başlar.",
-    "explanationEn": "According to the rule, if an English sentence subject starts with 'a' or 'an', we use 'er'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_014",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "— In het dagelijks contact:\n'Hoe zeg je 'An accident has happened' in correct Nederlands?'",
-    "correctAnswer": "Er",
-    "explanationTr": "Belirsiz özne ile başlayan cümle 'Er is een ongeluk gebeurd' şeklinde kurulur.",
-    "explanationEn": "An indefinite subject sentence translates starting with 'Er'.",
-    "difficulty": 5,
-    "quality": 3,
-    "options": [
-      "Er",
-      "niet Er",
-      "geen Er",
-      "wel Er"
-    ]
-  },
-  {
-    "id": "sum_ch17_015",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "— In het dagelijks contact:\n'Hoe zeg je 'A storm is coming' in correct Nederlands?'",
-    "correctAnswer": "er",
-    "explanationTr": "Belirsiz özne kuralı gereği 'er komt een storm' denir.",
-    "explanationEn": "Following the rule for indefinite subjects, it starts with 'er'.",
-    "difficulty": 5,
-    "quality": 3,
-    "options": [
-      "er",
-      "niet er",
-      "geen er",
-      "wel er"
-    ]
-  },
-  {
-    "id": "sum_ch17_016",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke functie heeft 'er' als het verwijst naar een locatie?",
-    "options": [
-      "Het vervangt een eerder genoemde plaatsaanduiding (zoals 'daar').",
-      "Het vervangt de persoonsvorm van de hoofdzin.",
-      "Het vervangt het persoonlijk voornaamwoord 'hij'.",
-      "Het geeft aan dat de zin in de toekomende tijd staat."
-    ],
-    "correctAnswer": "Het vervangt een eerder genoemde plaatsaanduiding (zoals 'daar').",
-    "explanationTr": "'er' aynı zamanda İngilizcedeki 'there' gibi bir konumu/yeri (location) ikame eder.",
-    "explanationEn": "'er' also replaces location, acting like 'there' in English.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_017",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "— In het dagelijks contact:\n'Hoe zeg je 'It is busy there' in correct Nederlands?'",
-    "correctAnswer": "er",
-    "explanationTr": "Yer bildiren 'there' anlamı için cümle içinde 'er' kullanılır.",
-    "explanationEn": "To express 'there' regarding a location, 'er' is used in the sentence.",
-    "difficulty": 5,
-    "quality": 3,
-    "options": [
-      "er",
-      "niet er",
-      "geen er",
-      "wel er"
-    ]
-  },
-  {
-    "id": "sum_ch17_019",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "continuous",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de juiste formule voor de present continuous in het Nederlands ?",
-    "options": [
-      "[zijn] [...] [aan het + infinitief]",
-      "[hebben] [...] [ge + stam + t]",
-      "[gaan] [...] [infinitief]",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "[zijn] [...] [aan het + infinitief]",
-    "explanationTr": "Şu an devam eden eylemler için '[zijn] [...] [aan het + infinitief]' kalıbı kullanılır.",
-    "explanationEn": "The formula for present continuous is '[zijn] [...] [aan het + infinitief]'.",
+    "correctAnswer": "misten",
+    "explanationTr": "'missen' kökü 'mis'tir ('s' harfi 't kofschip içinde) ve çoğul ('zij') imperfectumda '-ten' alır: 'zij misten'.",
+    "explanationEn": "The stem of 'missen' is 'mis' ('s' is in 't kofschip), and the plural ('zij') imperfectum takes '-ten': 'zij misten'.",
     "difficulty": 5,
     "quality": 2
   },
@@ -1088,566 +570,40 @@ export const chapters16_18 = [
     "type": "multiple_choice",
     "tags": [
       "summary_ch17",
-      "dialogue_ch17",
-      "vocabulary"
+      "dialogue_ch17"
     ],
-    "questionNl": "In het dagelijks leven: Hoe laat begint de dag voor Tina en Sam volgens de dialoog van hoofdstuk 17?",
+    "questionNl": "Hoe laat begint de dag voor Tina en Sam volgens de dialoog van hoofdstuk 17?",
     "options": [
-      "om kwart over zeven (quarter past seven)",
+      "om kwart over zeven",
       "om zeven uur",
       "om half acht",
-      "Om een duidelijke reden te geven."
+      "om kwart voor acht"
     ],
-    "correctAnswer": "om kwart over zeven (quarter past seven)",
-    "explanationTr": "Diyalogda Tina ve Sam için günün saat y<bos>4 geçe (kwart over zeven) başladığı belirtilir.",
+    "correctAnswer": "om kwart over zeven",
+    "explanationTr": "Diyalogda Tina ve Sam için günün saat 07.15'te (kwart over zeven) başladığı belirtilir.",
     "explanationEn": "The dialogue states that the day starts at quarter past seven for Tina and Sam.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch17_025",
     "type": "multiple_choice",
     "tags": [
       "summary_ch17",
-      "dialogue_ch17",
-      "vocabulary"
+      "dialogue_ch17"
     ],
-    "questionNl": "In het dagelijks leven: Wie vertrekt er het eerst in de dialoog van hoofdstuk 17?",
+    "questionNl": "Wie vertrekt er het eerst in de dialoog van hoofdstuk 17?",
     "options": [
       "Sam vertrekt het eerst.",
       "Tina vertrekt het eerst.",
       "Ze vertrekken tegelijk.",
-      "een interessante cursus"
+      "De buurman vertrekt het eerst."
     ],
     "correctAnswer": "Sam vertrekt het eerst.",
     "explanationTr": "Diyalogda ilk olarak Sam'in evden ayrıldığı (vertrekt het eerst) söylenir.",
     "explanationEn": "The dialogue notes that Sam leaves first.",
     "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_026",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een van de vragen in Opdracht 1 over Tina?",
-    "options": [
-      "Heeft Tina goed geslapen?",
-      "Waar werkt Tina?",
-      "Wat is Tina's lievelingskleur?",
-      "Kunt u dat nog een keer herhalen, alstublieft?"
-    ],
-    "correctAnswer": "Heeft Tina goed geslapen?",
-    "explanationTr": "Opdracht 1'in ilk sorusu 'Heeft Tina goed geslapen?' şeklindedir.",
-    "explanationEn": "Question 1 of Opdracht 1 asks 'Heeft Tina goed geslapen?'.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_027",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een andere vraag in Opdracht 1 met betrekking tot Tina?",
-    "options": [
-      "Wat gaat Tina doen vandaag? / Wat heeft Tina vandaag gedaan?",
-      "Hoeveel kost de bibliotheek?",
-      "Wie is Sam's broer?",
-      "Kunt u dat nog een keer herhalen, alstublieft?"
-    ],
-    "correctAnswer": "Wat gaat Tina doen vandaag? / Wat heeft Tina vandaag gedaan?",
-    "explanationTr": "Opdracht 1'de Tina'nın bugün ne yapacağı veya ne yaptığını soran soru yer alır.",
-    "explanationEn": "Opdracht 1 includes asking what Tina is going to do or has done today.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_029",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "roleplay"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de rol van Student A in Opdracht 5?",
-    "options": [
-      "Student A is de beller (caller).",
-      "Student A neemt de telefoon op.",
-      "Student A luistert alleen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Student A is de beller (caller).",
-    "explanationTr": "Opdracht 5 rol yapma (roleplay) görevinde Student A arayan kişidir (caller).",
-    "explanationEn": "In Opdracht 5, Student A is the caller.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_030",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "roleplay"
-    ],
-    "questionNl": "In het dagelijks leven: Wat moet Student B doen in Opdracht 5?",
-    "options": [
-      "Student B neemt de telefoon op.",
-      "Student B belt als eerste.",
-      "Student B hangt meteen op.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Student B neemt de telefoon op.",
-    "explanationTr": "Opdracht 5'te Student B telefonu açar (answers the phone).",
-    "explanationEn": "In Opdracht 5, Student B answers the phone.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_031",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "roleplay"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe begin je het gesprek in Opdracht 5 als beller?",
-    "options": [
-      "Begin met een passende begroeting en leg de reden van bellen uit.",
-      "Meteen ophangen.",
-      "Vragen naar het weer.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Begin met een passende begroeting en leg de reden van bellen uit.",
-    "explanationTr": "Göreve göre uygun bir selamlama ile başlanıp arama sebebi açıklanmalıdır.",
-    "explanationEn": "You begin with an appropriate greeting and clearly explain the reason for calling.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_032",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "roleplay"
-    ],
-    "questionNl": "In het dagelijks leven: Wat moet je doen aan het einde van het telefoongesprek in Opdracht 5?",
-    "options": [
-      "Sluit af met een bevestiging, bedankje en afscheid.",
-      "Schreeuwen tegen de persoon.",
-      "Niks zeggen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Sluit af met een bevestiging, bedankje en afscheid.",
-    "explanationTr": "Görüşme onaylama, teşekkür ve veda ile kapatılmalıdır.",
-    "explanationEn": "Finish with a confirmation, thanks, and goodbye.",
-    "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch17_033",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "dialogue_ch17",
-      "roleplay"
-    ],
-    "questionNl": "Wat doe je nadat het eerste telefoongesprek in Opdracht 5 is voltooid?",
-    "options": [
-      "Elkaar één tip geven en van rol wisselen met een nieuwe situatie.",
-      "Direct naar huis gaan.",
-      "De leraar bellen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Elkaar één tip geven en van rol wisselen met een nieuwe situatie.",
-    "explanationEn": "After the call, give each other one tip and switch roles using a new situation.",
-    "difficulty": 5,
-    "quality": 3,
-    "explanationTr": "Görüşme tamamlandıktan sonra, birbirinize bir geri bildirim (ipucu) verin ve yeni bir durumla rolleri değiştirin."
-  },
-  {
-    "id": "sum_ch17_035",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het antwoord op 'Waar woon jij?' in de herhaling?",
-    "options": [
-      "Ik woon in Amsterdam.",
-      "Ik kom uit Spanje.",
-      "Mijn naam is Sam.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik woon in Amsterdam.",
-    "explanationTr": "Örnek cevap olarak 'Ik woon in Amsterdam' verilmiştir.",
-    "explanationEn": "The given example answer is 'Ik woon in Amsterdam'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_037",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke uitgang krijgt een regelmatig werkwoord in het imperfectum voor 'wij'?",
-    "options": [
-      "-ten",
-      "-te",
-      "-de",
-      "werkt"
-    ],
-    "correctAnswer": "-ten",
-    "explanationTr": "Çoğul özneler için imperfectum kuralı '-ten' (veya yumuşak ünsüz dışındakiler için '-den') eklemektir.",
-    "explanationEn": "The imperfectum suffix for plural subjects like 'wij' is '-ten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_038",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke uitgang krijgt een regelmatig werkwoord in het imperfectum voor 'jullie'?",
-    "options": [
-      "-ten",
-      "-te",
-      "-de",
-      "werkt"
-    ],
-    "correctAnswer": "-ten",
-    "explanationTr": "Çoğul 'jullie' için imperfectum kuralı '-ten' eklemektir.",
-    "explanationEn": "For plural 'jullie', regular verbs take '-ten' in the imperfectum.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_039",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke uitgang krijgt een regelmatig werkwoord in het imperfectum voor 'zij' ?",
-    "options": [
-      "-ten",
-      "-te",
-      "-de",
-      "werkt"
-    ],
-    "correctAnswer": "-ten",
-    "explanationTr": "Çoğul 'zij' (onlar) için imperfectum kuralı '-ten' eklemektir.",
-    "explanationEn": "For plural 'zij', regular verbs take '-ten' in the imperfectum.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_040",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke uitgang krijgt het werkwoord 'werken' in het imperfectum voor 'ik'?",
-    "options": [
-      "-te",
-      "-ten",
-      "-de",
-      "werkt"
-    ],
-    "correctAnswer": "-te",
-    "explanationTr": "'werken' kökü 'k' ile bittiği için 'ik' şahsında '-te' alır (werkte).",
-    "explanationEn": "Since the stem of 'werken' ends in 'k', it takes '-te' for 'ik'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_041",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "continuous",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat drukt de 'aan het + infinitief' constructie uit in 'Ik ben een pizza aan het eten'?",
-    "options": [
-      "Een handeling die nu op dit moment bezig is (duratief / continu).",
-      "Een handeling die in het verleden is afgerond.",
-      "Een toekomstige intentie voor volgende week.",
-      "Een wens of voorwaarde die niet reëel is."
-    ],
-    "correctAnswer": "Een handeling die nu op dit moment bezig is (duratief / continu).",
-    "explanationTr": "'aan het' yapısı şu anda devam etmekte olan bir eylemi (continuous) gösterir.",
-    "explanationEn": "The 'aan het' construction indicates an ongoing action right now.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_042",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "continuous",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Waar staat het hulpwerkwoord 'zijn' in de zin 'Ik ben een reservering in het hotel aan het maken'?",
-    "options": [
-      "Direct na het subject (ik)",
-      "Aan het einde van de zin",
-      "Voor het subject",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Direct na het subject (ik)",
-    "explanationTr": "Yardımcı fiil 'zijn' özneden hemen sonra ikinci sırada yer alır (Ik ben...).",
-    "explanationEn": "The auxiliary verb 'zijn' comes right after the subject in second position.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_043",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "continuous",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Waar staat het hoofdwerkwoord in een 'aan het' constructie?",
-    "options": [
-      "Aan het absolute einde van de zin",
-      "Direct na het subject",
-      "Voor de 'aan het' woorden",
-      "Voor de 'aan het' woordde"
-    ],
-    "correctAnswer": "Aan het absolute einde van de zin",
-    "explanationTr": "Asıl fiil mastar halinde cümlenin en sonuna gider (maken, eten, dansen, etc.).",
-    "explanationEn": "The main verb in infinitive form goes to the absolute end of the sentence.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_044",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wanneer begint een Nederlandse zin typisch met 'Er is...' of 'Er zijn...'?",
-    "options": [
-      "Wanneer het onderwerp onbepaald is (bijv. 'een man', 'drie katten', 'veel mensen').",
-      "Wanneer het onderwerp begint met 'de' of 'het'.",
-      "Alleen wanneer er een vraagteken achter de zin staat.",
-      "Wanneer het onderwerp een persoonsnaam is."
-    ],
-    "correctAnswer": "Wanneer het onderwerp onbepaald is (bijv. 'een man', 'drie katten', 'veel mensen').",
-    "explanationTr": "Özet kurallarına göre İngilizce öznesi 'a' veya 'an' ile başlayan cümleler 'er' ile başlar.",
-    "explanationEn": "Based on the summary, we use 'er' when the English sentence subject starts with 'a' or 'an'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_045",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een correct voorbeeld van de 'er' regel bij onbepaalde onderwerpen?",
-    "options": [
-      "Er is een ongeluk gebeurd.",
-      "De auto is rood.",
-      "Ik ben in Amsterdam.",
-      "de kamer"
-    ],
-    "correctAnswer": "Er is een ongeluk gebeurd.",
-    "explanationTr": "Özet metninde verilen örneklerden biri 'Er is een ongeluk gebeurd.' şeklindedir.",
-    "explanationEn": "One of the summary examples is 'Er is een ongeluk gebeurd.'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_046",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "er_daar",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe vervangt 'er' een locatie in: 'Woon je in Utrecht? Ja, ik woon er al twee jaar'?",
-    "options": [
-      "Het vervangt de plaatsaanduiding 'in Utrecht'.",
-      "Het vervangt het onderwerp 'ik'.",
-      "Het vervangt de tijdsbepaling 'al twee jaar'.",
-      "Het vervangt de persoonsvorm 'woon'."
-    ],
-    "correctAnswer": "Het vervangt de plaatsaanduiding 'in Utrecht'.",
-    "explanationTr": "'er' kelimesi İngilizcedeki 'there' gibi yer bildiren ifadelerin yerini alabilir.",
-    "explanationEn": "'er' can replace a location, acting like 'there' in English.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_047",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "conjunctions",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke van de volgende is GEEN conjunctie uit het overzicht?",
-    "options": [
-      "omdat",
-      "en",
-      "maar",
-      "geomdat"
-    ],
-    "correctAnswer": "omdat",
-    "explanationTr": "Bu dersteki ana conjuncties listesinde 'en, of, want, dus en maar' yer alır ('omdat' sonraki derslerin konusudur).",
-    "explanationEn": "The summary lists 'en, of, want, dus en maar' as the conjunctions for this chapter.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_049",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Welke uitgang krijgt het werkwoord 'werken' in het imperfectum voor 'wij'?",
-    "options": [
-      "-ten",
-      "-te",
-      "-de",
-      "werkt"
-    ],
-    "correctAnswer": "-ten",
-    "explanationTr": "'werken' kökü 'werk', 'wij' çoğul şahsı için '-ten' alır (werken -> werkten).",
-    "explanationEn": "For 'wij', 'werken' takes '-ten' in the imperfectum (werikten -> werkten).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_001",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "subclauses"
-    ],
-    "questionNl": "Wat gebeurt er met alle werkwoorden in een bijzin bij bepaalde voegwoorden zoals 'omdat'?",
-    "options": [
-      "Alle werkwoorden verhuizen naar het einde van de bijzin.",
-      "Alle werkwoorden blijven vooraan staan.",
-      "De werkwoorden worden weggelaten.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Alle werkwoorden verhuizen naar het einde van de bijzin.",
-    "explanationTr": "Özet kurallarına göre 'omdat, zodat, dat, hoewel, terwijl, nadat' gibi yan cümle bağlacı olan bazı bağlaçlarda tüm fiiller cümlenin sonuna gider.",
-    "explanationEn": "For certain conjunctions, we place ALL verbs at the end of the secondary clause.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_002",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "subclauses"
-    ],
-    "questionNl": "Hoe noemen we het fenomeen in de les wanneer het werkwoord naar het einde van de zin 'springt'?",
-    "options": [
-      "De 'kikker' (frog)",
-      "De 'vis' (fish)",
-      "De 'vogel' (bird)",
-      "de kamer"
-    ],
-    "correctAnswer": "De 'kikker' (frog)",
-    "explanationTr": "Notlarda fiilin cümlenin sonuna atlaması eğlenceli bir terim olan 'kikker' (kurbağa) olarak adlandırılır.",
-    "explanationEn": "When the verb jumps to the end of the clause, it is called the 'kikker' (frog).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_003",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "inversion"
-    ],
-    "questionNl": "In het dagelijks leven: Wat gebeurt er met de hoofdzin wanneer we een zin beginnen met een bijzin die start met *als, toen, zodra* of *wanneer*?",
-    "options": [
-      "Er is sprake van inversie (omwisseling van werkwoord en subject) in de hoofdzin.",
-      "De hoofdzin verandert niet van volgorde.",
-      "De hoofdzin wordt omgedraaid in de verleden tijd.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Er is sprake van inversie (omwisseling van werkwoord en subject) in de hoofdzin.",
-    "explanationTr": "Yan cümleyle başlayıp ardından ana cümleye geçildiğinde ana cümlede inversie (devrik yapı) olur.",
-    "explanationEn": "When we start with the secondary clause, the following main clause uses inversion.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_005",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Welke van de volgende voegwoorden is een voorbeeld van een conjunctie die alle werkwoorden naar achteren stuurt?",
-    "options": [
-      "omdat",
-      "want",
-      "en",
-      "geomdat"
-    ],
-    "correctAnswer": "omdat",
-    "explanationTr": "'omdat' yan cümle yaratarak fiili sona iterken, 'want' ana cümle bağlar.",
-    "explanationEn": "'omdat' places all verbs at the end of the clause, whereas 'want' keeps normal order.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_006",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "vocabulary"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het grammaticale verschil in woordvolgorde tussen 'want' en 'omdat'?",
-    "options": [
-      "Na 'want' volgt normale hoofdzinvolgorde, na 'omdat' gaan alle werkwoorden naar het einde.",
-      "Na 'omdat' volgt normale volgorde, na 'want' gaan werkwoorden naar achteren.",
-      "Er is geen verschil in woordvolgorde.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Na 'want' volgt normale hoofdzinvolgorde, na 'omdat' gaan alle werkwoorden naar het einde.",
-    "explanationTr": "'want' ana cümle bağlar (normal sıra), 'omdat' yan cümle kurarak fiili sona iter.",
-    "explanationEn": "'want' keeps main clause order, while 'omdat' sends all verbs to the end.",
-    "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch18_008",
@@ -1655,953 +611,20 @@ export const chapters16_18 = [
     "tags": [
       "summary_ch18",
       "conjunctions",
-      "vocabulary"
+      "subclauses"
     ],
-    "questionNl": "— In het gesprek:\n'Vertaal de zin uit het voorbeeld: 'Ik ben hier ___ ik honger heb.' .'",
+    "questionNl": "— In het gesprek:\n'Ik ben hier, ___ ik honger heb.'",
     "correctAnswer": "omdat",
     "explanationTr": "Fiilin sonda olduğu yan cümle yapısında 'omdat' kullanılır.",
     "explanationEn": "For a secondary clause where the verb is at the end, we use 'omdat'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "omdat",
       "want",
       "zodat",
       "hoewel"
     ]
-  },
-  {
-    "id": "sum_ch18_010",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "grammar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de juiste betekenis van de voorwaardelijke zin: 'Als ik geen eten eet, heb ik honger.'?",
-    "options": [
-      "Eğer yemek yemezsem, karnım acıkır / aç kalırım.",
-      "Karnım acıktığında hemen yemek yerim.",
-      "Yemek yediğim için hiç aç değilim.",
-      "Yemek yemeden önce ellerimi yıkarım."
-    ],
-    "correctAnswer": "Eğer yemek yemezsem, karnım acıkır / aç kalırım.",
-    "explanationTr": "'Als' şart cümlesi kurar: 'Yemek yemezsem karnım acıkır.'",
-    "explanationEn": "'Als' creates a conditional clause: 'If I don't eat food, I am hungry.'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_011",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'ik - naar het park - gaan'?",
-    "options": [
-      "Ik ben naar het park gegaan.",
-      "Ik heb naar het park gegaan.",
-      "Ik ben naar het park gevlogen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Ik ben naar het park gegaan.",
-    "explanationTr": "'gaan' yönelme/hareket fiili olduğunda 'zijn' ile çekimlenir: Ik ben ... gegaan.",
-    "explanationEn": "'gaan' uses 'zijn' in the perfectum: Ik ben naar het park gegaan.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_012",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'Wij - een glas cola - drinken'?",
-    "options": [
-      "Wij hebben een glas cola gedronken.",
-      "Wij zijn een glas cola gedronken.",
-      "Wij hebben een glas cola gedrinkt.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Wij hebben een glas cola gedronken.",
-    "explanationTr": "Nesne alan eylem 'hebben' ile kurulur, 'drinken' fiilinin 3. hali 'gedronken'dir.",
-    "explanationEn": "Action taking an object uses 'hebben', and the past participle of 'drinken' is 'gedronken'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_013",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'Jullie - een computer - kopen'?",
-    "options": [
-      "Jullie hebben een computer gekocht.",
-      "Jullie zijn een computer gekocht.",
-      "Jullie hebben een computer koopd.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Jullie hebben een computer gekocht.",
-    "explanationTr": "'kopen' düzensiz fiildir, 3. hali 'gekocht'tur ve 'hebben' ile kullanılır.",
-    "explanationEn": "'kopen' is irregular, its past participle is 'gekocht' with 'hebben'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_014",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'Zij - een taart - maken'?",
-    "options": [
-      "Zij heeft een taart gemaakt.",
-      "Zij is een taart gemaakt.",
-      "Zij heeft een taart maakd.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Zij heeft een taart gemaakt.",
-    "explanationTr": "'maken' düzenli bir fiildir ('k' harfi soft ketchup kuralı gereği 't' alır): gemaakt.",
-    "explanationEn": "'maken' is regular, taking 't' based on soft ketchup: gemaakt.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_015",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'wij - een pizza - eten'?",
-    "options": [
-      "Wij hebben een pizza gegeten.",
-      "Wij zijn een pizza gegeten.",
-      "Wij hebben een pizza geëten.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Wij hebben een pizza gegeten.",
-    "explanationTr": "'eten' düzensiz bir fiildir, 3. hali 'gegeten'dir.",
-    "explanationEn": "'eten' is irregular, its past participle is 'gegeten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_016",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'wij - monopoly - spelen'?",
-    "options": [
-      "Wij hebben monopoly gespeeld.",
-      "Wij zijn monopoly gespeeld.",
-      "Wij hebben monopoly gespeelt.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Wij hebben monopoly gespeeld.",
-    "explanationTr": "'spelen' kökü 'l' ile bittiği için '+d' alır: gespeeld.",
-    "explanationEn": "Stem of 'spelen' ends in 'l', taking '+d': gespeeld.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_017",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "perfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het correcte perfectum van: 'ik - mijn broertje naar school - brengen'?",
-    "options": [
-      "Ik heb mijn broertje naar school gebracht.",
-      "Ik ben mijn broertje naar school gebracht.",
-      "Ik heb mijn broertje naar school gebrengd.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Ik heb mijn broertje naar school gebracht.",
-    "explanationTr": "'brengen' fiilinin 3. hali 'gebracht'tir ve 'hebben' ile kullanılır.",
-    "explanationEn": "The past participle of 'brengen' is 'gebracht' used with 'hebben'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_018",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de imperfectum vorm van het werkwoord 'rennen' voor het subject 'ik'?",
-    "options": [
-      "ik rende",
-      "ik rente",
-      "ik gerend",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "ik rende",
-    "explanationTr": "'rennen' kökü 'ren' (n harfi soft ketchup'ta yok) olduğu için imperfectumda '+de' alır: ik rende.",
-    "explanationEn": "Stem 'ren' takes '+de' in the imperfectum: ik rende.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_019",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de imperfectum vorm van 'gebruiken' voor het subject 'wij'?",
-    "options": [
-      "wij gebruikten",
-      "wij gebruikte",
-      "een interessante cursus",
-      "de kamer"
-    ],
-    "correctAnswer": "wij gebruikten",
-    "explanationTr": "'gebruiken' kökü 'gebruik' ('k' harfi soft ketchup içinde) ve çoğul olduğu için '+ten' alır: wij gebruikten.",
-    "explanationEn": "Stem 'gebruiken' ends in 'k' (soft ketchup), taking '+ten' for plural: wij gebruikten.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_020",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de imperfectum vorm van 'luisteren' voor de derde persoon enkelvoud ?",
-    "options": [
-      "zij luisterde",
-      "zij luisterte",
-      "zij geluisterd",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "zij luisterde",
-    "explanationTr": "'luisteren' kökü 'luister' ('r' harfi soft ketchup dışındadır) tekil şahısta '+de' alır: zij luisterde.",
-    "explanationEn": "Stem 'luister' takes '+de' for singular: zij luisterde.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_021",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de imperfectum vorm van 'kopen' voor het subject 'jullie'?",
-    "options": [
-      "jullie kochten",
-      "jullie koopten",
-      "jullie koopden",
-      "jullie kochtte"
-    ],
-    "correctAnswer": "jullie kochten",
-    "explanationTr": "'kopen' düzensiz bir fiildir; geçmiş zaman çoğul hali 'kochten'dir.",
-    "explanationEn": "'kopen' is an irregular verb; its plural simple past is 'kochten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_022",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "imperfectum"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de imperfectum vorm van 'maken' voor het subject 'hij'?",
-    "options": [
-      "hij maakte",
-      "hij maakde",
-      "hij gemaakt",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "hij maakte",
-    "explanationTr": "'maken' kökü 'maak' ('k' harfi soft ketchup) tekil şahısta '+te' alır: hij maakte.",
-    "explanationEn": "Stem 'maken' ends in 'k' (soft ketchup), taking '+te' for singular: hij maakte.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_023",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de tegenwoordige tijd van het scheidbare werkwoord 'opbellen' voor 'ik'?",
-    "options": [
-      "Ik bel mijn moeder op.",
-      "Ik opbel mijn moeder.",
-      "Ik bel op mijn moeder.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik bel mijn moeder op.",
-    "explanationTr": "Ayrılabilen fiilin prefixi ('op') şimdiki zamanda cümlenin en sonuna gider.",
-    "explanationEn": "In the present tense, the prefix ('op') of the separable verb goes to the end of the sentence.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_024",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de imperfectum vorm van 'opbellen' voor 'ik'?",
-    "options": [
-      "Ik belde mijn vriend op.",
-      "Ik opbelde mijn vriend.",
-      "Ik bel opde mijn vriend.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik belde mijn vriend op.",
-    "explanationTr": "Hikaye geçmiş zamanda da ayrılabilen prefix ('op') en sondadır.",
-    "explanationEn": "In the imperfectum, the separable prefix ('op') also remains at the end.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_025",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de perfectum vorm van het scheidbare werkwoord 'opbellen' voor 'ik'?",
-    "options": [
-      "ik heb mijn moeder opgebeld",
-      "ik heb opgebeld mijn moeder",
-      "ik ben mijn moeder opgebeld",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "ik heb mijn moeder opgebeld",
-    "explanationTr": "Ayrılabilen fiillerin perfectum halinde '-ge-' eki prefix ile asıl fiilin arasına girer: opgebeld.",
-    "explanationEn": "In the perfectum of separable verbs, '-ge-' is inserted between the prefix and the participle: opgebeld.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_026",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de tegenwoordige tijd van het scheidbare werkwoord 'aankomen' voor 'ik'?",
-    "options": [
-      "ik kom aan.",
-      "ik aankom.",
-      "ik kom.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "ik kom aan.",
-    "explanationTr": "'aankomen' ayrılabilir fiildir, şimdiki zamanda 'aan' sonundadır.",
-    "explanationEn": "'aankomen' is separable, with 'aan' at the end in the present tense.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_027",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de imperfectum vorm van 'aankomen' voor 'ik'?",
-    "options": [
-      "ik kwam aan.",
-      "ik aankwam.",
-      "ik kwam.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "ik kwam aan.",
-    "explanationTr": "Hikaye geçmiş zamanda 'komen' -> 'kwam', prefix 'aan' en sondadır.",
-    "explanationEn": "In the imperfectum, 'komen' becomes 'kwam' with 'aan' at the end.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_028",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "separable_verbs"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt de perfectum vorm van 'aankomen'?",
-    "options": [
-      "Ik ben aangekomen.",
-      "Ik heb aangekomen.",
-      "Ik ben aangekom.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik ben aangekomen.",
-    "explanationTr": "'aankomen' hareket fiili olduğu için 'zijn' ile çekimlenir ve perfectum hali 'aangekomen'dir.",
-    "explanationEn": "'aankomen' uses 'zijn' and forms 'aangekomen' in the perfectum.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_029",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met de Engelse klank 'ee' in het overzicht?",
-    "options": [
-      "ie",
-      "oe",
-      "ui",
-      "geie"
-    ],
-    "correctAnswer": "ie",
-    "explanationTr": "Özet tablosuna göre nl 'ie' fonetik olarak eng 'ee' sesine denk gelir.",
-    "explanationEn": "According to the pronunciation table, Dutch 'ie' corresponds to English 'ee'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_030",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met de Engelse klank 'oo' in het overzicht?",
-    "options": [
-      "oe",
-      "ie",
-      "ei",
-      "geoe"
-    ],
-    "correctAnswer": "oe",
-    "explanationTr": "Tabloya göre nl 'oe' fonetik olarak eng 'oo' sesine denk gelir.",
-    "explanationEn": "Dutch 'oe' corresponds to English 'oo'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_031",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met 'ow' in het overzicht?",
-    "options": [
-      "ou / au",
-      "ui",
-      "ei",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "ou / au",
-    "explanationTr": "Tabloya göre 'ou / au' sesleri eng '(n)ow' sesine karşılık gelir.",
-    "explanationEn": "'ou / au' corresponds to English '(n)ow'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_032",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met de combinatie 'aa + uu' in het overzicht?",
-    "options": [
-      "ui",
-      "ie",
-      "ee",
-      "geui"
-    ],
-    "correctAnswer": "ui",
-    "explanationTr": "Tabloya göre 'ui' sesinin oluşumu için 'aa + uu' tarifi verilmiştir.",
-    "explanationEn": "'ui' corresponds to the sound combination 'aa + uu'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_033",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met de Engelse klank 'A' in het overzicht?",
-    "options": [
-      "ee",
-      "ie",
-      "ei",
-      "geee"
-    ],
-    "correctAnswer": "ee",
-    "explanationTr": "Tabloya göre nl 'ee' fonetik olarak eng 'A' sesine denk gelir.",
-    "explanationEn": "Dutch 'ee' corresponds to English 'A'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_034",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "pronunciation"
-    ],
-    "questionNl": "In het dagelijks leven: Welke Nederlandse klank komt overeen met de Engelse klank 'I' in het overzicht?",
-    "options": [
-      "ei",
-      "ui",
-      "oe",
-      "geei"
-    ],
-    "correctAnswer": "ei",
-    "explanationTr": "Tabloya göre nl 'ei' fonetik olarak eng 'I' sesine denk gelir.",
-    "explanationEn": "Dutch 'ei' corresponds to English 'I'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_035",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een correct voorbeeld van de herhaling van les 17 met 'zijn + aan het + infinitive'?",
-    "options": [
-      "Ik ben pizza aan het eten.",
-      "Ik heb pizza gegeten.",
-      "Ik ga pizza eten.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik ben pizza aan het eten.",
-    "explanationTr": "Notlardaki ilk örnek 'Ik ben pizza aan het eten' şeklindedir.",
-    "explanationEn": "The first example in the notes is 'Ik ben pizza aan het eten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_036",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een ander voorbeeld uit de herhaling van les 17 met 'aan het reizen'?",
-    "options": [
-      "Ik ben aan het reizen.",
-      "Ik heb gereisd.",
-      "Ik reis.",
-      "Ik ga reizen."
-    ],
-    "correctAnswer": "Ik ben aan het reizen.",
-    "explanationTr": "Notlardaki örneklerden biri de 'Ik ben aan het reizen'dir.",
-    "explanationEn": "Another example from the notes is 'Ik ben aan het reizen'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_037",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "er_daar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een correct voorbeeld van 'er is / er zijn' uit de herhaling van les 17?",
-    "options": [
-      "Er is een sportschool. / Er zijn bananen.",
-      "De sportschool is er.",
-      "Bananen zijn er.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Er is een sportschool. / Er zijn bananen.",
-    "explanationTr": "Notlarda 'Er is een sportschool' ve 'Er zijn bananen' örnekleri verilmiştir.",
-    "explanationEn": "The notes give the examples 'Er is een sportschool' and 'Er zijn bananen'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_038",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "er_daar"
-    ],
-    "questionNl": "Hoe zeg je 'There are no students' in het Nederlands met 'er zijn'?",
-    "options": [
-      "Er zijn geen studenten.",
-      "Er zijn niet studenten.",
-      "Studenten zijn er niet.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Er zijn geen studenten.",
-    "explanationTr": "Belirsiz çoğul nesne olumsuzlanırken 'geen' kullanılır: 'Er zijn geen studenten.'",
-    "explanationEn": "Indefinite plural nouns are negated with 'geen': 'Er zijn geen studenten.'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_049",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "subclauses"
-    ],
-    "questionNl": "Waarom gebruiken we inversie in de hoofdzin als een zin begint met een secundaire clause (zoals 'als' of 'toen')?",
-    "options": [
-      "Omdat de secundaire clause de eerste positie inneemt, waardoor het hoofdwerkwoord van de hoofdzin direct erna (als tweede element) moet komen.",
-      "Omdat de grammatica dat verplicht stelt zonder reden.",
-      "Omdat het werkwoord anders verdwijnt.",
-      "Omdat hij al andere afspraken heeft."
-    ],
-    "correctAnswer": "Omdat de secundaire clause de eerste positie inneemt, waardoor het hoofdwerkwoord van de hoofdzin direct erna (als tweede element) moet komen.",
-    "explanationTr": "Yan cümle ilk bloku işgal ettiğinden, ana cümlenin çekimli fiili 2. sırada kalmak için özneden önce gelir.",
-    "explanationEn": "Since the secondary clause takes the first position, the main clause verb must immediately follow in second position (inversion).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_050",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "vocabulary",
-      "phonetics"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is volgens de klanknotities onderaan de tabel de Engelse klankvariant van de Nederlandse 'ui'?",
-    "options": [
-      "aa + uu",
-      "ee",
-      "oo",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "aa + uu",
-    "explanationTr": "Özet görselinin en altındaki notlarda 'ui' sesi 'aa + uu' olarak açıklanmıştır.",
-    "explanationEn": "The notes at the bottom of the summary map 'ui' to 'aa + uu'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_051",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een correct voorbeeld van de constructie 'zijn + aan het + infinitief' met 'eten' in de herhaling van les 17?",
-    "options": [
-      "Ik ben pizza aan het eten.",
-      "Ik heb pizza gegeten.",
-      "Ik ga pizza eten.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Ik ben pizza aan het eten.",
-    "explanationTr": "Özet sayfasının başındaki herhaling kısmında 'Ik ben pizza aan het eten' örneği verilmiştir.",
-    "explanationEn": "The repetition section at the top of the summary gives the example 'Ik ben pizza aan het eten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_052",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt het voorbeeld met het werkwoord 'reizen' in de herhaling van les 17?",
-    "options": [
-      "Ik ben aan het reizen.",
-      "Ik heb gereisd.",
-      "Ik reis.",
-      "Ik ga reizen."
-    ],
-    "correctAnswer": "Ik ben aan het reizen.",
-    "explanationTr": "Özet notlarındaki seyahat etme örneği 'Ik ben aan het reizen' şeklindedir.",
-    "explanationEn": "The travel example in the summary notes is 'Ik ben aan het reizen'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_053",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is het voorbeeld van 'hardlopen' in de sportschool uit de herhaling van les 17?",
-    "options": [
-      "Ik ben in de sportschool aan het hardlopen.",
-      "Ik heb in de sportschool hardgelopen.",
-      "Ik ga in de sportschool hardlopen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Ik ben in de sportschool aan het hardlopen.",
-    "explanationTr": "Spor salonunda koşu yapma örneği 'Ik ben in de sportschool aan het hardlopen' olarak belirtilmiştir.",
-    "explanationEn": "Running at the gym is exemplified as 'Ik ben in de sportschool aan het hardlopen'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_054",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "er_daar"
-    ],
-    "questionNl": "In het dagelijks leven: Welk voorbeeld van 'er is' wordt genoemd in de herhaling van les 17?",
-    "options": [
-      "Er is een sportschool.",
-      "Er zijn bananen.",
-      "Er zijn geen studenten.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Er is een sportschool.",
-    "explanationTr": "Tekil spor salonu varlığı için 'Er is een sportschool' örneği verilmiştir.",
-    "explanationEn": "The existence of a singular gym is exemplified by 'Er is een sportschool'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_055",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "er_daar"
-    ],
-    "questionNl": "In het dagelijks leven: Welk voorbeeld van 'er zijn' met meervoud wordt genoemd in de herhaling?",
-    "options": [
-      "Er zijn bananen.",
-      "Er is bananen.",
-      "Bananen zijn er.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Er zijn bananen.",
-    "explanationTr": "Çoğul varlık için 'Er zijn bananen' örneği yer almaktadır.",
-    "explanationEn": "Plural existence is exemplified by 'Er zijn bananen'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_056",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "er_daar",
-      "negation"
-    ],
-    "questionNl": "In het dagelijks leven: Hoe luidt het ontkennende voorbeeld met 'er zijn' in de herhaling?",
-    "options": [
-      "Er zijn geen studenten.",
-      "Er zijn niet studenten.",
-      "Studenten zijn er niet.",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "Er zijn geen studenten.",
-    "explanationTr": "Belirsiz çoğul isimlerin olumsuzu 'Er zijn geen studenten' şeklinde verilmiştir.",
-    "explanationEn": "The negative plural example is given as 'Er zijn geen studenten'.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_059",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "conjunctions",
-      "subclauses"
-    ],
-    "questionNl": "Wat gebeurt er met alle werkwoorden in een secundaire clause bij bepaalde voegwoorden zoals 'omdat'?",
-    "options": [
-      "We plaatsen ALLE verba (verbs) van de bijzin aan het EINDE van de bijzin.",
-      "De verba blijven vooraan staan.",
-      "De verba worden weggelaten.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "We plaatsen ALLE verba (verbs) van de bijzin aan het EINDE van de bijzin.",
-    "explanationTr": "Notlarda açıkça 'we place ALL VERBS of the secondary clause at the END of the SECONDARY CLAUSE' ifadesi yer alır.",
-    "explanationEn": "The notes explicitly state that we place ALL VERBS of the secondary clause at the END of the SECONDARY CLAUSE.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1002",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary",
-      "cinema"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is 'de voorstelling' in de context van een bioscoop?",
-    "options": [
-      "show / session",
-      "ticket",
-      "poster",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "show / session",
-    "explanationTr": "'de voorstelling' film seansı veya gösterim (show/session) demektir[cite: 1].",
-    "explanationEn": "'de voorstelling' translates to 'show' or 'session' in a cinema[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1017",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "vocabulary",
-      "cinema"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een 'natuurdocumentaire'?",
-    "options": [
-      "nature documentary",
-      "action movie",
-      "romantic comedy",
-      "een interessante cursus"
-    ],
-    "correctAnswer": "nature documentary",
-    "explanationTr": "'natuurdocumentaire' doğa belgeseli (nature documentary) anlamına gelir[cite: 1].",
-    "explanationEn": "'natuurdocumentaire' translates to 'nature documentary'[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1024",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat doet de conjunctie 'en' in een zin?",
-    "options": [
-      "Het verbindt twee hoofdzinnen en voegt informatie toe (and).",
-      "Het geeft een tegenstelling (but).",
-      "Het geeft een reden (because).",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Het verbindt twee hoofdzinnen en voegt informatie toe (and).",
-    "explanationTr": "'en' (ve) bağlacı iki ana cümleyi birbirine bağlar ve bilgi ekler[cite: 1].",
-    "explanationEn": "The conjunction 'en' (and) connects two main clauses and adds information[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1025",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat doet de conjunctie 'of' in een zin?",
-    "options": [
-      "Het geeft een keuze aan tussen twee opties (or).",
-      "Het geeft een reden (because).",
-      "Het geeft een conclusie (so).",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Het geeft een keuze aan tussen twee opties (or).",
-    "explanationTr": "'of' (veya/ya da) bağlacı iki seçenek arasında seçim yapmayı ifade eder[cite: 1].",
-    "explanationEn": "The conjunction 'of' (or) indicates a choice between two options[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1026",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat doet de conjunctie 'maar' in een zin?",
-    "options": [
-      "Het geeft een tegenstelling aan (but).",
-      "Het geeft een reden (because).",
-      "Het voegt informatie toe (and).",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Het geeft een tegenstelling aan (but).",
-    "explanationTr": "'maar' (ama/fakat) bağlacı bir zıtlık veya karşıtlık (but) belirtir[cite: 1].",
-    "explanationEn": "The conjunction 'maar' (but) indicates a contrast or opposition[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1027",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat doet de conjunctie 'want' in een zin?",
-    "options": [
-      "Het geeft de reden aan (because / for).",
-      "Het geeft een conclusie (so).",
-      "Het geeft een tegenstelling (but).",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Het geeft de reden aan (because / for).",
-    "explanationTr": "'want' (çünkü / zira) bağlacı bir eylemin nedenini (reason) açıklar[cite: 1].",
-    "explanationEn": "The conjunction 'want' (because/for) provides the reason for an action[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1028",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat doet de conjunctie 'dus' in een zin?",
-    "options": [
-      "Het geeft een conclusie of gevolg aan (so / therefore).",
-      "Het geeft een reden (because).",
-      "Het geeft een keuze (or).",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Het geeft een conclusie of gevolg aan (so / therefore).",
-    "explanationTr": "'dus' (bu yüzden / yani / dolayısıyla) bağlacı bir sonuç veya etki (so/therefore) belirtir[cite: 1].",
-    "explanationEn": "The conjunction 'dus' (so/therefore) indicates a conclusion or consequence[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch16_1032",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "grammar",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de woordvolgorde in een zin die begint met een conjunctie (en, of, maar, want, dus) en wordt gevolgd door een hoofdzin?",
-    "options": [
-      "Conjunctie + subject + persoonsvorm (verb) + rest.",
-      "Conjunctie + persoonsvorm (verb) + subject + rest.",
-      "Conjunctie + rest + verb + subject.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Conjunctie + subject + persoonsvorm (verb) + rest.",
-    "explanationTr": "Bu beş bağlaçtan (en, of, maar, want, dus) sonra gelen ana cümlede normal kelime dizilimi (Özne + Fiil) korunur; devrik yapı (inversie) yapılmaz[cite: 1].",
-    "explanationEn": "After these five conjunctions (en, of, maar, want, dus), the normal main clause word order (Subject + Verb) is maintained; there is no inversion[cite: 1].",
-    "difficulty": 4,
-    "quality": 2
   },
   {
     "id": "sum_ch16_1033",
@@ -2611,18 +634,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Waarom wil Amira het kaartje voor de film 'Alles is liefde' niet meer kopen in de dialoog?",
+    "questionNl": "Waarom wil Amira het kaartje voor de film 'Alles is liefde' niet meer kopen in de dialoog?",
     "options": [
       "Omdat de film al begonnen is en ze het begin heeft gemist.",
       "Omdat de film te duur is.",
       "Omdat ze de film al gezien heeft.",
-      "Omdat hij al andere afspraken heeft."
+      "Omdat de bioscoop vandaag gesloten is."
     ],
     "correctAnswer": "Omdat de film al begonnen is en ze het begin heeft gemist.",
-    "explanationTr": "Amira film çoktan başladığı ve başını kaçırmak istemediği için bileti almaktan vazgeçer[cite: 1].",
-    "explanationEn": "Amira decides not to buy the ticket because the film has already started and she missed the beginning[cite: 1].",
+    "explanationTr": "Amira film çoktan başladığı ve başını kaçırmak istemediği için bileti almaktan vazgeçer.",
+    "explanationEn": "Amira decides not to buy the ticket because the film has already started and she missed the beginning.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch16_1034",
@@ -2632,18 +655,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Voor welke film koopt Amira uiteindelijk een kaartje?",
+    "questionNl": "Voor welke film koopt Amira uiteindelijk een kaartje?",
     "options": [
       "Zomerhitte",
       "Alles is liefde",
       "De Nieuwe Wildernis",
-      "de kamer"
+      "Een actiefilm uit Engeland"
     ],
     "correctAnswer": "Zomerhitte",
-    "explanationTr": "Diyalogun sonunda Amira 'Zomerhitte' filmi için birinci sınıf bir bilet alır[cite: 1].",
-    "explanationEn": "At the end of the dialogue, Amira buys a first-class ticket for 'Zomerhitte'[cite: 1].",
+    "explanationTr": "Diyalogun sonunda Amira saat 20.45'teki 'Zomerhitte' filmi için bir bilet satın alır.",
+    "explanationEn": "At the end of the dialogue, Amira buys a ticket for the 20:45 showing of 'Zomerhitte'.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch16_1035",
@@ -2653,18 +676,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Wat voor soort film is 'De Nieuwe Wildernis'?",
+    "questionNl": "Wat voor soort film is 'De Nieuwe Wildernis'?",
     "options": [
       "Een natuurdocumentaire",
       "Een komedie",
       "Een actiefilm",
-      "de kamer"
+      "Een thriller"
     ],
     "correctAnswer": "Een natuurdocumentaire",
-    "explanationTr": "Gişe görevlisi 'De Nieuwe Wildernis'in bir doğa belgeseli (natuurdocumentaire) olduğunu söyler[cite: 1].",
-    "explanationEn": "The cashier mentions that 'De Nieuwe Wildernis' is a nature documentary[cite: 1].",
+    "explanationTr": "Gişe görevlisi 'De Nieuwe Wildernis'in bir doğa belgeseli (natuurdocumentaire) olduğunu söyler.",
+    "explanationEn": "The cashier mentions that 'De Nieuwe Wildernis' is a nature documentary.",
     "difficulty": 4,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch16_1036",
@@ -2674,12 +697,12 @@ export const chapters16_18 = [
       "culture",
       "kijkwijzer"
     ],
-    "questionNl": "In het dagelijks leven: Wat is het doel van de 'Kijkwijzer' in Nederland?",
+    "questionNl": "Wat is het doel van de 'Kijkwijzer' in Nederland?",
     "options": [
       "Het laat ouders en opvoeders zien tot welke leeftijd een programma of film schadelijk kan zijn voor kinderen.",
-      "Het geeft een beoordeling over de kwaliteit van een film.",
-      "Het laat zien hoeveel een film kost.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Het geeft bezoekers een uitgebreide beoordeling over de kwaliteit en het verhaal van een nieuwe bioscoopfilm.",
+      "Het laat precies zien hoeveel een bioscoopkaartje kost en in welke Nederlandse steden de film vandaag draait.",
+      "Het verkoopt online bioscoopkaartjes met korting voor nieuwe Nederlandse films die net in de bioscoop zijn."
     ],
     "correctAnswer": "Het laat ouders en opvoeders zien tot welke leeftijd een programma of film schadelijk kan zijn voor kinderen.",
     "explanationTr": "Kijkwijzer, ebeveynlere bir filmin veya programın hangi yaşa kadar çocuklar için zararlı olabileceğini gösteren bir yaş sınıflandırma sistemidir.",
@@ -2695,12 +718,12 @@ export const chapters16_18 = [
       "culture",
       "kijkwijzer"
     ],
-    "questionNl": "In het dagelijks leven: Geeft de Kijkwijzer ook informatie over de kwaliteit van een film (bijv. of het een goede of slechte film is)?",
+    "questionNl": "Geeft de Kijkwijzer ook informatie over de kwaliteit van een film (bijv. of het een goede of slechte film is)?",
     "options": [
       "Nee, de Kijkwijzer informeert niet over kwaliteit.",
       "Ja, het geeft films sterren (1 tot 5 sterren).",
       "Ja, het laat zien of een film een prijs heeft gewonnen.",
-      "Nee, helaas heb ik vandaag geen tijd."
+      "Ja, alleen voor buitenlandse films."
     ],
     "correctAnswer": "Nee, de Kijkwijzer informeert niet over kwaliteit.",
     "explanationTr": "Kijkwijzer sadece içeriğin zararlı olup olmadığını belirtir, filmin kalitesi hakkında (iyi/kötü) bilgi vermez.",
@@ -2716,12 +739,12 @@ export const chapters16_18 = [
       "culture",
       "kijkwijzer"
     ],
-    "questionNl": "In het dagelijks leven: Naast leeftijd, waarvoor waarschuwt de Kijkwijzer nog meer met pictogrammen?",
+    "questionNl": "Naast leeftijd, waarvoor waarschuwt de Kijkwijzer nog meer met pictogrammen?",
     "options": [
       "Geweld, angst, seks, discriminatie, drugs- en/of alcoholmisbruik en grof taalgebruik.",
       "De lengte van de film en de locatie van de bioscoop.",
       "De naam van de regisseur.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "De openingstijden en de entreeprijs van de bioscoop."
     ],
     "correctAnswer": "Geweld, angst, seks, discriminatie, drugs- en/of alcoholmisbruik en grof taalgebruik.",
     "explanationTr": "Kijkwijzer yaş sınırının yanı sıra şiddet, korku, cinsellik, ayrımcılık, uyuşturucu/alkol ve argo gibi içerikler için de uyarı sembolleri kullanır.",
@@ -2737,12 +760,12 @@ export const chapters16_18 = [
       "culture",
       "kijkwijzer"
     ],
-    "questionNl": "In het dagelijks leven: Wie is er volgens de Kijkwijzer uiteindelijk verantwoordelijk voor wat kinderen kijken?",
+    "questionNl": "Wie is er volgens de Kijkwijzer uiteindelijk verantwoordelijk voor wat kinderen kijken?",
     "options": [
       "Ouders zijn zelf verantwoordelijk.",
       "De bioscoopmedewerkers.",
       "De overheid.",
-      "de kamer"
+      "De leerkrachten op school."
     ],
     "correctAnswer": "Ouders zijn zelf verantwoordelijk.",
     "explanationTr": "Kijkwijzer rehber niteliğindedir; çocukların ne izleyeceğinden nihai olarak ebeveynler sorumludur.",
@@ -2755,16 +778,15 @@ export const chapters16_18 = [
     "type": "multiple_choice",
     "tags": [
       "summary_ch16",
-      "vocabulary",
       "adjectives",
       "pronunciation"
     ],
-    "questionNl": "In het dagelijks leven: Hoe spreek je de uitgang '-ig' uit in woorden zoals 'gelukkig' of 'bezig'?",
+    "questionNl": "Hoe spreek je de uitgang '-ig' uit in woorden zoals 'gelukkig' of 'bezig'?",
     "options": [
       "Als '-ug' (de 'i' klinkt als een schwa/stomme e).",
       "Als een duidelijke 'i' en 'g'.",
       "Je spreekt de 'g' niet uit.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Als '-ieg' (met een lange 'ie'-klank)."
     ],
     "correctAnswer": "Als '-ug' (de 'i' klinkt als een schwa/stomme e).",
     "explanationTr": "Felemenkçede kelime sonundaki '-ig' eki genellikle '-ug' (kısa, vurgusuz e sesiyle) olarak telaffuz edilir.",
@@ -2777,42 +799,20 @@ export const chapters16_18 = [
     "type": "multiple_choice",
     "tags": [
       "summary_ch16",
-      "vocabulary",
       "adjectives",
       "pronunciation"
     ],
-    "questionNl": "In het dagelijks leven: Hoe spreek je de uitgang '-lijk' uit in woorden zoals 'belachelijk' of 'duidelijk'?",
+    "questionNl": "Hoe spreek je de uitgang '-lijk' uit in woorden zoals 'belachelijk' of 'duidelijk'?",
     "options": [
       "Als '-luk' (de 'ij' klinkt als een schwa/stomme e).",
       "Als een duidelijke 'ij' en 'k'.",
       "Als '-liek'.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Als '-laaik' (met een lange klank)."
     ],
     "correctAnswer": "Als '-luk' (de 'ij' klinkt als een schwa/stomme e).",
     "explanationTr": "Kelime sonundaki '-lijk' eki genellikle '-luk' olarak (vurgusuz e sesiyle) telaffuz edilir.",
     "explanationEn": "The suffix '-lijk' is usually pronounced as '-luk' (with a schwa sound).",
     "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_1022",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "vocabulary",
-      "food"
-    ],
-    "questionNl": "In het dagelijks leven: Wat zijn 'de gehaktballetjes'?",
-    "options": [
-      "meatballs",
-      "sausages",
-      "potatoes",
-      "gemeatballs"
-    ],
-    "correctAnswer": "meatballs",
-    "explanationTr": "'de gehaktballetjes' köfteler (meatballs) anlamına gelir[cite: 2].",
-    "explanationEn": "'de gehaktballetjes' means 'meatballs'[cite: 2].",
-    "difficulty": 5,
     "quality": 2
   },
   {
@@ -2822,18 +822,18 @@ export const chapters16_18 = [
       "summary_ch17",
       "text_comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Wat studeert Tina in de tekst 'De dag van Tina en Sam'?",
+    "questionNl": "Wat studeert Tina in de tekst 'De dag van Tina en Sam'?",
     "options": [
       "Filosofie",
       "Informatietechnologie",
       "Geschiedenis",
-      "een interessante cursus"
+      "Economie"
     ],
     "correctAnswer": "Filosofie",
-    "explanationTr": "Metne göre Tina felsefe (filosofie) okumaktadır[cite: 1].",
-    "explanationEn": "According to the text, Tina studies philosophy (filosofie)[cite: 1].",
+    "explanationTr": "Metne göre Tina felsefe (filosofie) okumaktadır.",
+    "explanationEn": "According to the text, Tina studies philosophy (filosofie).",
     "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch17_1040",
@@ -2842,18 +842,18 @@ export const chapters16_18 = [
       "summary_ch17",
       "text_comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Wat is het beroep van Sam?",
+    "questionNl": "Wat is het beroep van Sam?",
     "options": [
       "Computerprogrammeur",
       "Docent filosofie",
       "Caissière",
-      "een interessante cursus"
+      "Politieagent"
     ],
     "correctAnswer": "Computerprogrammeur",
-    "explanationTr": "Sam bilişim teknolojileri (informatietechnologie) okumakta ve bilgisayar programcısı (computerprogrammeur) olarak çalışmaktadır[cite: 1].",
-    "explanationEn": "Sam studies IT and works as a computer programmer (computerprogrammeur)[cite: 1].",
+    "explanationTr": "Sam bilişim teknolojileri (informatietechnologie) okumakta ve bilgisayar programcısı (computerprogrammeur) olarak çalışmaktadır.",
+    "explanationEn": "Sam studies IT and works as a computer programmer (computerprogrammeur).",
     "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch17_1041",
@@ -2862,7 +862,7 @@ export const chapters16_18 = [
       "summary_ch17",
       "text_comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Waarom kwam de bus van Tina niet om 8.35 uur?",
+    "questionNl": "Waarom kwam de bus van Tina niet om 8.35 uur?",
     "options": [
       "Er was een ongeluk gebeurd.",
       "De buschauffeur was ziek.",
@@ -2870,10 +870,10 @@ export const chapters16_18 = [
       "De bus had pech onderweg."
     ],
     "correctAnswer": "Er was een ongeluk gebeurd.",
-    "explanationTr": "Metinde otobüsün gelmeme sebebi olarak bir kaza (ongeluk) olduğu belirtilmiştir[cite: 1].",
-    "explanationEn": "The text states the bus didn't arrive because an accident (ongeluk) had happened[cite: 1].",
+    "explanationTr": "Metinde otobüsün gelmeme sebebi olarak bir kaza (ongeluk) olduğu belirtilmiştir.",
+    "explanationEn": "The text states the bus didn't arrive because an accident (ongeluk) had happened.",
     "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch17_1042",
@@ -2882,18 +882,18 @@ export const chapters16_18 = [
       "summary_ch17",
       "text_comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Waarom had Sam een slechte dag op zijn werk?",
+    "questionNl": "Waarom had Sam een slechte dag op zijn werk?",
     "options": [
       "Er was een storing in het systeem en hij was veel gegevens kwijt.",
-      "Hij had ruzie met zijn baas.",
-      "Hij was te laat op kantoor.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Hij had de hele dag ruzie met zijn baas over de werktijden op kantoor.",
+      "Hij was 's ochtends veel te laat op kantoor door een lange file op de weg.",
+      "Zijn fiets was voor de deur gestolen toen hij even koffie ging drinken."
     ],
     "correctAnswer": "Er was een storing in het systeem en hij was veel gegevens kwijt.",
-    "explanationTr": "Sam işte sistem arızası (storing) yaşamış ve çok fazla veri kaybetmiştir (gegevens kwijt)[cite: 1, 2].",
-    "explanationEn": "Sam had a system fault (storing) at work and lost a lot of data (gegevens kwijt)[cite: 1, 2].",
+    "explanationTr": "Sam işte sistem arızası (storing) yaşamış ve çok fazla veri kaybetmiştir (gegevens kwijt).",
+    "explanationEn": "Sam had a system fault (storing) at work and lost a lot of data (gegevens kwijt).",
     "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch17_1043",
@@ -2902,81 +902,18 @@ export const chapters16_18 = [
       "summary_ch17",
       "text_comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Waar werkt Tina 's avonds?",
+    "questionNl": "Waar werkt Tina 's avonds?",
     "options": [
       "In de bioscoop.",
       "In een restaurant.",
       "In de bibliotheek.",
-      "in het centrum"
+      "In een ziekenhuis."
     ],
     "correctAnswer": "In de bioscoop.",
-    "explanationTr": "Tina akşamları sinemada gişe görevlisi (caissière) olarak çalışmaktadır[cite: 1].",
-    "explanationEn": "Tina works as a cashier at the cinema in the evenings[cite: 1].",
+    "explanationTr": "Tina akşamları sinemada gişe görevlisi (caissière) olarak çalışmaktadır.",
+    "explanationEn": "Tina works as a cashier at the cinema in the evenings.",
     "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_1044",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "grammar",
-      "er_daar"
-    ],
-    "questionNl": "In het dagelijks leven: Wanneer gebruik je 'er' in een zin als 'Er is een ongeluk gebeurd'?",
-    "options": [
-      "Als 'dummy subject' bij een onbepaald onderwerp (indefinite subject).",
-      "Om een specifieke plaats aan te wijzen.",
-      "Als vervanging voor een persoon.",
-      "Om een duidelijke reden te geven."
-    ],
-    "correctAnswer": "Als 'dummy subject' bij een onbepaald onderwerp (indefinite subject).",
-    "explanationTr": "Belirsiz bir özneyle (een ongeluk) cümle kurarken cümlenin başında sahte özne (dummy subject) olarak 'er' kullanılır.",
-    "explanationEn": "When a sentence has an indefinite subject (een ongeluk), 'er' is used as a dummy subject at the beginning of the sentence.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_1045",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "grammar",
-      "er_daar"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de functie van 'er' in de zin 'Ze werkt er vier dagen in de week'?",
-    "options": [
-      "Het verwijst naar een ongespecificeerde plaats (there).",
-      "Het is het onderwerp van de zin.",
-      "Het betekent 'gisteren'.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Het verwijst naar een ongespecificeerde plaats (there).",
-    "explanationTr": "Bu cümlede 'er', 'orada' (there) anlamında, daha önce bahsedilmiş ancak vurgulanmayan bir yeri ifade etmek için kullanılmıştır.",
-    "explanationEn": "In this sentence, 'er' means 'there', referring to an unstressed place previously mentioned.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch17_1047",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "grammar",
-      "continuous"
-    ],
-    "questionNl": "In het dagelijks leven: Wat drukt de constructie 'zijn + aan het + infinitief' uit?",
-    "options": [
-      "Een actie die op dit moment aan de gang is (continuous tense / ongoing action).",
-      "Een actie in het verleden die is afgesloten.",
-      "Een plan voor de toekomst.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Een actie die op dit moment aan de gang is (continuous tense / ongoing action).",
-    "explanationTr": "'zijn + aan het + infinitief' yapısı şu anda devam eden eylemleri (Şimdiki Zamanın Hikayesi/Sürekli) ifade eder.",
-    "explanationEn": "The 'zijn + aan het + infinitief' construction is used for ongoing actions (continuous tense).",
-    "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch17_1048",
@@ -2991,12 +928,12 @@ export const chapters16_18 = [
     "explanationTr": "Devamlılık bildirmek için 'aan het' ve ardından asıl fiil olan 'doen' mastar halinde gelir.",
     "explanationEn": "To express the continuous aspect, 'aan het' is followed by the infinitive 'doen'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 1,
     "options": [
       "aan het doen",
-      "aan het do",
-      "aan het dot",
-      "aan het dode"
+      "doen",
+      "gedaan",
+      "doet"
     ]
   },
   {
@@ -3012,33 +949,13 @@ export const chapters16_18 = [
     "explanationTr": "'aan het' yapısı cümlenin sonunda mastar fiille (telefoneren) birleşir.",
     "explanationEn": "The 'aan het' structure is completed with the infinitive 'telefoneren' at the end of the sentence.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 1,
     "options": [
       "aan het telefoneren",
       "telefoneren",
       "getelefoneerd",
       "telefoneert"
     ]
-  },
-  {
-    "id": "sum_ch17_1050",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "culture"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is een veelvoorkomende gewoonte in Nederland met betrekking tot afspreken met vrienden?",
-    "options": [
-      "Mensen spreken vaak bij elkaar thuis af ('samen thuis').",
-      "Mensen spreken nooit thuis af, altijd in een restaurant.",
-      "Mensen nodigen alleen familie uit thuis.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Mensen spreken vaak bij elkaar thuis af ('samen thuis').",
-    "explanationTr": "Kültür bölümüne göre Hollandalılar genellikle arkadaşlarıyla evde ('thuis') buluşmayı ve birbirlerini eve davet etmeyi severler.",
-    "explanationEn": "According to the culture section, it is very common for Dutch people to meet up and invite friends over to their homes ('thuis').",
-    "difficulty": 5,
-    "quality": 2
   },
   {
     "id": "sum_ch18_1045",
@@ -3048,18 +965,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Waarom gaat Sam naar het politiebureau in de dialoog?",
+    "questionNl": "Waarom gaat Sam naar het politiebureau in de dialoog?",
     "options": [
       "Zijn portemonnee is gestolen en hij wil aangifte doen.",
       "Zijn fiets is gestolen.",
       "Hij is zijn rijbewijs kwijtgeraakt.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Hij wil zijn nieuwe identiteitskaart ophalen."
     ],
     "correctAnswer": "Zijn portemonnee is gestolen en hij wil aangifte doen.",
-    "explanationTr": "Diyalogda Sam'in cüzdanı çalındığı için karakola gidip şikayette bulunduğu (aangifte doen) belirtilir[cite: 1].",
-    "explanationEn": "In the dialogue, Sam goes to the police station to report his stolen wallet[cite: 1].",
+    "explanationTr": "Diyalogda Sam'in cüzdanı çalındığı için karakola gidip şikayette bulunduğu (aangifte doen) belirtilir.",
+    "explanationEn": "In the dialogue, Sam goes to the police station to report his stolen wallet.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch18_1046",
@@ -3074,13 +991,13 @@ export const chapters16_18 = [
       "Op de tafel op het terras.",
       "In zijn jaszak.",
       "In zijn auto.",
-      "in het centrum"
+      "In zijn rugzak op school."
     ],
     "correctAnswer": "Op de tafel op het terras.",
-    "explanationTr": "Sam cüzdanını terastaki masanın üzerine (op tafel op het terras) koyduğunu söyler[cite: 1].",
-    "explanationEn": "Sam states that he placed his wallet on the table on the terrace[cite: 1].",
+    "explanationTr": "Sam cüzdanını terastaki masanın üzerine (op tafel op het terras) koyduğunu söyler.",
+    "explanationEn": "Sam states that he placed his wallet on the table on the terrace.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch18_1047",
@@ -3090,18 +1007,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Wat was de kleur en het materiaal van de gestolen portemonnee?",
+    "questionNl": "Wat was de kleur en het materiaal van de gestolen portemonnee?",
     "options": [
       "Rood en hij was van leer.",
       "Zwart en van plastic.",
       "Bruin en van stof.",
-      "een interessante cursus"
+      "Blauw en van katoen."
     ],
     "correctAnswer": "Rood en hij was van leer.",
-    "explanationTr": "Sam cüzdanının kırmızı renkte (rood) ve deriden (van leer) olduğunu belirtir[cite: 1].",
-    "explanationEn": "Sam describes his wallet as red (rood) and made of leather (van leer)[cite: 1].",
+    "explanationTr": "Sam cüzdanının kırmızı renkte (rood) ve deriden (van leer) olduğunu belirtir.",
+    "explanationEn": "Sam describes his wallet as red (rood) and made of leather (van leer).",
     "difficulty": 5,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch18_1048",
@@ -3111,18 +1028,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Welke belangrijke dingen zaten er in de portemonnee van Sam (behalve 10 euro)?",
+    "questionNl": "Welke belangrijke dingen zaten er in de portemonnee van Sam (behalve 10 euro)?",
     "options": [
       "Een bankpas en een identiteitskaart.",
       "Zijn sleutels en een paspoort.",
       "Een telefoon en een creditcard.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Een treinkaartje en een huissleutel."
     ],
     "correctAnswer": "Een bankpas en een identiteitskaart.",
-    "explanationTr": "Cüzdanda 10 euronun yanı sıra banka kartı (bankpas) ve kimlik kartı (identiteitskaart) vardı[cite: 1].",
-    "explanationEn": "Besides 10 euros, the wallet contained a bank card and an ID card[cite: 1].",
+    "explanationTr": "Cüzdanda 10 euronun yanı sıra banka kartı (bankpas) ve kimlik kartı (identiteitskaart) vardı.",
+    "explanationEn": "Besides 10 euros, the wallet contained a bank card and an ID card.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 1
   },
   {
     "id": "sum_ch18_1049",
@@ -3132,60 +1049,18 @@ export const chapters16_18 = [
       "dialogue",
       "comprehension"
     ],
-    "questionNl": "In het dagelijks leven: Heeft Sam zijn bankpas al laten blokkeren?",
+    "questionNl": "Heeft Sam zijn bankpas al laten blokkeren?",
     "options": [
       "Ja, dat heeft hij onmiddellijk gedaan.",
       "Nee, hij was het vergeten.",
       "Nee, dat gaat de politie voor hem doen.",
-      "Nee, helaas heb ik vandaag geen tijd."
+      "Ja, maar pas de volgende dag."
     ],
     "correctAnswer": "Ja, dat heeft hij onmiddellijk gedaan.",
-    "explanationTr": "Sam banka kartını derhal (onmiddellijk) bloke ettirdiğini söyler[cite: 1].",
-    "explanationEn": "Sam says he blocked his bank card immediately (onmiddellijk)[cite: 1].",
+    "explanationTr": "Sam banka kartını derhal (onmiddellijk) bloke ettirdiğini söyler.",
+    "explanationEn": "Sam says he blocked his bank card immediately (onmiddellijk).",
     "difficulty": 5,
-    "quality": 3
-  },
-  {
-    "id": "sum_ch18_1050",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "grammar",
-      "conjunctions"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de woordvolgorde in een bijzin na conjuncties zoals 'omdat', 'zodat', 'hoewel' of 'terwijl'?",
-    "options": [
-      "Alle werkwoorden staan aan het eind van de bijzin.",
-      "Het werkwoord staat direct na het onderwerp.",
-      "De persoonsvorm staat vooraan.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "Alle werkwoorden staan aan het eind van de bijzin.",
-    "explanationTr": "Yan cümle bağlaçlarından (bijv. omdat, zodat, hoewel) sonra fiiller cümlenin sonuna gider[cite: 2].",
-    "explanationEn": "In a subclause following conjunctions like 'omdat' or 'zodat', all verbs go to the end[cite: 2].",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_1051",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "grammar",
-      "inversion"
-    ],
-    "questionNl": "In het dagelijks leven: Wat gebeurt er in de hoofdzin als de hele zin begint met een bijzin (bijv. 'Als ik eerlijk ben, ...')?",
-    "options": [
-      "De hoofdzin krijgt inversie (werkwoord + subject).",
-      "De hoofdzin behoudt de normale volgorde (subject + werkwoord).",
-      "De hoofdzin verliest zijn werkwoord.",
-      "Het werkwoord staat op de tweede positie."
-    ],
-    "correctAnswer": "De hoofdzin krijgt inversie (werkwoord + subject).",
-    "explanationTr": "Cümleye yan cümle ile başlandığında (bijzin + hoofdzin) ana cümlede devrik yapı (inversie) oluşur[cite: 2].",
-    "explanationEn": "When a sentence starts with a subclause, the main clause gets inversion (verb + subject)[cite: 2].",
-    "difficulty": 5,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "sum_ch18_1052",
@@ -3195,12 +1070,12 @@ export const chapters16_18 = [
       "text_comprehension",
       "police"
     ],
-    "questionNl": "In het dagelijks leven: Waar kun je volgens de tekst een aangifte doen bij de politie?",
+    "questionNl": "Waar kun je volgens de tekst een aangifte doen bij de politie?",
     "options": [
       "Via internet, telefonisch, op het bureau of via een aangiftezuil.",
-      "Alleen op het politiebureau.",
-      "Alleen via internet.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
+      "Alleen persoonlijk aan de balie van het grote politiebureau.",
+      "Alleen via een formulier op internet en nooit op een andere manier.",
+      "Alleen via een officiële brief per post naar het gemeentehuis."
     ],
     "correctAnswer": "Via internet, telefonisch, op het bureau of via een aangiftezuil.",
     "explanationTr": "Metne göre şikayetler internetten, telefondan, karakoldan veya dijital ihbar noktalarından (aangiftezuil) yapılabilir.",
@@ -3216,12 +1091,12 @@ export const chapters16_18 = [
       "text_comprehension",
       "police"
     ],
-    "questionNl": "In het dagelijks leven: Waarom vraagt de politie om bij een inbraak vooraf te bellen en niets op te ruimen?",
+    "questionNl": "Waarom vraagt de politie om bij een inbraak vooraf te bellen en niets op te ruimen?",
     "options": [
       "Om de sporen veilig te stellen.",
       "Omdat ze koffie willen drinken.",
       "Omdat ze een boete willen geven.",
-      "Omdat hij al andere afspraken heeft."
+      "Omdat u meteen alles moet schoonmaken."
     ],
     "correctAnswer": "Om de sporen veilig te stellen.",
     "explanationTr": "Hırsızlık durumunda polis, delilleri (sporen) güvenceye almak için önceden aramanızı ve etrafı toplamamanızı tavsiye eder.",
@@ -3237,12 +1112,12 @@ export const chapters16_18 = [
       "text_comprehension",
       "police"
     ],
-    "questionNl": "In het dagelijks leven: Zijn alle politiebureaus in Nederland 24 uur per dag geopend?",
+    "questionNl": "Zijn alle politiebureaus in Nederland 24 uur per dag geopend?",
     "options": [
       "Nee, de meeste zijn tijdens kantooruren (9:00 - 17:00) geopend.",
       "Ja, allemaal.",
       "Nee, ze zijn alleen in het weekend geopend.",
-      "Nee, helaas heb ik vandaag geen tijd."
+      "Nee, ze zijn alleen 's nachts open."
     ],
     "correctAnswer": "Nee, de meeste zijn tijdens kantooruren (9:00 - 17:00) geopend.",
     "explanationTr": "Hollanda'daki çoğu karakol sadece mesai saatleri (9:00 - 17:00) içinde açıktır.",
@@ -3260,57 +1135,15 @@ export const chapters16_18 = [
     ],
     "questionNl": "Hoe vraag je iemand om advies over een probleem?",
     "options": [
-      "Wat kan ik het beste doen? / Wat moet ik doen?",
+      "Wat kan ik nu het beste doen?",
       "Hebt u de dader gezien?",
       "Weet u zeker dat uw portemonnee op tafel lag?",
       "Kunt u dat nog een keer herhalen, alstublieft?"
     ],
-    "correctAnswer": "Wat kan ik het beste doen? / Wat moet ik doen?",
-    "explanationTr": "Tavsiye istemek için 'Wat kan ik het beste doen?' (En iyi ne yapabilirim?) veya 'Wat moet ik doen?' (Ne yapmalıyım?) kalıpları kullanılır.",
-    "explanationEn": "To ask for advice, use phrases like 'Wat kan ik het beste doen?' or 'Wat moet ik doen?'.",
+    "correctAnswer": "Wat kan ik nu het beste doen?",
+    "explanationTr": "Tavsiye istemek için 'Wat kan ik nu het beste doen?' (Şimdi en iyi ne yapabilirim?) gibi kalıplar kullanılır.",
+    "explanationEn": "To ask for advice, use a phrase like 'Wat kan ik nu het beste doen?' (What is the best thing I can do now?).",
     "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "sum_ch18_1056",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "culture",
-      "police"
-    ],
-    "questionNl": "In het dagelijks leven: Voor welke van de volgende situaties doe je normaal gesproken aangifte bij de politie volgens de Cultuur-sectie?",
-    "options": [
-      "Je fiets is gestolen.",
-      "Je hebt je portemonnee ergens laten liggen.",
-      "Je hond is onder een auto gekomen.",
-      "Hij gaat vanmiddag met de trein naar zijn werk."
-    ],
-    "correctAnswer": "Je fiets is gestolen.",
-    "explanationTr": "Bisikletiniz çalındığında polise şikayette (aangifte) bulunursunuz. Ancak cüzdanınızı bir yerde unutursanız veya köpeğiniz araba altında kalırsa bu polisin müdahale edeceği bir suç değildir.",
-    "explanationEn": "You file a police report if your bike is stolen. Losing your wallet or your dog being hit by a car are not criminal matters for a report.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_16_1",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "demonstratives",
-      "introducing"
-    ],
-    "questionNl": "In het dagelijks leven: Welke constructie gebruik je om mensen aan elkaar voor te stellen ?",
-    "options": [
-      "Dit zijn mijn ouders. / Dat zijn mijn zussen.",
-      "Deze zijn mijn ouders. / Die zijn mijn zussen.",
-      "Zij zijn mijn ouders hier.",
-      "Hier zijn mijn ouders."
-    ],
-    "correctAnswer": "Dit zijn mijn ouders. / Dat zijn mijn zussen.",
-    "explanationTr": "İnsanları tanıtırken çoğul dahi olsa daima 'Dit zijn...' veya 'Dat zijn...' kullanılır; asla 'Deze zijn' denmez!",
-    "explanationEn": "When presenting people, Dutch strictly uses 'Dit zijn...' or 'Dat zijn...', even before plural nouns (never 'Deze zijn').",
-    "difficulty": 4,
     "quality": 2
   },
   {
@@ -3321,60 +1154,18 @@ export const chapters16_18 = [
       "demonstratives",
       "family"
     ],
-    "questionNl": "— In het gesprek:\n'___ zijn mijn broers die in Amsterdam wonen.'",
+    "questionNl": "— In het gesprek:\n'___ zijn mijn broers daar op het podium, die in Amsterdam wonen.'",
     "correctAnswer": "Dat",
     "explanationTr": "Tanıtma kalıbında uzaktaki çoğul şahıslar için 'Dat zijn...' kalıbı kullanılır.",
     "explanationEn": "In introductory presentation sentences, 'Dat zijn...' is used for pointing out people at a distance.",
     "difficulty": 4,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "Dat",
       "Deze",
       "Die",
       "Dit"
     ]
-  },
-  {
-    "id": "q_onclass_16_3",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "demonstratives",
-      "articles"
-    ],
-    "questionNl": "In het dagelijks leven: Het is een mooie bril. Welk woord gebruik je om hiernaar te verwijzen?",
-    "options": [
-      "Die is van mijn vader. (want 'bril' is een de-woord)",
-      "Dat is van mijn vader.",
-      "Het is van mijn vader.",
-      "Deze zijn van mijn vader."
-    ],
-    "correctAnswer": "Die is van mijn vader. (want 'bril' is een de-woord)",
-    "explanationTr": "Hollandacada gözlük tekildir: 'de bril' (de-kelimesi). Bu yüzden ona işaret ederken 'Die' kullanılır: 'Die is van mijn vader.'",
-    "explanationEn": "'Bril' (glasses) is singular and a 'de'-word ('de bril'). To refer back to it, use 'Die': 'Die is van mijn vader.'",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_16_4",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "conjunctions",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Wat gebeurt er met de woordvolgorde in de hoofdzin na nevenschikkende voegwoorden zoals 'en, of, maar, want, dus'?",
-    "options": [
-      "De woordvolgorde verandert NIET: gewoon onderwerp + persoonsvorm.",
-      "Het werkwoord springt naar het einde van de zin.",
-      "Er vindt verplicht inversie plaats.",
-      "Het onderwerp verdwijnt."
-    ],
-    "correctAnswer": "De woordvolgorde verandert NIET: gewoon onderwerp + persoonsvorm.",
-    "explanationTr": "'En, of, maar, want, dus' iki ana cümleyi birbirine bağlayan normal bağlaçlardır; kelime sırasını bozmazlar (Özne + Çekimli Fiil devam eder).",
-    "explanationEn": "Coordinating conjunctions ('en, of, maar, want, dus') do NOT change word order; normal subject + verb order remains intact.",
-    "difficulty": 4,
-    "quality": 2
   },
   {
     "id": "q_onclass_16_5",
@@ -3384,7 +1175,7 @@ export const chapters16_18 = [
       "conjunctions",
       "want_omdat"
     ],
-    "questionNl": "In het dagelijks leven: Kies de juiste zin met 'want' :",
+    "questionNl": "Kies de juiste zin met 'want':",
     "options": [
       "Ik ga slapen, want ik ben heel moe.",
       "Ik ga slapen, want ik heel moe ben.",
@@ -3395,69 +1186,6 @@ export const chapters16_18 = [
     "explanationTr": "'Want' sebep bildirir ve kelime sırasını DEĞİŞTİRMEZ: Önce özne 'ik', sonra fiil 'ben' gelir ('want ik ben heel moe').",
     "explanationEn": "'Want' expresses a reason and keeps standard subject-verb order: 'want ik ben heel moe'.",
     "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_16_7",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "perfectum",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Wat is de gouden regel voor de positie van het lijdend voorwerp in het perfectum?",
-    "options": [
-      "Het object staat altijd VÓÓR het voltooid deelwoord (bijv. Ik heb de film gezien).",
-      "Het object staat altijd achter het voltooid deelwoord (Ik heb gezien de film).",
-      "Het object staat altijd vooraan voor het onderwerp.",
-      "De positie maakt helemaal niet uit."
-    ],
-    "correctAnswer": "Het object staat altijd VÓÓR het voltooid deelwoord (bijv. Ik heb de film gezien).",
-    "explanationTr": "Geçmiş zamanda (perfectum) nesne her zaman geçmiş zaman ortacından (voltooid deelwoord) ÖNCE gelir: 'Ik heb de film gezien' (Asla: 'Ik heb gezien de film' denmez!).",
-    "explanationEn": "In the perfect tense, the direct object MUST be placed BEFORE the past participle: 'Ik heb de film gezien' (never after!).",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_16_9",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch16",
-      "separable_verbs",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Waar staat het lijdend voorwerp bij een scheidbaar werkwoord (bijv. meenemen) in het presens?",
-    "options": [
-      "Tussen de twee gescheiden delen van het werkwoord in (Ik neem een vriend mee).",
-      "Achter het afgescheiden deeltje (Ik neem mee een vriend).",
-      "Helemaal vooraan in de zin.",
-      "Direct voor de persoonsvorm."
-    ],
-    "correctAnswer": "Tussen de twee gescheiden delen van het werkwoord in (Ik neem een vriend mee).",
-    "explanationTr": "Ayrılabilen fiillerde nesne, çekimli fiil kökü ile cümlenin sonundaki ön ek arasına girer: 'Ik neem [een vriend] mee.'",
-    "explanationEn": "With separable verbs in the present tense, the direct object is placed between the finite stem and the separable prefix: 'Ik neem een vriend mee.'",
-    "difficulty": 4,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_17_4",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch17",
-      "continuous",
-      "word_order"
-    ],
-    "questionNl": "In het dagelijks leven: Waar plaats je het lijdend voorwerp (bijv. een pizza) in de constructie 'zijn ... aan het + infinitief'?",
-    "options": [
-      "TUSSEN de vervoeging van 'zijn' en 'aan het' (bijv. Ik ben een pizza aan het eten).",
-      "Achter het infinitief (Ik ben aan het eten een pizza).",
-      "Helemaal aan het begin van de zin.",
-      "Vóór het onderwerp."
-    ],
-    "correctAnswer": "TUSSEN de vervoeging van 'zijn' en 'aan het' (bijv. Ik ben een pizza aan het eten).",
-    "explanationTr": "Şimdiki zaman yapısında (continuous aspect) nesne veya yer, 'zijn' ile 'aan het + mastar'ın TAM ARASINA girer: 'Ik ben [een pizza] aan het eten.'",
-    "explanationEn": "In the continuous 'zijn ... aan het + inf' structure, the direct object or place MUST be placed between 'zijn' and 'aan het': 'Ik ben [een pizza] aan het eten.'",
-    "difficulty": 5,
     "quality": 2
   },
   {
@@ -3473,7 +1201,7 @@ export const chapters16_18 = [
     "explanationTr": "'Zijn' fiilinin ardından eylemin şu an yapıldığını belirtmek için 'aan het + mastar' gelir: 'aan het maken'.",
     "explanationEn": "To indicate ongoing present continuous action, use 'aan het + infinitive': 'aan het maken'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "aan het maken",
       "maken",
@@ -3493,7 +1221,7 @@ export const chapters16_18 = [
     "explanationTr": "'Dansen' eyleminin devam etmekte olduğunu anlatmak için 'aan het dansen' yapısı kullanılır.",
     "explanationEn": "The continuous construction for dancing right now is 'aan het dansen'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "aan het dansen",
       "dansen",
@@ -3510,16 +1238,16 @@ export const chapters16_18 = [
     ],
     "questionNl": "— In het gesprek:\n'Kies het juiste voegwoord: 'Ik heb enorme hoofdpijn, ___ ik kan vandaag niet naar kantoor komen.''",
     "options": [
-      "dus (conclusie/gevolg)",
-      "want (reden)",
-      "of (keuze)",
-      "maar (tegenstelling)"
+      "dus",
+      "want",
+      "of",
+      "maar"
     ],
-    "correctAnswer": "dus (conclusie/gevolg)",
+    "correctAnswer": "dus",
     "explanationTr": "Baş ağrısı bir sebep, ofise gelememek ise bunun sonucudur (gevolg). Sonuç bağlacı 'dus'tur (bu yüzden/dolayısıyla).",
     "explanationEn": "Having a headache leads to the consequence/result of staying home; therefore the result conjunction 'dus' (so) is correct.",
     "difficulty": 5,
-    "quality": 3
+    "quality": 2
   },
   {
     "id": "q_onclass_17_8",
@@ -3534,12 +1262,12 @@ export const chapters16_18 = [
     "explanationTr": "'Werken' düzenli bir fiildir ve stam (werk) 'k' ile biter. Çoğul (wij) imperfectum eki '-ten'dir: 'werkten'.",
     "explanationEn": "The stem of 'werken' ends in 'k' (soft ketchup), so the plural imperfectum ending for 'wij' is '-ten': 'werkten'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "werkten",
       "werkt",
-      "werktt",
-      "werktde"
+      "werkden",
+      "hebben gewerkt"
     ]
   },
   {
@@ -3555,55 +1283,13 @@ export const chapters16_18 = [
     "explanationTr": "'Want' kelime sırasını bozmaz (want ik heb honger), ancak 'omdat' fiili sona fırlatır: 'omdat ik honger heb'.",
     "explanationEn": "'Want' preserves main clause word order ('want ik heb honger'), but 'omdat' pushes the verb to the end: 'omdat ik honger heb'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "heb",
       "hebt",
       "heeft",
       "hadden"
     ]
-  },
-  {
-    "id": "q_onclass_18_3",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "subclauses",
-      "conjunctions"
-    ],
-    "questionNl": "Welk voegwoord is een ONDERSCHIKKEND voegwoord dat het werkwoord naar het einde slingert ?",
-    "options": [
-      "terwijl",
-      "want",
-      "maar",
-      "of"
-    ],
-    "correctAnswer": "terwijl",
-    "explanationTr": "'Terwijl' (-iken / while) bir yan cümle (onderschikkend) bağlacıdır ve fiili sona atar. 'Want, maar, of' ise kelime sırasını değiştirmeyen ana cümle bağlaçlarıdır.",
-    "explanationEn": "'Terwijl' (while) is a subordinating conjunction that triggers end-verb placement. 'Want, maar, of' are coordinating conjunctions.",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_onclass_18_4",
-    "type": "multiple_choice",
-    "tags": [
-      "summary_ch18",
-      "subclauses",
-      "inversion"
-    ],
-    "questionNl": "Wat is de exacte formule wanneer een samengestelde zin BEGINT met een bijzin (met bijv. Als, Toen, Zodra)?",
-    "options": [
-      "Triggerwoord + Kikker (werkwoord achteraan in bijzin) + INVERSIE (werkwoord + onderwerp in hoofdzin)",
-      "Triggerwoord + Inversie in bijzin + normale volgorde in hoofdzin",
-      "Triggerwoord + Normale volgorde in beide zinnen",
-      "Kikker in hoofdzin + Normale bijzin"
-    ],
-    "correctAnswer": "Triggerwoord + Kikker (werkwoord achteraan in bijzin) + INVERSIE (werkwoord + onderwerp in hoofdzin)",
-    "explanationTr": "Cümle yan cümle ile başlarsa: Tetikleyici (Als/Toen) + Kikker (fiil sonda) + VİRGÜL + Devrik Ana Cümle (Fiil + Özne): 'Als ik geen eten eet, heb ik honger.'",
-    "explanationEn": "When starting with a subclause: Trigger word + Kikker (verb at end of subclause), comma, then INVERSION in main clause (Verb + Subject): 'Als ik niet eet, heb ik honger.'",
-    "difficulty": 5,
-    "quality": 2
   },
   {
     "id": "q_onclass_18_5",
@@ -3618,12 +1304,12 @@ export const chapters16_18 = [
     "explanationTr": "Yan cümleyle başlandığı için virgülden hemen sonra devrik yapı (inversie) gelir: Fiil 'heb' özneden 'ik' önce gelir: 'heb ik honger'.",
     "explanationEn": "Because the sentence opens with a subclause ('Als...'), inversion is required immediately after the comma: 'heb ik honger'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "heb",
-      "niet heb",
-      "geen heb",
-      "wel heb"
+      "ik heb",
+      "heeft",
+      "hebben"
     ]
   },
   {
@@ -3639,7 +1325,7 @@ export const chapters16_18 = [
     "explanationTr": "Virgülden sonra ana cümlede devrik yapı uygulanır. 'Je' fiilden sonra geldiği için fiil '-t' almaz: 'ga je niet slagen'.",
     "explanationEn": "After the comma, inversion occurs in the main clause. Since 'je' follows the verb, the '-t' drops: 'ga je niet slagen'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "ga",
       "werkt",
@@ -3660,12 +1346,12 @@ export const chapters16_18 = [
     "explanationTr": "'Zodra...' yan cümlesinden sonra ana cümle devrik başlar: fiil 'gaat' özneden ('deze oude laptop') önce gelir.",
     "explanationEn": "Following the subclause introduced by 'Zodra', the main clause undergoes inversion: 'gaat deze oude laptop kapot'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "gaat",
-      "gaa",
-      "gaaen",
-      "vragen"
+      "gaan",
+      "ga",
+      "het gaat"
     ]
   },
   {
@@ -3687,7 +1373,7 @@ export const chapters16_18 = [
     "explanationTr": "'Toen...' yan cümlesi bittikten sonra ana cümlede inversie (devrik yapı) zorunludur: Önce yardımcı fiil 'was', ardından özne 'mijn portemonnee' gelir.",
     "explanationEn": "After the 'Toen...' subclause, the main clause requires inversion: auxiliary verb 'was' followed by subject 'mijn portemonnee'.",
     "difficulty": 5,
-    "quality": 2
+    "quality": 3
   },
   {
     "id": "q_onclass_18_9",
@@ -3697,11 +1383,11 @@ export const chapters16_18 = [
       "separable_verbs",
       "past_tenses"
     ],
-    "questionNl": "In het dagelijks leven: Wat zijn de correcte vormen van het scheidbare werkwoord 'opbellen' in de 3 tijden voor 'ik'?",
+    "questionNl": "Wat zijn de correcte vormen van het scheidbare werkwoord 'opbellen' in de 3 tijden voor 'ik'?",
     "options": [
       "Present: Ik bel op | Imperfectum: Ik belde op | Perfectum: Ik heb opgebeld",
       "Present: Ik opbel | Imperfectum: Ik opbelde | Perfectum: Ik ben geopbeld",
-      "Present: Ik bel op | Imperfectum: Ik bopbelde | Perfectum: Ik heb geoppebeld",
+      "Present: Ik bel op | Imperfectum: Ik belde op | Perfectum: Ik heb gebeld op",
       "Present: Ik belde op | Imperfectum: Ik heb opgebeld | Perfectum: Ik bel op"
     ],
     "correctAnswer": "Present: Ik bel op | Imperfectum: Ik belde op | Perfectum: Ik heb opgebeld",
@@ -3718,12 +1404,12 @@ export const chapters16_18 = [
       "separable_verbs",
       "past_tenses"
     ],
-    "questionNl": "In het dagelijks leven: Wat zijn de correcte vormen van 'aankomen' in de 3 tijden voor 'hij'?",
+    "questionNl": "Wat zijn de correcte vormen van 'aankomen' in de 3 tijden voor 'hij'?",
     "options": [
       "Hij komt aan | Hij kwam aan | Hij is aangekomen",
       "Hij aankomt | Hij aankwam | Hij heeft geaankomen",
       "Hij komt aan | Hij komde aan | Hij heeft aangekomen",
-      "Hij kwam aan | Hij komt aan | Hij is geaankomt"
+      "Hij kwam aan | Hij komt aan | Hij is aangekomt"
     ],
     "correctAnswer": "Hij komt aan | Hij kwam aan | Hij is aangekomen",
     "explanationTr": "'Aankomen' fiili: Şimdiki zamanda 'Hij komt aan', imperfectumda 'Hij kwam aan' (düzensiz), perfectumda yön/varış bildirdiği için 'Hij is aangekomen' (zijn ile) olur.",
@@ -3744,12 +1430,12 @@ export const chapters16_18 = [
     "explanationTr": "'Voordat' bağlacı yan cümle kurar; 'je' öznesi için 'mogen' fiili cümlenin en sonuna gider ve 'mag' olur.",
     "explanationEn": "The subclause conjunction 'voordat' pushes the conjugated verb 'mogen' for subject 'je' to the very end: 'mag'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "mag",
-      "magt",
-      "magen",
-      "gemagd"
+      "mogen",
+      "mocht",
+      "bent"
     ]
   },
   {
@@ -3765,12 +1451,1607 @@ export const chapters16_18 = [
     "explanationTr": "'Terwijl' yan cümle bağlacıdır; 'Maria' (zij) öznesi için 'brengen' fiili cümlenin en sonuna gider: 'brengt'.",
     "explanationEn": "'Terwijl' is a subordinating conjunction, sending the conjugated verb for 'Maria' to the end of the clause: 'brengt'.",
     "difficulty": 5,
-    "quality": 3,
+    "quality": 2,
     "options": [
       "brengt",
-      "brengtt",
-      "brengten",
-      "gebrengtd"
+      "brengen",
+      "bracht",
+      "te brengen"
     ]
+  },
+  {
+    "id": "r3_sum_ch16_01",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch16",
+      "dialogue_ch16",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Je staat bij de kassa van de bioscoop. Je wilt vandaag een kaartje kopen voor de film van 20.45 uur, en niet reserveren voor een andere dag. Wat zeg je tegen de caissière?",
+    "options": [
+      "Ik wil niet reserveren, ik wil graag een kaartje voor vanavond 20.45 uur.",
+      "Ik heb het begin gemist, dus ik wil gisteren naar huis gaan.",
+      "We hebben geen rangen, want alles is hier gesloten.",
+      "De film is al afgelopen, maar ik wil graag morgen bellen."
+    ],
+    "correctAnswer": "Ik wil niet reserveren, ik wil graag een kaartje voor vanavond 20.45 uur.",
+    "explanationTr": "Gişede bugünkü seansa doğrudan bilet almak istediğinizi belirtmek için 'Ik wil niet reserveren, ik wil graag een kaartje voor vanavond 20.45 uur.' kalıbı kullanılır.",
+    "explanationEn": "At the box office, say 'Ik wil niet reserveren, ik wil graag een kaartje voor vanavond 20.45 uur.' to buy a ticket for tonight's show rather than reserving ahead."
+  },
+  {
+    "id": "r3_sum_ch16_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "summary_ch16",
+      "dialogue_ch16",
+      "kijkwijzer",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 2,
+    "quality": 3,
+    "image": "/images/quiz/ch16_kijkwijzer_poster.svg",
+    "imageAlt": "Overzicht van vier bioscoopfilms met Kijkwijzer-leeftijden en pictogrammen",
+    "imageCaptionTr": "Kijkwijzer film tablosunu inceleyin.",
+    "imageCaptionEn": "Inspect the Kijkwijzer film chart.",
+    "questionNl": "Je wilt samen met je nichtje van 10 jaar naar de bioscoop. Je vindt grof taalgebruik niet goed voor kinderen. Welke film op het bord kunnen jullie kiezen?",
+    "options": [
+      "De Grote Reis",
+      "Mysterie op Texel",
+      "Stadsgevecht",
+      "Zomer op het Strand"
+    ],
+    "correctAnswer": "De Grote Reis",
+    "explanationTr": "Tabloya göre 'De Grote Reis' AL (her yaşa uygun) ve uyarı simgesi yok. 'Mysterie op Texel' 9+ olsa da kaba dil (grof taalgebruik) içeriyor; diğer iki film ise 12+ ve 16+.",
+    "explanationEn": "According to the chart, 'De Grote Reis' is AL (all ages) with no warnings. 'Mysterie op Texel' is 9+ but has coarse language (grof taalgebruik), and the other two are 12+ and 16+."
+  },
+  {
+    "id": "r3_sum_ch16_03",
+    "type": "matching",
+    "tags": [
+      "summary_ch16",
+      "dialogue_ch16",
+      "conjunctions",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 3,
+    "questionNl": "Maak de zinnen compleet met het juiste verbindingswoord:",
+    "instructionTr": "Sinema ve günlük yaşam cümlelerindeki boşlukları doğru bağlaçlarla (en, of, maar, want, dus) eşleştirin.",
+    "instructionEn": "Match the blanks in the sentences with the correct coordinating conjunctions.",
+    "items": [
+      {
+        "id": "m_s16_1",
+        "sentenceNl": "De film is al een kwartier bezig, ___ ik koop geen kaartje voor deze voorstelling.",
+        "answer": "dus"
+      },
+      {
+        "id": "m_s16_2",
+        "sentenceNl": "Ik wilde naar 'Alles is liefde' gaan, ___ de film was helaas al begonnen.",
+        "answer": "maar"
+      },
+      {
+        "id": "m_s16_3",
+        "sentenceNl": "Gaan we vanavond naar een Nederlandse film ___ kiezen we een documentaire?",
+        "answer": "of"
+      },
+      {
+        "id": "m_s16_4",
+        "sentenceNl": "Amira neemt geen kaartje voor 19.45 uur, ___ ze heeft het begin gemist.",
+        "answer": "want"
+      }
+    ],
+    "distractors": [
+      "en",
+      "omdat"
+    ],
+    "explanationTr": "'dus' sonuç (bu yüzden), 'maar' zıtlık (ama), 'of' seçenek (veya), 'want' ise sebep (çünkü) bildirir ve normal cümle sırasını korur.",
+    "explanationEn": "'dus' expresses result (so), 'maar' contrast (but), 'of' choice (or), and 'want' reason (because) while keeping normal main-clause word order."
+  },
+  {
+    "id": "r3_sum_ch16_04",
+    "type": "image_fill_in",
+    "tags": [
+      "summary_ch16",
+      "dialogue_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "image": "/images/quiz/ch16_cinema_board.svg",
+    "imageAlt": "Digitaal programmaoverzicht van een bioscoop met tijden, zalen en prijzen",
+    "imageCaptionTr": "Sinema program panosundaki saatleri ve durumları inceleyin.",
+    "imageCaptionEn": "Inspect the times and statuses on the cinema schedule board.",
+    "questionNl": "Het is nu 20.00 uur en je kijkt op het bord. Je wilt de vroegste film zien die nog niet begonnen is. Hoe heet deze film?",
+    "correctAnswer": "Zomerhitte",
+    "acceptedAnswers": [
+      "Zomerhitte",
+      "zomerhitte",
+      "de zomerhitte"
+    ],
+    "hintTr": "Saat 20.00'de henüz başlamamış en erken filmin adını panodan okuyup yazın.",
+    "hintEn": "Read the board and write the title of the earliest film that has not started yet at 20:00.",
+    "explanationTr": "Saat 20.00'de 'Alles is liefde' (19.45) çoktan başlamıştır (AL BEZIG). Henüz başlamamış en erken film 20.45'teki 'Zomerhitte'dir.",
+    "explanationEn": "At 20:00, 'Alles is liefde' (19:45) has already started (AL BEZIG). The earliest upcoming film is 'Zomerhitte' at 20:45."
+  },
+  {
+    "id": "r3_sum_ch16_05",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch16",
+      "dialogue_ch16",
+      "luisteren",
+      "perfectum"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 3,
+    "audioText": "Goedenavond! Ik wilde naar de film van kwart voor acht, maar ik heb het begin gemist. Ik neem een kaartje voor Zomerhitte om kwart voor negen. Dat is een Nederlandse film zonder ondertiteling.",
+    "questionNl": "Luister naar het bericht bij de kassa. Waarom koopt de spreker een kaartje voor de film van 20.45 uur?",
+    "options": [
+      "Omdat de vorige film al was begonnen en zij het begin heeft gemist.",
+      "Omdat de film van 19.45 uur Engelse ondertiteling heeft.",
+      "Omdat alle plaatsen in de eerste zaal al uitverkocht waren.",
+      "Omdat Zomerhitte een natuurdocumentaire met pauze is."
+    ],
+    "correctAnswer": "Omdat de vorige film al was begonnen en zij het begin heeft gemist.",
+    "explanationTr": "Konuşmacı 19.45 (kwart voor acht) filminin başını kaçırdığı için 20.45'teki (kwart voor negen) 'Zomerhitte' filmine bilet alıyor.",
+    "explanationEn": "The speaker missed the beginning of the 19:45 (kwart voor acht) film, so she buys a ticket for 'Zomerhitte' at 20:45 (kwart voor negen)."
+  },
+  {
+    "id": "r3_voc_ch16_01",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 1,
+    "quality": 2,
+    "audioText": "Goedenavond, mag ik twee kaartjes voor de voorstelling van half negen? Ik heb niet gereserveerd.",
+    "questionNl": "Luister naar de klant bij de kassa. Wat wil de klant kopen?",
+    "options": [
+      "Twee kaartjes voor de film die om 20.30 uur begint.",
+      "Een boek over de geschiedenis van de bioscoop.",
+      "Twee kaartjes die hij vorige week al gereserveerd heeft.",
+      "Een abonnement voor de Nederlandse televisie."
+    ],
+    "correctAnswer": "Twee kaartjes voor de film die om 20.30 uur begint.",
+    "explanationTr": "'de voorstelling' gösterim/seans demektir; 'half negen' saat 20.30'dur ve müşteri önceden rezervasyon yapmamıştır.",
+    "explanationEn": "'de voorstelling' means show/screening, 'half negen' is 20:30, and the customer did not reserve in advance."
+  },
+  {
+    "id": "r3_voc_ch16_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 2,
+    "quality": 3,
+    "image": "/images/quiz/ch16_cinema_counter.svg",
+    "imageAlt": "Bioscoopkaartje aan de kassa met tekst over taal, ondertiteling en zitplaatsen",
+    "imageCaptionTr": "Sinema biletini ve gişe tabelasını inceleyin.",
+    "imageCaptionEn": "Inspect the cinema ticket and box office sign.",
+    "questionNl": "Bekijk het bioscoopkaartje op de afbeelding. Wat klopt volgens de tekst op het kaartje?",
+    "options": [
+      "De film is in het Nederlands en er is geen tekst onderaan het scherm.",
+      "Je moet extra betalen voor een betere rang in de zaal.",
+      "De film duurt precies drie uur en heeft een lange pauze.",
+      "Het is een Engelse film met Nederlandse ondertiteling."
+    ],
+    "correctAnswer": "De film is in het Nederlands en er is geen tekst onderaan het scherm.",
+    "explanationTr": "Bilette 'Nederlands gesproken' (Hollandaca konuşmalı) ve 'Ondertiteling: Geen' (altyazı yok) yazıyor; ayrıca rangen (sınıf farkı) olmadığı belirtiliyor.",
+    "explanationEn": "The ticket states 'Nederlands gesproken' (spoken in Dutch) and 'Ondertiteling: Geen' (no subtitles), and the plaque says there are no seat classes (rangen)."
+  },
+  {
+    "id": "r3_voc_ch16_03",
+    "type": "matching",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Kies voor elke zin het juiste woord uit hoofdstuk 16:",
+    "instructionTr": "16. Bölüm kelimelerini anlamlarına göre cümlelerdeki boşluklarla eşleştirin.",
+    "instructionEn": "Match the Chapter 16 vocabulary words to the correct sentence blanks.",
+    "items": [
+      {
+        "id": "m_v16_1",
+        "sentenceNl": "Ik spreek nog niet zo goed Nederlands, dus ik kijk het liefst naar een film met ___.",
+        "answer": "ondertiteling"
+      },
+      {
+        "id": "m_v16_2",
+        "sentenceNl": "We waren te laat op het station en hebben de trein van acht uur ___.",
+        "answer": "gemist"
+      },
+      {
+        "id": "m_v16_3",
+        "sentenceNl": "De film 'Zomerhitte' is op het eiland Texel ___.",
+        "answer": "opgenomen"
+      },
+      {
+        "id": "m_v16_4",
+        "sentenceNl": "In deze kleine bioscoop zijn alle kaartjes even duur, want ze hebben geen ___.",
+        "answer": "rangen"
+      }
+    ],
+    "distractors": [
+      "voorstelling",
+      "verkeerd"
+    ],
+    "explanationTr": "'ondertiteling' altyazı, 'gemist' kaçırılmış (missen), 'opgenomen' çekilmiş/kaydedilmiş (opnemen) ve 'rangen' koltuk sınıfları demektir.",
+    "explanationEn": "'ondertiteling' means subtitles, 'gemist' means missed, 'opgenomen' means filmed/recorded, and 'rangen' means seating classes."
+  },
+  {
+    "id": "r3_voc_ch16_04",
+    "type": "image_fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "image": "/images/quiz/ch16_missed_show.svg",
+    "imageAlt": "Bezoeker voor zaal 1 met een notitie en een bioscoopkaartje bij de klok",
+    "imageCaptionTr": "Ziyaretçinin elindeki not ile bileti karşılaştırın.",
+    "imageCaptionEn": "Compare the visitor's note with the ticket.",
+    "questionNl": "Bekijk de afbeelding. De bezoeker kwam te laat bij zaal 1, want hij heeft ___ gekeken. (1 woord)",
+    "correctAnswer": "verkeerd",
+    "acceptedAnswers": [
+      "verkeerd",
+      "fout"
+    ],
+    "hintTr": "Görseldeki not ile bileti karşılaştırın ve 16. Bölümden uygun kelimeyi yazın (v... ile başlar).",
+    "hintEn": "Compare the note and the ticket in the image, then write the matching Chapter 16 word (starts with v...).",
+    "explanationTr": "Notunda 20.15 yazmasına rağmen biletinde 19.45 yazıyor; yani saate 'verkeerd' (yanlış) bakmıştır.",
+    "explanationEn": "His note says 20:15 while the ticket says 19:45, meaning he looked wrong ('verkeerd gekeken')."
+  },
+  {
+    "id": "r3_voc_ch16_05",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "Een vriend noemt twee Nederlandse films die vanavond draaien, maar je kent beide films helemaal niet. Wat zeg je op een natuurlijke manier?",
+    "options": [
+      "Ze zeggen me allebei niets, dus ik weet niet welke leuk is.",
+      "Ze zijn allebei eerste rang, dus ik heb de hitte gemist.",
+      "Ik heb verkeerd gereserveerd, want het duurt bijna 100 minuten.",
+      "Ik praat met de caissière, maar ze is een natuurdocumentaire."
+    ],
+    "correctAnswer": "Ze zeggen me allebei niets, dus ik weet niet welke leuk is.",
+    "explanationTr": "'Ze zeggen me allebei niets' deyimi 'İkisi de bana bir şey ifade etmiyor / İkisini de bilmiyorum' anlamında doğal bir Hollandaca ifadedir.",
+    "explanationEn": "'Ze zeggen me allebei niets' is the natural Dutch expression for 'Neither of them rings a bell / I don't know either of them'."
+  },
+  {
+    "id": "r3_sum_ch17_01",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch17",
+      "dialogue_ch17",
+      "telefoon",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Je belt de assistente van de huisarts omdat je vandaag niet kunt komen en je afspraak naar morgen wilt veranderen. Wat zeg je beleefd aan de telefoon?",
+    "options": [
+      "Goedemorgen, met Sam. Ik wil graag mijn afspraak van vanmiddag verzetten naar morgen.",
+      "Hallo daar, zeg maar waarom ik jou vandaag moet bellen.",
+      "Goedemiddag, ik heb gisteren een pizza met gehaktballetjes gegeten.",
+      "Ik ben helemaal niet uitgerust, dus ik hang de telefoon nu op."
+    ],
+    "correctAnswer": "Goedemorgen, met Sam. Ik wil graag mijn afspraak van vanmiddag verzetten naar morgen.",
+    "explanationTr": "Telefon görüşmesinde arayan kişi önce kendini tanıtır ('Goedemorgen, met...') ve randevuyu ertelemek için 'een afspraak verzetten' kalıbını kullanır.",
+    "explanationEn": "On the phone, the caller greets and states their name ('Goedemorgen, met...') and uses 'een afspraak verzetten' to reschedule an appointment."
+  },
+  {
+    "id": "r3_sum_ch17_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "summary_ch17",
+      "dialogue_ch17",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 2,
+    "quality": 2,
+    "image": "/images/quiz/ch17_daily_schedule.svg",
+    "imageAlt": "Dagschema met tijdstippen en activiteiten van Tina en Sam",
+    "imageCaptionTr": "Tina ve Sam'in günlük programını inceleyin.",
+    "imageCaptionEn": "Inspect Tina and Sam's daily schedule.",
+    "questionNl": "Bekijk het dagschema van Tina en Sam. Wat gebeurt er om 08.35 uur?",
+    "options": [
+      "Tina wacht op de bus, maar die heeft vertraging door een ongeluk.",
+      "Sam fietst naar zijn werk voor een vergadering.",
+      "Tina en Sam lunchen samen in de kantine van de bibliotheek.",
+      "Sam staat op en maakt een lekker ontbijtje klaar."
+    ],
+    "correctAnswer": "Tina wacht op de bus, maar die heeft vertraging door een ongeluk.",
+    "explanationTr": "Programda 08.35 satırında Tina'nın otobüs beklediği ve bir kaza (ongeluk) nedeniyle gecikme (vertraging) yaşandığı yazılıdır.",
+    "explanationEn": "The 08:35 row shows Tina waiting for the bus, which is delayed due to an accident (ongeluk)."
+  },
+  {
+    "id": "r3_sum_ch17_03",
+    "type": "matching",
+    "tags": [
+      "summary_ch17",
+      "dialogue_ch17",
+      "er_daar",
+      "aan_het",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 3,
+    "questionNl": "Maak de zinnen uit hoofdstuk 17 compleet met de juiste woorden:",
+    "instructionTr": "17. Bölüm dilbilgisi yapılarındaki (er/daar, zijn aan het + mastar, imperfectum) boşlukları doğru ifadelerle eşleştirin.",
+    "instructionEn": "Match the Chapter 17 grammar blanks with the correct words or phrases.",
+    "items": [
+      {
+        "id": "m_s17_1",
+        "sentenceNl": "Sam is op kantoor met een collega in Engeland ___ telefoneren.",
+        "answer": "aan het"
+      },
+      {
+        "id": "m_s17_2",
+        "sentenceNl": "In de bibliotheek was het heel druk; ___ was alleen nog plaats op de zesde verdieping.",
+        "answer": "er"
+      },
+      {
+        "id": "m_s17_3",
+        "sentenceNl": "Kijk naar die oude bibliotheek aan het plein! ___ heb ik vroeger vaak gestudeerd.",
+        "answer": "Daar"
+      },
+      {
+        "id": "m_s17_4",
+        "sentenceNl": "Gisteren ___ Sam tot vijf uur op zijn werk aan een nieuw programma.",
+        "answer": "werkte"
+      }
+    ],
+    "distractors": [
+      "het",
+      "werkten"
+    ],
+    "explanationTr": "Şu an süren eylem için 'zijn + aan het + mastar', belirtisiz 'var' anlamında 'er', belirli bir yeri işaret ederken 'daar' ve tekil özne 'Sam' için imperfectum 'werkte' kullanılır.",
+    "explanationEn": "'zijn + aan het + infinitive' marks ongoing actions, 'er' introduces indefinite existence, 'daar' points to a specific place, and singular 'Sam' takes imperfectum 'werkte'."
+  },
+  {
+    "id": "r3_sum_ch17_04",
+    "type": "image_fill_in",
+    "tags": [
+      "summary_ch17",
+      "dialogue_ch17",
+      "aan_het",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "image": "/images/quiz/ch17_home_activities.svg",
+    "imageAlt": "Appartement met vier kamers waar mensen verschillende dagelijkse activiteiten doen",
+    "imageCaptionTr": "Evdeki kişilerin şu anda hangi odada ne yaptıklarına bakın.",
+    "imageCaptionEn": "Look at what the people are doing in each room right now.",
+    "questionNl": "Bekijk de keuken op de afbeelding. Wat doet Tina daar? Vul het werkwoord in (1 woord): Tina is aan het ___.",
+    "correctAnswer": "koken",
+    "acceptedAnswers": [
+      "koken",
+      "eten koken",
+      "pasta koken"
+    ],
+    "hintTr": "'zijn + aan het + infinitief' kalıbında fiil mastar (yalın) halde yazılır (k...).",
+    "hintEn": "In 'zijn + aan het + infinitive', write the verb in its infinitive form (starts with k...).",
+    "explanationTr": "Mutfak (Keuken) bölümünde Tina ocakta makarna pişirmektedir: 'Tina is pasta aan het koken.'",
+    "explanationEn": "In the kitchen (Keuken) panel, Tina is cooking pasta at the stove: 'Tina is pasta aan het koken.'"
+  },
+  {
+    "id": "r3_sum_ch17_05",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch17",
+      "dialogue_ch17",
+      "telefoon",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 3,
+    "audioText": "Goedemorgen, u spreekt met Antoine Saziaz van de Feringastraat 26. Onze wasmachine doet het niet goed. Er komt wel water in, maar het water wordt niet heet. Kunt u morgenochtend een monteur sturen?",
+    "questionNl": "Luister naar het telefoongesprek met de beheerder. Wat is het probleem met de wasmachine en wanneer wil Antoine hulp?",
+    "options": [
+      "De wasmachine warmt het water niet op, en Antoine wil morgenochtend een monteur.",
+      "Er komt helemaal geen water in de wasmachine, en hij wil vanmiddag een nieuwe machine.",
+      "De wasmachine maakt veel lawaai, en hij vraagt de buren om te helpen.",
+      "Hij is zijn sleutel van de Feringastraat kwijt, en hij belt voor een afspraak bij de bank."
+    ],
+    "correctAnswer": "De wasmachine warmt het water niet op, en Antoine wil morgenochtend een monteur.",
+    "explanationTr": "Antoine çamaşır makinesine su girdiğini ama suyun ısınmadığını ('wordt niet heet') söylüyor ve yarın sabah ('morgenochtend') bir tamirci ('monteur') istiyor.",
+    "explanationEn": "Antoine explains that water enters the washing machine but does not get hot ('wordt niet heet'), and asks for a technician tomorrow morning ('morgenochtend')."
+  },
+  {
+    "id": "r3_voc_ch17_01",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 1,
+    "quality": 2,
+    "audioText": "Om kwart over zeven gaat de wekker. Ik sta op, ga douchen en maak een lekker ontbijtje.",
+    "questionNl": "Luister naar het bericht. Wat gebeurt er om 07.15 uur?",
+    "options": [
+      "De wekker gaat af en de spreker staat op.",
+      "De spreker komt terug van zijn werk in de bibliotheek.",
+      "De wekker is kapot, dus de spreker slaapt tot negen uur.",
+      "De spreker kookt het avondeten voor zijn vrienden."
+    ],
+    "correctAnswer": "De wekker gaat af en de spreker staat op.",
+    "explanationTr": "'kwart over zeven' saat 07.15'tir, 'de wekker' çalar saattir ve 'opstaan' yataktan kalkmak demektir.",
+    "explanationEn": "'kwart over zeven' is 07:15, 'de wekker' is the alarm clock, and 'opstaan' means to get up."
+  },
+  {
+    "id": "r3_voc_ch17_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 2,
+    "quality": 2,
+    "image": "/images/quiz/ch17_whatsapp_chat.svg",
+    "imageAlt": "Telefoonscherm met een kort chatgesprek tussen Sam en Tina",
+    "imageCaptionTr": "Sam ve Tina'nın telefon mesajlaşmasını okuyun.",
+    "imageCaptionEn": "Read the chat messages between Sam and Tina.",
+    "questionNl": "Lees het appje op de afbeelding. Hoe is het tentamen van Tina gegaan en wat gaat ze doen?",
+    "options": [
+      "Het tentamen ging prima en ze gaat boodschappen doen voor het eten.",
+      "Ze had veel problemen tijdens het tentamen en blijft in de bibliotheek.",
+      "Ze gaat direct naar de bank voor een gesprek over de hypotheek.",
+      "Ze heeft hoofdpijn omdat het buiten te warm is."
+    ],
+    "correctAnswer": "Het tentamen ging prima en ze gaat boodschappen doen voor het eten.",
+    "explanationTr": "Tina mesajda sınavının ('tentamen') sorunsuz ve arızasız ('prima, geen storingen') geçtiğini ve alışveriş ('boodschappen') yapacağını yazıyor.",
+    "explanationEn": "Tina texts that her exam ('tentamen') went fine with no issues ('geen storingen') and that she will do the groceries ('boodschappen')."
+  },
+  {
+    "id": "r3_voc_ch17_03",
+    "type": "matching",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Vul de juiste woorden uit hoofdstuk 17 in de zinnen in:",
+    "instructionTr": "17. Bölüm sözlüğündeki kelimeleri anlamlarına uygun cümle boşluklarıyla eşleştirin.",
+    "instructionEn": "Match the Chapter 17 vocabulary words to the appropriate sentence blanks.",
+    "items": [
+      {
+        "id": "m_v17_1",
+        "sentenceNl": "Volgende week heb ik een belangrijk ___ over filosofiegeschiedenis, dus ik studeer veel.",
+        "answer": "tentamen"
+      },
+      {
+        "id": "m_v17_2",
+        "sentenceNl": "We wonen met vijf studenten samen in één groot ___.",
+        "answer": "studentenhuis"
+      },
+      {
+        "id": "m_v17_3",
+        "sentenceNl": "De tomatensaus met kruiden smaakt heerlijk ___.",
+        "answer": "pittig"
+      },
+      {
+        "id": "m_v17_4",
+        "sentenceNl": "Op maandagavond was er bijna niemand in de zaal; het was heel ___.",
+        "answer": "rustig"
+      }
+    ],
+    "distractors": [
+      "uitgerust",
+      "vreemd"
+    ],
+    "explanationTr": "'tentamen' üniversite sınavı, 'studentenhuis' öğrenci evi, 'pittig' baharatlı/keskin ve 'rustig' sakin demektir.",
+    "explanationEn": "'tentamen' means exam, 'studentenhuis' means student house, 'pittig' means spicy, and 'rustig' means quiet."
+  },
+  {
+    "id": "r3_voc_ch17_04",
+    "type": "image_fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "image": "/images/quiz/ch17_it_error_desk.svg",
+    "imageAlt": "Computerscherm op kantoor met een rode foutmelding en een notitie op het bureau",
+    "imageCaptionTr": "Bilgisayar ekranındaki uyarıyı ve Sam'in tepkisini inceleyin.",
+    "imageCaptionEn": "Inspect the warning on the computer screen and Sam's reaction.",
+    "questionNl": "Bekijk de afbeelding van Sam op zijn kantoor om 13.00 uur. Wat is er gebeurd? Vul 1 woord in: Sam is al zijn gegevens ___.",
+    "correctAnswer": "kwijt",
+    "acceptedAnswers": [
+      "kwijt",
+      "verloren"
+    ],
+    "hintTr": "17. Bölümde 'kaybetmiş / elinden gitmiş' anlamına gelen kelimeyi yazın (k... ile başlar).",
+    "hintEn": "Write the Chapter 17 word meaning 'lost / missing' (starts with k...).",
+    "explanationTr": "Ekrandaki '0 bestanden gevonden' ve Sam'in verilerin gitmesine verdiği tepki 'gegevens kwijt zijn' (verileri kaybetmiş olmak) ifadesini gösterir.",
+    "explanationEn": "The screen showing '0 bestanden gevonden' and Sam's reaction illustrate 'gegevens kwijt zijn' (having lost data)."
+  },
+  {
+    "id": "r3_voc_ch17_05",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "Een vriend vraagt enthousiast: 'Ik kijk een nieuwe serie op tv. Ga je die serie ook volgen?' Jij denkt dat de serie niet zo interessant is. Wat zeg je vriendelijk?",
+    "options": [
+      "Die serie lijkt me niet zo leuk, dus ik denk het niet.",
+      "Ik lust wel een kopje thee, behalve het vaste publiek.",
+      "Ik ben helemaal niet uitgerust, dus ik sta om kwart over zeven op.",
+      "Het was erg rustig op het tropische eiland met prachtige vogels."
+    ],
+    "correctAnswer": "Die serie lijkt me niet zo leuk, dus ik denk het niet.",
+    "explanationTr": "'Die serie lijkt me niet zo leuk, dus ik denk het niet' (O dizi bana pek eğlenceli görünmüyor, sanmıyorum) ifadesi kibar ve doğal bir cevaptır.",
+    "explanationEn": "'Die serie lijkt me niet zo leuk, dus ik denk het niet' (That series doesn't seem that fun to me, so I don't think so) is a polite and natural response."
+  },
+  {
+    "id": "r3_sum_ch18_01",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch18",
+      "dialogue_ch18",
+      "advies",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "De portemonnee van je vriend is op een terras gestolen. Zijn bankpas zat er ook in. Welk advies geef je hem?",
+    "options": [
+      "Je moet onmiddellijk je bankpas laten blokkeren en aangifte doen bij de politie.",
+      "Je kunt het beste rustig wachten totdat je buurman terugkomt.",
+      "Je hoeft niets te doen, want de rits van de oude portemonnee was kapot.",
+      "Je kunt beter eerst naar de bioscoop gaan om een film te reserveren."
+    ],
+    "correctAnswer": "Je moet onmiddellijk je bankpas laten blokkeren en aangifte doen bij de politie.",
+    "explanationTr": "Hırsızlık durumunda tavsiye verirken ('Je moet...') banka kartının derhal bloke edilmesi ve polise ihbarda (aangifte) bulunulması gerektiği söylenir.",
+    "explanationEn": "When giving advice after theft ('Je moet...'), you advise blocking the bank card immediately and filing a police report (aangifte)."
+  },
+  {
+    "id": "r3_sum_ch18_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "summary_ch18",
+      "dialogue_ch18",
+      "aangifte",
+      "knm"
+    ],
+    "skill": "knm",
+    "difficulty": 2,
+    "quality": 3,
+    "image": "/images/quiz/ch18_police_hours_sign.svg",
+    "imageAlt": "Informatiebord van de Nederlandse politie met telefoonnummers en openingstijden",
+    "imageCaptionTr": "Polis merkezi bilgilendirme tabelasını inceleyin.",
+    "imageCaptionEn": "Inspect the police station information sign.",
+    "questionNl": "Het is zaterdagavond 20.00 uur. Je fiets is gestolen, maar er is geen gevaar voor mensen. Wat moet je volgens het informatiebord doen?",
+    "options": [
+      "Je belt 0900-8844 of je doet aangifte via internet.",
+      "Je belt meteen het alarmnummer 112 omdat de balie dicht is.",
+      "Je gaat naar de balie, want die is op zaterdag tot 21.00 uur open.",
+      "Je wacht tot maandag en raakt ondertussen niets in je huis aan."
+    ],
+    "correctAnswer": "Je belt 0900-8844 of je doet aangifte via internet.",
+    "explanationTr": "Tabelaya göre mesai saatleri (ma-vr 09.00-17.00) dışında ve acil tehlike yoksa 0900-8844 aranır veya internetten aangifte yapılır; 112 sadece acil tehlike içindir.",
+    "explanationEn": "According to the sign, outside office hours (Mon-Fri 09:00-17:00) and when there is no immediate danger, you call 0900-8844 or report online; 112 is only for emergencies."
+  },
+  {
+    "id": "r3_sum_ch18_03",
+    "type": "matching",
+    "tags": [
+      "summary_ch18",
+      "dialogue_ch18",
+      "bijzin",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 3,
+    "questionNl": "Kies voor elke bijzin het juiste verbindingswoord:",
+    "instructionTr": "18. Bölüm yan cümle bağlaçlarını (toen, omdat, zodat, hoewel) doğru cümle boşluklarıyla eşleştirin.",
+    "instructionEn": "Match the Chapter 18 subordinating conjunctions (toen, omdat, zodat, hoewel) to the correct blanks.",
+    "items": [
+      {
+        "id": "m_s18_1",
+        "sentenceNl": "Sam kan nu niet pinnen, ___ hij zijn bankpas meteen heeft laten blokkeren.",
+        "answer": "omdat"
+      },
+      {
+        "id": "m_s18_2",
+        "sentenceNl": "___ we gisteren op het terras wilden afrekenen, lag mijn portemonnee niet meer op tafel.",
+        "answer": "Toen"
+      },
+      {
+        "id": "m_s18_3",
+        "sentenceNl": "De politie maakt soms een afspraak met u, ___ u op het bureau niet lang hoeft te wachten.",
+        "answer": "zodat"
+      },
+      {
+        "id": "m_s18_4",
+        "sentenceNl": "Ik ben snel naar het bureau gegaan, ___ de politie denkt dat de kans klein is.",
+        "answer": "hoewel"
+      }
+    ],
+    "distractors": [
+      "want",
+      "als"
+    ],
+    "explanationTr": "'omdat' sebep, 'toen' geçmişte tek bir an, 'zodat' amaç/sonuç (-sın diye) ve 'hoewel' (-e rağmen) yan cümle kurar ve fiili cümle sonuna atar.",
+    "explanationEn": "'omdat' (reason), 'toen' (single past event), 'zodat' (so that), and 'hoewel' (although) introduce subclauses that send verbs to the end."
+  },
+  {
+    "id": "r3_sum_ch18_04",
+    "type": "image_fill_in",
+    "tags": [
+      "summary_ch18",
+      "dialogue_ch18",
+      "bijzin",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 3,
+    "image": "/images/quiz/ch18_terrace_scene.svg",
+    "imageAlt": "Tekening van een caféterras met twee tafels, een rode portemonnee en een weglopende figuur",
+    "imageCaptionTr": "Terastaki olayı gösteren sahneyi inceleyin.",
+    "imageCaptionEn": "Inspect the scene showing what happened on the terrace.",
+    "questionNl": "Bekijk de scène op het terras. Vul het juiste werkwoord in de verleden tijd (imperfectum) in (1 woord): De portemonnee werd gestolen terwijl Sam met zijn buurman ___.",
+    "correctAnswer": "praatte",
+    "acceptedAnswers": [
+      "praatte",
+      "sprak",
+      "kletste"
+    ],
+    "hintTr": "Resimde Sam'in komşusuyla ne yaptığına bakın ve fiilin tekil geçmiş zamanını (imperfectum) yazın (p...).",
+    "hintEn": "Look at what Sam is doing with his neighbor in the picture and write the singular past tense (p...).",
+    "explanationTr": "Sahnede Sam komşusuyla konuşurken ('terwijl Sam met zijn buurman praatte') cüzdanı çalınmaktadır. 'praten' kökü 't' ile bittiği için imperfectumda '+te' alır: 'praatte'.",
+    "explanationEn": "In the scene, the wallet is stolen while Sam was talking to his neighbor. The stem of 'praten' ends in 't' ('t kofschip), so its singular imperfectum is 'praatte'."
+  },
+  {
+    "id": "r3_sum_ch18_05",
+    "type": "multiple_choice",
+    "tags": [
+      "summary_ch18",
+      "dialogue_ch18",
+      "bijzin",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 3,
+    "audioText": "Nadat mijn fiets gestolen was, ben ik meteen naar het politiebureau gegaan. Omdat ik de dader niet gezien heb, denk ik dat de kans klein is dat de politie mijn fiets vindt.",
+    "questionNl": "Luister naar het verhaal. Wat klopt volgens de spreker?",
+    "options": [
+      "Hij ging na de diefstal direct naar de politie, maar hij zag de dief niet.",
+      "Hij belde eerst de politie voordat zijn fiets gestolen werd.",
+      "Hij heeft de dader heel duidelijk gezien, dus de politie vindt de fiets snel.",
+      "Hij wachtte tot de volgende dag omdat het bureau in de middag gesloten was."
+    ],
+    "correctAnswer": "Hij ging na de diefstal direct naar de politie, maar hij zag de dief niet.",
+    "explanationTr": "Konuşmacı bisikleti çalındıktan hemen sonra ('Nadat...') karakola gittiğini, ancak faili ('de dader') görmediği için bulunma şansının az olduğunu söylüyor.",
+    "explanationEn": "The speaker says he went to the police station immediately after ('Nadat...') his bike was stolen, but did not see the culprit ('de dader')."
+  },
+  {
+    "id": "r3_voc_ch18_01",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 1,
+    "quality": 2,
+    "audioText": "Mijn rode leren portemonnee is op het terras gestolen. Ik heb overal gezocht, maar hij lag nergens.",
+    "questionNl": "Luister naar de spreker. Wat is er verdwenen?",
+    "options": [
+      "Zijn rode portemonnee van leer.",
+      "Zijn nieuwe fiets met een kapotte rits.",
+      "Een blauwe jas die op de stoel lag.",
+      "Zijn sleutels van het kantoor."
+    ],
+    "correctAnswer": "Zijn rode portemonnee van leer.",
+    "explanationTr": "Konuşmacı terasta kırmızı deri cüzdanının ('rode leren portemonnee') çalındığını, her yerde aradığını ('overal') ama hiçbir yerde ('nergens') bulamadığını söylüyor.",
+    "explanationEn": "The speaker says his red leather wallet ('rode leren portemonnee') was stolen on the terrace; he searched everywhere ('overal') and it was nowhere ('nergens')."
+  },
+  {
+    "id": "r3_voc_ch18_02",
+    "type": "image_multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 2,
+    "quality": 2,
+    "image": "/images/quiz/ch18_aangifte_form.svg",
+    "imageAlt": "Ingevuld aangifteformulier van de politie met gegevens over een gestolen voorwerp",
+    "imageCaptionTr": "Polis ihbar formundaki detayları okuyun.",
+    "imageCaptionEn": "Read the details on the police report form.",
+    "questionNl": "Bekijk het aangifteformulier. Wat zat er volgens het formulier NIET in de gestolen portemonnee?",
+    "options": [
+      "Het rijbewijs",
+      "De bankpas",
+      "De identiteitskaart",
+      "Tien euro contant"
+    ],
+    "correctAnswer": "Het rijbewijs",
+    "explanationTr": "Formdaki 'Inhoud' listesinde banka kartı (bankpas), kimlik kartı (identiteitskaart) ve 10 Euro nakit işaretli; ehliyet (rijbewijs) ise 'nee' olarak belirtilmiştir.",
+    "explanationEn": "On the form, bank card, ID card, and €10 cash are checked inside the wallet, while driver's license ('rijbewijs') is marked 'nee'."
+  },
+  {
+    "id": "r3_voc_ch18_03",
+    "type": "matching",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "lezen",
+      "matching"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Kies bij elke zin het passende woord uit hoofdstuk 18:",
+    "instructionTr": "18. Bölüm kelimelerini (aangifte, dader, blokkeren, ophalen) doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match the Chapter 18 words (aangifte, dader, blokkeren, ophalen) with the correct sentences.",
+    "items": [
+      {
+        "id": "m_v18_1",
+        "sentenceNl": "Als uw tas is gestolen, kunt u op het politiebureau ___ doen.",
+        "answer": "aangifte"
+      },
+      {
+        "id": "m_v18_2",
+        "sentenceNl": "De politie vraagt of u de ___ van de diefstal goed hebt gezien.",
+        "answer": "dader"
+      },
+      {
+        "id": "m_v18_3",
+        "sentenceNl": "U moet uw bankpas direct laten ___, zodat niemand uw geld gebruikt.",
+        "answer": "blokkeren"
+      },
+      {
+        "id": "m_v18_4",
+        "sentenceNl": "Zonder bankpas kan ik geen contant geld ___ uit de geldautomaat.",
+        "answer": "ophalen"
+      }
+    ],
+    "distractors": [
+      "opschrijven",
+      "zoeken"
+    ],
+    "explanationTr": "'aangifte doen' suç duyurusunda bulunmak, 'de dader' fail/hırsız, 'blokkeren' bloke etmek ve 'geld ophalen' ATM'den para çekmek demektir.",
+    "explanationEn": "'aangifte doen' means to file a report, 'de dader' is the culprit, 'blokkeren' is to block, and 'geld ophalen' means to withdraw cash."
+  },
+  {
+    "id": "r3_voc_ch18_04",
+    "type": "image_fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "image": "/images/quiz/ch18_bank_block_notice.svg",
+    "imageAlt": "Scherm van een bankapp en een geldautomaat met een waarschuwing over een geblokkeerde pas",
+    "imageCaptionTr": "Banka uygulaması ve ATM ekranındaki saatleri inceleyin.",
+    "imageCaptionEn": "Inspect the timestamps on the banking app and ATM screen.",
+    "questionNl": "Bekijk de tijden op het scherm van de bankapp. Hoe snel heeft Sam zijn bankpas na de diefstal laten blokkeren? Sam heeft zijn pas ___ laten blokkeren. (1 woord uit hoofdstuk 18)",
+    "correctAnswer": "onmiddellijk",
+    "acceptedAnswers": [
+      "onmiddellijk",
+      "meteen",
+      "direct"
+    ],
+    "hintTr": "18. Bölüm sözlüğünde 'hemen / derhal' anlamına gelen kelimeyi yazın (o... ile başlar).",
+    "hintEn": "Write the Chapter 18 word meaning 'immediately / at once' (starts with o...).",
+    "explanationTr": "Hırsızlıktan hemen bir dakika sonra kart bloke edilmiştir; 18. Bölümde 'derhal/anında' anlamında 'onmiddellijk' kelimesi öğretilir.",
+    "explanationEn": "The card was blocked just one minute after the theft; Chapter 18 teaches 'onmiddellijk' for 'immediately / at once'."
+  },
+  {
+    "id": "r3_voc_ch18_05",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "De politieagent zegt: 'Zodra uw portemonnee gevonden is, nemen we contact met u op.' Je denkt zelf dat hij waarschijnlijk niet terugkomt. Hoe reageer je natuurlijk en beleefd?",
+    "options": [
+      "Dank u wel, al denk ik eerlijk gezegd dat de kans klein is.",
+      "Dat is niet slim, want het geld viel steeds uit de oude rits.",
+      "Oei, ik heb nergens contact opgenomen terwijl de dader op het terras zat.",
+      "Hoewel ik het niet weet, haal ik morgen overal een nieuw rijbewijs op."
+    ],
+    "correctAnswer": "Dank u wel, al denk ik eerlijk gezegd dat de kans klein is.",
+    "explanationTr": "Polis memurunun sözüne karşılık 'Dank u wel, al denk ik eerlijk gezegd dat de kans klein is' (Teşekkürler, gerçi dürüst olmak gerekirse şansın küçük olduğunu düşünüyorum) demek doğal ve naziktir.",
+    "explanationEn": "Responding 'Dank u wel, al denk ik eerlijk gezegd dat de kans klein is' (Thank you, though honestly I think the chance is small) is polite and natural Dutch."
+  },
+  {
+    "id": "r3_voc_ch16_06",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Je komt aan bij de bioscoop om een kaartje te kopen. Bij wie betaal je aan de kassa?",
+    "options": [
+      "Bij de caissière.",
+      "Bij de ondertiteling.",
+      "Bij de natuurdocumentaire.",
+      "Bij het begin."
+    ],
+    "correctAnswer": "Bij de caissière.",
+    "explanationTr": "Sinemada gişede bilet satan ve ödemeyi alan görevliye 'de caissière' denir.",
+    "explanationEn": "The box office assistant who sells tickets and takes payment at the cinema is 'de caissière'."
+  },
+  {
+    "id": "r3_voc_ch16_07",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Bij de bioscoopkassa vraagt de caissière: 'Voor wanneer wilt u de kaartjes ___?'",
+    "correctAnswer": "reserveren",
+    "acceptedAnswers": [
+      "reserveren"
+    ],
+    "hintTr": "Önceden yer ayırtmak anlamına gelen 16. Bölüm fiilini yazın.",
+    "hintEn": "Write the Chapter 16 verb meaning 'to book / reserve' in advance.",
+    "explanationTr": "'reserveren' önceden bilet veya yer ayırtmak (rezervasyon yapmak) anlamına gelir.",
+    "explanationEn": "'reserveren' means to book or reserve tickets in advance."
+  },
+  {
+    "id": "r3_voc_ch16_08",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 2,
+    "quality": 2,
+    "audioText": "Sorry meneer, de film van zeven uur is vol. Er draaien vanavond nog twee andere films om negen uur en half tien, maar eerder is er helaas niets.",
+    "questionNl": "Luister naar de caissière. Wat vertelt zij over de films van vanavond?",
+    "options": [
+      "Er zijn pas om 21.00 en 21.30 uur weer films, niet vroeger.",
+      "Alle films van vanavond zijn al een kwartier bezig.",
+      "Er is om 18.30 uur nog een extra natuurdocumentaire.",
+      "De bioscoop heeft vandaag geen kaartjes meer te koop."
+    ],
+    "correctAnswer": "Er zijn pas om 21.00 en 21.30 uur weer films, niet vroeger.",
+    "explanationTr": "'Er draaien...' başka filmlerin gösterimde olduğunu, 'eerder is er niets' ise daha erken başka seans olmadığını anlatır.",
+    "explanationEn": "'Er draaien...' means other films are showing, and 'eerder is er niets' means there is nothing earlier."
+  },
+  {
+    "id": "r3_voc_ch16_09",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 2,
+    "quality": 2,
+    "questionNl": "Ik kijk graag naar films over dieren, bossen en de zee. Mijn favoriete genre is een ___.",
+    "correctAnswer": "natuurdocumentaire",
+    "acceptedAnswers": [
+      "natuurdocumentaire",
+      "documentaire"
+    ],
+    "hintTr": "Doğa ve hayvanlar hakkında bilgilendirici film türünü yazın (16. Bölüm).",
+    "hintEn": "Write the Chapter 16 word for a film about nature and animals.",
+    "explanationTr": "Hayvanlar ve doğa hakkındaki belgesel filme 'de natuurdocumentaire' (veya kısaca 'documentaire') denir.",
+    "explanationEn": "A documentary film about nature and animals is called 'de natuurdocumentaire' (or 'documentaire')."
+  },
+  {
+    "id": "r3_voc_ch16_10",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "knm",
+      "kijkwijzer"
+    ],
+    "skill": "knm",
+    "difficulty": 3,
+    "quality": 3,
+    "questionNl": "In Nederland staat bij een buitenlandse bioscoopfilm vaak de leeftijd '12' en een pictogram met twee vuisten. Welke waarschuwing geeft dit bord aan ouders?",
+    "options": [
+      "De film bevat geweld en kan schadelijk zijn voor kinderen onder de 12 jaar.",
+      "De film duurt 120 minuten en heeft geen pauze voor kinderen.",
+      "Alleen kinderen van precies 12 jaar mogen een kaartje reserveren.",
+      "De film is Nederlands gesproken en heeft geen ondertiteling."
+    ],
+    "correctAnswer": "De film bevat geweld en kan schadelijk zijn voor kinderen onder de 12 jaar.",
+    "explanationTr": "Kijkwijzer sisteminde yaş sayısı (ör. 12) o yaşın altındaki çocuklar için zararlı olabileceğini, yumruk simgesi ise filmde şiddet ('geweld') olduğunu gösterir.",
+    "explanationEn": "In the Kijkwijzer system, the age number (e.g. 12) warns that the film may be harmful under age 12, and the fist icon warns of violence ('geweld')."
+  },
+  {
+    "id": "r3_voc_ch16_11",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "luisteren",
+      "schrijven"
+    ],
+    "skill": "luisteren",
+    "difficulty": 3,
+    "quality": 2,
+    "audioText": "Dit is een Franse film, maar u hoeft geen Frans te spreken. De film is namelijk in het Nederlands ondertiteld.",
+    "questionNl": "Luister naar het bericht en vul 1 woord in: Je kunt de Franse film goed volgen, want hij is in het Nederlands ___.",
+    "correctAnswer": "ondertiteld",
+    "acceptedAnswers": [
+      "ondertiteld"
+    ],
+    "hintTr": "Sesli metinde duyduğunuz 'altyazılı' anlamındaki kelimeyi yazın.",
+    "hintEn": "Write the word you hear in the audio meaning 'subtitled'.",
+    "explanationTr": "Sesli mesajda Fransızca filmin Hollandaca altyazılı ('ondertiteld') olduğu söylenmektedir.",
+    "explanationEn": "The audio states that the French film is subtitled ('ondertiteld') in Dutch."
+  },
+  {
+    "id": "r3_voc_ch16_12",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Op een filmposter staat: 'Opgenomen op Texel, naar een verhaal van Jan Wolkers.' Wat lees je hier?",
+    "options": [
+      "De film is op het eiland Texel gefilmd en gebaseerd op een boek of tekst van Jan Wolkers.",
+      "Jan Wolkers verkoopt kaartjes aan de kassa op het eiland Texel.",
+      "De film draait alleen in het weekend op het eiland Texel.",
+      "Jan Wolkers speelt de rol van de caissière in een oude bioscoop."
+    ],
+    "correctAnswer": "De film is op het eiland Texel gefilmd en gebaseerd op een boek of tekst van Jan Wolkers.",
+    "explanationTr": "'opgenomen op Texel' filmin Texel adasında çekildiğini, 'naar een verhaal van...' ise bir yazarın hikayesinden uyarlandığını ifade eder.",
+    "explanationEn": "'opgenomen op Texel' means filmed on the island of Texel, and 'naar een verhaal van...' means based on a story by that author."
+  },
+  {
+    "id": "r3_voc_ch16_13",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "questionNl": "De film begint om 20.00 uur en duurt 98 minuten. De film duurt dus ___ 100 minuten.",
+    "correctAnswer": "bijna",
+    "acceptedAnswers": [
+      "bijna"
+    ],
+    "hintTr": "100 dakikaya çok yakın ama tam 100 değil; 'neredeyse' anlamına gelen 16. Bölüm zarfını yazın.",
+    "hintEn": "Write the Chapter 16 word meaning 'almost' (98 minutes is ___ 100 minutes).",
+    "explanationTr": "'bijna' neredeyse/yaklaşık olarak anlamına gelir; 98 dakika neredeyse ('bijna') 100 dakikadır.",
+    "explanationEn": "'bijna' means almost/nearly; 98 minutes is almost ('bijna') 100 minutes."
+  },
+  {
+    "id": "r3_voc_ch16_14",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 4,
+    "quality": 2,
+    "questionNl": "Je komt om 20.05 uur bij de zaal, maar de film blijkt om 19.45 uur begonnen te zijn. Je hebt de tijd verkeerd gelezen en baalt van je eigen fout. Wat zeg je?",
+    "options": [
+      "Wat stom van mij, ik heb het begin gemist omdat de film al bezig is.",
+      "Dat is eerste rang, dus ik ga morgen wel reserveren.",
+      "Ik houd niet van de hitte, dus de film duurt bijna 100 minuten.",
+      "Veel plezier, want we hebben allebei een natuurdocumentaire gezien."
+    ],
+    "correctAnswer": "Wat stom van mij, ik heb het begin gemist omdat de film al bezig is.",
+    "explanationTr": "Kendi dikkatsizliğine hayıflanırken 'Wat stom van mij!' (Ne aptallık ettim!) denir; 'het begin gemist' başını kaçırdım, 'is al bezig' ise çoktan başladı anlamındadır.",
+    "explanationEn": "'Wat stom van mij!' expresses annoyance at your own mistake, 'het begin gemist' means missed the start, and 'is al bezig' means is already playing."
+  },
+  {
+    "id": "r3_voc_ch16_15",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "Er is geen Engelse of Nederlandse tekst onderaan het beeld te lezen; alle acteurs praten gewoon Nederlands. De film is Nederlands ___.",
+    "correctAnswer": "gesproken",
+    "acceptedAnswers": [
+      "gesproken"
+    ],
+    "hintTr": "16. Bölümde 'Hollandaca seslendirmeli' ifadesinde geçen kelimeyi yazın.",
+    "hintEn": "Write the Chapter 16 word used in 'Nederlands ___' (spoken in Dutch).",
+    "explanationTr": "'Nederlands gesproken' filmin Hollandaca konuşmalı/seslendirmeli olduğunu belirtir ('spreken' -> 'gesproken').",
+    "explanationEn": "'Nederlands gesproken' indicates that the film is spoken in Dutch (past participle of 'spreken')."
+  },
+  {
+    "id": "r3_voc_ch16_16",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch16",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 3,
+    "audioText": "In de zomer houd ik niet zo van de hitte, dus ik ga liever naar een koele bioscoopzaal. In deze bioscoop kosten alle plaatsen negen euro, want ze hebben geen eerste of tweede rang.",
+    "questionNl": "Luister naar de spreker. Waarom kiest hij deze bioscoop en wat betaalt hij voor zijn plek?",
+    "options": [
+      "Hij wil uit de warme zomerlucht en elke stoel in de zaal heeft dezelfde prijs van negen euro.",
+      "Hij wil alleen eerste rang zitten omdat het buiten in de zomer heel koud is.",
+      "Hij koopt twee kaartjes voor verschillende rangen omdat de film te lang duurt.",
+      "Hij blijft liever buiten in de warmte dan naar de voorstelling te gaan."
+    ],
+    "correctAnswer": "Hij wil uit de warme zomerlucht en elke stoel in de zaal heeft dezelfde prijs van negen euro.",
+    "explanationTr": "Konuşmacı yaz sıcağından ('de hitte in de zomer') kaçıp serin sinemaya gittiğini ve salonda sınıf farkı ('rangen') olmadığı için her koltuğun 9 euro olduğunu söylüyor.",
+    "explanationEn": "The speaker escapes the summer heat ('de hitte') in a cool cinema where there are no seating classes ('rangen'), so every seat costs nine euros."
+  },
+  {
+    "id": "r3_voc_ch17_06",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Sam heeft 's ochtends een warm broodje en vers fruit voor Tina gemaakt. Tina vindt het ontbijt erg goed smaken. Wat zegt ze tegen Sam?",
+    "options": [
+      "Mmm, dit ontbijtje is echt heel lekker!",
+      "Wat vreemd, ik ben al mijn gegevens kwijt.",
+      "Er is bijna niemand in de bibliotheek.",
+      "Ik heb helemaal niet uitgerust geslapen."
+    ],
+    "correctAnswer": "Mmm, dit ontbijtje is echt heel lekker!",
+    "explanationTr": "17. Bölüme eklenen 'lekker' sıfatı yiyecek ve içeceklerin lezzetli veya bir şeyin hoş/güzel olduğunu anlatır.",
+    "explanationEn": "'lekker' (Chapter 17 vocab) means delicious when talking about food and drinks, or nice/pleasant in general."
+  },
+  {
+    "id": "r3_voc_ch17_07",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 1,
+    "quality": 1,
+    "questionNl": "Elke ochtend na het opstaan gaat Sam eerst onder de warme kraan in de badkamer. Hij gaat ___.",
+    "correctAnswer": "douchen",
+    "acceptedAnswers": [
+      "douchen"
+    ],
+    "hintTr": "Sabah banyoda duş almak anlamına gelen 17. Bölüm fiilini yazın.",
+    "hintEn": "Write the Chapter 17 verb meaning 'to shower'.",
+    "explanationTr": "'douchen' duş almak demektir ('ik ga douchen').",
+    "explanationEn": "'douchen' means to take a shower."
+  },
+  {
+    "id": "r3_voc_ch17_08",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 2,
+    "quality": 2,
+    "audioText": "Ik heb vannacht maar drie uur geslapen. Ik lag de hele tijd wakker, dus ik ben vanochtend helemaal niet uitgerust.",
+    "questionNl": "Luister naar Sam. Hoe voelt hij zich vanochtend?",
+    "options": [
+      "Hij is nog erg moe omdat hij bijna niet heeft geslapen.",
+      "Hij voelt zich heel fit en vol energie na een lange nacht.",
+      "Hij heeft heerlijk gedroomd over een tropisch eiland.",
+      "Hij is nu aan het douchen voordat hij gaat ontbijten."
+    ],
+    "correctAnswer": "Hij is nog erg moe omdat hij bijna niet heeft geslapen.",
+    "explanationTr": "'wakker liggen' uyanık kalmak, 'helemaal niet uitgerust' ise hiç dinlenmemiş/yorgun olmak anlamına gelir.",
+    "explanationEn": "'wakker liggen' means lying awake, and 'helemaal niet uitgerust' means not well-rested at all."
+  },
+  {
+    "id": "r3_voc_ch17_09",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 2,
+    "quality": 2,
+    "questionNl": "Na het college gaat Tina naar een stil gebouw op de universiteit om boeken te lenen en te studeren voor haar tentamen. Ze gaat naar de ___.",
+    "correctAnswer": "bibliotheek",
+    "acceptedAnswers": [
+      "bibliotheek",
+      "bieb"
+    ],
+    "hintTr": "Kitapların bulunduğu ve sessizce ders çalışılan yerin adını yazın (17. Bölüm).",
+    "hintEn": "Write the Chapter 17 noun for the place where you study and borrow books.",
+    "explanationTr": "Üniversitede kitap ödünç alınan ve sessizce çalışılan yer 'de bibliotheek' (kütüphane)tir.",
+    "explanationEn": "The place where you borrow books and study quietly is 'de bibliotheek' (the library)."
+  },
+  {
+    "id": "r3_voc_ch17_10",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "lezen",
+      "knm"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Tina belt met een medewerker van de bank over hun hypotheek en maakt een afspraak voor morgenavond. Waarover gaat het gesprek?",
+    "options": [
+      "Over een lening bij de bank voor het kopen van een huis.",
+      "Over een storing in het computersysteem van de bioscoop.",
+      "Over de werktijden van het vaste publiek op maandag.",
+      "Over een nieuw recept voor gehaktballetjes in tomatensaus."
+    ],
+    "correctAnswer": "Over een lening bij de bank voor het kopen van een huis.",
+    "explanationTr": "17. Bölümde 'de bank' banka, 'de hypotheek' ise ev satın almak için bankadan alınan konut kredisi/ipotek anlamına gelir.",
+    "explanationEn": "In Chapter 17, 'de bank' is the bank and 'de hypotheek' is a mortgage (a loan to buy a house)."
+  },
+  {
+    "id": "r3_voc_ch17_11",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "luisteren",
+      "schrijven"
+    ],
+    "skill": "luisteren",
+    "difficulty": 3,
+    "quality": 2,
+    "audioText": "Ik kon vanmiddag helaas geen e-mail sturen. Er was een grote storing in het netwerk en de computers werkten niet.",
+    "questionNl": "Luister naar het bericht en vul 1 woord in: De spreker kon niet werken door een ___ in het netwerk.",
+    "correctAnswer": "storing",
+    "acceptedAnswers": [
+      "storing"
+    ],
+    "hintTr": "Teknik arıza veya sistem kesintisi anlamına gelen 17. Bölüm kelimesini yazın.",
+    "hintEn": "Write the Chapter 17 word you hear meaning 'malfunction / breakdown'.",
+    "explanationTr": "Bilgisayar ve ağlardaki teknik arıza için 'de storing' kelimesi kullanılır.",
+    "explanationEn": "'de storing' means a technical fault, malfunction, or outage."
+  },
+  {
+    "id": "r3_voc_ch17_12",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "Je zit 's avonds op de bank en je partner vraagt: 'Zullen we nog iets drinken?' Je hebt wel zin in een kopje thee. Wat zeg je?",
+    "options": [
+      "Ja, ik lust wel een kopje thee.",
+      "Ja, ik ben helemaal niet uitgerust.",
+      "Nee, behalve het vaste publiek was er niemand.",
+      "Ik heb een storing in mijn filosofiegeschiedenis."
+    ],
+    "correctAnswer": "Ja, ik lust wel een kopje thee.",
+    "explanationTr": "Hollandacada bir yiyecek veya içeceği canının çektiğini/severek içeceğini söylemek için 'lusten' fiili kullanılır: 'Ik lust wel een kopje thee.'",
+    "explanationEn": "In Dutch, 'lusten' is used to say you like/fancy having something to eat or drink: 'Ik lust wel een kopje thee.'"
+  },
+  {
+    "id": "r3_voc_ch17_13",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 3,
+    "questionNl": "Sam wil dat zijn broer Max vrijdag komt eten. Hij heeft Max gisteren gebeld en voor het avondeten ___.",
+    "correctAnswer": "uitgenodigd",
+    "acceptedAnswers": [
+      "uitgenodigd"
+    ],
+    "hintTr": "'uitnodigen' (davet etmek) fiilinin geçmiş zaman orta halini (ge- ile) yazın.",
+    "hintEn": "Write the past participle of 'uitnodigen' (to invite) from Chapter 17.",
+    "explanationTr": "'uitnodigen' ayrılabilen bir fiildir; perfectum hali 'ge-' önekinin araya girmesiyle 'uitgenodigd' olur ('ik heb Max uitgenodigd').",
+    "explanationEn": "'uitnodigen' is a separable verb; its past participle puts 'ge-' in the middle: 'uitgenodigd'."
+  },
+  {
+    "id": "r3_voc_ch17_14",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 4,
+    "quality": 3,
+    "questionNl": "Tina vertelt over maandagavond in de bioscoop: 'Behalve het vaste publiek was er bijna niemand.' Wat bedoelt Tina?",
+    "options": [
+      "Alleen de mensen die altijd komen waren er, verder was de zaal bijna leeg.",
+      "De bioscoop was helemaal vol met nieuwe bezoekers en studenten.",
+      "Het vaste publiek kon niet binnenkomen omdat er een storing was.",
+      "Alle medewerkers hebben samen een nieuwe serie gekeken."
+    ],
+    "correctAnswer": "Alleen de mensen die altijd komen waren er, verder was de zaal bijna leeg.",
+    "explanationTr": "'behalve' hariç/dışında, 'het vaste publiek' düzenli gelen sabit seyirciler ve 'bijna niemand' neredeyse hiç kimse demektir.",
+    "explanationEn": "'behalve' means except, 'het vaste publiek' means the regular audience, and 'bijna niemand' means almost nobody."
+  },
+  {
+    "id": "r3_voc_ch17_15",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "We moeten stil zijn in de collegezaal; je mag niet telefoneren ___ de les.",
+    "correctAnswer": "tijdens",
+    "acceptedAnswers": [
+      "tijdens"
+    ],
+    "hintTr": "'sırasında / esnasında' anlamına gelen 17. Bölüm edatını yazın.",
+    "hintEn": "Write the Chapter 17 preposition meaning 'during'.",
+    "explanationTr": "'tijdens' bir olayın veya dersin devam ettiği süreyi belirtir: 'tijdens de les' (ders sırasında).",
+    "explanationEn": "'tijdens' means 'during' an event or period: 'tijdens de les' (during the class)."
+  },
+  {
+    "id": "r3_voc_ch17_16",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch17",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 2,
+    "audioText": "Ik kreeg net een vreemd telefoontje uit het buitenland. Mijn oude buurman komt volgende maand weer terug naar Nederland. We gaan binnenkort samen lekker lunchen.",
+    "questionNl": "Luister naar het bericht. Wat vertelt de spreker?",
+    "options": [
+      "Hij vond het telefoontje bijzonder, maar hij is blij dat zijn buurman terugkomt om samen te eten.",
+      "Hij wil niet meer met zijn buurman praten omdat het eten in de kantine te pittig was.",
+      "De buurman verhuist naar een tropisch eiland en verkoopt zijn studentenhuis.",
+      "De spreker heeft het telefoontje gemist omdat hij op kantoor aan het douchen was."
+    ],
+    "correctAnswer": "Hij vond het telefoontje bijzonder, maar hij is blij dat zijn buurman terugkomt om samen te eten.",
+    "explanationTr": "'vreemd' şaşırtıcı/tuhaf, 'terugkomen' geri dönmek ve 'lekker lunchen' birlikte güzel bir öğle yemeği yemek anlamındadır.",
+    "explanationEn": "'vreemd' means strange/surprising, 'terugkomen' means to come back, and 'lekker lunchen' means having a nice lunch together."
+  },
+  {
+    "id": "r3_voc_ch18_06",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "knm"
+    ],
+    "skill": "knm",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Je merkt op straat dat je bankpas weg is. Wat moet je als eerste met je pas laten doen om misbruik van je geld te voorkomen?",
+    "options": [
+      "Je moet de bankpas onmiddellijk laten blokkeren.",
+      "Je moet een nieuwe rits in je portemonnee laten zetten.",
+      "Je moet meteen contant geld uit de automaat ophalen.",
+      "Je moet de pas eerst een week op het terras laten liggen."
+    ],
+    "correctAnswer": "Je moet de bankpas onmiddellijk laten blokkeren.",
+    "explanationTr": "Banka kartı kaybolduğunda veya çalındığında başkalarının para çekmesini önlemek için kart derhal bloke edilmelidir ('blokkeren').",
+    "explanationEn": "When a bank card is lost or stolen, you must have it blocked ('blokkeren') immediately so nobody can spend your money."
+  },
+  {
+    "id": "r3_voc_ch18_07",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 1,
+    "quality": 2,
+    "questionNl": "Mijn pinpas is geblokkeerd, dus ik kan nu geen contant geld uit de geldautomaat ___.",
+    "correctAnswer": "ophalen",
+    "acceptedAnswers": [
+      "ophalen",
+      "halen",
+      "pinnen"
+    ],
+    "hintTr": "ATM'den para almak/çekmek anlamında 18. Bölümde geçen fiili yazın.",
+    "hintEn": "Write the Chapter 18 separable verb meaning 'to get / withdraw' from the ATM.",
+    "explanationTr": "18. Bölümde Sam bankamatikten para çekememek için 'geld ophalen uit de geldautomaat' ifadesini kullanır.",
+    "explanationEn": "In Chapter 18, Sam uses 'geld ophalen uit de geldautomaat' for withdrawing cash from the ATM."
+  },
+  {
+    "id": "r3_voc_ch18_08",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 2,
+    "quality": 2,
+    "questionNl": "Een collega vertelt dat zijn fiets vanochtend bij het station is gestolen en dat hij nu naar huis moet lopen. Hoe reageer je meelevend?",
+    "options": [
+      "Wat vervelend voor je! Heb je al aangifte gedaan?",
+      "Wat slim van je! Dan kun je lekker overal zoeken.",
+      "Oei, het was zulk lekker weer op het terras.",
+      "Dat is heel handig, zodat de dader je pas kan gebruiken."
+    ],
+    "correctAnswer": "Wat vervelend voor je! Heb je al aangifte gedaan?",
+    "explanationTr": "Başkasına gelen kötü veya can sıkıcı bir olay karşısında empati göstermek için 'Wat vervelend!' (Ne can sıkıcı / Çok üzücü!) ifadesi kullanılır.",
+    "explanationEn": "'Wat vervelend!' (How annoying / That's too bad!) is the natural empathetic reaction when someone tells you about a bad experience."
+  },
+  {
+    "id": "r3_voc_ch18_09",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 2,
+    "quality": 2,
+    "questionNl": "Als een dief je tas met je pasjes pakt, moet je direct je bankrekening en bankpas laten ___.",
+    "correctAnswer": "blokkeren",
+    "acceptedAnswers": [
+      "blokkeren"
+    ],
+    "hintTr": "Kartı kullanıma kapatmak / durdurmak anlamına gelen 18. Bölüm fiilini yazın.",
+    "hintEn": "Write the Chapter 18 verb meaning 'to freeze / deactivate' a stolen bank card.",
+    "explanationTr": "Çalınan banka kartını kullanıma kapattırmak için 'blokkeren' fiili kullanılır.",
+    "explanationEn": "To deactivate a stolen bank card or account, use the verb 'blokkeren'."
+  },
+  {
+    "id": "r3_voc_ch18_10",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 3,
+    "quality": 2,
+    "audioText": "De rits van mijn tas was gisteren kapot, dus ik ben mijn huissleutel kwijtgeraakt. Ik heb thuis overal gezocht, maar hij ligt nergens.",
+    "questionNl": "Luister naar de spreker. Wat is het probleem?",
+    "options": [
+      "Zijn tas sloot niet goed en hij kan zijn sleutel nergens vinden.",
+      "Hij heeft de dader op het terras gezien terwijl hij zijn tas opende.",
+      "Zijn sleutel lag op de tafel, maar hij wil geen aangifte doen.",
+      "Hij heeft een nieuwe leren tas gekocht met een sterke sluiting."
+    ],
+    "correctAnswer": "Zijn tas sloot niet goed en hij kan zijn sleutel nergens vinden.",
+    "explanationTr": "'de rits' fermuar, 'overal' her yerde ve 'nergens' hiçbir yerde demektir; yani çantasının fermuarı bozuk olduğu için anahtarını kaybetmiştir.",
+    "explanationEn": "'de rits' is the zipper, 'overal' means everywhere, and 'nergens' means nowhere—so his bag didn't close properly and he can't find his key."
+  },
+  {
+    "id": "r3_voc_ch18_11",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "luisteren",
+      "schrijven"
+    ],
+    "skill": "luisteren",
+    "difficulty": 3,
+    "quality": 2,
+    "audioText": "Ik heb geen contant geld bij me en mijn bankpas is geblokkeerd. Ik kan dus niet betalen bij de supermarkt. Dat is echt heel onhandig.",
+    "questionNl": "Luister naar het bericht en vul 1 woord in: Zonder bankpas en contant geld boodschappen doen is erg ___.",
+    "correctAnswer": "onhandig",
+    "acceptedAnswers": [
+      "onhandig"
+    ],
+    "hintTr": "Sesli metinde duyduğunuz 'kullanışsız / zahmetli' anlamındaki sıfatı yazın.",
+    "hintEn": "Write the adjective you hear meaning 'inconvenient / awkward'.",
+    "explanationTr": "'handig' pratik/kullanışlı, 'onhandig' ise elverişsiz, pratik olmayan / zahmetli demektir.",
+    "explanationEn": "'handig' means handy/convenient, and 'onhandig' means inconvenient/awkward."
+  },
+  {
+    "id": "r3_voc_ch18_12",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "lezen"
+    ],
+    "skill": "lezen",
+    "difficulty": 3,
+    "quality": 2,
+    "questionNl": "De politieagent zegt: 'Ik heb alles opgeschreven. Zodra uw portemonnee gevonden is, nemen we contact met u op.' Wat gaat de politie nu doen?",
+    "options": [
+      "De agent heeft uw verhaal genoteerd en belt of schrijft u als de portemonnee terug is.",
+      "U moet zelf elke dag naar het politiebureau lopen om te vragen.",
+      "De politie gaat uw oude rijbewijs direct naar de bank sturen.",
+      "Uw aangifte is nog niet begonnen omdat het bureau gesloten is."
+    ],
+    "correctAnswer": "De agent heeft uw verhaal genoteerd en belt of schrijft u als de portemonnee terug is.",
+    "explanationTr": "'opschrijven' (opgeschreven) not almak/yazmak, 'contact opnemen' ise iletişime geçmek demektir.",
+    "explanationEn": "'opgeschreven' (from 'opschrijven') means written down, and 'contact opnemen' means to get in touch."
+  },
+  {
+    "id": "r3_voc_ch18_13",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 4,
+    "quality": 2,
+    "questionNl": "Je laat een dure portemonnee op tafel liggen terwijl je ergens anders kijkt. De politieagent zegt dat dit niet zo ___ van je was.",
+    "correctAnswer": "slim",
+    "acceptedAnswers": [
+      "slim",
+      "handig",
+      "verstandig"
+    ],
+    "hintTr": "18. Bölümde 'akıllı / zeki' (niet zo ___) anlamında geçen kısa sıfatı yazın.",
+    "hintEn": "Write the short Chapter 18 adjective meaning 'clever / smart' (niet zo ___).",
+    "explanationTr": "Diyalogda Sam dikkatsiz davrandığı için 'Niet zo slim van mij' (Benim için pek akıllıca olmadı) der; 'slim' akıllı/zekice demektir.",
+    "explanationEn": "In the dialogue, Sam calls his own carelessness 'Niet zo slim van mij' ('slim' means clever/smart)."
+  },
+  {
+    "id": "r3_voc_ch18_14",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "spreken"
+    ],
+    "skill": "spreken",
+    "difficulty": 4,
+    "quality": 2,
+    "questionNl": "Een vriend vraagt: 'Denk je dat de politie mijn gestolen fiets nog terugvindt?' Je denkt dat dat waarschijnlijk niet gebeurt en wilt dat beleefd maar open zeggen. Wat zeg je?",
+    "options": [
+      "Als ik eerlijk ben, denk ik dat de kans klein is.",
+      "Omdat ik slim ben, ligt je fiets overal en nergens.",
+      "Hoewel de rits kapot is, kun je meteen geld ophalen.",
+      "Terwijl je op het terras zat, heb ik het meteen opgeschreven."
+    ],
+    "correctAnswer": "Als ik eerlijk ben, denk ik dat de kans klein is.",
+    "explanationTr": "'Als ik eerlijk ben' (Dürüst olmak gerekirse) ve 'de kans is klein' (İhtimal/şans düşük) 18. Bölümün gerçekçi ifade kalıplarıdır.",
+    "explanationEn": "'Als ik eerlijk ben' (To be honest) and 'de kans is klein' (the chance is small) are key natural expressions from Chapter 18."
+  },
+  {
+    "id": "r3_voc_ch18_15",
+    "type": "fill_in",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "schrijven"
+    ],
+    "skill": "schrijven",
+    "difficulty": 5,
+    "quality": 2,
+    "questionNl": "Voor officiële zaken of om te laten zien wie je bent in Nederland, heb je een paspoort of een ___ nodig.",
+    "correctAnswer": "identiteitskaart",
+    "acceptedAnswers": [
+      "identiteitskaart",
+      "id-kaart"
+    ],
+    "hintTr": "18. Bölümde cüzdanda bulunan resmi kimlik belgesinin adını yazın (i... ile başlar).",
+    "hintEn": "Write the Chapter 18 noun for an official ID card (starts with i...).",
+    "explanationTr": "Hollanda'da kimlik kanıtlamak için pasaport veya 'de identiteitskaart' (kimlik kartı) kullanılır.",
+    "explanationEn": "To prove your identity in the Netherlands, you use a passport or 'de identiteitskaart' (ID card)."
+  },
+  {
+    "id": "r3_voc_ch18_16",
+    "type": "multiple_choice",
+    "tags": [
+      "vocabulary",
+      "summary_ch18",
+      "luisteren"
+    ],
+    "skill": "luisteren",
+    "difficulty": 5,
+    "quality": 3,
+    "audioText": "De politie vraagt hoe mijn gestolen tas eruitziet. Hij is donkerbruin en van leer. Gelukkig zaten mijn paspoort en rijbewijs niet in de tas, maar wel wat contant geld.",
+    "questionNl": "Luister naar het verhaal. Wat klopt over de gestolen tas?",
+    "options": [
+      "De tas is van bruin leer, en de eigenaar heeft zijn rijbewijs nog.",
+      "De tas is van rood plastic en het rijbewijs zat er wel in.",
+      "De eigenaar weet helemaal niet meer hoe de tas eruitziet.",
+      "Er zat geen geld in de tas, alleen een identiteitskaart."
+    ],
+    "correctAnswer": "De tas is van bruin leer, en de eigenaar heeft zijn rijbewijs nog.",
+    "explanationTr": "'hoe ziet ... eruit?' nasıl görünüyor demektir; çanta kahverengi deriden ('van leer') yapılmıştır ve ehliyet ('rijbewijs') çantanın içinde değildir.",
+    "explanationEn": "'hoe ziet ... eruit?' asks what something looks like; the bag is brown leather ('van leer') and the driver's license ('rijbewijs') was not inside."
   }
 ];

@@ -170,5 +170,31 @@ describe('sectionMigration utilities', () => {
     expect(statsWithLegacy.completedSectionsCount).toBe(statsWithNew.completedSectionsCount);
     expect(statsWithLegacy.sectionsXP).toBe(statsWithNew.sectionsXP);
   });
+
+  test('migrateFavoriteSections and getSectionFavoriteNote reject nested objects, arrays, numbers, null, and false', () => {
+    const rawFavs = {
+      '1.1': { nested: 'obj' },
+      '1.2': ['bad'],
+      '1.3': 42,
+      '1.4': null,
+      '1.5': false,
+      '1.6': '',
+      '2.1': true,
+      '2.12': 'Valid legacy note',
+    };
+    const { migrated, changed } = migrateFavoriteSections(rawFavs);
+    expect(changed).toBe(true);
+    expect(migrated).toEqual({
+      '2.1': true,
+      '2.8': 'Valid legacy note',
+    });
+
+    expect(getSectionFavoriteNote({ '1.1': { nested: 'obj' } }, { id: '1.1' })).toBeNull();
+    expect(getSectionFavoriteNote({ '1.1': ['bad'] }, { id: '1.1' })).toBeNull();
+    expect(getSectionFavoriteNote({ '1.1': 123 }, { id: '1.1' })).toBeNull();
+    expect(getSectionFavoriteNote({ '2.1': true }, { id: '2.1' })).toBe(true);
+    expect(getSectionFavoriteNote({ '2.12': { nested: 'obj' } }, { id: '2.8', legacyId: '2.12' })).toBeNull();
+    expect(getSectionFavoriteNote(['not', 'an', 'object'], { id: '1.1' })).toBeNull();
+  });
 });
 

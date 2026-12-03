@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#fff1f2"/>
+  <text x="320" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#881337">In de kledingwinkel — dichtbij vs. ver weg</text>
+  <rect x="44" y="78" width="256" height="288" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
+  <rect x="84" y="96" width="176" height="36" rx="18" fill="#ffe4e6"/>
+  <text x="172" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#be123c">HIER (dichtbij)</text>
+  <path d="M134 162 L172 152 L210 162 L228 196 L204 206 L196 186 L196 254 L148 254 L148 186 L140 206 L116 196 Z" fill="#3b82f6"/>
+  <text x="172" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">het T-shirt</text>
+  <text x="172" y="330" text-anchor="middle" font-size="24" font-weight="800" fill="#be123c">€ 18</text>
+  <rect x="340" y="78" width="256" height="288" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="380" y="96" width="176" height="36" rx="18" fill="#f1f5f9"/>
+  <text x="468" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">DAAR (ver weg)</text>
+  <path d="M432 162 L468 148 L504 162 L520 220 L496 226 L492 186 L492 258 L444 258 L444 186 L440 226 L416 220 Z" fill="#64748b"/>
+  <text x="468" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">de jas</text>
+  <text x="468" y="330" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">€ 75</text>
+</svg>

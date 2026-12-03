@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <!-- Chalkboard Frame -->
+  <rect x="44" y="20" width="552" height="340" rx="12" fill="#92400e"/>
+  <rect x="56" y="32" width="528" height="316" rx="8" fill="#1e293b"/>
+  <!-- Header -->
+  <text x="320" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="#fde047">Café De Zon — Menukaart</text>
+  <line x1="90" y1="86" x2="550" y2="86" stroke="#f59e0b" stroke-width="2" opacity="0.6"/>
+
+  <!-- Menu Items -->
+  <g font-size="17" font-weight="600">
+    <text x="92" y="122" fill="#f8fafc">Koffie</text>
+    <text x="548" y="122" text-anchor="end" fill="#fde047">€ 2,80</text>
+
+    <text x="92" y="152" fill="#f8fafc">Thee</text>
+    <text x="548" y="152" text-anchor="end" fill="#fde047">€ 2,50</text>
+
+    <text x="92" y="182" fill="#f8fafc">Cola</text>
+    <text x="548" y="182" text-anchor="end" fill="#fde047">€ 3,00</text>
+
+    <text x="92" y="212" fill="#f8fafc">Sinaasappelsap</text>
+    <text x="548" y="212" text-anchor="end" fill="#fde047">€ 3,20</text>
+
+    <text x="92" y="242" fill="#f8fafc">Biertje</text>
+    <text x="548" y="242" text-anchor="end" fill="#fde047">€ 3,50</text>
+
+    <text x="92" y="272" fill="#f8fafc">Rode wijn (Spaans / Frans)</text>
+    <text x="548" y="272" text-anchor="end" fill="#fde047">€ 4,50</text>
+
+    <text x="92" y="302" fill="#f8fafc">Witte wijn</text>
+    <text x="548" y="302" text-anchor="end" fill="#fde047">€ 4,20</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="210" y="316" width="220" height="24" rx="6" fill="#0d9488"/>
+  <text x="320" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Alleen pinnen.</text>
+</svg>

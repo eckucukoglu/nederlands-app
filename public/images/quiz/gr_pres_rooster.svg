@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#f0f7ff"/>
+  <rect x="28" y="24" width="584" height="352" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="28" y="24" width="584" height="64" rx="14" fill="#1d4ed8"/>
+  <rect x="28" y="68" width="584" height="20" fill="#1d4ed8"/>
+  <text x="320" y="64" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Buurthuis De Brug — Weekrooster</text>
+  <rect x="52" y="108" width="536" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="140" font-size="18" font-weight="700" fill="#1e293b">Maandag</text>
+  <text x="210" y="140" font-size="18" fill="#334155">Ali</text>
+  <rect x="390" y="118" width="176" height="32" rx="6" fill="#dbeafe"/>
+  <text x="478" y="140" text-anchor="middle" font-size="16" font-weight="600" fill="#1e40af">lezen</text>
+  <rect x="52" y="174" width="536" height="58" rx="8" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+  <text x="72" y="209" font-size="18" font-weight="700" fill="#1e293b">Dinsdag</text>
+  <text x="210" y="209" font-size="18" font-weight="600" fill="#0f172a">Fatima &amp; Sara</text>
+  <rect x="390" y="187" width="176" height="32" rx="6" fill="#fef08a"/>
+  <text x="478" y="209" text-anchor="middle" font-size="16" font-weight="700" fill="#854d0e">samen koken</text>
+  <rect x="52" y="246" width="536" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="278" font-size="18" font-weight="700" fill="#1e293b">Woensdag</text>
+  <text x="210" y="278" font-size="18" fill="#334155">U</text>
+  <rect x="390" y="256" width="176" height="32" rx="6" fill="#dcfce7"/>
+  <text x="478" y="278" text-anchor="middle" font-size="16" font-weight="600" fill="#166534">sporten</text>
+  <text x="320" y="342" text-anchor="middle" font-size="15" fill="#64748b">Tijd: elke middag van 14:00 tot 16:00 uur</text>
+</svg>

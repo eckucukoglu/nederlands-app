@@ -10,6 +10,7 @@ import {
 import { CHAPTER_VOCAB_GUIDES } from '../data/vocabGuides';
 import ExerciseResultToast from './ExerciseResultToast';
 import { calculatePopupPosition } from '../utils/popupPosition';
+import { safeParseJsonObject } from '../utils/safeStorage';
 
 export default function VocabularySection({
   sectionId = '1.2',
@@ -58,26 +59,16 @@ export default function VocabularySection({
 
   // Egzersiz State'leri (varsa)
   const [answers, setAnswers] = useState({});
-  const [savedResult, setSavedResult] = useState(() => {
-    try {
-      const saved = localStorage.getItem(`sectionExerciseResult_${sectionId}`);
-      return saved ? JSON.parse(saved) : null;
-    } catch (e) {
-      return null;
-    }
-  });
+  const [savedResult, setSavedResult] = useState(() =>
+    safeParseJsonObject(`sectionExerciseResult_${sectionId}`, null)
+  );
   const [showResults, setShowResults] = useState(false);
   const [activeToast, setActiveToast] = useState(null);
 
   useEffect(() => {
     setAnswers({});
     setShowResults(false);
-    try {
-      const savedRes = localStorage.getItem(`sectionExerciseResult_${sectionId}`);
-      setSavedResult(savedRes ? JSON.parse(savedRes) : null);
-    } catch (e) {
-      setSavedResult(null);
-    }
+    setSavedResult(safeParseJsonObject(`sectionExerciseResult_${sectionId}`, null));
     setActiveToast(null);
   }, [sectionId]);
 
@@ -122,32 +113,21 @@ export default function VocabularySection({
 
   // Kelime durumlarını yükle
   const fetchStatuses = useCallback(() => {
-    const saved = localStorage.getItem(`vocabularyWordStatuses_${chNum}`);
-    let statuses = saved ? JSON.parse(saved) : {};
+    const statuses = { ...safeParseJsonObject(`vocabularyWordStatuses_${chNum}`, {}) };
 
     // Dialogue ve Reading durumlarından da al
-    const diagSaved = localStorage.getItem(`dialogueWordStatuses_${chNum}`);
-    if (diagSaved) {
-      try {
-        const dObj = JSON.parse(diagSaved);
-        Object.entries(dObj).forEach(([w, st]) => {
-          if (!statuses[w]) statuses[w] = st;
-        });
-      } catch (e) {}
-    }
+    const dObj = safeParseJsonObject(`dialogueWordStatuses_${chNum}`, {});
+    Object.entries(dObj).forEach(([w, st]) => {
+      if (!statuses[w]) statuses[w] = st;
+    });
 
-    const readSaved = localStorage.getItem(`readingWordStatuses_${chNum}`);
-    if (readSaved) {
-      try {
-        const rObj = JSON.parse(readSaved);
-        Object.entries(rObj).forEach(([w, st]) => {
-          if (!statuses[w]) statuses[w] = st;
-        });
-      } catch (e) {}
-    }
+    const rObj = safeParseJsonObject(`readingWordStatuses_${chNum}`, {});
+    Object.entries(rObj).forEach(([w, st]) => {
+      if (!statuses[w]) statuses[w] = st;
+    });
 
     // Global word pool'dan da senkronize et
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     chapterWords.forEach(w => {
       const lowerNL = (w.nl || '').toLowerCase();
       const cleanNL = lowerNL.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
@@ -277,7 +257,7 @@ export default function VocabularySection({
     const lowerNL = (word.nl || '').toLowerCase();
     const cleanNL = lowerNL.replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
 
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     const meta = WORD_METADATA[word.id] || {};
 
     const wordEntry = {
@@ -317,7 +297,7 @@ export default function VocabularySection({
 
   // Toplu "Hepsini Biliyorum Olarak İşaretle" Butonu
   const handleMarkAllKnown = () => {
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     const newStatuses = { ...wordStatuses };
 
     filteredWords.forEach(word => {
@@ -525,7 +505,7 @@ export default function VocabularySection({
                 <h3 className="text-sm sm:text-base font-bold text-slate-100 flex items-center gap-2">
                   <span>{CHAPTER_VOCAB_GUIDES[chNum].title[lang] || CHAPTER_VOCAB_GUIDES[chNum].title.tr}</span>
                   <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
-                    A2 Rehber
+                    {isTr ? 'A2 Rehber' : 'A2 Guide'}
                   </span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
@@ -558,7 +538,7 @@ export default function VocabularySection({
                     </p>
                     {pat.examples && pat.examples.length > 0 && (
                       <div className="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800 space-y-1">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Örnekler:</span>
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{isTr ? 'Örnekler:' : 'Examples:'}</span>
                         {pat.examples.map((ex, exIdx) => (
                           <div key={exIdx} className="text-xs text-slate-200 font-medium flex items-center justify-between gap-2">
                             <span>• {ex}</span>

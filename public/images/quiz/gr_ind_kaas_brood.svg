@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#fffbeb"/>
+  <text x="320" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#78350f">Bij de bakker &amp; kaaswinkel</text>
+  <rect x="52" y="84" width="248" height="276" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+  <polygon points="112,216 244,216 226,144" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+  <circle cx="176" cy="190" r="8" fill="#fef08a"/>
+  <circle cx="206" cy="196" r="6" fill="#fef08a"/>
+  <text x="176" y="268" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">de oude kaas</text>
+  <text x="176" y="310" text-anchor="middle" font-size="24" font-weight="800" fill="#b45309">€ 6,50</text>
+  <rect x="340" y="84" width="248" height="276" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <ellipse cx="464" cy="184" rx="64" ry="36" fill="#d97706"/>
+  <line x1="436" y1="162" x2="448" y2="190" stroke="#fde68a" stroke-width="4"/>
+  <line x1="468" y1="162" x2="480" y2="190" stroke="#fde68a" stroke-width="4"/>
+  <text x="464" y="268" text-anchor="middle" font-size="21" font-weight="800" fill="#0f172a">het verse brood</text>
+  <text x="464" y="310" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">€ 2,80</text>
+</svg>

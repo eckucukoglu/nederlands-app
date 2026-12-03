@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#0f172a"/>
+  <rect x="24" y="18" width="592" height="344" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="18" width="592" height="44" rx="12" fill="#0d9488"/>
+  <rect x="24" y="48" width="592" height="14" fill="#0d9488"/>
+  <text x="320" y="46" text-anchor="middle" font-size="19" font-weight="800" fill="#ffffff">Stamboom — Familie Van Dijk</text>
+
+  <!-- Tree Connectors -->
+  <g stroke="#64748b" stroke-width="2.5" fill="none">
+    <!-- Opa Jan = Oma Els -->
+    <line x1="252" y1="106" x2="316" y2="106"/>
+    <!-- Vertical down from grandparents -->
+    <line x1="284" y1="106" x2="284" y2="144"/>
+    <!-- Sibling branch to Pieter & Bram -->
+    <line x1="176" y1="144" x2="492" y2="144"/>
+    <line x1="176" y1="144" x2="176" y2="164"/>
+    <line x1="492" y1="144" x2="492" y2="164"/>
+    <!-- Pieter = Anne -->
+    <line x1="250" y1="196" x2="278" y2="196"/>
+    <!-- Vertical down from Pieter & Anne -->
+    <line x1="264" y1="196" x2="264" y2="248"/>
+    <line x1="168" y1="248" x2="360" y2="248"/>
+    <line x1="168" y1="248" x2="168" y2="270"/>
+    <line x1="360" y1="248" x2="360" y2="270"/>
+  </g>
+
+  <!-- Gen 1 -->
+  <rect x="108" y="78" width="144" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">Opa Jan</text>
+  <text x="180" y="121" text-anchor="middle" font-size="12" fill="#1e40af">72 jaar, bril</text>
+
+  <rect x="316" y="78" width="144" height="54" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="388" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#831843">Oma Els</text>
+  <text x="388" y="121" text-anchor="middle" font-size="12" fill="#9d174d">70 jaar</text>
+
+  <!-- Gen 2 -->
+  <rect x="96" y="164" width="154" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="173" y="190" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">Vader Pieter</text>
+  <text x="173" y="210" text-anchor="middle" font-size="12" fill="#1e40af">45 jaar</text>
+
+  <rect x="278" y="164" width="154" height="62" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="355" y="190" text-anchor="middle" font-size="14" font-weight="800" fill="#831843">Moeder Anne</text>
+  <text x="355" y="210" text-anchor="middle" font-size="12" fill="#9d174d">43 jaar, donker haar</text>
+
+  <rect x="444" y="164" width="150" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="519" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#92400e">Bram</text>
+  <text x="519" y="210" text-anchor="middle" font-size="12" fill="#b45309">40 jaar, lang</text>
+
+  <!-- Gen 3 -->
+  <rect x="92" y="270" width="154" height="64" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="169" y="297" text-anchor="middle" font-size="15" font-weight="800" fill="#134e4a">Lisa</text>
+  <text x="169" y="317" text-anchor="middle" font-size="12" fill="#0f766e">18 jaar, blond haar</text>
+
+  <rect x="284" y="270" width="154" height="64" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="361" y="297" text-anchor="middle" font-size="15" font-weight="800" fill="#134e4a">Tom</text>
+  <text x="361" y="317" text-anchor="middle" font-size="12" fill="#0f766e">14 jaar, kort haar</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#f0fdf4"/>
+  <rect x="48" y="36" width="544" height="328" rx="16" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <rect x="48" y="36" width="544" height="68" rx="14" fill="#15803d"/>
+  <rect x="48" y="84" width="544" height="20" fill="#15803d"/>
+  <text x="320" y="78" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">TALENSCHOOL — INSCHRIJFBALIE</text>
+  <rect x="84" y="142" width="472" height="118" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="320" y="190" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">U kunt [ ___ ] bij deze balie</text>
+  <text x="320" y="228" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">inschrijven voor cursus A2.</text>
+  <text x="320" y="314" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">Openingstijden: ma t/m vr 09:00 – 16:00</text>
+</svg>

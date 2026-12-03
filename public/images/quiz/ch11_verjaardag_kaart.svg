@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="20" fill="#0f172a"/>
+  <rect x="24" y="24" width="320" height="352" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="24" y="24" width="320" height="58" rx="16" fill="#d97706"/>
+  <rect x="24" y="64" width="320" height="18" fill="#d97706"/>
+  <text x="184" y="60" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">UITNODIGING FEEST</text>
+  <ellipse cx="62" cy="118" rx="14" ry="18" fill="#ef4444"/>
+  <line x1="62" y1="136" x2="62" y2="162" stroke="#78350f" stroke-width="2"/>
+  <ellipse cx="306" cy="118" rx="14" ry="18" fill="#2563eb"/>
+  <line x1="306" y1="136" x2="306" y2="162" stroke="#78350f" stroke-width="2"/>
+  <text x="184" y="118" text-anchor="middle" font-size="22" font-weight="800" fill="#78350f">Marit wordt 30!</text>
+  <text x="184" y="142" text-anchor="middle" font-size="14" font-weight="600" fill="#92400e">Kom jij op mijn verjaardag?</text>
+  <rect x="48" y="162" width="272" height="114" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+  <text x="64" y="188" font-size="14" font-weight="700" fill="#1e293b">Wanneer: Zaterdag 18 april</text>
+  <text x="64" y="212" font-size="14" font-weight="700" fill="#1e293b">Tijd: 15.00 - 19.00 uur</text>
+  <text x="64" y="236" font-size="14" font-weight="700" fill="#1e293b">Adres: Kerkstraat 14</text>
+  <text x="64" y="260" font-size="13" font-weight="600" fill="#b45309">Koffie en taart staan klaar!</text>
+  <rect x="48" y="292" width="272" height="64" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+  <text x="184" y="317" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">Bel of mail als je komt!</text>
+  <text x="184" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">Tip: Ik houd van Cubaanse muziek</text>
+
+  <rect x="364" y="24" width="252" height="352" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="490" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#7dd3fc">Cadeau van buurman Tom</text>
+  <rect x="448" y="76" width="84" height="62" rx="8" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+  <rect x="483" y="76" width="14" height="62" fill="#facc15"/>
+  <rect x="448" y="100" width="84" height="12" fill="#facc15"/>
+  <circle cx="481" cy="70" r="8" fill="none" stroke="#facc15" stroke-width="4"/>
+  <circle cx="499" cy="70" r="8" fill="none" stroke="#facc15" stroke-width="4"/>
+  <rect x="386" y="160" width="208" height="168" rx="12" fill="#f8fafc" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,3"/>
+  <rect x="386" y="160" width="208" height="40" rx="10" fill="#0f766e"/>
+  <text x="490" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="#ffffff">FESTIVAL CUBANA</text>
+  <text x="490" y="224" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">TOEGANGSBEWIJS</text>
+  <text x="490" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Zaterdag 25 april • 20.00 uur</text>
+  <text x="490" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Rij 4 • Stoel 12 • € 22,50</text>
+  <g fill="#1e293b">
+    <rect x="424" y="286" width="4" height="28"/><rect x="432" y="286" width="2" height="28"/>
+    <rect x="438" y="286" width="6" height="28"/><rect x="448" y="286" width="3" height="28"/>
+    <rect x="455" y="286" width="5" height="28"/><rect x="464" y="286" width="2" height="28"/>
+    <rect x="470" y="286" width="6" height="28"/><rect x="480" y="286" width="4" height="28"/>
+    <rect x="488" y="286" width="2" height="28"/><rect x="494" y="286" width="6" height="28"/>
+    <rect x="504" y="286" width="3" height="28"/><rect x="511" y="286" width="5" height="28"/>
+    <rect x="520" y="286" width="2" height="28"/><rect x="526" y="286" width="6" height="28"/>
+    <rect x="536" y="286" width="4" height="28"/><rect x="544" y="286" width="3" height="28"/>
+  </g>
+  <text x="490" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#fde047">"Pak maar meteen uit!"</text>
+</svg>

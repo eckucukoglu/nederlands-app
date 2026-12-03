@@ -1,5 +1,5 @@
 // src/data/quiz/matchingQuestions.js
-// Auto-calibrated modular quiz dataset for CEFR A2 Inburgering exam prep
+// Calibrated A2 Inburgering matching dataset (audited & R3 extended)
 import { matchingDictionary } from './matchingDictionary.js';
 
 const matchingQuestionsBase = [
@@ -10,7 +10,8 @@ const matchingQuestionsBase = [
       "summary_ch1",
       "summary_ch2",
       "family",
-      "kennismaking"
+      "kennismaking",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor elke zin over familie en kennismaking:",
     "instructionTr": "Aile ve tanışma ile ilgili cümlelerdeki boşlukları doğru kelimelerle tamamlayın.",
@@ -58,7 +59,8 @@ const matchingQuestionsBase = [
       "summary_ch1",
       "summary_ch3",
       "bestellen",
-      "telwoorden"
+      "telwoorden",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor getallen en bestellingen:",
     "instructionTr": "Sayılar, ülkeler ve sipariş cümlelerindeki boşlukları eşleştirin.",
@@ -106,7 +108,8 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "summary_ch4",
       "de_klok",
-      "afspraak"
+      "afspraak",
+      "matching"
     ],
     "questionNl": "Vul het juiste tijd- of afspraakwoord in:",
     "instructionTr": "Saat ve randevu ile ilgili boşlukları doldurun.",
@@ -155,11 +158,12 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "summary_ch4",
       "verbs_present",
-      "word_order"
+      "word_order",
+      "matching"
     ],
-    "questionNl": "Kies de juiste persoonsvorm of vraagwoord:",
-    "instructionTr": "Geniş/şimdiki zaman fiil çekimi ve soru kalıplarını eşleştirin.",
-    "instructionEn": "Match the correct verb form or question word.",
+    "questionNl": "Kies het juiste werkwoord of vraagwoord in de zin:",
+    "instructionTr": "Şimdiki zaman fiil çekimi ve soru kelimelerini doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match the correct present-tense verb or question word with each sentence.",
     "items": [
       {
         "id": "m_ex_004_1",
@@ -203,25 +207,26 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "summary_ch3",
       "possessive_pronouns",
-      "articles"
+      "articles",
+      "matching"
     ],
-    "questionNl": "Kies het juiste bezittelijk voornaamwoord of lidwoord:",
-    "instructionTr": "İyelik zamirlerini ve artikelleri uygun boşluklarla eşleştirin.",
-    "instructionEn": "Match possessive pronouns and articles to the correct sentences.",
+    "questionNl": "Kies het juiste woord voor bezit of 'de' / 'het' (mijn, jouw, ons, haar, hun):",
+    "instructionTr": "Sahiplik kelimelerini (haar, ons, jouw, hun) ve 'het' kelimesini uygun boşluklarla eşleştirin.",
+    "instructionEn": "Match words showing ownership (haar, ons, jouw, hun) and 'het' to the correct sentences.",
     "items": [
       {
         "id": "m_ex_005_1",
-        "sentenceNl": "Lisa zoekt haar tas, maar waar is ___ sleutel?",
+        "sentenceNl": "Lisa kan niet naar binnen; waar is ___ sleutel?",
         "answer": "haar"
       },
       {
         "id": "m_ex_005_2",
-        "sentenceNl": "Wij wonen hier met ___ hele gezin.",
+        "sentenceNl": "Wij houden heel veel van ___ eigen huis.",
         "answer": "ons"
       },
       {
         "id": "m_ex_005_3",
-        "sentenceNl": "Is dit ___ fiets die voor de deur staat?",
+        "sentenceNl": "Hé Sara, jij fietst elke dag: is dit ___ fiets?",
         "answer": "jouw"
       },
       {
@@ -236,11 +241,11 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "onze",
-      "de"
+      "mij",
+      "hij"
     ],
-    "explanationTr": "'haar' (onun - dişil), 'ons gezin' (het gezin olduğu için ons), 'jouw' (senin), 'het huis' (het-woord), 'hun' (onların).",
-    "explanationEn": "'haar' (her), 'ons gezin' (het-word takes ons), 'jouw' (your), 'het' (definite neuter article), 'hun' (their).",
+    "explanationTr": "'haar' (onun - kadın), 'ons huis' (het huis olduğu için ons), 'jouw' (senin), 'het huis' (het kelimesi), 'hun' (onların).",
+    "explanationEn": "'haar' (her), 'ons huis' (het-word takes ons), 'jouw' (your), 'het' (with het huis), 'hun' (their).",
     "difficulty": 2,
     "quality": 2
   },
@@ -252,7 +257,8 @@ const matchingQuestionsBase = [
       "summary_ch4",
       "zullen",
       "canteen",
-      "cafe_phrases"
+      "cafe_phrases",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een cafébezoek of voorstel:",
     "instructionTr": "Kafe diyaloğu ve 'zullen' öneri kalıbındaki boşlukları doldurun.",
@@ -285,7 +291,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "Mogen",
+      "Heeft",
       "drankje"
     ],
     "explanationTr": "'Zullen we...' öneri/teklif kalıbıdır. 'iets te eten', 'bruisend water' (maden suyu), 'goed plan' (iyi fikir), 'rekening hebben' (hesabı istemek).",
@@ -301,7 +307,8 @@ const matchingQuestionsBase = [
       "summary_ch3",
       "summary_ch4",
       "countries",
-      "opening_hours"
+      "opening_hours",
+      "matching"
     ],
     "questionNl": "Kies het passende woord over herkomst en tijden:",
     "instructionTr": "Köken, dil ve çalışma saatleri ile ilgili boşlukları tamamlayın.",
@@ -309,7 +316,7 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_007_1",
-        "sentenceNl": "Mijn buren komen uit Duitsland en spreken vloeiend ___.",
+        "sentenceNl": "Mijn buren komen uit Berlijn en spreken vloeiend ___.",
         "answer": "Duits"
       },
       {
@@ -350,11 +357,12 @@ const matchingQuestionsBase = [
       "summary_ch4",
       "appearance",
       "emotions",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
-    "questionNl": "Kies het juiste bijvoeglijk naamwoord voor personen:",
-    "instructionTr": "Kişi tasviri ve ruh hali bildiren sıfatları eşleştirin.",
-    "instructionEn": "Match adjectives describing personal appearance and feelings.",
+    "questionNl": "Kies het juiste woord om een persoon te beschrijven:",
+    "instructionTr": "Kişilerin görünümünü ve duygularını anlatan kelimeleri eşleştirin.",
+    "instructionEn": "Match words describing a person's appearance and feelings.",
     "items": [
       {
         "id": "m_ex_008_1",
@@ -399,7 +407,8 @@ const matchingQuestionsBase = [
       "summary_ch4",
       "routine",
       "afspraak",
-      "de_klok"
+      "de_klok",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de dagelijkse planning:",
     "instructionTr": "Günlük rutin ve randevu cümlelerindeki boşlukları doldurun.",
@@ -448,7 +457,8 @@ const matchingQuestionsBase = [
       "summary_ch5",
       "market",
       "bestellen",
-      "afrekenen"
+      "afrekenen",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor boodschappen en betalen:",
     "instructionTr": "Alışveriş ve ödeme terimlerini doğru cümlelere yerleştirin.",
@@ -497,7 +507,8 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "restaurant",
       "afspraak",
-      "food"
+      "food",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor uit eten gaan en gerechten:",
     "instructionTr": "Restoranda yemek yeme ve rezervasyon kelimelerini eşleştirin.",
@@ -546,7 +557,8 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "restaurant",
       "market",
-      "opinions"
+      "opinions",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor smaak en oordeel:",
     "instructionTr": "Tat ve yemek değerlendirmesi ile ilgili kelimeleri eşleştirin.",
@@ -595,15 +607,16 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "pluralis",
       "groente_fruit",
-      "clothing"
+      "clothing",
+      "matching"
     ],
-    "questionNl": "Kies het juiste zelfstandig naamwoord in enkelvoud of meervoud:",
-    "instructionTr": "Pazar ve giyim isimlerinin tekil/çoğul formlarını eşleştirin.",
-    "instructionEn": "Match singular and plural nouns for market items and clothing.",
+    "questionNl": "Kies het juiste woord in enkelvoud of meervoud (één of meer):",
+    "instructionTr": "Pazar ürünleri ve kıyafetlerde tekil veya çoğul doğru kelimeyi eşleştirin.",
+    "instructionEn": "Match the correct singular or plural word for market items and clothing.",
     "items": [
       {
         "id": "m_ex_013_1",
-        "sentenceNl": "Ik koop twee rijpe ___ voor het toetje.",
+        "sentenceNl": "Ik koop twee zachte, gele ___ voor het toetje.",
         "answer": "bananen"
       },
       {
@@ -623,13 +636,13 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_013_5",
-        "sentenceNl": "De verkoper legt verse ___ op de groentekraam.",
+        "sentenceNl": "De verkoper legt zes zoete rode en groene ___ in de fruitmand.",
         "answer": "appels"
       }
     ],
     "distractors": [
-      "broek",
-      "kersen"
+      "spijkerbroek",
+      "appel"
     ],
     "explanationTr": "'bananen' (muzlar), 'trui' (kazak), 'schoenen' (ayakkabılar), 'tomaten' (domatesler), 'appels' (elmalar).",
     "explanationEn": "'bananen' (bananas), 'trui' (sweater), 'schoenen' (shoes), 'tomaten' (tomatoes), 'appels' (apples).",
@@ -644,11 +657,12 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "modal_verbs",
       "clothing",
-      "shopping"
+      "shopping",
+      "matching"
     ],
-    "questionNl": "Kies het juiste werkwoord of paswoord:",
-    "instructionTr": "Kıyafet deneme ve modal fiil cümlelerindeki boşlukları tamamlayın.",
-    "instructionEn": "Complete sentences on trying clothes and modal verbs.",
+    "questionNl": "Kies het juiste werkwoord of paswoord (kleding):",
+    "instructionTr": "Kıyafet deneme ve istek/izin cümlelerindeki boşlukları tamamlayın.",
+    "instructionEn": "Complete sentences about trying on clothes and what you want or may do.",
     "items": [
       {
         "id": "m_ex_014_1",
@@ -667,7 +681,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_014_4",
-        "sentenceNl": "Deze spijkerbroek zit veel te ___ rond mijn middel.",
+        "sentenceNl": "Deze spijkerbroek is te klein en zit veel te ___ rond mijn middel.",
         "answer": "strak"
       },
       {
@@ -693,15 +707,16 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "colors",
       "clothing",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
-    "questionNl": "Kies de juiste kleur of bijvoeglijk naamwoord:",
+    "questionNl": "Kies de juiste kleur of maat voor elke zin:",
     "instructionTr": "Renkler ve kıyafet niteliklerini eşleştirin.",
     "instructionEn": "Match colors and clothing attributes to the sentences.",
     "items": [
       {
         "id": "m_ex_015_1",
-        "sentenceNl": "Staat deze ___ jurk mij goed bij mijn haar?",
+        "sentenceNl": "In de vaas op tafel staat een mooie ___ plant.",
         "answer": "groene"
       },
       {
@@ -711,22 +726,22 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_015_3",
-        "sentenceNl": "De bladeren van de bomen worden in de herfst ___.",
+        "sentenceNl": "De stralende zon aan de hemel heeft de kleur ___.",
         "answer": "geel"
       },
       {
         "id": "m_ex_015_4",
-        "sentenceNl": "Heeft u dit T-shirt ook in een maatje ___?",
+        "sentenceNl": "Dit T-shirt zit veel te ruim; heeft u het ook in een maatje ___?",
         "answer": "kleiner"
       },
       {
         "id": "m_ex_015_5",
-        "sentenceNl": "Zij houdt van felle kleuren zoals roze en ___.",
+        "sentenceNl": "Op Koningsdag draagt iedereen in Nederland de kleur ___.",
         "answer": "oranje"
       }
     ],
     "distractors": [
-      "rode",
+      "blauwe",
       "groter"
     ],
     "explanationTr": "'groene' (yeşil - çekimli sıfat), 'wit overhemd' (het overhemd olduğu için yalın 'wit'), 'geel' (sarı), 'kleiner' (daha küçük), 'oranje' (turuncu).",
@@ -742,15 +757,16 @@ const matchingQuestionsBase = [
       "summary_ch8",
       "prepositions",
       "housing",
-      "restaurant"
+      "restaurant",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voorzetsel van plaats:",
-    "instructionTr": "Mekan ve yer bildiren edatları (preposities) eşleştirin.",
-    "instructionEn": "Match prepositions of place in restaurant and housing contexts.",
+    "questionNl": "Kies het juiste plaatswoord (aan, in, op, boven, onder):",
+    "instructionTr": "Mekan ve yer bildiren kelimeleri (aan, in, op, boven, onder) eşleştirin.",
+    "instructionEn": "Match place words (aan, in, op, boven, onder) in restaurant and housing contexts.",
     "items": [
       {
         "id": "m_ex_016_1",
-        "sentenceNl": "We zitten gezellig ___ het raam met uitzicht op de gracht.",
+        "sentenceNl": "We zitten gezellig ___ tafel om samen te eten.",
         "answer": "aan"
       },
       {
@@ -765,12 +781,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_016_4",
-        "sentenceNl": "Mijn appartement bevindt zich direct ___ de supermarkt.",
+        "sentenceNl": "Mijn appartement is op de eerste verdieping, recht ___ de supermarkt beneden.",
         "answer": "boven"
       },
       {
         "id": "m_ex_016_5",
-        "sentenceNl": "De kat slaapt rustig ___ de tafel in de woonkamer.",
+        "sentenceNl": "De kat zit op de vloer precies ___ het tafelblad.",
         "answer": "onder"
       }
     ],
@@ -778,8 +794,8 @@ const matchingQuestionsBase = [
       "naast",
       "tussen"
     ],
-    "explanationTr": "'aan het raam' (pencere kenarında), 'in de kast' (dolabın içinde), 'op de bank' (kanepenin üstünde), 'boven' (üstünde), 'onder de tafel' (masanın altında).",
-    "explanationEn": "'aan het raam' (by the window), 'in' (inside), 'op' (on), 'boven' (above), 'onder' (under).",
+    "explanationTr": "'aan tafel' (masada), 'in de kast' (dolabın içinde), 'op de bank' (kanepenin üstünde), 'boven' (üstünde), 'onder de tafel' (masanın altında).",
+    "explanationEn": "'aan tafel' (at the table), 'in' (inside), 'op' (on), 'boven' (above), 'onder' (under).",
     "difficulty": 3,
     "quality": 2
   },
@@ -791,11 +807,12 @@ const matchingQuestionsBase = [
       "summary_ch8",
       "comparative_superlative",
       "housing",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
-    "questionNl": "Kies de juiste vergelijkende trap of woningterm:",
-    "instructionTr": "Karşılaştırma sıfatları ve konut özelliklerini eşleştirin.",
-    "instructionEn": "Match comparative adjectives and housing terms.",
+    "questionNl": "Kies het juiste woord om huizen te vergelijken:",
+    "instructionTr": "Ev özelliklerini ve karşılaştırma kelimelerini (groter, duurst, rustiger) eşleştirin.",
+    "instructionEn": "Match words comparing homes and housing terms.",
     "items": [
       {
         "id": "m_ex_017_1",
@@ -838,11 +855,12 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch8",
       "negation",
-      "housing"
+      "housing",
+      "matching"
     ],
-    "questionNl": "Kies het juiste ontkenningswoord of woningtype:",
+    "questionNl": "Kies het juiste woord ('geen', 'niet' of een woningtype):",
     "instructionTr": "Olumsuzluk ('geen' / 'niet') ve konut terimlerini eşleştirin.",
-    "instructionEn": "Complete sentences with negation ('geen'/'niet') and housing terms.",
+    "instructionEn": "Complete sentences with 'geen', 'niet', and housing terms.",
     "items": [
       {
         "id": "m_ex_018_1",
@@ -871,7 +889,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "eengezinswoning",
+      "flatgebouw",
       "nooit"
     ],
     "explanationTr": "'geen tuin' (artikelsiz isimlerde geen), 'niet aanwezig' (sıfat/fiil olumsuzluğu), 'villa' (müstakil ev), 'appartement' (daire), 'berging' (depo/bisikletlik).",
@@ -887,7 +905,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "health",
       "clothing",
-      "body_parts"
+      "body_parts",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor gezondheid en lichaam:",
     "instructionTr": "Sağlık şikayetleri ve vücut bölümleri ile ilgili kelimeleri eşleştirin.",
@@ -915,12 +934,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_019_5",
-        "sentenceNl": "Neem tweemaal daags een tabletje tegen de ___.",
+        "sentenceNl": "Mijn rug doet heel veel zeer; ik neem een tabletje tegen de ___.",
         "answer": "pijn"
       }
     ],
     "distractors": [
-      "hoest",
+      "pleister",
       "muts"
     ],
     "explanationTr": "'keel' (boğaz), 'wind' (rüzgar), 'koorts' (ateş), 'enkel' (ayak bileği), 'pijn' (ağrı).",
@@ -936,7 +955,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "health",
       "advice",
-      "modal_verbs"
+      "modal_verbs",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor doktersbezoek en advies:",
     "instructionTr": "Doktor muayenesi ve sağlık tavsiyesi kalıplarını eşleştirin.",
@@ -949,7 +969,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_020_2",
-        "sentenceNl": "De huisarts schrijft een ___ voor voor antibiotica.",
+        "sentenceNl": "De huisarts schrijft een ___ uit voor medicijnen.",
         "answer": "recept"
       },
       {
@@ -964,7 +984,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_020_5",
-        "sentenceNl": "Beterschap en hopelijk voelt u zich snel weer ___!",
+        "sentenceNl": "Rust goed uit en hopelijk voelt u zich snel weer ___!",
         "answer": "beter"
       }
     ],
@@ -985,7 +1005,8 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "bike",
       "bike_repair",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste fietsonderdeel of verkeerswoord:",
     "instructionTr": "Bisiklet parçaları ve tamir terimlerini doğru cümlelere yerleştirin.",
@@ -1033,7 +1054,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "summary_ch10",
       "bedoelen_betekenen",
-      "conversation"
+      "conversation",
+      "matching"
     ],
     "questionNl": "Kies het juiste werkwoord voor betekenis en communicatie:",
     "instructionTr": "İletişim ve anlama ('bedoelen' / 'betekenen' / 'begrijpen') fiillerini eşleştirin.",
@@ -1082,10 +1104,11 @@ const matchingQuestionsBase = [
       "summary_ch11",
       "past_tenses",
       "birthdays",
-      "social"
+      "social",
+      "matching"
     ],
-    "questionNl": "Kies het juiste verleden tijd werkwoord of feestwoord:",
-    "instructionTr": "Geçmiş zaman (imperfectum) fiilleri ve kutlama kelimelerini eşleştirin.",
+    "questionNl": "Kies het juiste woord in de verleden tijd of feestwoord:",
+    "instructionTr": "Geçmiş zaman fiilleri ve kutlama kelimelerini eşleştirin.",
     "instructionEn": "Match past tense verbs and birthday celebration terms.",
     "items": [
       {
@@ -1130,11 +1153,12 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "summary_ch11",
       "modal_verbs",
-      "past_tenses"
+      "past_tenses",
+      "matching"
     ],
-    "questionNl": "Kies de juiste verleden tijd van het modale werkwoord:",
-    "instructionTr": "Modal fiillerin geçmiş zaman hallerini (kon, wilde, moest, mocht) eşleştirin.",
-    "instructionEn": "Match past tense modal verbs (kon, wilde, moest, mocht) in context.",
+    "questionNl": "Kies de juiste verleden tijd (kon, wilde, moest, mochten, konden):",
+    "instructionTr": "Geçmiş zamanda yapabilmek, istemek, zorunda olmak ve izin (kon, wilde, moest, mocht) kelimelerini eşleştirin.",
+    "instructionEn": "Match past-tense forms for could, wanted, had to, and was allowed (kon, wilde, moest, mocht).",
     "items": [
       {
         "id": "m_ex_024_1",
@@ -1177,11 +1201,12 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch11",
       "reflexive_verbs",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste wederkerend voornaamwoord of betrekkelijk woord:",
-    "instructionTr": "Dönüşlü fiil zamirlerini (me, zich, ons, je, elkaar) eşleştirin.",
-    "instructionEn": "Match reflexive pronouns and reciprocal terms (me, zich, ons, je, elkaar).",
+    "questionNl": "Kies het juiste woord in het dagelijks leven (me, je, zich, ons, elkaar):",
+    "instructionTr": "Günlük cümlelerde 'me, je, zich, ons, elkaar' kelimelerini eşleştirin.",
+    "instructionEn": "Match 'me, je, zich, ons, elkaar' in everyday sentences.",
     "items": [
       {
         "id": "m_ex_025_1",
@@ -1213,8 +1238,8 @@ const matchingQuestionsBase = [
       "haar",
       "hem"
     ],
-    "explanationTr": "Dönüşlü ve işteş zamirler: 'ik haast me', 'zij herinnert zich', 'wij verheugen ons', 'je vergist je', 'elkaar' (birbirlerini).",
-    "explanationEn": "Reflexive and reciprocal pronouns: 'me' (myself), 'zich' (herself), 'ons' (ourselves), 'je' (yourself), 'elkaar' (each other).",
+    "explanationTr": "Zamirler: 'ik haast me', 'zij herinnert zich', 'wij verheugen ons', 'je vergist je', 'elkaar' (birbirlerini).",
+    "explanationEn": "Pronouns: 'me' (myself), 'zich' (herself), 'ons' (ourselves), 'je' (yourself), 'elkaar' (each other).",
     "difficulty": 4,
     "quality": 2
   },
@@ -1226,11 +1251,12 @@ const matchingQuestionsBase = [
       "summary_ch12",
       "directions",
       "separable_verbs",
-      "traffic"
+      "traffic",
+      "matching"
     ],
-    "questionNl": "Kies het juiste deel van de routebeschrijving of scheidbaar werkwoord:",
-    "instructionTr": "Yol tarifi ve ayrılabilen fiil parçalarını uygun cümlelere yerleştirin.",
-    "instructionEn": "Place direction terms and separable verb particles into sentences.",
+    "questionNl": "Kies het juiste woord voor de routebeschrijving en het verkeer:",
+    "instructionTr": "Yol tarifi ve ulaşım cümlelerindeki eksik kelimeleri veya fiil parçalarını yerleştirin.",
+    "instructionEn": "Place direction words and verb parts into the sentences.",
     "items": [
       {
         "id": "m_ex_026_1",
@@ -1259,7 +1285,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "links",
+      "station",
       "instappen"
     ],
     "explanationTr": "'oversteken' (köprüden karşıya geçmek: steek ... over), 'rotonde' (dönel kavşak), 'opbellen' (telefon etmek: bel ... op), 'overstappen' (aktarma yapmak), 'afslaan' (sapmak: slaat ... af).",
@@ -1275,7 +1301,8 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "reactions",
       "opinions",
-      "conversation"
+      "conversation",
+      "matching"
     ],
     "questionNl": "Kies de juiste reactie of uitdrukking voor een mening:",
     "instructionTr": "Sohbette tepki verme ve fikir belirtme kalıplarını eşleştirin.",
@@ -1324,7 +1351,8 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "zullen",
       "visiting_friends",
-      "social"
+      "social",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een belofte of sociaal bezoek:",
     "instructionTr": "Söz verme ('zullen') ve misafirlik ifadelerini eşleştirin.",
@@ -1357,7 +1385,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "ga",
+      "bent",
       "aan"
     ],
     "explanationTr": "'ik zal' (söz: ik zal helpen), 'jas uitdoen' (montunu çıkarmak), 'we zullen' (biz söz veriyoruz), 'maaltijd' (yemek/ziyafet), 'te drinken' (içecek bir şey).",
@@ -1373,7 +1401,8 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "sports",
       "indirect_questions",
-      "routine"
+      "routine",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor sporten en indirecte vragen:",
     "instructionTr": "Spor salonu ve dolaylı soru kalıplarını eşleştirin.",
@@ -1391,7 +1420,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_029_3",
-        "sentenceNl": "Weet je toevallig ___ de kleedkamers hier beneden zijn?",
+        "sentenceNl": "Weet je toevallig ___ het zwembad vandaag open is?",
         "answer": "of"
       },
       {
@@ -1406,7 +1435,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "waar",
+      "fietsen",
       "douchen"
     ],
     "explanationTr": "'hoe laat' (saat kaçta), 'sportschool' (spor salonu), 'of' (olup olmadığını: weet je of...), 'stretchen' (esnemek), 'marathon' (maraton).",
@@ -1422,7 +1451,8 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "future_zullen",
       "weather",
-      "probability"
+      "probability",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor toekomst en waarschijnlijkheid:",
     "instructionTr": "Gelecek zaman ve olasılık bildiren ('zullen' / 'gaan') yapıları eşleştirin.",
@@ -1450,12 +1480,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_030_5",
-        "sentenceNl": "De weersverwachting voor morgen is overwegend ___.",
+        "sentenceNl": "Volgens het weerbericht wordt het morgen mooi en ___.",
         "answer": "zonnig"
       }
     ],
     "distractors": [
-      "worden",
+      "hebben",
       "sneeuw"
     ],
     "explanationTr": "'regenen' (yağmur yağmak), 'gaan verhuizen' (taşınacağız), 'moeilijk zijn' (zor olmak), 'thuis komen' (eve gelmek), 'zonnig' (güneşli).",
@@ -1471,7 +1501,8 @@ const matchingQuestionsBase = [
       "summary_ch15",
       "train",
       "traffic",
-      "ov_chipkaart"
+      "ov_chipkaart",
+      "matching"
     ],
     "questionNl": "Kies het juiste reiswoord voor het openbaar vervoer:",
     "instructionTr": "Toplu taşıma, tren ve istasyon kelimelerini eşleştirin.",
@@ -1504,7 +1535,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "perron",
+      "kaartje",
       "kopen"
     ],
     "explanationTr": "'inchecken' (kart okutmak), 'spoor' (peron/hat numarası), 'vertraging' (rötar/gecikme), 'overstappen' (aktarma yapmak), 'zien' (bilet kontrolü: zien).",
@@ -1520,30 +1551,31 @@ const matchingQuestionsBase = [
       "summary_ch15",
       "demonstrative_pronouns",
       "shopping",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste aanwijzend voornaamwoord of woord:",
-    "instructionTr": "Bağımsız işaret zamirleri ('deze', 'die', 'dit', 'dat') kalıplarını eşleştirin.",
-    "instructionEn": "Match independent demonstrative pronouns to the sentences.",
+    "questionNl": "Kies het juiste woord om iets aan te wijzen (welke, deze, die, dit, dat):",
+    "instructionTr": "İşaret kelimelerini ('welke', 'deze', 'die', 'dit', 'dat') doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match pointing words (welke, deze, die, dit, dat) to the sentences.",
     "items": [
       {
         "id": "m_ex_032_1",
-        "sentenceNl": "Welke jas vind je mooier? ___ blauwe daar aan het rek.",
-        "answer": "Die"
+        "sentenceNl": "___ jas vind je mooier: de blauwe of de groene?",
+        "answer": "Welke"
       },
       {
         "id": "m_ex_032_2",
-        "sentenceNl": "Wat kost dit woordenboek? ___ is vijftien euro.",
+        "sentenceNl": "Zie je mijn woordenboek daar op de tafel? ___ is vijftien euro.",
         "answer": "Dat"
       },
       {
         "id": "m_ex_032_3",
-        "sentenceNl": "Zijn dit jouw schoenen? Nee, ___ zijn van mijn broer.",
+        "sentenceNl": "Zijn dat daar jouw schoenen? Nee, ___ zijn van mijn broer.",
         "answer": "die"
       },
       {
         "id": "m_ex_032_4",
-        "sentenceNl": "___ is mijn nieuwe collega uit Rotterdam.",
+        "sentenceNl": "___ hier naast mij is mijn nieuwe collega, ik stel hem graag aan je voor.",
         "answer": "Dit"
       },
       {
@@ -1553,11 +1585,11 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "het",
-      "Zij"
+      "jullie",
+      "ons"
     ],
-    "explanationTr": "'Die' (uzaktaki de-woord), 'Dat' (het-woord için: het woordenboek -> dat), 'die' (çoğul ayakkabılar), 'Dit is' (tanıtma kalıbı: dit is...), 'deze hier' (yakındaki de-woord).",
-    "explanationEn": "'Die' (that one - de-word), 'Dat' (that one - het-word), 'die' (those - plural), 'Dit is' (this is), 'deze' (this one here).",
+    "explanationTr": "'Welke' (hangi - de-woord/çoğul), 'Dat' (het woordenboek için), 'die' (çoğul ayakkabılar için), 'Dit is' (tanıtma kalıbı), 'deze hier' (yakındaki de-woord).",
+    "explanationEn": "'Welke' (which), 'Dat' (that one - het-word), 'die' (those - plural), 'Dit is' (this is), 'deze' (this one here).",
     "difficulty": 4,
     "quality": 2
   },
@@ -1569,7 +1601,8 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "cinema",
       "tickets",
-      "culture"
+      "culture",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor bioscoop en ontspanning:",
     "instructionTr": "Sinema, film türleri ve bilet kelimelerini doğru cümlelere yerleştirin.",
@@ -1618,11 +1651,12 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "conjunctions_independent",
       "word_order",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste nevenschikkende voegwoord (voegwoord behoudt normale volgorde):",
-    "instructionTr": "Bağımsız bağlaçları (en, maar, want, dus, of) cümle mantığına göre eşleştirin.",
-    "instructionEn": "Match coordinating conjunctions (en, maar, want, dus, of) based on logic.",
+    "questionNl": "Kies het juiste verbindingswoord voor elke alledaagse zin (en, maar, want, dus, of):",
+    "instructionTr": "İki cümleyi birbirine bağlayan kelimeleri (en, maar, want, dus, of) anlamına göre eşleştirin.",
+    "instructionEn": "Match connecting words (en, maar, want, dus, of) based on sentence meaning.",
     "items": [
       {
         "id": "m_ex_034_1",
@@ -1654,8 +1688,8 @@ const matchingQuestionsBase = [
       "omdat",
       "als"
     ],
-    "explanationTr": "Nevenschikkende conjuncties cümle dizilimini bozmaz: 'maar' (ama), 'want' (çünkü), 'dus' (bu yüzden/dolayısıyla), 'of' (veya), 'en' (ve).",
-    "explanationEn": "Coordinating conjunctions keep standard SVO word order: 'maar' (but), 'want' (because), 'dus' (so), 'of' (or), 'en' (and).",
+    "explanationTr": "Ana cümle bağlaçları (hoofdzin) kelime sırasını değiştirmez: 'maar' (ama), 'want' (çünkü), 'dus' (bu yüzden), 'of' (veya), 'en' (ve).",
+    "explanationEn": "Main-clause conjunctions keep normal word order: 'maar' (but), 'want' (because), 'dus' (so), 'of' (or), 'en' (and).",
     "difficulty": 4,
     "quality": 2
   },
@@ -1667,11 +1701,12 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "continuous",
       "aan_het",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste werkwoord voor de aan-het-constructie:",
-    "instructionTr": "Sürmekte olan eylem ('aan het + mastar') kalıbını eşleştirin.",
-    "instructionEn": "Match verbs in the continuous aspect ('aan het + infinitive').",
+    "questionNl": "Kies het juiste werkwoord met 'aan het' (wat iemand nu doet):",
+    "instructionTr": "Şu anda yapılan işleri anlatan 'aan het' cümlelerini doğru fiille eşleştirin.",
+    "instructionEn": "Match the action verbs used with 'aan het' (what someone is doing right now).",
     "items": [
       {
         "id": "m_ex_035_1",
@@ -1703,8 +1738,8 @@ const matchingQuestionsBase = [
       "gedaan",
       "slaapt"
     ],
-    "explanationTr": "'aan het' arkasından daima mastar (infinitief) gelir: 'aan het lezen', 'aan het spelen', 'aan het koken', 'aan het werken', 'aan het wandelen'.",
-    "explanationEn": "'aan het' is followed directly by an infinitive: 'aan het lezen' (reading), 'spelen' (playing), 'koken' (cooking), 'werken' (working), 'wandelen' (walking).",
+    "explanationTr": "'aan het' arkasından daima fiilin yalın (hele werkwoord) hali gelir: 'aan het lezen', 'aan het spelen', 'aan het koken', 'aan het werken', 'aan het wandelen'.",
+    "explanationEn": "'aan het' is followed by the base form of the verb (hele werkwoord): 'aan het lezen' (reading), 'spelen' (playing), 'koken' (cooking), 'werken' (working), 'wandelen' (walking).",
     "difficulty": 5,
     "quality": 2
   },
@@ -1716,7 +1751,8 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "er_daar",
       "pronouns",
-      "grammar"
+      "grammar",
+      "matching"
     ],
     "questionNl": "Kies het juiste verwijswoord of werkwoord voor 'er' en 'daar':",
     "instructionTr": "Hollandacada yer ve mevcudiyet belirten 'er' / 'daar' ve konum kelimelerini eşleştirin.",
@@ -1744,7 +1780,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_036_5",
-        "sentenceNl": "In het voorjaar bloeien er ___ kleurrijke tulpen in het park.",
+        "sentenceNl": "In het voorjaar zie je ___ in het park heel veel tulpen, in elke hoek!",
         "answer": "overal"
       }
     ],
@@ -1765,11 +1801,12 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "conjunctions_subclauses",
       "word_order",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste onderschikkende voegwoord (werkwoord gaat naar het einde van de bijzin):",
-    "instructionTr": "Yan cümle bağlaçlarını (fiili cümlenin sonuna atan: omdat, dat, als, terwijl) eşleştirin.",
-    "instructionEn": "Match subordinating conjunctions (sending the finite verb to the clause end).",
+    "questionNl": "Kies het juiste verbindingswoord (dat, omdat, als, terwijl, of):",
+    "instructionTr": "Cümleleri bağlayan ve fiili sona gönderen kelimeleri (dat, omdat, als, terwijl, of) eşleştirin.",
+    "instructionEn": "Match connecting words (dat, omdat, als, terwijl, of) that place the verb at the end.",
     "items": [
       {
         "id": "m_ex_037_1",
@@ -1802,7 +1839,7 @@ const matchingQuestionsBase = [
       "maar"
     ],
     "explanationTr": "Yan cümle bağlaçları (bijzin) fiili en sona atar: 'dat' (-dığını), 'omdat' (çünkü/-dığı için), 'Als' (eğer/-dığında), 'terwijl' (iken), 'of' (olup olmadığını).",
-    "explanationEn": "Subordinating conjunctions send finite verbs to the end: 'dat' (that), 'omdat' (because), 'Als' (if/when), 'terwijl' (while), 'of' (whether).",
+    "explanationEn": "Sub-clause conjunctions (bijzin) send the verb to the end: 'dat' (that), 'omdat' (because), 'Als' (if/when), 'terwijl' (while), 'of' (whether).",
     "difficulty": 5,
     "quality": 2
   },
@@ -1813,7 +1850,8 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "summary_ch18",
       "police",
-      "theft"
+      "theft",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een aangifte bij de politie:",
     "instructionTr": "Polise suç duyurusunda bulunma (aangifte doen) kelimelerini eşleştirin.",
@@ -1821,7 +1859,7 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_038_1",
-        "sentenceNl": "Ik wil graag ___ doen omdat mijn fiets vanmiddag gestolen is.",
+        "sentenceNl": "Ik wil graag ___ doen omdat iemand mijn fiets heeft meegenomen.",
         "answer": "aangifte"
       },
       {
@@ -1862,7 +1900,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "police",
       "appearance",
-      "clothing"
+      "clothing",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor het beschrijven van een verdachte:",
     "instructionTr": "Şüpheli şahsın eşkal ve giyim tarifindeki boşlukları doldurun.",
@@ -1911,7 +1950,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "train",
       "police",
-      "lost_found"
+      "lost_found",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor verloren spullen en stationsbeveiliging:",
     "instructionTr": "İstasyonda kayıp eşya ve güvenlik ile ilgili kelimeleri eşleştirin.",
@@ -1960,7 +2000,8 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "summary_ch4",
       "work",
-      "routine"
+      "routine",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor werk, beroep en collega's:",
     "instructionTr": "İş hayatı, meslekler ve iş arkadaşları ile ilgili kelimeleri eşleştirin.",
@@ -2009,7 +2050,8 @@ const matchingQuestionsBase = [
       "summary_ch5",
       "food",
       "family",
-      "cooking"
+      "cooking",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor koken en ingrediënten:",
     "instructionTr": "Yemek yapma, malzemeler ve mutfak kelimelerini eşleştirin.",
@@ -2058,7 +2100,8 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "cafe_phrases",
       "restaurant",
-      "social"
+      "social",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de Nederlandse borrelcultuur:",
     "instructionTr": "Hollanda kafe ve atıştırmalık kültürüne ait kelimeleri eşleştirin.",
@@ -2076,7 +2119,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_043_3",
-        "sentenceNl": "Proost op het goede nieuws, neem allemaal een ___!",
+        "sentenceNl": "Proost op het goede nieuws, bestel allemaal een lekker ___!",
         "answer": "drankje"
       },
       {
@@ -2092,7 +2135,7 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "eten",
-      "bier"
+      "tafel"
     ],
     "explanationTr": "'borrelen' (içki ve atıştırmalık eşliğinde sohbet etmek), 'bitterballen' (Hollanda köftesi atıştırmalığı), 'drankje' (içecek), 'kaas' (eski peynir), 'rekening' (hesap).",
     "explanationEn": "'borrelen' (drinks and snacks gathering), 'bitterballen' (croquette balls), 'drankje' (drink), 'kaas' (cheese), 'rekening' (bill).",
@@ -2107,7 +2150,8 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "clothing",
       "shopping",
-      "afspraak"
+      "afspraak",
+      "matching"
     ],
     "questionNl": "Kies het juiste kleding- of winkelwoord:",
     "instructionTr": "Özel bir buluşma için alışveriş ve giyim kelimelerini eşleştirin.",
@@ -2156,7 +2200,8 @@ const matchingQuestionsBase = [
       "summary_ch8",
       "housing",
       "furniture",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor het inrichten van een huis:",
     "instructionTr": "Ev döşeme, mobilyalar ve dekorasyon kelimelerini eşleştirin.",
@@ -2205,7 +2250,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "health",
       "food",
-      "advice"
+      "advice",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor gezondheid en voeding:",
     "instructionTr": "Sağlıklı beslenme ve iyileşme ile ilgili kelimeleri eşleştirin.",
@@ -2254,7 +2300,8 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "bike",
       "clothing",
-      "weather"
+      "weather",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor fietsen door weer en wind:",
     "instructionTr": "Hollanda havasında bisiklet sürme ve yağmur giysilerini eşleştirin.",
@@ -2303,7 +2350,8 @@ const matchingQuestionsBase = [
       "summary_ch11",
       "housing",
       "social",
-      "birthdays"
+      "birthdays",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor verhuizen en samenwonen:",
     "instructionTr": "Taşınma, ev arkadaşlığı ve kutlama kelimelerini eşleştirin.",
@@ -2331,7 +2379,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_048_5",
-        "sentenceNl": "De buren waren ook uitgenodigd en vonden het ontzettend ___.",
+        "sentenceNl": "De buren kwamen langs op het feest en kletsten ___ mee.",
         "answer": "gezellig"
       }
     ],
@@ -2352,7 +2400,8 @@ const matchingQuestionsBase = [
       "summary_ch12",
       "directions",
       "health",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de route naar het medisch centrum:",
     "instructionTr": "Hastaneye gidiş ve yön tarifi terimlerini eşleştirin.",
@@ -2401,7 +2450,8 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "bike",
       "weather",
-      "small_talk"
+      "small_talk",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een gezellige fietstocht en het weer:",
     "instructionTr": "Bisiklet turu, hava durumu sohbeti ve arkadaşlık terimlerini eşleştirin.",
@@ -2414,8 +2464,8 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_050_2",
-        "sentenceNl": "Volg de groene bordjes van het landelijke knooppunten___.",
-        "answer": "netwerk"
+        "sentenceNl": "Volg de groene bordjes van de ___ naar het volgende dorp.",
+        "answer": "fietsroute"
       },
       {
         "id": "m_ex_050_3",
@@ -2429,7 +2479,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_050_5",
-        "sentenceNl": "Volgens de weersvoorspelling blijft het de hele middag ___.",
+        "sentenceNl": "We hebben geen regenjas nodig, want het blijft vandaag helemaal ___.",
         "answer": "droog"
       }
     ],
@@ -2437,8 +2487,8 @@ const matchingQuestionsBase = [
       "koud",
       "wind"
     ],
-    "explanationTr": "'warm' (ılık/sıcak), 'netwerk' (ağ - bisiklet rota ağı), 'opeten' (yiyip bitirmek), 'spanning' (bandenspanning - lastik basıncı), 'droog' (kuru/yağışsız).",
-    "explanationEn": "'warm' (warm), 'netwerk' (network), 'opeten' (to eat up), 'spanning' (pressure), 'droog' (dry).",
+    "explanationTr": "'warm' (ılık/sıcak), 'fietsroute' (bisiklet rotası), 'opeten' (yiyip bitirmek), 'spanning' (lastik basıncı), 'droog' (kuru/yağışsız).",
+    "explanationEn": "'warm' (warm), 'fietsroute' (cycle route), 'opeten' (to eat up), 'spanning' (pressure), 'droog' (dry).",
     "difficulty": 4,
     "quality": 2
   },
@@ -2450,7 +2500,8 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "sports",
       "reflexive_verbs",
-      "routine"
+      "routine",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor fitness en inschrijving:",
     "instructionTr": "Spor salonuna kayıt ve egzersiz rutinindeki kelimeleri eşleştirin.",
@@ -2499,7 +2550,8 @@ const matchingQuestionsBase = [
       "summary_ch15",
       "train",
       "separable_verbs",
-      "culture"
+      "culture",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een cultureel dagje met de trein:",
     "instructionTr": "Tren yolculuğu ve müze ziyareti kelimelerini eşleştirin.",
@@ -2533,7 +2585,7 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "in",
-      "spoor"
+      "bus"
     ],
     "explanationTr": "'uitstappen' (inmek: stappen uit), 'toegang' (giriş hakkı), 'perron' (peron), 'te zien' (görülebilir/sergileniyor), 'terug' (geri dönüş).",
     "explanationEn": "'uit' (uitstappen - to alight), 'toegang' (admission), 'perron' (platform), 'zien' (te zien - to see/on display), 'terug' (back).",
@@ -2548,7 +2600,8 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "cinema",
       "opinions",
-      "culture"
+      "culture",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een filmavondje met vrienden:",
     "instructionTr": "Sinema akşamı ve film değerlendirmesi ile ilgili kelimeleri eşleştirin.",
@@ -2556,13 +2609,13 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_053_1",
-        "sentenceNl": "Wat vond jij eigenlijk van het verrassende ___ van de film?",
+        "sentenceNl": "Wat vond jij van het laatste stuk, dus het ___ van de film?",
         "answer": "einde"
       },
       {
         "id": "m_ex_053_2",
-        "sentenceNl": "De hoofdrolspeler leverde een werkelijk fantastische ___.",
-        "answer": "prestatie"
+        "sentenceNl": "De bekende acteur speelde een hele goede ___ in de film.",
+        "answer": "rol"
       },
       {
         "id": "m_ex_053_3",
@@ -2584,8 +2637,8 @@ const matchingQuestionsBase = [
       "begin",
       "kaartje"
     ],
-    "explanationTr": "'einde' (son/final), 'prestatie' (performans/başarı), 'foyer' (fuaye/bekleme salonu), 'praten' (konuşmak), 'bekijken' (izlemek/göz atmak).",
-    "explanationEn": "'einde' (ending), 'prestatie' (performance), 'foyer' (foyer/lobby), 'praten' (to talk), 'bekijken' (to watch/check).",
+    "explanationTr": "'einde' (son/final), 'rol' (rol), 'foyer' (fuaye/bekleme salonu), 'praten' (konuşmak), 'bekijken' (izlemek/göz atmak).",
+    "explanationEn": "'einde' (ending), 'rol' (role), 'foyer' (foyer/lobby), 'praten' (to talk), 'bekijken' (to watch/check).",
     "difficulty": 4,
     "quality": 2
   },
@@ -2597,7 +2650,8 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "daily_routine",
       "routine",
-      "sports"
+      "sports",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de ochtendroutine en het huishouden:",
     "instructionTr": "Sabah rutini ve ev işleri cümlelerindeki boşlukları doldurun.",
@@ -2615,7 +2669,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_054_3",
-        "sentenceNl": "Tina ruimt na het eten meteen de vuile vaatwasmachine ___.",
+        "sentenceNl": "Tina zet na het eten meteen de vuile borden ___ de vaatwasmachine.",
         "answer": "in"
       },
       {
@@ -2633,57 +2687,8 @@ const matchingQuestionsBase = [
       "opstaan",
       "brood"
     ],
-    "explanationTr": "'blijf liggen' (yatmaya devam etmek), 'ontbijt' (kahvaltı), 'inruimen' (doldurmak: vaatwasser inruimen), 'kaas' (peynir), 'acht uur' (saat sekiz).",
-    "explanationEn": "'liggen' (stay in bed), 'ontbijt' (breakfast), 'in' (inruimen - load), 'kaas' (cheese), 'uur' (o'clock).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_match_extra_055",
-    "type": "matching",
-    "tags": [
-      "summary_ch15",
-      "summary_ch18",
-      "police",
-      "theft",
-      "train"
-    ],
-    "questionNl": "Kies het juiste woord bij diefstal op het station:",
-    "instructionTr": "İstasyondaki hırsızlık ve polise başvuru ifadelerini eşleştirin.",
-    "instructionEn": "Match words concerning theft at the station and police filing.",
-    "items": [
-      {
-        "id": "m_ex_055_1",
-        "sentenceNl": "Iemand heeft in het overvolle halletje mijn beurs uit mijn zak ___.",
-        "answer": "geroofd"
-      },
-      {
-        "id": "m_ex_055_2",
-        "sentenceNl": "Blokkeer onmiddellijk uw bankpas via de app om misbruik te ___.",
-        "answer": "voorkomen"
-      },
-      {
-        "id": "m_ex_055_3",
-        "sentenceNl": "De politie bekijkt of de dader op de bewakings___ te zien is.",
-        "answer": "camera's"
-      },
-      {
-        "id": "m_ex_055_4",
-        "sentenceNl": "U ontvangt een bewijs van aangifte voor uw ___.",
-        "answer": "verzekering"
-      },
-      {
-        "id": "m_ex_055_5",
-        "sentenceNl": "We nemen contact met u op zodra er nieuws is over uw ___ spullen.",
-        "answer": "teruggevonden"
-      }
-    ],
-    "distractors": [
-      "gevonden",
-      "melden"
-    ],
-    "explanationTr": "'geroofd' (çalmış/aşırmış), 'voorkomen' (önlemek), 'camera's' (güvenlik kameraları), 'verzekering' (sigorta), 'teruggevonden' (bulunmuş/geri ele geçmiş).",
-    "explanationEn": "'geroofd' (snatched/stolen), 'voorkomen' (to prevent), 'camera's' (security cameras), 'verzekering' (insurance), 'teruggevonden' (recovered).",
+    "explanationTr": "'blijf liggen' (yatmaya devam etmek), 'ontbijt' (kahvaltı), 'in' (makinenin içine koymak), 'kaas' (peynir), 'acht uur' (saat sekiz).",
+    "explanationEn": "'liggen' (stay in bed), 'ontbijt' (breakfast), 'in' (put inside), 'kaas' (cheese), 'uur' (o'clock).",
     "difficulty": 5,
     "quality": 2
   },
@@ -2695,21 +2700,22 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "conjunctions_subclauses",
       "word_order",
-      "past_tenses"
+      "past_tenses",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voegwoord van tijd (bijzin volgorde):",
-    "instructionTr": "Zaman bağlaçlarını (toen, als, terwijl, voordat) geçmiş ve şimdiki zamana göre eşleştirin.",
-    "instructionEn": "Match temporal conjunctions (toen, als, terwijl, voordat) accurately.",
+    "questionNl": "Kies het juiste tijdwoord om zinnen te verbinden (toen, nadat, voordat, terwijl, als):",
+    "instructionTr": "Zaman kelimelerini (toen, nadat, voordat, terwijl, als) geçmiş ve şimdiki zamana göre eşleştirin.",
+    "instructionEn": "Match time-connecting words (toen, nadat, voordat, terwijl, als) accurately.",
     "items": [
       {
         "id": "m_ex_056_1",
-        "sentenceNl": "___ ik gisteren op het perron stond, zag ik de dief wegrennen.",
+        "sentenceNl": "___ ik gisteren op het perron stond, zag ik mijn vriend.",
         "answer": "Toen"
       },
       {
         "id": "m_ex_056_2",
-        "sentenceNl": "Bel me alsjeblieft meteen ___ je veilig bent aangekomen.",
-        "answer": "zodra"
+        "sentenceNl": "Bel me alsjeblieft ___ je veilig bent thuisgekomen.",
+        "answer": "nadat"
       },
       {
         "id": "m_ex_056_3",
@@ -2731,8 +2737,8 @@ const matchingQuestionsBase = [
       "want",
       "omdat"
     ],
-    "explanationTr": "Geçmişte tek seferlik olaylar için 'Toen' kullanılır. 'zodra' (yapar yapmaz), 'voordat' (-meden önce), 'terwijl' (iken), genel/gelecek durumlar için 'Als' kullanılır.",
-    "explanationEn": "'Toen' is used for specific past events. 'zodra' (as soon as), 'voordat' (before), 'terwijl' (while), 'Als' (whenever/if in present/future).",
+    "explanationTr": "Geçmişte tek seferlik olaylar için 'Toen' kullanılır. 'nadat' (-dikten sonra), 'voordat' (-meden önce), 'terwijl' (iken), genel/gelecek durumlar için 'Als' kullanılır.",
+    "explanationEn": "'Toen' is used for specific past events. 'nadat' (after), 'voordat' (before), 'terwijl' (while), 'Als' (whenever/if in present/future).",
     "difficulty": 5,
     "quality": 2
   },
@@ -2744,7 +2750,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "advice",
       "indirect_questions",
-      "modal_verbs"
+      "modal_verbs",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor het geven en vragen van advies:",
     "instructionTr": "Tavsiye isteme ve kibarca yol gösterme kalıplarını eşleştirin.",
@@ -2793,11 +2800,12 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "er_daar",
       "prepositions",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voornaamwoordelijk bijwoord (er + voorzetsel):",
-    "instructionTr": "'Er' ve edat birleşimlerini (erin, erop, ermee, ernaar, erover) eşleştirin.",
-    "instructionEn": "Match pronominal adverbs (er + preposition: erin, erop, ermee, ernaar, erover).",
+    "questionNl": "Kies het juiste woord met 'er' (erin, op, ernaar, erover, ermee):",
+    "instructionTr": "'Er' ile birleşen yer ve yön kelimelerini (erin, op, ernaar, erover, ermee) eşleştirin.",
+    "instructionEn": "Match 'er' words (erin, erop, ermee, ernaar, erover) to the sentences.",
     "items": [
       {
         "id": "m_ex_058_1",
@@ -2826,8 +2834,8 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "daarin",
-      "van"
+      "eruit",
+      "erachter"
     ],
     "explanationTr": "'erin' (içine), 'erop' (üstüne), 'ernaar kijken' (ona bakmak/izlemek), 'erover praten' (onun hakkında konuşmak), 'ermee doen' (onunla yapmak).",
     "explanationEn": "'erin' (in it), 'op' (erop - on it), 'ernaar' (at it), 'erover' (about it), 'ermee' (with it).",
@@ -2842,7 +2850,8 @@ const matchingQuestionsBase = [
       "summary_ch15",
       "train",
       "social",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor treinreizen en sociaal verkeer:",
     "instructionTr": "Yoğun saatlerde yolculuk ve sosyal nezaket ifadelerini eşleştirin.",
@@ -2865,7 +2874,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_059_4",
-        "sentenceNl": "Met een kortingsabonnement reis je buiten de spitsuren met veertig procent ___.",
+        "sentenceNl": "Met een daluren-abonnement reis je buiten de drukke uren met veertig procent ___.",
         "answer": "korting"
       },
       {
@@ -2891,7 +2900,8 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "culture",
       "directions",
-      "cinema"
+      "cinema",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor stadscultuur en navigatie:",
     "instructionTr": "Şehir rehberliği, tiyatro ve şehir merkezi kelimelerini eşleştirin.",
@@ -2940,7 +2950,8 @@ const matchingQuestionsBase = [
       "summary_ch5",
       "market",
       "groente_fruit",
-      "telwoorden"
+      "telwoorden",
+      "matching"
     ],
     "questionNl": "Kies de juiste maat of verpakkingseenheid:",
     "instructionTr": "Pazardaki ölçü birimleri, paketleme ve miktarları eşleştirin.",
@@ -2968,7 +2979,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_061_5",
-        "sentenceNl": "Wat is het ___ bedrag dat ik aan u verschuldigd ben?",
+        "sentenceNl": "Wat is het ___ bedrag dat ik moet betalen?",
         "answer": "totale"
       }
     ],
@@ -2989,7 +3000,8 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "restaurant",
       "food",
-      "family"
+      "family",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een driegangendiner:",
     "instructionTr": "Üç kap yemek menüsü ve misafirlere ikram kelimelerini eşleştirin.",
@@ -3038,7 +3050,8 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "shopping",
       "clothing",
-      "prices"
+      "prices",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor winkelacties en betalingen:",
     "instructionTr": "İndirimler, iade koşulları ve alışveriş terimlerini eşleştirin.",
@@ -3066,12 +3079,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_063_5",
-        "sentenceNl": "Is dit kledingstuk ook verkrijgbaar in een andere ___?",
+        "sentenceNl": "Ik vind zwart te donker; is deze trui ook in een andere ___ (zoals blauw of groen)?",
         "answer": "kleur"
       }
     ],
     "distractors": [
-      "maat",
+      "tas",
       "geld"
     ],
     "explanationTr": "'korting' (indirim), 'terugbrengen' (geri getirmek/iade etmek), 'kassabon' (fiş/fatura), 'pinnen' (banka kartıyla ödemek), 'kleur' (renk).",
@@ -3087,7 +3100,8 @@ const matchingQuestionsBase = [
       "summary_ch8",
       "housing",
       "afspraak",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor het bezichtigen van een woning:",
     "instructionTr": "Emlakçı ile ev gezme ve kiralama randevusu terimlerini eşleştirin.",
@@ -3120,7 +3134,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "afspraak",
+      "balkon",
       "tuin"
     ],
     "explanationTr": "'bezichtiging' (ev gezmesi/gösterimi), 'zuiden' (güney cephe), 'meter' (vierkante meter - metrekare), 'sleutels' (anahtarlar), 'inbegrepen' (dahil).",
@@ -3136,7 +3150,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "health",
       "body_parts",
-      "hygiene"
+      "hygiene",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor persoonlijke verzorging en hygiëne:",
     "instructionTr": "Kişisel bakım, diş ve vücut sağlığı kelimelerini eşleştirin.",
@@ -3170,7 +3185,7 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "ogen",
-      "slapen"
+      "longen"
     ],
     "explanationTr": "'tanden' (dişler), 'huid' (cilt/ten), 'zeep' (sabun), 'ontspannen' (gevşemek/rahatlamak), 'balans' (su dengesi).",
     "explanationEn": "'tanden' (teeth), 'huid' (skin), 'zeep' (soap), 'ontspannen' (to relax), 'balans' (balance).",
@@ -3185,7 +3200,8 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "bike",
       "traffic",
-      "work"
+      "work",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor vertraging en fietspech:",
     "instructionTr": "İşe giderken yaşanan aksilikler ve bisiklet arızalarını eşleştirin.",
@@ -3234,7 +3250,8 @@ const matchingQuestionsBase = [
       "summary_ch11",
       "birthdays",
       "social",
-      "clothing"
+      "clothing",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor verjaardagscadeaus en feestjes:",
     "instructionTr": "Doğum günü hediyeleri, paketleme ve kutlama kelimelerini eşleştirin.",
@@ -3283,7 +3300,8 @@ const matchingQuestionsBase = [
       "summary_ch12",
       "directions",
       "housing",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de route en aankomst bij een flat:",
     "instructionTr": "Yeni eve yol tarifi ve binaya giriş kelimelerini eşleştirin.",
@@ -3332,7 +3350,8 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "health",
       "visiting_friends",
-      "social"
+      "social",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor buren die elkaar helpen bij ziekte:",
     "instructionTr": "Komşuluk yardımlaşması ve hastalıkta ilgi gösterme kalıplarını eşleştirin.",
@@ -3381,7 +3400,8 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "sports",
       "routine",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor fit blijven en sportieve discipline:",
     "instructionTr": "Antrenman programı, kondisyon ve motivasyon kelimelerini eşleştirin.",
@@ -3430,46 +3450,47 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "conjunctions_independent",
       "conjunctions_subclauses",
-      "word_order"
+      "word_order",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voegwoord (let op de persoonsvorm en woordvolgorde!):",
-    "instructionTr": "Cümle dizilimine dikkat ederek bağlaçları (want / omdat / dus / hoewel) eşleştirin.",
-    "instructionEn": "Match conjunctions based on clause structure (normal vs end-verb position).",
+    "questionNl": "Kies het juiste verbindingswoord (let op de volgorde in de zin!):",
+    "instructionTr": "Cümle dizilimine dikkat ederek bağlantı kelimelerini (want / omdat / dus / toen / of) eşleştirin.",
+    "instructionEn": "Match connecting words (want, omdat, dus, toen, of) based on sentence word order.",
     "items": [
       {
         "id": "m_ex_071_1",
-        "sentenceNl": "Hij koopt geen nieuwe auto, ___ hij heeft momenteel niet genoeg spaargeld.",
+        "sentenceNl": "Hij koopt geen nieuwe auto, ___ hij heeft nu niet genoeg spaargeld.",
         "answer": "want"
       },
       {
         "id": "m_ex_071_2",
-        "sentenceNl": "Zij fietst elke dag naar haar werk ___ het gezond is voor haar lichaam.",
+        "sentenceNl": "Zij fietst elke dag naar haar werk ___ het gezond is.",
         "answer": "omdat"
       },
       {
         "id": "m_ex_071_3",
-        "sentenceNl": "Het vriest buiten hard, ___ doe je warme wanten aan.",
+        "sentenceNl": "Het vriest buiten hard, ___ doe je warme handschoenen aan.",
         "answer": "dus"
       },
       {
         "id": "m_ex_071_4",
-        "sentenceNl": "We gingen toch wandelen in het bos, ___ het zachtjes regende.",
-        "answer": "hoewel"
+        "sentenceNl": "We gingen snel naar binnen ___ het begon te regenen.",
+        "answer": "toen"
       },
       {
         "id": "m_ex_071_5",
-        "sentenceNl": "Weet je niet ___ Jan vanavond ook naar het feestje komt?",
+        "sentenceNl": "Ik vraag me af ___ Jan vanavond ook naar het feestje komt.",
         "answer": "of"
       }
     ],
     "distractors": [
       "maar",
-      "dat"
+      "ook"
     ],
-    "explanationTr": "'want' özne+fiil dizilimini korur. 'omdat' fiili sona iter. 'dus' sonuç bildirir ve düz dizilim alır. 'hoewel' zıtlık bildirip fiili sona iter. 'of' yan cümlede olup olmadığını bildirir.",
-    "explanationEn": "'want' keeps regular SVO order. 'omdat' sends finite verb to the end. 'dus' indicates result. 'hoewel' means 'although' (subordinate). 'of' means 'whether'.",
+    "explanationTr": "'want' özne+fiil dizilimini korur. 'omdat' fiili sona iter. 'dus' sonuç bildirir. 'toen' geçmişte -dığında anlamındadır. 'of' yan cümlede olup olmadığını bildirir.",
+    "explanationEn": "'want' keeps regular SVO order. 'omdat' sends the verb to the end. 'dus' indicates result. 'toen' means 'when' in the past. 'of' means 'whether'.",
     "difficulty": 5,
-    "quality": 2
+    "quality": 3
   },
   {
     "id": "q_match_extra_072",
@@ -3479,7 +3500,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "police",
       "daily_routine",
-      "continuous"
+      "continuous",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor het beschrijven van een gebeurtenis:",
     "instructionTr": "Olay anını anlatma ve tanıklık ifadelerini eşleştirin.",
@@ -3492,7 +3514,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_072_2",
-        "sentenceNl": "De voorbijganger trad meteen op als betrouwbare ___.",
+        "sentenceNl": "De vrouw zag alles gebeuren en was een belangrijke ___.",
         "answer": "getuige"
       },
       {
@@ -3502,12 +3524,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_072_4",
-        "sentenceNl": "Het incident vond plaats op klaarlichte ___ midden op de markt.",
+        "sentenceNl": "Het ongeluk gebeurde midden op de ___.",
         "answer": "dag"
       },
       {
         "id": "m_ex_072_5",
-        "sentenceNl": "Zij kon zich het gezicht van de dader nog heel scherp ___.",
+        "sentenceNl": "Zij kon zich het gezicht van de man nog heel goed ___.",
         "answer": "herinneren"
       }
     ],
@@ -3515,8 +3537,8 @@ const matchingQuestionsBase = [
       "zag",
       "straat"
     ],
-    "explanationTr": "'hoorde' (duydum), 'getuige' (tanık/görgü tanığı), 'persoonsgegevens' (kişisel kimlik bilgileri), 'op klaarlichte dag' (güpegündüz), 'herinneren' (zich herinneren - hatırlamak).",
-    "explanationEn": "'hoorde' (heard), 'getuige' (witness), 'gegevens' (personal details), 'dag' (klaarlichte dag - broad daylight), 'herinneren' (to remember).",
+    "explanationTr": "'hoorde' (duydum), 'getuige' (tanık), 'persoonsgegevens' (kişisel bilgiler), 'dag' (gün ortasında), 'herinneren' (hatırlamak).",
+    "explanationEn": "'hoorde' (heard), 'getuige' (witness), 'gegevens' (personal details), 'dag' (day), 'herinneren' (to remember).",
     "difficulty": 5,
     "quality": 2
   },
@@ -3528,7 +3550,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "train",
       "police",
-      "lost_found"
+      "lost_found",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor bagage en meldingen:",
     "instructionTr": "Bagaj kaybı ve kayıp eşya bildirimi kelimelerini eşleştirin.",
@@ -3556,65 +3579,16 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_073_5",
-        "sentenceNl": "Zodra uw eigendom gevonden is, ontvangt u een bevestigings___.",
+        "sentenceNl": "Als uw tas gevonden is, ontvangt u een bevestigings___.",
         "answer": "bericht"
       }
     ],
     "distractors": [
-      "spoor",
+      "trein",
       "brief"
     ],
     "explanationTr": "'perron' (peron), 'spoorwegpersoneel' (demiryolu personeli), 'adreslabel' (adres etiketi), 'website' (web sitesi), 'bevestigingsbericht' (onay mesajı).",
     "explanationEn": "'perron' (platform), 'personeel' (staff), 'label' (address label), 'website' (website), 'bericht' (message).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_match_extra_074",
-    "type": "matching",
-    "tags": [
-      "summary_ch16",
-      "summary_ch18",
-      "conjunctions_subclauses",
-      "word_order",
-      "grammar"
-    ],
-    "questionNl": "Kies het juiste voegwoord voor oorzaak, doel of gevolg:",
-    "instructionTr": "Sebep, amaç ve sonuç yan cümle bağlaçlarını eşleştirin.",
-    "instructionEn": "Match conjunctions of cause, purpose, and result.",
-    "items": [
-      {
-        "id": "m_ex_074_1",
-        "sentenceNl": "Zet je fiets goed op slot, ___ niemand hem gemakkelijk kan meenemen.",
-        "answer": "zodat"
-      },
-      {
-        "id": "m_ex_074_2",
-        "sentenceNl": "___ het hard waaide, vielen er veel takken op de weg.",
-        "answer": "Doordat"
-      },
-      {
-        "id": "m_ex_074_3",
-        "sentenceNl": "___ hij geen Nederlands spreekt, vraagt hij om een tolk.",
-        "answer": "Aangezien"
-      },
-      {
-        "id": "m_ex_074_4",
-        "sentenceNl": "We vertrekken vroeg ___ we niet in de file terechtkomen.",
-        "answer": "opdat"
-      },
-      {
-        "id": "m_ex_074_5",
-        "sentenceNl": "Ik ga akkoord met het voorstel, ___ iedereen ermee instemt.",
-        "answer": "mits"
-      }
-    ],
-    "distractors": [
-      "omdat",
-      "als"
-    ],
-    "explanationTr": "'zodat' (böylece/olsun diye - sonuç/amaç), 'Doordat' (dış etken nedeniyle), 'Aangezien' (mademki/-dığı için), 'opdat' (diye/amacıyla), 'mits' (şartıyla).",
-    "explanationEn": "'zodat' (so that), 'Doordat' (due to the fact that), 'Aangezien' (since/seeing that), 'opdat' (in order that), 'mits' (provided that).",
     "difficulty": 5,
     "quality": 2
   },
@@ -3626,11 +3600,12 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "prepositions",
       "housing",
-      "police"
+      "police",
+      "matching"
     ],
-    "questionNl": "Kies het juiste samengestelde voorzetsel of locatieaanduiding:",
-    "instructionTr": "Karmaşık konum ve yer belirteçlerini eşleştirin.",
-    "instructionEn": "Match complex spatial prepositions and location markers.",
+    "questionNl": "Kies het juiste plaatswoord (door, boven, naast, onder, tussen):",
+    "instructionTr": "Konum ve yer belirten kelimeleri (door, boven, naast, onder, tussen) eşleştirin.",
+    "instructionEn": "Match location words (door, boven, naast, onder, tussen) to the sentences.",
     "items": [
       {
         "id": "m_ex_075_1",
@@ -3649,7 +3624,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_075_4",
-        "sentenceNl": "De sleutel lag verstopt ___ een zware bloempot.",
+        "sentenceNl": "De sleutel lag verstopt op de grond ___ de zware bloempot.",
         "answer": "onder"
       },
       {
@@ -3675,7 +3650,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "sports",
       "police",
-      "theft"
+      "theft",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord bij diefstal in een sportcomplex:",
     "instructionTr": "Spor tesisi hırsızlık tutanağı kelimelerini eşleştirin.",
@@ -3688,31 +3664,31 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_076_2",
-        "sentenceNl": "Mijn dure merkhorloge en contant geld zijn helaas ___.",
+        "sentenceNl": "Mijn dure horloge en geld zijn helaas ___.",
         "answer": "verdwenen"
       },
       {
         "id": "m_ex_076_3",
-        "sentenceNl": "De receptioniste belt onmiddellijk met het centrale ___ 0900-8844.",
+        "sentenceNl": "De medewerker belt meteen met het politie___ 0900-8844.",
         "answer": "nummer"
       },
       {
         "id": "m_ex_076_4",
-        "sentenceNl": "Laat nooit waardevolle spullen onbeheerd in de kleedruimte ___.",
+        "sentenceNl": "Laat nooit waardevolle spullen alleen in de kleedkamer ___.",
         "answer": "achter"
       },
       {
         "id": "m_ex_076_5",
-        "sentenceNl": "De beheerder stelt de beelden van de gangcamera direct ter ___.",
-        "answer": "beschikking"
+        "sentenceNl": "De politie bekijkt meteen de beelden van de ___ in de gang.",
+        "answer": "camera"
       }
     ],
     "distractors": [
       "tas",
-      "liggen"
+      "slot"
     ],
-    "explanationTr": "'kluisje' (emanet dolabı), 'verdwenen' (kaybolmuş/yok olmuş), 'nummer' (polis telefon numarası), 'achterlaten' (geride bırakmak: achter), 'ter beschikking' (kullanıma/hizmete sunmak).",
-    "explanationEn": "'kluisje' (locker), 'verdwenen' (disappeared), 'nummer' (number), 'achter' (achterlaten - leave behind), 'beschikking' (ter beschikking - at disposal).",
+    "explanationTr": "'kluisje' (dolap), 'verdwenen' (kaybolmuş), 'nummer' (numara), 'achterlaten' (geride bırakmak), 'camera' (güvenlik kamerası).",
+    "explanationEn": "'kluisje' (locker), 'verdwenen' (disappeared), 'nummer' (number), 'achter' (leave behind), 'camera' (camera).",
     "difficulty": 5,
     "quality": 2
   },
@@ -3724,11 +3700,12 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "subordinate_clauses",
       "word_order",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies de juiste persoonsvorm of voegwoord (let op de inversie na de bijzin!):",
-    "instructionTr": "Cümle başında yan cümle olduğunda ana cümledeki devrik yapıyı (inversiyon) eşleştirin.",
-    "instructionEn": "Match finite verbs or conjunctions in fronted subordinate clauses with inversion.",
+    "questionNl": "Kies het juiste werkwoord (let op de volgorde na het eerste deel!):",
+    "instructionTr": "Cümle başında 'Als/Omdat/Toen' olduğunda sonraki bölümdeki doğru fiili eşleştirin.",
+    "instructionEn": "Match the correct verb in the second part of sentences starting with Als, Omdat, or Toen.",
     "items": [
       {
         "id": "m_ex_077_1",
@@ -3742,28 +3719,28 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_077_3",
-        "sentenceNl": "Toen de politie arriveerde, ___ de dader al gevlucht.",
+        "sentenceNl": "Toen de politie arriveerde, ___ de dief al weg.",
         "answer": "was"
       },
       {
         "id": "m_ex_077_4",
-        "sentenceNl": "Hoewel zij erg moe was, ___ zij toch tot het einde van de film.",
+        "sentenceNl": "Omdat zij erg moe was, ___ zij thuis op de bank.",
         "answer": "bleef"
       },
       {
         "id": "m_ex_077_5",
-        "sentenceNl": "Voordat je de deur dichttrekt, moet je controleren of je je sleutels ___.",
+        "sentenceNl": "Voordat je de deur dichttrekt, moet je kijken of je je sleutels ___.",
         "answer": "hebt"
       }
     ],
     "distractors": [
-      "zullen",
+      "gaat",
       "is"
     ],
-    "explanationTr": "Yan cümle başa gelince ana cümle fiille başlar (inversie): 'gaan we', 'miste hij', 'was de dader', 'bleef zij'. Yan cümle içinde fiil en sondadır: 'sleutels hebt'.",
-    "explanationEn": "When a subordinate clause comes first, the main clause inverts (V-S): 'gaan we', 'miste hij', 'was de dader', 'bleef zij'. Subordinate clause verb at end: 'hebt'.",
+    "explanationTr": "Yan cümle başa gelince ana cümle fiille başlar (inversie): 'gaan we', 'miste hij', 'was de dief', 'bleef zij'. Yan cümle içinde fiil en sondadır: 'sleutels hebt'.",
+    "explanationEn": "When the sub-clause comes first, the main clause starts with the verb (inversion): 'gaan we', 'miste hij', 'was de dief', 'bleef zij'. Sub-clause verb at end: 'hebt'.",
     "difficulty": 5,
-    "quality": 2
+    "quality": 3
   },
   {
     "id": "q_match_extra_078",
@@ -3773,7 +3750,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "police",
       "advice",
-      "safety"
+      "safety",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor preventietips en veiligheid:",
     "instructionTr": "Hırsızlığı önleme ve güvenlik tavsiyeleri kelimelerini eşleştirin.",
@@ -3781,27 +3759,27 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_078_1",
-        "sentenceNl": "Draai altijd de voordeur op slot met een extra nacht___.",
-        "answer": "schoot"
+        "sentenceNl": "Draai altijd de voordeur goed op ___ als je weggaat.",
+        "answer": "slot"
       },
       {
         "id": "m_ex_078_2",
-        "sentenceNl": "Laat bij afwezigheid in de avond een lamp branden om inbrekers af te ___.",
-        "answer": "schrikken"
+        "sentenceNl": "Laat 's avonds een lamp aan als je niet thuis ___.",
+        "answer": "bent"
       },
       {
         "id": "m_ex_078_3",
-        "sentenceNl": "Draag je tas in drukke winkelstraten altijd met de sluiting naar je ___ toe.",
+        "sentenceNl": "Draag je tas in drukke winkelstraten altijd dicht bij je ___.",
         "answer": "lichaam"
       },
       {
         "id": "m_ex_078_4",
-        "sentenceNl": "Noteer unieke kenmerken en serienummers van kostbare ___.",
-        "answer": "apparatuur"
+        "sentenceNl": "Schrijf het framenummer van je nieuwe ___ altijd op voor als hij gestolen wordt.",
+        "answer": "fiets"
       },
       {
         "id": "m_ex_078_5",
-        "sentenceNl": "Bel bij een verdachte situatie direct het alarmnummer ___.",
+        "sentenceNl": "Bel bij een noodgeval direct het alarmnummer ___.",
         "answer": "112"
       }
     ],
@@ -3809,8 +3787,8 @@ const matchingQuestionsBase = [
       "sleutel",
       "politie"
     ],
-    "explanationTr": "'nachtschoot' (emniyet kilidi dili), 'afschrikken' (korkutup caydırmak), 'lichaam' (vücut), 'apparatuur' (elektronik cihazlar), '112' (acil servis numarası).",
-    "explanationEn": "'schoot' (nachtschoot - deadbolt), 'afschrikken' (to deter), 'lichaam' (body), 'apparatuur' (equipment), '112' (emergency number).",
+    "explanationTr": "'slot' (kilit), 'bent' (evde değilken), 'lichaam' (vücut), 'fiets' (bisiklet), '112' (acil servis numarası).",
+    "explanationEn": "'slot' (lock), 'bent' (are), 'lichaam' (body), 'fiets' (bicycle), '112' (emergency number).",
     "difficulty": 5,
     "quality": 2
   },
@@ -3822,35 +3800,36 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "conjunctions_subclauses",
       "daily_routine",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voegwoord van tijd in de bijzin:",
-    "instructionTr": "Zaman belirten bağlaçları (totdat, sinds, nadat, zolang) anlamlarına göre eşleştirin.",
-    "instructionEn": "Match temporal conjunctions (totdat, sinds, nadat, zolang) by meaning.",
+    "questionNl": "Kies het juiste tijdwoord in de zin (totdat, sinds, nadat, als, voordat):",
+    "instructionTr": "Zaman bildiren kelimeleri (totdat, sinds, nadat, als, voordat) anlamlarına göre eşleştirin.",
+    "instructionEn": "Match time words (totdat, sinds, nadat, als, voordat) by meaning.",
     "items": [
       {
         "id": "m_ex_079_1",
-        "sentenceNl": "We wachten in de stationshal ___ de regenbuien helemaal voorbij zijn.",
+        "sentenceNl": "We wachten in de stationshal ___ de regen voorbij is.",
         "answer": "totdat"
       },
       {
         "id": "m_ex_079_2",
-        "sentenceNl": "___ zij in Amsterdam woont, fietst ze elke dag naar de universiteit.",
+        "sentenceNl": "___ zij in Amsterdam woont, fietst ze elke dag naar school.",
         "answer": "Sinds"
       },
       {
         "id": "m_ex_079_3",
-        "sentenceNl": "___ hij zijn ontbijt had opgegeten, poetste hij grondig zijn tanden.",
+        "sentenceNl": "___ hij zijn ontbijt had opgegeten, poetste hij zijn tanden.",
         "answer": "Nadat"
       },
       {
         "id": "m_ex_079_4",
-        "sentenceNl": "Je mag hier gratis parkeren ___ je klant bent van de supermarkt.",
-        "answer": "zolang"
+        "sentenceNl": "Je mag hier alleen gratis parkeren ___ je eerst een kaartje bij de kassa haalt.",
+        "answer": "als"
       },
       {
         "id": "m_ex_079_5",
-        "sentenceNl": "Controleer je reisinformatie ___ je vertrekt van huis.",
+        "sentenceNl": "Controleer de vertrektijd ___ je vertrekt van huis.",
         "answer": "voordat"
       }
     ],
@@ -3858,56 +3837,8 @@ const matchingQuestionsBase = [
       "toen",
       "omdat"
     ],
-    "explanationTr": "'totdat' (-e kadar), 'Sinds' (-den beri), 'Nadat' (-dikten sonra), 'zolang' (-dığı sürece), 'voordat' (-meden önce).",
-    "explanationEn": "'totdat' (until), 'Sinds' (since), 'Nadat' (after), 'zolang' (as long as), 'voordat' (before).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_match_extra_080",
-    "type": "matching",
-    "tags": [
-      "summary_ch14",
-      "summary_ch18",
-      "police",
-      "indirect_questions"
-    ],
-    "questionNl": "Kies het juiste woord voor de afronding van een politiemelding:",
-    "instructionTr": "Polis ifade tutanağı ve işlemin tamamlanması terimlerini eşleştirin.",
-    "instructionEn": "Match terms completing a formal police report.",
-    "items": [
-      {
-        "id": "m_ex_080_1",
-        "sentenceNl": "Wilt u uw verklaring zorgvuldig doorlezen en hieronder uw handtekening ___?",
-        "answer": "zetten"
-      },
-      {
-        "id": "m_ex_080_2",
-        "sentenceNl": "U krijgt een officiële kopie van het proces-___ mee naar huis.",
-        "answer": "verbaal"
-      },
-      {
-        "id": "m_ex_080_3",
-        "sentenceNl": "Kunt u aangeven hoe laat het misdrijf precies heeft ___?",
-        "answer": "plaatsgevonden"
-      },
-      {
-        "id": "m_ex_080_4",
-        "sentenceNl": "De recherche onderzoekt of er bruikbare sporen op de plaats delict zijn ___.",
-        "answer": "gevonden"
-      },
-      {
-        "id": "m_ex_080_5",
-        "sentenceNl": "Heeft u nog verdere vragen over de verdere ___ van het onderzoek?",
-        "answer": "procedure"
-      }
-    ],
-    "distractors": [
-      "maken",
-      "aangifte"
-    ],
-    "explanationTr": "'handtekening zetten' (imza atmak), 'proces-verbaal' (resmi tutanak), 'plaatsgevonden' (meydana gelmiş), 'gevonden' (bulunmuş izler), 'procedure' (soruşturma süreci/prosedürü).",
-    "explanationEn": "'zetten' (handtekening zetten - to sign), 'verbaal' (proces-verbaal - official report), 'plaatsgevonden' (taken place), 'gevonden' (found traces), 'procedure' (procedure).",
+    "explanationTr": "'totdat' (-e kadar), 'Sinds' (-den beri), 'Nadat' (-dikten sonra), 'als' (eğer), 'voordat' (-meden önce).",
+    "explanationEn": "'totdat' (until), 'Sinds' (since), 'Nadat' (after), 'als' (if), 'voordat' (before).",
     "difficulty": 5,
     "quality": 2
   },
@@ -3919,11 +3850,12 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "irregular_verbs",
       "verbs_present",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies de juiste vorm van het onregelmatige werkwoord in de tegenwoordige tijd:",
-    "instructionTr": "Yüksek sıklıklı düzensiz fiillerin şimdiki zaman çekimlerini eşleştirin.",
-    "instructionEn": "Match high-frequency irregular verbs in the present tense.",
+    "questionNl": "Kies het juiste werkwoord voor nu (zijn, doen, gaan, hebben, zien):",
+    "instructionTr": "Sık kullanılan fiillerin şimdiki zaman çekimlerini eşleştirin.",
+    "instructionEn": "Match common verbs in the present tense.",
     "items": [
       {
         "id": "m_ex_081_1",
@@ -3968,11 +3900,12 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "irregular_verbs",
       "past_tenses",
-      "food"
+      "food",
+      "matching"
     ],
-    "questionNl": "Kies de juiste verleden tijdsvorm van het onregelmatige werkwoord:",
-    "instructionTr": "Yemek ve alışveriş fiillerinin geçmiş zaman (imperfectum) hallerini eşleştirin.",
-    "instructionEn": "Match simple past (imperfectum) irregular verbs for food and purchases.",
+    "questionNl": "Kies het juiste werkwoord in de verleden tijd (eten, drinken en kopen):",
+    "instructionTr": "Yemek ve alışveriş fiillerinin geçmiş zaman hallerini eşleştirin.",
+    "instructionEn": "Match past-tense verbs for food and purchases.",
     "items": [
       {
         "id": "m_ex_082_1",
@@ -4001,8 +3934,8 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "kochten",
-      "at"
+      "dronken",
+      "sliepen"
     ],
     "explanationTr": "'kopen' -> kocht, 'eten' çoğul -> aten, 'drinken' -> dronk, 'nemen' -> nam, 'geven' -> gaf.",
     "explanationEn": "'kopen' -> kocht (bought), 'eten' plural -> aten (ate), 'drinken' -> dronk (drank), 'nemen' -> nam (took), 'geven' -> gaf (gave).",
@@ -4017,11 +3950,12 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "adjectives",
       "comparatives",
-      "adjectives_inflection"
+      "adjectives_inflection",
+      "matching"
     ],
-    "questionNl": "Kies de juiste vorm van het bijvoeglijk naamwoord:",
-    "instructionTr": "Sıfat çekimi (-e eki kuralı) ve karşılaştırma derecelerini eşleştirin.",
-    "instructionEn": "Match inflected adjectives and comparative/superlative forms.",
+    "questionNl": "Kies het juiste beschrijvende woord (mooi, duurder, beste, snelste):",
+    "instructionTr": "Kelimeye göre '-e' eki alan veya karşılaştırma yapan kelimeleri eşleştirin.",
+    "instructionEn": "Match describing words (with/without -e) and comparison forms.",
     "items": [
       {
         "id": "m_ex_083_1",
@@ -4035,7 +3969,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_083_3",
-        "sentenceNl": "Dit hotel is veel ___ dan de jeugdherberg.",
+        "sentenceNl": "Dit hotel kost 200 euro per nacht en is dus veel ___ dan de jeugdherberg.",
         "answer": "duurder"
       },
       {
@@ -4066,11 +4000,12 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "irregular_verbs",
       "past_tenses",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voltooid deelwoord (perfectum):",
-    "instructionTr": "Düzensiz fiillerin geçmiş zaman ortaçlarını (voltooid deelwoord) eşleştirin.",
-    "instructionEn": "Match irregular past participles in the present perfect tense.",
+    "questionNl": "Kies het juiste woord in de verleden tijd (gebleven, gebroken, gelopen):",
+    "instructionTr": "'Hebben' veya 'zijn' ile kullanılan geçmiş zaman (ge-/ver-) kelimelerini eşleştirin.",
+    "instructionEn": "Match past-tense verb forms (with ge-/ver-) used with 'hebben' or 'zijn'.",
     "items": [
       {
         "id": "m_ex_084_1",
@@ -4099,11 +4034,11 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "geweest",
+      "gedaan",
       "gemaakt"
     ],
-    "explanationTr": "'blijven' -> zijn gebleven, 'breken' -> heeft gebroken, 'lopen' -> heeft gelopen, 'vinden' -> heeft gevonden, 'verliezen' -> heeft verloren.",
-    "explanationEn": "'gebleven' (stayed), 'gebroken' (broken), 'gelopen' (walked), 'gevonden' (found), 'verloren' (lost).",
+    "explanationTr": "Perfectum (geçmiş zaman): 'blijven' -> zijn gebleven, 'breken' -> heeft gebroken, 'lopen' -> heeft gelopen, 'vinden' -> heeft gevonden, 'verliezen' -> heeft verloren.",
+    "explanationEn": "Perfectum (past): 'gebleven' (stayed), 'gebroken' (broken), 'gelopen' (walked), 'gevonden' (found), 'verloren' (lost).",
     "difficulty": 4,
     "quality": 2
   },
@@ -4115,11 +4050,12 @@ const matchingQuestionsBase = [
       "summary_ch12",
       "separable_verbs",
       "reflexive_verbs",
-      "routine"
+      "routine",
+      "matching"
     ],
-    "questionNl": "Kies het juiste deelwoord of voornaamwoord bij reflexieve en scheidbare werkwoorden:",
-    "instructionTr": "Dönüşlü ve ayrılabilen fiillerin birleşim ve parçalarını eşleştirin.",
-    "instructionEn": "Match particles and pronouns in reflexive and separable verbs.",
+    "questionNl": "Kies het juiste korte woordje (zich, op, aan, mee) of werkwoord:",
+    "instructionTr": "Cümledeki boşluğa uyan kısa kelimeyi veya fiil parçasını (zich, op, aan, mee) eşleştirin.",
+    "instructionEn": "Match the missing word or verb part (zich, op, aan, uitgenodigd, mee) in each sentence.",
     "items": [
       {
         "id": "m_ex_085_1",
@@ -4164,11 +4100,12 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "irregular_verbs",
       "past_tenses",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies de juiste sterke verleden tijd (klinkerverandering van lange ij naar ee):",
-    "instructionTr": "Kök sesli değişimi (ij -> ee) gösteren düzensiz geçmiş zaman fiillerini eşleştirin.",
-    "instructionEn": "Match strong past tense verbs with ij -> ee vowel change.",
+    "questionNl": "Kies het juiste werkwoord in de verleden tijd (reed, schreef, sneed, keken, bleef):",
+    "instructionTr": "Geçmiş zamanda ses değişimi (ij -> ee) gösteren fiilleri eşleştirin.",
+    "instructionEn": "Match past-tense verbs showing the ij -> ee vowel change.",
     "items": [
       {
         "id": "m_ex_086_1",
@@ -4200,8 +4137,8 @@ const matchingQuestionsBase = [
       "reedt",
       "keek"
     ],
-    "explanationTr": "'rijden' -> reed, 'schrijven' -> schreef, 'snijden' -> sneed, 'kijken' çoğul -> keken, 'blijven' -> bleef.",
-    "explanationEn": "'reed' (rode), 'schreef' (wrote), 'sneed' (sliced), 'keken' (plural watched), 'bleef' (stayed).",
+    "explanationTr": "Düzensiz fiillerin geçmiş zamanı (imperfectum): 'rijden' -> reed, 'schrijven' -> schreef, 'snijden' -> sneed, 'kijken' çoğul -> keken, 'blijven' -> bleef.",
+    "explanationEn": "Irregular past tense (imperfectum): 'reed' (rode), 'schreef' (wrote), 'sneed' (sliced), 'keken' (plural watched), 'bleef' (stayed).",
     "difficulty": 4,
     "quality": 2
   },
@@ -4213,11 +4150,12 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "prepositions",
       "verbs",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste vaste voorzetsel bij het werkwoord:",
-    "instructionTr": "Hollandacada fiillerle birlikte kullanılan sabit edatları (vaste voorzetsels) eşleştirin.",
-    "instructionEn": "Match fixed prepositions that belong to specific Dutch verbs.",
+    "questionNl": "Kies het juiste woord bij het werkwoord (op, van, aan, met, naar):",
+    "instructionTr": "Hollandacada fiillerle birlikte kullanılan sabit kelimeleri (op, van, aan, met, naar) eşleştirin.",
+    "instructionEn": "Match fixed words (op, van, aan, met, naar) that belong with specific Dutch verbs.",
     "items": [
       {
         "id": "m_ex_087_1",
@@ -4255,55 +4193,6 @@ const matchingQuestionsBase = [
     "quality": 2
   },
   {
-    "id": "q_match_extra_088",
-    "type": "matching",
-    "tags": [
-      "summary_ch16",
-      "summary_ch18",
-      "conjunctions_subclauses",
-      "word_order",
-      "grammar"
-    ],
-    "questionNl": "Kies het juiste onderschikkende voegwoord voor de bijzin:",
-    "instructionTr": "İleri düzey yan cümle bağlaçlarını (hoewel, tenzij, zolang, mits, zodra) eşleştirin.",
-    "instructionEn": "Match advanced subordinating conjunctions in complex sentences.",
-    "items": [
-      {
-        "id": "m_ex_088_1",
-        "sentenceNl": "We gaan morgen picknicken in het park, ___ het hevig gaat onweren.",
-        "answer": "tenzij"
-      },
-      {
-        "id": "m_ex_088_2",
-        "sentenceNl": "___ de leraar het lokaal binnenkwam, werd iedereen stil.",
-        "answer": "Zodra"
-      },
-      {
-        "id": "m_ex_088_3",
-        "sentenceNl": "___ hij hard studeerde, haalde hij toch een magere voldoende.",
-        "answer": "Hoewel"
-      },
-      {
-        "id": "m_ex_088_4",
-        "sentenceNl": "Je mag me altijd bellen ___ er een noodgeval is.",
-        "answer": "mits"
-      },
-      {
-        "id": "m_ex_088_5",
-        "sentenceNl": "___ de baby slaapt, moeten we zachtjes praten in huis.",
-        "answer": "Zolang"
-      }
-    ],
-    "distractors": [
-      "omdat",
-      "wanneer"
-    ],
-    "explanationTr": "'tenzij' (-medikçe / aksi olmadıkça), 'Zodra' (yapar yapmaz / anında), 'Hoewel' (-e rağmen), 'mits' (şartıyla), 'Zolang' (-dığı müddetçe).",
-    "explanationEn": "'tenzij' (unless), 'Zodra' (as soon as), 'Hoewel' (although), 'mits' (provided that), 'Zolang' (as long as).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
     "id": "q_match_extra_089",
     "type": "matching",
     "tags": [
@@ -4311,11 +4200,12 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "continuous",
       "grammar",
-      "verbs"
+      "verbs",
+      "matching"
     ],
-    "questionNl": "Kies het juiste positiewerkwoord of te-constructie voor een continue handeling:",
-    "instructionTr": "Konum fiilleriyle süreklilik bildiren ('staan/zitten/liggen/lopen + te + mastar') kalıplarını eşleştirin.",
-    "instructionEn": "Match position verbs expressing continuous action (staan/zitten/liggen/lopen + te + infinitive).",
+    "questionNl": "Kies het juiste woord voor wat iemand aan het doen is (staan/zitten/liggen/lopen + te):",
+    "instructionTr": "'Staan/zitten/liggen/lopen + te' yapısıyla süren bir işi anlatan kelimeleri eşleştirin.",
+    "instructionEn": "Match words expressing an ongoing action (staan/zitten/liggen/lopen + te + verb).",
     "items": [
       {
         "id": "m_ex_089_1",
@@ -4324,7 +4214,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_089_2",
-        "sentenceNl": "Waarom ___ jullie daar zo lang in de kou te praten?",
+        "sentenceNl": "De mensen bij de bushalte hebben geen stoel; waarom ___ jullie daar zo lang in de kou te praten?",
         "answer": "staan"
       },
       {
@@ -4339,13 +4229,13 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_089_5",
-        "sentenceNl": "Hij zat gisteravond urenlang een verslag te ___ voor zijn werk.",
+        "sentenceNl": "Hij zat gisteravond op zijn toetsenbord een lang verslag te ___ voor zijn werk.",
         "answer": "typen"
       }
     ],
     "distractors": [
-      "werken",
-      "zitten"
+      "koken",
+      "fietsen"
     ],
     "explanationTr": "Süreklilik yapıları: 'zit te lezen' (oturmuş okuyor), 'staan te praten' (ayakta konuşuyorlar), 'ligt te slapen' (uzanmış uyuyor), 'loopt te zoeken' (dolanıp arıyor), 'zat te typen' (yazıyordu).",
     "explanationEn": "'lezen' (sitting reading), 'staan' (standing talking), 'slapen' (lying sleeping), 'zoeken' (walking around looking for), 'typen' (sitting typing).",
@@ -4360,11 +4250,12 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "irregular_verbs",
       "past_tenses",
-      "grammar"
+      "grammar",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voltooid deelwoord dat het hulpwerkwoord 'zijn' vereist:",
-    "instructionTr": "'Zijn' yardımcı fiili alan durum değişikliği ve hareket fiillerinin ortaçlarını eşleştirin.",
-    "instructionEn": "Match past participles requiring the auxiliary 'zijn' (change of state/motion).",
+    "questionNl": "Kies het juiste woord bij 'zijn' in de verleden tijd (vertrokken, aangekomen, gevallen):",
+    "instructionTr": "'Zijn' ile kullanılan geçmiş zaman kelimelerini doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match past-tense verb forms that are used with 'zijn'.",
     "items": [
       {
         "id": "m_ex_090_1",
@@ -4373,31 +4264,31 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ex_090_2",
-        "sentenceNl": "Wij zijn na een vermoeiende reis veilig en wel thuis ___.",
+        "sentenceNl": "Wij zijn na een lange reis veilig thuis ___.",
         "answer": "aangekomen"
       },
       {
         "id": "m_ex_090_3",
-        "sentenceNl": "De kleine jongen is van zijn fietsje ___ en heeft een schaafwond.",
+        "sentenceNl": "De kleine jongen is van zijn fietsje ___ en heeft pijn aan zijn knie.",
         "answer": "gevallen"
       },
       {
         "id": "m_ex_090_4",
-        "sentenceNl": "De prijzen van huizen zijn in deze wijk het afgelopen jaar flink ___.",
+        "sentenceNl": "De prijzen van huizen zijn in deze wijk dit jaar flink ___.",
         "answer": "gestegen"
       },
       {
         "id": "m_ex_090_5",
-        "sentenceNl": "Haar geliefde oma is vorige maand op hoge leeftijd vredig ___.",
-        "answer": "overleden"
+        "sentenceNl": "Mijn neef is vorige maand naar een andere stad ___.",
+        "answer": "verhuisd"
       }
     ],
     "distractors": [
       "gemaakt",
       "geweest"
     ],
-    "explanationTr": "'vertrekken' -> is vertrokken, 'aankomen' -> zijn aangekomen, 'vallen' -> is gevallen, 'stijgen' -> zijn gestegen, 'overlijden' -> is overleden ('zijn' ile çekimlenirler).",
-    "explanationEn": "'vertrokken' (departed), 'aangekomen' (arrived), 'gevallen' (fallen), 'gestegen' (risen), 'overleden' (passed away) all conjugate with 'zijn'.",
+    "explanationTr": "'vertrekken' -> is vertrokken, 'aankomen' -> zijn aangekomen, 'vallen' -> is gevallen, 'stijgen' -> zijn gestegen, 'verhuizen' -> is verhuisd ('zijn' ile kullanılır).",
+    "explanationEn": "'vertrokken' (departed), 'aangekomen' (arrived), 'gevallen' (fallen), 'gestegen' (risen), 'verhuisd' (moved house) all use 'zijn'.",
     "difficulty": 5,
     "quality": 2
   },
@@ -4409,7 +4300,8 @@ const matchingQuestionsBase = [
       "summary_ch4",
       "daily_routine",
       "afspraak",
-      "canteen"
+      "canteen",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de eerste stappen van een nieuwkomer:",
     "instructionTr": "Hollanda'ya yerleşme ve belediye işlemleri ile ilgili kelimeleri eşleştirin.",
@@ -4458,7 +4350,8 @@ const matchingQuestionsBase = [
       "summary_ch6",
       "restaurant",
       "canteen",
-      "bestellen"
+      "bestellen",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor horecabezoek en bediening:",
     "instructionTr": "Kafe-restoran diyaloğu ve servis terimlerini eşleştirin.",
@@ -4491,7 +4384,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "mensen",
+      "tafel",
       "bier"
     ],
     "explanationTr": "'personen' (kişilik masa), 'dagschotel' (günün yemeği), 'melk' (süt), 'complimenten' (şefe övgüler), 'vriendelijke' (güler yüzlü servis).",
@@ -4507,7 +4400,8 @@ const matchingQuestionsBase = [
       "summary_ch8",
       "housing",
       "colors",
-      "shopping"
+      "shopping",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor woningdecoratie en meubels:",
     "instructionTr": "Ev dekorasyonu, mobilya ölçüleri ve renk uyumunu eşleştirin.",
@@ -4556,7 +4450,8 @@ const matchingQuestionsBase = [
       "summary_ch10",
       "bike",
       "health",
-      "weather"
+      "weather",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor herfstdagen en de fiets:",
     "instructionTr": "Sonbahar hava koşulları, bisiklet bakımı ve bağışıklık terimlerini eşleştirin.",
@@ -4605,7 +4500,8 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "health",
       "visiting_friends",
-      "advice"
+      "advice",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor ziekenzorg en medicijngebruik:",
     "instructionTr": "Hastalık bakımı, ilaç talimatları ve destek ifadelerini eşleştirin.",
@@ -4654,7 +4550,8 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "sports",
       "bike",
-      "future_zullen"
+      "future_zullen",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor sportieve buitenactiviteiten:",
     "instructionTr": "Açık hava sporları, koşu ve bisiklet rotası kelimelerini eşleştirin.",
@@ -4662,36 +4559,36 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_096_1",
-        "sentenceNl": "Op zondagochtend trek ik mijn hardloop___ aan voor een ronde door het park.",
+        "sentenceNl": "Op zondagochtend trek ik mijn sport___ aan voor een ronde door het park.",
         "answer": "schoenen"
       },
       {
         "id": "m_ex_096_2",
-        "sentenceNl": "We volgen een prachtige fietsroute dwars door de Noordzeekust___.",
-        "answer": "duinen"
+        "sentenceNl": "We fietsen een mooie route langs het brede ___.",
+        "answer": "strand"
       },
       {
         "id": "m_ex_096_3",
-        "sentenceNl": "Neem altijd een bidon met sportdrank mee om je dorst te ___.",
-        "answer": "lessen"
+        "sentenceNl": "Neem altijd een fles water mee om onderweg genoeg te ___.",
+        "answer": "drinken"
       },
       {
         "id": "m_ex_096_4",
-        "sentenceNl": "Regelmatige beweging geeft je meer energie en verlaagt je stress___.",
-        "answer": "niveau"
+        "sentenceNl": "Sporten geeft je meer energie en is goed voor je ___.",
+        "answer": "gezondheid"
       },
       {
         "id": "m_ex_096_5",
-        "sentenceNl": "Volgende maand ___ we meedoen aan een fietstocht van tachtig kilometer.",
+        "sentenceNl": "Volgende maand ___ we meedoen aan een lange fietstocht.",
         "answer": "gaan"
       }
     ],
     "distractors": [
-      "kleren",
-      "zullen"
+      "fiets",
+      "gaat"
     ],
-    "explanationTr": "'schoenen' (hardloopschoenen - koşu ayakkabıları), 'duinen' (kumullar / Noordzeeduinen), 'lessen' (dorst lessen - susuzluğunu gidermek), 'niveau' (stressniveau - stres seviyesi), 'gaan meedoen' (katılacağız).",
-    "explanationEn": "'schoenen' (running shoes), 'duinen' (coastal dunes), 'lessen' (to quench thirst), 'niveau' (stress level), 'gaan' (are going to).",
+    "explanationTr": "'schoenen' (sportschoenen - spor ayakkabıları), 'strand' (plaj), 'drinken' (içmek), 'gezondheid' (sağlık), 'gaan meedoen' (katılacağız).",
+    "explanationEn": "'schoenen' (sports shoes), 'strand' (beach), 'drinken' (to drink), 'gezondheid' (health), 'gaan' (are going to).",
     "difficulty": 4,
     "quality": 2
   },
@@ -4703,7 +4600,8 @@ const matchingQuestionsBase = [
       "summary_ch15",
       "birthdays",
       "train",
-      "travel"
+      "travel",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor een treinreis naar een feest:",
     "instructionTr": "Aile kutlamasına trenle gitme ve seyahat terimlerini eşleştirin.",
@@ -4737,7 +4635,7 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "perron",
-      "gesproken"
+      "gekocht"
     ],
     "explanationTr": "'station' (istasyon), 'geschenk' (hediye), 'reis' (yolculuk), 'fluisteren' (fısıldamak), 'gezien' (görmüştük).",
     "explanationEn": "'station' (station), 'geschenk' (gift), 'reis' (journey), 'fluisteren' (to whisper), 'gezien' (seen).",
@@ -4752,7 +4650,8 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "cinema",
       "culture",
-      "living"
+      "living",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor weekendactiviteiten en gezelligheid:",
     "instructionTr": "Hafta sonu etkinlikleri, sanat ve samimi sohbet kelimelerini eşleştirin.",
@@ -4760,35 +4659,35 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_ex_098_1",
-        "sentenceNl": "Op zaterdagmiddag bezoeken we een boeiende tentoonstelling in het stedelijk ___.",
+        "sentenceNl": "Op zaterdagmiddag bezoeken we een mooie tentoonstelling in het ___.",
         "answer": "museum"
       },
       {
         "id": "m_ex_098_2",
-        "sentenceNl": "Na afloop drinken we een cappuccino in een knus koffie___ op de hoek.",
+        "sentenceNl": "Na afloop drinken we een cappuccino in een gezellig koffie___ op de hoek.",
         "answer": "tentje"
       },
       {
         "id": "m_ex_098_3",
-        "sentenceNl": "Zaterdagavond nodigen Tina en Sam vrienden uit voor een gezellig bord___.",
+        "sentenceNl": "Zaterdagavond nodigen Tina en Sam vrienden uit voor een leuk bord___.",
         "answer": "spel"
       },
       {
         "id": "m_ex_098_4",
-        "sentenceNl": "De sfeer in huis was ontzettend ontspannen en warm van ___.",
+        "sentenceNl": "De nieuwe buurman is altijd aardig en heeft een vriendelijk ___.",
         "answer": "karakter"
       },
       {
         "id": "m_ex_098_5",
-        "sentenceNl": "We hebben tot diep in de nacht zitten kletsen en hard zitten ___.",
+        "sentenceNl": "We hebben de hele avond zitten kletsen en hard zitten ___.",
         "answer": "lachen"
       }
     ],
     "distractors": [
       "theater",
-      "praten"
+      "fietsen"
     ],
-    "explanationTr": "'museum' (müze), 'koffietentje' (küçük şirin kafe), 'bordspel' (kutu oyunu), 'karakter' (sıcak karakterli/atmosferli), 'lachen' (zitten lachen - gülmek).",
+    "explanationTr": "'museum' (müze), 'koffietentje' (küçük şirin kafe), 'bordspel' (kutu oyunu), 'karakter' (karakter/huy), 'lachen' (gülmek).",
     "explanationEn": "'museum' (museum), 'tentje' (koffietentje - coffee shop), 'spel' (bordspel - board game), 'karakter' (character), 'lachen' (laughing).",
     "difficulty": 5,
     "quality": 2
@@ -4801,7 +4700,8 @@ const matchingQuestionsBase = [
       "summary_ch18",
       "police",
       "emergency",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor noodsituaties en hulpverlening:",
     "instructionTr": "Acil durumlar, itfaiye/polis ve ilk yardım kelimelerini eşleştirin.",
@@ -4835,59 +4735,10 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "politie",
-      "kwam"
+      "ging"
     ],
     "explanationTr": "'112' (acil numara), 'ambulance' (ambulans), 'doorgeven' (bildirmek: geef door), 'sirenes' (sirenler), 'was' (ter plekke was - olay yerindeydi).",
     "explanationEn": "'112' (emergency dispatch), 'ambulance' (ambulance), 'door' (doorgeven - pass on/report), 'sirenes' (sirens), 'was' (was on the scene).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
-    "id": "q_match_extra_100",
-    "type": "matching",
-    "tags": [
-      "summary_ch15",
-      "summary_ch18",
-      "train",
-      "police",
-      "subordinate_clauses"
-    ],
-    "questionNl": "Kies het juiste woord voor de afronding van alle thema's (reis, veiligheid en maatschappij):",
-    "instructionTr": "Tüm temaların (seyahat, emniyet, resmi işlemler ve dil kuralları) büyük sentezini eşleştirin.",
-    "instructionEn": "Match the culminating grand synthesis of travel, civic safety, and sentence structures.",
-    "items": [
-      {
-        "id": "m_ex_100_1",
-        "sentenceNl": "Nederland staat bekend om zijn uitstekende fietspaden en modern openbaar ___.",
-        "answer": "vervoer"
-      },
-      {
-        "id": "m_ex_100_2",
-        "sentenceNl": "Als burger moet je je altijd kunnen legitimeren met een geldig identiteits___.",
-        "answer": "bewijs"
-      },
-      {
-        "id": "m_ex_100_3",
-        "sentenceNl": "De politie helpt slachtoffers door het opmaken van een officieel ___.",
-        "answer": "proces-verbaal"
-      },
-      {
-        "id": "m_ex_100_4",
-        "sentenceNl": "Het is belangrijk de taal te leren ___ je optimaal kunt meedoen in de samenleving.",
-        "answer": "zodat"
-      },
-      {
-        "id": "m_ex_100_5",
-        "sentenceNl": "Gefeliciteerd met je inzet, je hebt het cursusniveau met succes ___!",
-        "answer": "afgerond"
-      }
-    ],
-    "distractors": [
-      "station",
-      "gehaald"
-    ],
-    "explanationTr": "'openbaar vervoer' (toplu taşıma), 'identiteitsbewijs' (kimlik belgesi), 'proces-verbaal' (resmi tutanak), 'zodat' (böylece/katılabilmek amacıyla), 'afgerond' (başarıyla tamamladı).",
-    "explanationEn": "'vervoer' (public transport), 'bewijs' (ID card/proof of identity), 'proces-verbaal' (official police report), 'zodat' (so that), 'afgerond' (completed).",
     "difficulty": 5,
     "quality": 2
   },
@@ -4897,7 +4748,8 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch1",
       "kennismaking",
-      "begroeting"
+      "begroeting",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor elke zin:",
     "instructionTr": "Aşağıdaki cümlelerdeki boşlukları kelime havuzundaki doğru kelimelerle eşleştirin.",
@@ -4944,7 +4796,8 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch2",
       "verbs_present",
-      "canteen"
+      "canteen",
+      "matching"
     ],
     "questionNl": "Vul het juiste werkwoord in:",
     "instructionTr": "Her cümle için uygun şimdiki zaman fiilini havuzdan seçin.",
@@ -4972,7 +4825,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ch2_5",
-        "sentenceNl": "Zij (meervoud) ___ elke dag nieuwe woorden.",
+        "sentenceNl": "De studenten ___ elke dag nieuwe woorden.",
         "answer": "leren"
       }
     ],
@@ -4980,8 +4833,8 @@ const matchingQuestionsBase = [
       "slaapt",
       "wonen"
     ],
-    "explanationTr": "Özne-fiil uyumu: 'ik drink' (kök), 'jij staat' (stam+t), 'de docent stelt' (hij -> stam+t), 'wij eten' (çoğul -> mastar), 'zij leren' (çoğul -> mastar).",
-    "explanationEn": "Subject-verb agreement: 'ik drink' (stem), 'jij staat' (stem+t), 'de docent stelt' (stem+t), 'wij eten' (plural infinitive), 'zij leren' (plural infinitive).",
+    "explanationTr": "Özne-fiil uyumu: 'ik drink' (kök), 'jij staat' (kök+t), 'de docent stelt' (hij -> kök+t), 'wij eten' (çoğul), 'de studenten leren' (çoğul).",
+    "explanationEn": "Subject-verb agreement: 'ik drink' (stem), 'jij staat' (stem+t), 'de docent stelt' (stem+t), 'wij eten' (plural), 'de studenten leren' (plural).",
     "difficulty": 2,
     "quality": 2
   },
@@ -4991,7 +4844,8 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch4",
       "directions",
-      "traffic"
+      "traffic",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de routebeschrijving:",
     "instructionTr": "Yol tarifi cümlelerindeki boşlukları uygun kelimelerle doldurun.",
@@ -5038,7 +4892,8 @@ const matchingQuestionsBase = [
     "tags": [
       "summary_ch8",
       "housing",
-      "makelaar"
+      "makelaar",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord over de woning:",
     "instructionTr": "Ev kiralama ve konut ile ilgili cümleleri doğru kelimelerle tamamlayın.",
@@ -5051,7 +4906,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_ch8_2",
-        "sentenceNl": "Het appartement heeft een ruime ___ met veel licht.",
+        "sentenceNl": "In de ruime ___ staat een grote bank en een televisie.",
         "answer": "woonkamer"
       },
       {
@@ -5084,11 +4939,12 @@ const matchingQuestionsBase = [
     "type": "matching",
     "tags": [
       "prepositions",
-      "word_order"
+      "word_order",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voorzetsel:",
-    "instructionTr": "Cümlelerdeki boşlukları doğru edatlar (voorzetsels) ile eşleştirin.",
-    "instructionEn": "Match the blanks in the sentences with the correct prepositions.",
+    "questionNl": "Kies het juiste korte verbindingswoord (met, naar, op, in, voor):",
+    "instructionTr": "Cümlelerdeki boşlukları doğru yer ve yön kelimeleri (met, naar, op, in, voor) ile eşleştirin.",
+    "instructionEn": "Match the blanks in the sentences with the correct small words (met, naar, op, in, voor).",
     "items": [
       {
         "id": "m_prep_1",
@@ -5133,7 +4989,8 @@ const matchingQuestionsBase = [
       "summary_ch2",
       "summary_ch3",
       "verbs_present",
-      "kennismaking"
+      "kennismaking",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor elke zin (Hoofdstuk 1-3):",
     "instructionTr": "Cümlelerdeki boşlukları tanışma, kafe ve zaman kalıplarına göre doğru kelimelerle doldurun.",
@@ -5146,7 +5003,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_1_3_2",
-        "sentenceNl": "De les begint om kwart over ___.",
+        "sentenceNl": "De ochtendles begint om kwart over ___ (09:15).",
         "answer": "negen"
       },
       {
@@ -5184,11 +5041,12 @@ const matchingQuestionsBase = [
       "word_order",
       "inversion",
       "negation",
-      "verbs_present"
+      "verbs_present",
+      "matching"
     ],
-    "questionNl": "Vul het juiste woord in voor zinsbouw en ontkenning:",
-    "instructionTr": "Cümle dizilimi (inversie), soru ve olumsuzluk (niet/geen) kurallarına göre doğru kelimeleri eşleştirin.",
-    "instructionEn": "Match the correct words according to word order (inversion), questions, and negation rules.",
+    "questionNl": "Vul het juiste woord in voor woordvolgorde, vragen en niet/geen:",
+    "instructionTr": "Cümle dizilimi, soru ve olumsuzluk (niet/geen) kurallarına göre doğru kelimeleri eşleştirin.",
+    "instructionEn": "Match the correct words according to sentence word order, questions, and 'niet'/'geen'.",
     "items": [
       {
         "id": "m_1_3_g1",
@@ -5212,7 +5070,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_1_3_g5",
-        "sentenceNl": "Het restaurant is op maandag ___ geopend.",
+        "sentenceNl": "Het restaurant is vandaag helaas ___ geopend.",
         "answer": "niet"
       }
     ],
@@ -5223,7 +5081,7 @@ const matchingQuestionsBase = [
     "explanationTr": "Gramer kuralları: Devrik cümlede zaman başa gelince fiil 2. sıraya geçer ('Morgen gaan wij'). Sayılamayan/belirsiz isimde 'geen tijd'. Soru kelimesi 'Waar'. Soru cümlesinde 'jij' fiilden sonra gelince fiildeki -t düşer ('Kom jij'). Sıfat veya zarf olumsuzluğunda 'niet'.",
     "explanationEn": "Grammar rules: Inversion moves verb to 2nd position ('Morgen gaan wij'). 'geen' before indefinite nouns ('geen tijd'). Question word 'Waar'. 'jij' after verb drops -t ('Kom jij'). 'niet' negates adjectives/verbs.",
     "difficulty": 2,
-    "quality": 2
+    "quality": 3
   },
   {
     "id": "q_match_ch3_5_street_market",
@@ -5233,7 +5091,8 @@ const matchingQuestionsBase = [
       "summary_ch4",
       "summary_ch5",
       "directions",
-      "adjectives"
+      "adjectives",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor de stad en de markt (Hoofdstuk 3-5):",
     "instructionTr": "Şehirde yön tarifi ve pazar alışverişiyle ilgili cümleleri doğru kelimelerle tamamlayın.",
@@ -5282,7 +5141,8 @@ const matchingQuestionsBase = [
       "summary_ch5",
       "summary_ch6",
       "modal_verbs",
-      "restaurant"
+      "restaurant",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor vervoer en restaurant (Hoofdstuk 4-6):",
     "instructionTr": "Ulaşım, yol ve restoran siparişiyle ilgili cümleleri uygun kelimelerle eşleştirin.",
@@ -5331,7 +5191,8 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "summary_ch8",
       "clothing",
-      "housing"
+      "housing",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor kleding en wonen (Hoofdstuk 6-8):",
     "instructionTr": "Kıyafet alışverişi, karşılaştırmalar ve ev kiralama cümlelerini uygun kelimelerle tamamlayın.",
@@ -5344,7 +5205,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_6_8_2",
-        "sentenceNl": "De huurder betaalt maandelijks een vaste ___.",
+        "sentenceNl": "Bij het tekenen van het contract betaalt de nieuwe huurder één keer een ___ van 1000 euro.",
         "answer": "borg"
       },
       {
@@ -5380,11 +5241,12 @@ const matchingQuestionsBase = [
       "summary_ch7",
       "summary_ch8",
       "modal_verbs",
-      "prepositions"
+      "prepositions",
+      "matching"
     ],
-    "questionNl": "Vul het juiste modale werkwoord of voorzetsel in:",
-    "instructionTr": "Modale fiiller (mogen, moeten, kunnen) ve yer edatları (onder, aan, op) ile cümleleri eşleştirin.",
-    "instructionEn": "Match the sentences with the correct modal verbs and prepositions of place.",
+    "questionNl": "Vul het juiste woord in (mogen, moeten, kunnen of op, aan, onder):",
+    "instructionTr": "İzin/zorunluluk kelimeleri (mogen, moeten, kunnen) ve yer kelimeleri (onder, aan) ile cümleleri eşleştirin.",
+    "instructionEn": "Match the sentences with the correct words (mogen, moeten, kunnen) and place words (onder, aan).",
     "items": [
       {
         "id": "m_6_8_g1",
@@ -5429,7 +5291,8 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "summary_ch10",
       "health",
-      "bike_repair"
+      "bike_repair",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor gezondheid en fietsreparatie (Hoofdstuk 8-10):",
     "instructionTr": "Doktor randevusu, sağlık şikayetleri ve bisiklet tamiriyle ilgili kelimeleri eşleştirin.",
@@ -5478,15 +5341,16 @@ const matchingQuestionsBase = [
       "summary_ch9",
       "summary_ch10",
       "reflexive_verbs",
-      "er_structures"
+      "er_structures",
+      "matching"
     ],
-    "questionNl": "Vul de juiste vorm van het reflexief pronomen of 'er' in:",
-    "instructionTr": "Dönüşlü zamirler (zich, me, u) ve 'er' yapısı kurallarına uygun kelimeleri seçin.",
-    "instructionEn": "Select the correct reflexive pronouns and 'er' structures for each sentence.",
+    "questionNl": "Vul het juiste woord in (me, je, zich, ons of 'er'):",
+    "instructionTr": "Kişiye göre uygun kelimeyi (zich, me, je, ons) ve 'er' kelimesini seçin.",
+    "instructionEn": "Select the correct word for the person (me, je, zich, ons) or 'er' for each sentence.",
     "items": [
       {
         "id": "m_8_10_g1",
-        "sentenceNl": "Zij voelt ___ de laatste tijd erg gestrest.",
+        "sentenceNl": "Zij voelt ___ de laatste tijd erg moe.",
         "answer": "zich"
       },
       {
@@ -5496,26 +5360,26 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_8_10_g3",
-        "sentenceNl": "Ik verheug ___ ontzettend op onze aanstaande reis.",
+        "sentenceNl": "Ik verheug ___ heel erg op onze reis.",
         "answer": "me"
       },
       {
         "id": "m_8_10_g4",
-        "sentenceNl": "Hoeveel slaapkamers zijn er? Er zijn ___ drie.",
-        "answer": "er"
+        "sentenceNl": "Schrijf ___ op tijd in voor de fietsles!",
+        "answer": "je"
       },
       {
         "id": "m_8_10_g5",
-        "sentenceNl": "Kunt u ___ even ontspannen voor het onderzoek?",
-        "answer": "zich"
+        "sentenceNl": "Wij ontspannen ___ in het weekend graag in de tuin.",
+        "answer": "ons"
       }
     ],
     "distractors": [
-      "ons",
+      "hem",
       "daar"
     ],
-    "explanationTr": "Dönüşlü fiiller: 'zich voelen' (3. tekil için 'zich'), 'zich verheugen op' (ik için 'me'), 'zich ontspannen' (u için 'u' veya 'zich'). 'Er' kullanımı: Belirsiz öznede ('zitten er vijf patiënten') ve sayı belirtirken ('zijn er drie').",
-    "explanationEn": "Reflexive pronouns: 'zich voelen' (3rd person 'zich'), 'zich verheugen op' (1st person 'me'). 'Er' usage: indefinite subject ('zitten er patiënten') and quantified reference ('zijn er drie').",
+    "explanationTr": "Dönüşlü fiillerde özneye göre zamir seçilir: zij -> zich, ik -> me, jij -> je, wij -> ons. Belirsiz özneli cümlelerde 'er' kullanılır ('zitten er vijf patiënten').",
+    "explanationEn": "Match the pronoun to the subject: zij -> zich, ik -> me, jij -> je, wij -> ons. Use 'er' with indefinite subjects ('zitten er vijf patiënten').",
     "difficulty": 4,
     "quality": 2
   },
@@ -5527,7 +5391,8 @@ const matchingQuestionsBase = [
       "summary_ch11",
       "summary_ch12",
       "perfectum",
-      "events"
+      "events",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor feesten en vrije tijd (Hoofdstuk 10-12):",
     "instructionTr": "Doğum günü kutlaması, etkinlikler ve geçmiş zaman cümlelerini doğru kelimelerle tamamlayın.",
@@ -5563,8 +5428,8 @@ const matchingQuestionsBase = [
       "feest",
       "gewerkt"
     ],
-    "explanationTr": "Etkinlik ve geçmiş zaman: 'cadeau' (hediye), 'gepraat' (praten fiilinin perfectum hali: kofschip 't' kuralı), 'tentoonstelling' (sergi), 'gedanst' (dansen -> gedanst), 'geplakt' (plakken -> geplakt: yama yapmak).",
-    "explanationEn": "Event & past tense: 'cadeau' (gift), 'gepraat' (talked, past participle), 'tentoonstelling' (exhibition), 'gedanst' (danced), 'geplakt' (patched the tire).",
+    "explanationTr": "Etkinlik ve geçmiş zaman: 'cadeau' (hediye), 'gepraat' (praten -> gepraat, 't kofschip), 'tentoonstelling' (sergi), 'gedanst' (dansen -> gedanst), 'geplakt' (plakken -> geplakt).",
+    "explanationEn": "Event & past tense: 'cadeau' (gift), 'gepraat' (talked, perfectum), 'tentoonstelling' (exhibition), 'gedanst' (danced), 'geplakt' (patched the tire).",
     "difficulty": 4,
     "quality": 2
   },
@@ -5576,11 +5441,12 @@ const matchingQuestionsBase = [
       "summary_ch12",
       "summary_ch13",
       "irregular_verbs",
-      "perfectum"
+      "perfectum",
+      "matching"
     ],
-    "questionNl": "Kies het juiste onregelmatige voltooid deelwoord (Perfectum):",
-    "instructionTr": "Düzensiz fiillerin 3. hallerini (voltooid deelwoord) uygun cümlelerle eşleştirin.",
-    "instructionEn": "Match the irregular past participles (perfectum) with the appropriate sentences.",
+    "questionNl": "Kies het juiste woord in de verleden tijd (gevlogen, gelezen, gegeten, gevallen, gevonden):",
+    "instructionTr": "'Hebben' veya 'zijn' ile kullanılan geçmiş zaman kelimelerini uygun cümlelerle eşleştirin.",
+    "instructionEn": "Match the past-tense verb forms (used with hebben or zijn) with the appropriate sentences.",
     "items": [
       {
         "id": "m_11_13_1",
@@ -5613,7 +5479,7 @@ const matchingQuestionsBase = [
       "gekocht"
     ],
     "explanationTr": "Düzensiz fiillerin perfectum halleri: 'vliegen' -> 'gevlogen' (zijn ile), 'lezen' -> 'gelezen', 'eten' -> 'gegeten', 'vallen' -> 'gevallen' (zijn ile), 'vinden' -> 'gevonden'.",
-    "explanationEn": "Irregular participles: 'vliegen' -> 'gevlogen' (with zijn), 'lezen' -> 'gelezen', 'eten' -> 'gegeten', 'vallen' -> 'gevallen' (with zijn), 'vinden' -> 'gevonden'.",
+    "explanationEn": "Irregular perfectum forms: 'vliegen' -> 'gevlogen' (with zijn), 'lezen' -> 'gelezen', 'eten' -> 'gegeten', 'vallen' -> 'gevallen' (with zijn), 'vinden' -> 'gevonden'.",
     "difficulty": 4,
     "quality": 2
   },
@@ -5625,11 +5491,12 @@ const matchingQuestionsBase = [
       "summary_ch13",
       "summary_ch14",
       "separable_verbs",
-      "conjunctions"
+      "conjunctions",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voegwoord of sportwoord (Hoofdstuk 12-14):",
-    "instructionTr": "Bağlaçlar (want, omdat) ve spor/arkadaşlık kelimelerini doğru cümlelerle eşleştirin.",
-    "instructionEn": "Match the conjunctions (want, omdat) and sports/friendship vocabulary with the sentences.",
+    "questionNl": "Kies het juiste verbindingswoord of sportwoord (Hoofdstuk 12-14):",
+    "instructionTr": "Bağlantı kelimeleri (want, omdat) ve spor/arkadaşlık kelimelerini doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match the connecting words (want, omdat) and sports/friendship vocabulary with the sentences.",
     "items": [
       {
         "id": "m_12_14_1",
@@ -5674,11 +5541,12 @@ const matchingQuestionsBase = [
       "summary_ch14",
       "summary_ch15",
       "separable_verbs",
-      "train_travel"
+      "train_travel",
+      "matching"
     ],
-    "questionNl": "Kies het juiste woord voor treinreizen en scheidbare werkwoorden:",
-    "instructionTr": "Tren yolculuğu ve ayrılabilen fiiller (scheidbare werkwoorden) kalıplarını eşleştirin.",
-    "instructionEn": "Match the train travel expressions and separable verb particles.",
+    "questionNl": "Kies het juiste woord voor treinreizen en korte werkwoordstukjes (in, op, aan):",
+    "instructionTr": "Tren yolculuğu ve iki parçalı fiillerin (inchecken, opbellen, aantrekken) parçalarını eşleştirin.",
+    "instructionEn": "Match train travel words and split verb parts (in, op, aan).",
     "items": [
       {
         "id": "m_13_15_1",
@@ -5707,7 +5575,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "perron",
+      "halte",
       "uit"
     ],
     "explanationTr": "Ayrılabilen fiiller ve tren seyahati: 'inchecken' (bilet okutmak), 'opbellen' (telefon etmek -> 'belt op'), 'aantrekken' (giymek -> 'trek aan'). 'spoor' (tren rayı/peron numarası), 'vertraging' (rötar/gecikme).",
@@ -5723,11 +5591,12 @@ const matchingQuestionsBase = [
       "summary_ch16",
       "summary_ch17",
       "relative_clauses",
-      "cinema"
+      "cinema",
+      "matching"
     ],
-    "questionNl": "Kies het juiste betrekkelijk voornaamwoord of bioscoopwoord (Hoofdstuk 15-17):",
-    "instructionTr": "İlgi zamirleri (die/dat) ve sinema/film kültürü kelimelerini uygun boşluklara yerleştirin.",
-    "instructionEn": "Match the relative pronouns (die/dat) and cinema vocabulary with the blanks.",
+    "questionNl": "Kies het juiste woord (die of dat) of bioscoopwoord (Hoofdstuk 15-17):",
+    "instructionTr": "Cümledeki 'die/dat' kelimelerini ve sinema/film kelimelerini uygun boşluklara yerleştirin.",
+    "instructionEn": "Match 'die' or 'dat' and cinema vocabulary with the blanks.",
     "items": [
       {
         "id": "m_15_17_1",
@@ -5759,8 +5628,8 @@ const matchingQuestionsBase = [
       "wat",
       "regisseur"
     ],
-    "explanationTr": "İlgi zamirleri: 'de documentaire' (de-woord) olduğu için 'die'. 'het filmfestival' (het-woord) olduğu için 'dat'. Sinema terimleri: 'hoofdrol' (başrol), 'première' (ilk gösterim), 'kassa' (bilet gişesi).",
-    "explanationEn": "Relative pronouns: 'de-words' take 'die' ('de documentaire die'), 'het-words' take 'dat' ('het festival dat'). Cinema terms: 'hoofdrol' (lead role), 'première' (premiere), 'kassa' (box office).",
+    "explanationTr": "'de documentaire' (de-kelimesi) olduğu için 'die', 'het filmfestival' (het-kelimesi) olduğu için 'dat' kullanılır. Sinema terimleri: 'hoofdrol' (başrol), 'première' (ilk gösterim), 'kassa' (bilet gişesi).",
+    "explanationEn": "Use 'die' with de-words ('de documentaire die') and 'dat' with het-words ('het festival dat'). Cinema terms: 'hoofdrol' (lead role), 'première' (premiere), 'kassa' (box office).",
     "difficulty": 5,
     "quality": 2
   },
@@ -5774,11 +5643,12 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "summary_ch18",
       "subordinate_clauses",
-      "word_order"
+      "word_order",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voegwoord voor de bijzin (Subordinate Clauses):",
-    "instructionTr": "Yan cümle (bijzin) bağlaçlarını (dat, omdat, terwijl, als, toen) anlam ve kurallara göre eşleştirin.",
-    "instructionEn": "Match the subordinate clause conjunctions (dat, omdat, terwijl, als, toen) according to grammar and context.",
+    "questionNl": "Kies het juiste verbindingswoord (dat, terwijl, als, omdat, toen — Hoofdstuk 14-18):",
+    "instructionTr": "Cümleleri bağlayan kelimeleri (dat, omdat, terwijl, als, toen) anlam ve kurallara göre eşleştirin.",
+    "instructionEn": "Match the connecting words (dat, omdat, terwijl, als, toen) according to meaning and word order.",
     "items": [
       {
         "id": "m_15_18_g1",
@@ -5797,12 +5667,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_15_18_g4",
-        "sentenceNl": "Zij kwam te laat op het werk ___ de trein uitviel.",
-        "answer": "doordat"
+        "sentenceNl": "Zij kwam te laat op het werk ___ de trein niet reed.",
+        "answer": "omdat"
       },
       {
         "id": "m_15_18_g5",
-        "sentenceNl": "We woonden nog in Utrecht ___ de oorlog uitbrak.",
+        "sentenceNl": "We woonden nog in Utrecht ___ ik klein was.",
         "answer": "toen"
       }
     ],
@@ -5810,8 +5680,8 @@ const matchingQuestionsBase = [
       "want",
       "maar"
     ],
-    "explanationTr": "Yan cümle bağlaçları (fiil cümlenin en sonuna gider): 'dat' (dığını/diğini), 'terwijl' (iken/aynı anda), 'als' (eğer/ise - geniş/gelecek zaman), 'doordat' (nedeniyle/sebep), 'toen' (geçmişte bir an/dığında).",
-    "explanationEn": "Subordinate clause conjunctions (verbs move to the very end): 'dat' (that), 'terwijl' (while), 'als' (if/when), 'doordat' (because of/cause), 'toen' (when, in the past).",
+    "explanationTr": "Yan cümle bağlaçları (bijzin - fiil cümlenin en sonuna gider): 'dat' (-dığını), 'terwijl' (iken), 'als' (eğer/ise), 'omdat' (çünkü), 'toen' (geçmişte bir an/dığında).",
+    "explanationEn": "Sub-clause conjunctions (verbs move to the end): 'dat' (that), 'terwijl' (while), 'als' (if/when), 'omdat' (because), 'toen' (when, in the past).",
     "difficulty": 5,
     "quality": 2
   },
@@ -5823,7 +5693,8 @@ const matchingQuestionsBase = [
       "summary_ch17",
       "summary_ch18",
       "police",
-      "household"
+      "household",
+      "matching"
     ],
     "questionNl": "Kies het juiste woord voor huishouden en politiebureau (Hoofdstuk 16-18):",
     "instructionTr": "Ev işleri ve polis merkezinde şikayet/tutanak bildirme kelimelerini doğru cümlelerle eşleştirin.",
@@ -5865,56 +5736,6 @@ const matchingQuestionsBase = [
     "quality": 2
   },
   {
-    "id": "q_match_ch16_18_passive_imperfectum",
-    "type": "matching",
-    "tags": [
-      "summary_ch16",
-      "summary_ch17",
-      "summary_ch18",
-      "passive_voice",
-      "imperfectum",
-      "grammar"
-    ],
-    "questionNl": "Kies het juiste woord voor elke situatie: Vul de juiste passieve of verleden tijd vorm in (Passief & Imperfectum):",
-    "instructionTr": "Edilgen çatı (passief: worden/zijn) ve geçmiş zaman (imperfectum) fiillerini cümlelerle eşleştirin.",
-    "instructionEn": "Match the passive voice (worden/zijn) and past simple (imperfectum) verb forms.",
-    "items": [
-      {
-        "id": "m_16_18_g1",
-        "sentenceNl": "Het verdachte pakket ___ door de politie onderzocht.",
-        "answer": "werd"
-      },
-      {
-        "id": "m_16_18_g2",
-        "sentenceNl": "Vroeger ___ mijn grootvader elke dag kilometers lang.",
-        "answer": "wandelde"
-      },
-      {
-        "id": "m_16_18_g3",
-        "sentenceNl": "De post ___ elke ochtend om half negen bezorgd.",
-        "answer": "wordt"
-      },
-      {
-        "id": "m_16_18_g4",
-        "sentenceNl": "Zij ___ gisteravond lang te wachten op het politiebureau.",
-        "answer": "stonden"
-      },
-      {
-        "id": "m_16_18_g5",
-        "sentenceNl": "De winkeldief ___ direct na de diefstal aangehouden.",
-        "answer": "is"
-      }
-    ],
-    "distractors": [
-      "was",
-      "liepen"
-    ],
-    "explanationTr": "Gramer kuralları: 'werd onderzocht' (geçmiş zaman edilgen / imperfectum passief), 'wandelde' (düzenli fiil geçmiş zaman), 'wordt bezorgd' (şimdiki zaman edilgen / presens passief), 'stonden' (staan fiilinin çoğul imperfectum hali), 'is aangehouden' (bitmiş zaman edilgen / perfectum passief).",
-    "explanationEn": "Grammar rules: 'werd onderzocht' (past passive), 'wandelde' (past regular), 'wordt bezorgd' (present passive), 'stonden' (past plural of staan), 'is aangehouden' (present perfect passive).",
-    "difficulty": 5,
-    "quality": 2
-  },
-  {
     "id": "q_match_irreg_verbs_past_1",
     "type": "matching",
     "tags": [
@@ -5922,11 +5743,12 @@ const matchingQuestionsBase = [
       "imperfectum",
       "summary_ch2",
       "summary_ch3",
-      "summary_ch4"
+      "summary_ch4",
+      "matching"
     ],
-    "questionNl": "Kies de juiste vorm van het imperfectum (Onregelmatige werkwoorden):",
-    "instructionTr": "En sık kullanılan düzensiz fiillerin hikaye geçmiş zaman (imperfectum) hallerini eşleştirin.",
-    "instructionEn": "Match the past simple (imperfectum) forms of the most common irregular verbs.",
+    "questionNl": "Kies het juiste werkwoord in de verleden tijd (zat, deed, zagen, sprak, droeg):",
+    "instructionTr": "En sık kullanılan fiillerin geçmiş zaman (dün/geçen hafta) hallerini eşleştirin.",
+    "instructionEn": "Match the past-tense forms of common Dutch verbs.",
     "items": [
       {
         "id": "m_irr_p1",
@@ -5971,11 +5793,12 @@ const matchingQuestionsBase = [
       "perfectum",
       "summary_ch10",
       "summary_ch11",
-      "summary_ch12"
+      "summary_ch12",
+      "matching"
     ],
-    "questionNl": "Kies het juiste voltooid deelwoord (Onregelmatige werkwoorden):",
-    "instructionTr": "Düzensiz fiillerin geçmiş zaman ortaçlarını (voltooid deelwoord) uygun cümlelere yerleştirin.",
-    "instructionEn": "Match the irregular past participles with the appropriate sentences.",
+    "questionNl": "Kies het juiste woord in de verleden tijd (met hebben of zijn):",
+    "instructionTr": "'Hebben' veya 'zijn' ile kullanılan geçmiş zaman kelimelerini uygun cümlelere yerleştirin.",
+    "instructionEn": "Match the past-tense verb forms (used with hebben or zijn) with the appropriate sentences.",
     "items": [
       {
         "id": "m_irr_p2_1",
@@ -5984,8 +5807,8 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_irr_p2_2",
-        "sentenceNl": "Heb jij de officiële brief al naar de gemeente ___?",
-        "answer": "verzonden"
+        "sentenceNl": "Ik heb gisteren een belangrijke brief ___.",
+        "answer": "gezonden"
       },
       {
         "id": "m_irr_p2_3",
@@ -5999,16 +5822,16 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_irr_p2_5",
-        "sentenceNl": "Mijn favoriete koffiekopje is helaas van tafel ___.",
+        "sentenceNl": "Mijn favoriete koffiekopje is helaas in stukken ___.",
         "answer": "gebroken"
       }
     ],
     "distractors": [
-      "gebracht",
+      "gekocht",
       "geworden"
     ],
-    "explanationTr": "Düzensiz fiil ortaçları: 'beginnen' -> 'begonnen' (zijn ile), 'verzenden' -> 'verzonden' (hebben ile), 'blijven' -> 'gebleven' (zijn ile), 'houden' -> 'gehouden' (hebben ile), 'breken' -> 'gebroken' (zijn ile).",
-    "explanationEn": "Irregular participles: 'beginnen' -> 'begonnen' (with zijn), 'verzenden' -> 'verzonden', 'blijven' -> 'gebleven' (with zijn), 'houden' -> 'gehouden', 'breken' -> 'gebroken' (with zijn).",
+    "explanationTr": "Düzensiz fiiller (perfectum): 'beginnen' -> 'begonnen' (zijn ile), 'zenden' -> 'gezonden' (hebben ile), 'blijven' -> 'gebleven' (zijn ile), 'houden' -> 'gehouden' (hebben ile), 'breken' -> 'gebroken' (zijn ile).",
+    "explanationEn": "Irregular perfectum forms: 'beginnen' -> 'begonnen' (with zijn), 'zenden' -> 'gezonden', 'blijven' -> 'gebleven' (with zijn), 'houden' -> 'gehouden', 'breken' -> 'gebroken' (with zijn).",
     "difficulty": 4,
     "quality": 2
   },
@@ -6143,7 +5966,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c03_5",
-        "sentenceNl": "We hebben een afspraak om tien minuten over half ___ (09:40).",
+        "sentenceNl": "We hebben een afspraak om vijf minuten over half ___ (09:35).",
         "answer": "tien"
       }
     ],
@@ -6151,8 +5974,8 @@ const matchingQuestionsBase = [
       "twaalf",
       "minuten"
     ],
-    "explanationTr": "Saat kalıpları: half drie (14:30), kwart over (çeyrek geçe), kwart voor (çeyrek kala), uur (tam saat).",
-    "explanationEn": "Time expressions: half drie (half to three / 2:30), kwart over (quarter past), kwart voor (quarter to), uur (o'clock).",
+    "explanationTr": "Saat kalıpları: half drie (14:30), kwart over tien (10:15 - çeyrek geçe), kwart voor negen (08:45 - çeyrek kala), 12:00 uur (tam saat), vijf over half tien (09:35 - buçuğu beş geçe).",
+    "explanationEn": "Time expressions: half drie (14:30), kwart over tien (10:15 - quarter past), kwart voor negen (08:45 - quarter to), 12:00 uur (o'clock), vijf over half tien (09:35 - five past half past nine).",
     "difficulty": 2,
     "quality": 2
   },
@@ -6268,7 +6091,7 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_c06_1",
-        "sentenceNl": "In de koude winter draag je buiten een warme ___.",
+        "sentenceNl": "In de koude winter draag je over je kleren buiten een warme ___.",
         "answer": "jas"
       },
       {
@@ -6293,7 +6116,7 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "muts",
+      "riem",
       "tas"
     ],
     "explanationTr": "Kıyafetler: jas (mont/kaban), schoenen (ayakkabılar), pak (takım elbise), jurk (elbise), trui (kazak).",
@@ -6353,7 +6176,7 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_008",
     "type": "matching",
     "tags": [
-      "summary_ch11",
+      "summary_ch9",
       "health",
       "doctor",
       "symptoms",
@@ -6456,9 +6279,9 @@ const matchingQuestionsBase = [
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste reflexieve pronomen voor elk subject:",
-    "instructionTr": "Dönüşlü fiillerde özneye uygun dönüşlü zamiri eşleştirin.",
-    "instructionEn": "Match the correct reflexive pronoun for each subject.",
+    "questionNl": "Kies het juiste woord voor jezelf of elkaar (me, je, zich, ons, elkaar):",
+    "instructionTr": "Her cümlede özneye uygun kelimeyi (me, je, zich, ons, elkaar) eşleştirin.",
+    "instructionEn": "Match the correct word (me, je, zich, ons, elkaar) for each person.",
     "items": [
       {
         "id": "m_c10_1",
@@ -6472,26 +6295,26 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c10_3",
-        "sentenceNl": "Thomas bereidt ___ grondig voor op zijn sollicitatie.",
+        "sentenceNl": "Thomas bereidt ___ goed voor op zijn gesprek.",
         "answer": "zich"
       },
       {
         "id": "m_c10_4",
-        "sentenceNl": "Wij hebben ___ uitstekend vermaakt op het strand.",
+        "sentenceNl": "Wij hebben ___ heel erg vermaakt op het strand.",
         "answer": "ons"
       },
       {
         "id": "m_c10_5",
-        "sentenceNl": "Jongens, jullie moeten ___ snel klaarmaken voor school!",
-        "answer": "je"
+        "sentenceNl": "De buren helpen ___ altijd met de boodschappen.",
+        "answer": "elkaar"
       }
     ],
     "distractors": [
       "hen",
       "jouw"
     ],
-    "explanationTr": "Dönüşlü zamirler: ik -> me, jij -> je, hij/zij -> zich, wij -> ons, jullie -> je/zich.",
-    "explanationEn": "Reflexive pronouns: ik -> me, jij -> je, hij/zij -> zich, wij -> ons, jullie -> je/zich.",
+    "explanationTr": "ik -> me, jij -> je, hij/zij -> zich, wij -> ons, en 'elkaar' = birbirine/birbirlerini.",
+    "explanationEn": "ik -> me, jij -> je, hij/zij -> zich, wij -> ons, and 'elkaar' means each other.",
     "difficulty": 4,
     "quality": 2
   },
@@ -6504,9 +6327,9 @@ const matchingQuestionsBase = [
       "syntax",
       "matching"
     ],
-    "questionNl": "Kies het juiste nevenschikkende voegwoord (hoofdzin + hoofdzin):",
-    "instructionTr": "İki ana cümleyi birbirine bağlayan eşgüdümlü bağlaçları eşleştirin.",
-    "instructionEn": "Match the coordinating conjunctions connecting two main clauses.",
+    "questionNl": "Kies het juiste verbindingswoord tussen twee zinnen (en, maar, want, dus, of):",
+    "instructionTr": "İki cümleyi birbirine bağlayan kelimeleri (en, maar, want, dus, of) eşleştirin.",
+    "instructionEn": "Match the connecting words (en, maar, want, dus, of) joining two parts of a sentence.",
     "items": [
       {
         "id": "m_c11_1",
@@ -6539,7 +6362,7 @@ const matchingQuestionsBase = [
       "toen"
     ],
     "explanationTr": "Ana cümle bağlaçları (dizilimi bozmaz): en (ve), maar (ama), want (çünkü), dus (bu yüzden), of (veya).",
-    "explanationEn": "Coordinating conjunctions: en (and), maar (but), want (because), dus (so/therefore), of (or).",
+    "explanationEn": "Main-clause conjunctions (normal word order): en (and), maar (but), want (because), dus (so/therefore), of (or).",
     "difficulty": 1,
     "quality": 2
   },
@@ -6552,9 +6375,9 @@ const matchingQuestionsBase = [
       "conjunctions",
       "matching"
     ],
-    "questionNl": "Kies het juiste onderschikkende voegwoord (bijzin met werkwoord achteraan):",
-    "instructionTr": "Fiili cümlenin sonuna gönderen yan cümle bağlaçlarını eşleştirin.",
-    "instructionEn": "Match the subordinating conjunctions (verb at the end in subclause).",
+    "questionNl": "Kies het juiste verbindingswoord (omdat, als, toen, terwijl, voordat):",
+    "instructionTr": "Fiili cümlenin sonuna gönderen bağlantı kelimelerini (omdat, als, toen, terwijl, voordat) eşleştirin.",
+    "instructionEn": "Match the connecting words (omdat, als, toen, terwijl, voordat) where the verb goes to the end.",
     "items": [
       {
         "id": "m_c12_1",
@@ -6578,16 +6401,16 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c12_5",
-        "sentenceNl": "We gaan buiten wandelen, ___ het hard regent.",
-        "answer": "hoewel"
+        "sentenceNl": "We doen een dikke jas aan ___ we naar buiten gaan.",
+        "answer": "voordat"
       }
     ],
     "distractors": [
       "want",
       "maar"
     ],
-    "explanationTr": "Yan cümle bağlaçları (fiil sonda): omdat (çünkü), als (eğer/iken), toen (geçmişte -dığında), terwijl (iken), hoewel (rağmen).",
-    "explanationEn": "Subordinating conjunctions: omdat (because), als (if/when), toen (when in past), terwijl (while), hoewel (although).",
+    "explanationTr": "Yan cümle bağlaçları (fiil sonda): omdat (çünkü), als (eğer/iken), toen (geçmişte -dığında), terwijl (iken), voordat (-meden önce).",
+    "explanationEn": "Sub-clause conjunctions (verb at end): omdat (because), als (if/when), toen (when in past), terwijl (while), voordat (before).",
     "difficulty": 5,
     "quality": 2
   },
@@ -6595,14 +6418,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_013",
     "type": "matching",
     "tags": [
-      "grammarForms",
+      "grammar_forms",
       "pronouns_object",
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste objectpronomen (lijdend/meewerkend voorwerp):",
-    "instructionTr": "Nesne zamirlerini (object pronouns) doğru cümlelerle eşleştirin.",
-    "instructionEn": "Match the object pronouns with the correct sentences.",
+    "questionNl": "Kies het juiste woord (mij, hem, haar, ons, hen):",
+    "instructionTr": "Kişi kelimelerini (mij, hem, haar, ons, hen) doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match the person words (mij, hem, haar, ons, hen) with the correct sentences.",
     "items": [
       {
         "id": "m_c13_1",
@@ -6616,7 +6439,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c13_3",
-        "sentenceNl": "De docent legt de moeilijke regel rustig uit aan ___ (ik).",
+        "sentenceNl": "Ik heb een vraag. Kan de docent de regel rustig aan ___ uitleggen?",
         "answer": "mij"
       },
       {
@@ -6626,7 +6449,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c13_5",
-        "sentenceNl": "De gids vertelt ___ (wij) veel over de geschiedenis van de stad.",
+        "sentenceNl": "Wij zitten in de bus en de gids vertelt ___ veel over de stad.",
         "answer": "ons"
       }
     ],
@@ -6634,8 +6457,8 @@ const matchingQuestionsBase = [
       "zij",
       "hij"
     ],
-    "explanationTr": "Nesne zamirleri: hem (onu-erkek), haar (onu-kadın), mij (bana/beni), hen (onları/onlara), ons (bizi/bize).",
-    "explanationEn": "Object pronouns: hem (him), haar (her), mij (me), hen (them), ons (us).",
+    "explanationTr": "Kişi zamirlerinin nesne hali: hem (onu-erkek), haar (onu-kadın), mij (bana/beni), hen (onları/onlara), ons (bizi/bize).",
+    "explanationEn": "Object forms: hem (him), haar (her), mij (me), hen (them), ons (us).",
     "difficulty": 1,
     "quality": 2
   },
@@ -6643,14 +6466,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_014",
     "type": "matching",
     "tags": [
-      "grammarForms",
+      "grammar_forms",
       "pronouns_possessive",
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste bezittelijk voornaamwoord (bezit):",
-    "instructionTr": "İyelik zamirlerini (possessive pronouns) doğru cümlelerle eşleştirin.",
-    "instructionEn": "Match the possessive pronouns with the correct sentences.",
+    "questionNl": "Kies het juiste woord voor bezit (mijn, jouw, zijn, haar, ons):",
+    "instructionTr": "Sahiplik kelimelerini (mijn, jouw, zijn, haar, ons) doğru cümlelerle eşleştirin.",
+    "instructionEn": "Match the words showing ownership (mijn, jouw, zijn, haar, ons) with the correct sentences.",
     "items": [
       {
         "id": "m_c14_1",
@@ -6669,7 +6492,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c14_4",
-        "sentenceNl": "Emma zoekt haar sleutels, waar ligt ___ sleutelbos?",
+        "sentenceNl": "Emma wil naar binnen, maar waar ligt ___ sleutelbos?",
         "answer": "haar"
       },
       {
@@ -6691,14 +6514,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_015",
     "type": "matching",
     "tags": [
-      "grammarForms",
+      "grammar_forms",
       "demonstratives",
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste aanwijzend voornaamwoord (deze/die/dit/dat):",
-    "instructionTr": "İşaret zamirlerini (aanwijzende voornaamwoorden) doğru boşluklara yerleştirin.",
-    "instructionEn": "Match the demonstrative pronouns (deze/die/dit/dat).",
+    "questionNl": "Kies het juiste woord om iets aan te wijzen (deze, die, dit, dat, welke):",
+    "instructionTr": "İşaret kelimelerini (deze, die, dit, dat, welke) doğru boşluklara yerleştirin.",
+    "instructionEn": "Match the pointing words (deze, die, dit, dat, welke) to each sentence.",
     "items": [
       {
         "id": "m_c15_1",
@@ -6722,16 +6545,16 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c15_5",
-        "sentenceNl": "Wat vind je van het nieuwe plan? ___ vind ik een goed idee!",
-        "answer": "Dat"
+        "sentenceNl": "___ kleur vind jij mooier: blauw of groen?",
+        "answer": "Welke"
       }
     ],
     "distractors": [
-      "Het",
-      "De"
+      "Wie",
+      "Wij"
     ],
-    "explanationTr": "İşaret zamirleri: deze (bu - de), die (şu/o - de), dit (bu - het), dat (şu/o - het veya genel fikir).",
-    "explanationEn": "Demonstratives: deze (this - de), die (that - de), dit (this - het), dat (that - het or general concept).",
+    "explanationTr": "deze (bu - de), die (şu/o - de), dit (bu - het), dat (şu/o - het), welke (hangi - de).",
+    "explanationEn": "deze (this - de), die (that - de), dit (this - het), dat (that - het), welke (which - de).",
     "difficulty": 1,
     "quality": 2
   },
@@ -6739,18 +6562,18 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_016",
     "type": "matching",
     "tags": [
-      "grammarForms",
+      "grammar_forms",
       "comparatives",
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies de juiste trap van vergelijking (comparatief / superlatief):",
-    "instructionTr": "Karşılaştırma ve üstünlük derecelerini (comparatief/superlatief) eşleştirin.",
-    "instructionEn": "Match the degrees of comparison (comparative and superlative).",
+    "questionNl": "Kies het juiste woord om dingen te vergelijken (groter, goedkoopst, kouder):",
+    "instructionTr": "Karşılaştırma ve 'en ...' derecelerini (groter, goedkoopst, kouder, beter, mooist) eşleştirin.",
+    "instructionEn": "Match words used to compare things (more / most).",
     "items": [
       {
         "id": "m_c16_1",
-        "sentenceNl": "Amsterdam is groot, maar Rotterdam is nog ___.",
+        "sentenceNl": "Mijn oude kamer was groot, maar mijn nieuwe woonkamer is nog ___.",
         "answer": "groter"
       },
       {
@@ -6787,7 +6610,7 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_017",
     "type": "matching",
     "tags": [
-      "irregularVerbs",
+      "irregular_verbs",
       "past_tense",
       "movement",
       "matching"
@@ -6835,7 +6658,7 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_018",
     "type": "matching",
     "tags": [
-      "irregularVerbs",
+      "irregular_verbs",
       "past_tense",
       "communication",
       "matching"
@@ -6883,14 +6706,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_019",
     "type": "matching",
     "tags": [
-      "irregularVerbs",
+      "irregular_verbs",
       "perfectum",
       "food_drink",
       "matching"
     ],
-    "questionNl": "Kies het juiste voltooid deelwoord (eten en drinken):",
-    "instructionTr": "Yeme ve içme ile ilgili tamamlanmış geçmiş zaman ortaçlarını (voltooid deelwoord) eşleştirin.",
-    "instructionEn": "Match the past participles related to food and drink.",
+    "questionNl": "Kies het juiste woord in de verleden tijd (eten en drinken):",
+    "instructionTr": "Yeme ve içme ile ilgili geçmiş zaman kelimelerini eşleştirin.",
+    "instructionEn": "Match the past-tense verb forms related to food and drink.",
     "items": [
       {
         "id": "m_c19_1",
@@ -6909,7 +6732,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c19_4",
-        "sentenceNl": "Bij de koffie heeft hij een lekker stuk cake ___.",
+        "sentenceNl": "Op het feestje heeft hij bij de koffie een lekker stuk cake ___.",
         "answer": "genomen"
       },
       {
@@ -6920,10 +6743,10 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "gekookt",
-      "gekocht"
+      "gelopen"
     ],
-    "explanationTr": "Yeme içme ortaçları: gegeten (yemiş), gedronken (içmiş), gebakken (pişirmiş/fırınlamış), genomen (almış), gesneden (doğramış).",
-    "explanationEn": "Food & drink participles: gegeten (eaten), gedronken (drunk), gebakken (baked), genomen (taken), gesneden (cut/sliced).",
+    "explanationTr": "Yeme içme fiilleri (perfectum): gegeten (yemiş), gedronken (içmiş), gebakken (pişirmiş), genomen (almış), gesneden (doğramış).",
+    "explanationEn": "Food & drink perfectum forms: gegeten (eaten), gedronken (drunk), gebakken (baked), genomen (taken), gesneden (cut/sliced).",
     "difficulty": 1,
     "quality": 2
   },
@@ -6931,14 +6754,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_020",
     "type": "matching",
     "tags": [
-      "irregularVerbs",
+      "irregular_verbs",
       "perfectum",
       "daily_life",
       "matching"
     ],
-    "questionNl": "Kies het juiste voltooid deelwoord (dagelijks leven):",
-    "instructionTr": "Günlük yaşamda sık kullanılan düzensiz tamamlanmış zaman ortaçlarını eşleştirin.",
-    "instructionEn": "Match the everyday irregular past participles.",
+    "questionNl": "Kies het juiste woord in de verleden tijd (dagelijks leven):",
+    "instructionTr": "Günlük yaşamda sık kullanılan fiillerin geçmiş zaman (ge-/ver-) hallerini eşleştirin.",
+    "instructionEn": "Match everyday past-tense verb forms (with ge-/ver-).",
     "items": [
       {
         "id": "m_c20_1",
@@ -6967,11 +6790,11 @@ const matchingQuestionsBase = [
       }
     ],
     "distractors": [
-      "gezien",
-      "gevonden"
+      "geslapen",
+      "gewoond"
     ],
-    "explanationTr": "Temel günlük ortaçlar: geweest (bulunmuş/olmuş), gehad (sahip olmuş), gedaan (yapmış), gebleven (kalmış), geworden (olmuş/yaşına girmiş).",
-    "explanationEn": "Core life participles: geweest (been), gehad (had), gedaan (done), gebleven (stayed), geworden (become).",
+    "explanationTr": "Günlük fiiller (perfectum): geweest (bulunmuş/olmuş), gehad (sahip olmuş), gedaan (yapmış), gebleven (kalmış), geworden (olmuş/yaşına girmiş).",
+    "explanationEn": "Core daily perfectum forms: geweest (been), gehad (had), gedaan (done), gebleven (stayed), geworden (become).",
     "difficulty": 1,
     "quality": 2
   },
@@ -6979,14 +6802,14 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_021",
     "type": "matching",
     "tags": [
-      "grammarTenses",
+      "grammar_tenses",
       "auxiliary_verbs",
       "perfectum",
       "matching"
     ],
-    "questionNl": "Kies het juiste hulpwerkwoord (hebben of zijn) in het perfectum:",
-    "instructionTr": "Geçmiş zamanda doğru yardımcı fiili (hebben / zijn) eşleştirin.",
-    "instructionEn": "Match the correct auxiliary verb (hebben or zijn) in the present perfect.",
+    "questionNl": "Kies 'hebben' of 'zijn' in de verleden tijd:",
+    "instructionTr": "Geçmiş zaman cümlelerinde doğru 'hebben' veya 'zijn' formunu eşleştirin.",
+    "instructionEn": "Match the correct form of 'hebben' or 'zijn' in past-tense sentences.",
     "items": [
       {
         "id": "m_c21_1",
@@ -7010,16 +6833,16 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_c21_5",
-        "sentenceNl": "De trein ___ stipt om acht uur vertrokken.",
-        "answer": "is"
+        "sentenceNl": "Hij ___ gisteren een lange e-mail naar zijn vriend gestuurd.",
+        "answer": "heeft"
       }
     ],
     "distractors": [
-      "was",
-      "had"
+      "ben",
+      "hebt"
     ],
-    "explanationTr": "Yardımcı fiil seçimi: hareket ve durum değişikliği bildiren fiiller (gaan, blijven, vertrekken) 'zijn' ile; diğer fiiller 'hebben' ile çekimlenir.",
-    "explanationEn": "Auxiliary choice: verbs of motion/change of state (gaan, blijven, vertrekken) take 'zijn'; other actions take 'hebben'.",
+    "explanationTr": "Hareket ve durum değişikliği fiilleri (gaan, blijven) 'zijn' ile ('is gegaan', 'zijn gebleven'); werken, kopen, sturen ise 'hebben' ile ('heb gewerkt', 'hebben gekocht', 'heeft gestuurd') kullanılır.",
+    "explanationEn": "Verbs of motion/staying (gaan, blijven) take 'zijn' ('is gegaan', 'zijn gebleven'); werken, kopen, sturen take 'hebben' ('heb gewerkt', 'hebben gekocht', 'heeft gestuurd').",
     "difficulty": 1,
     "quality": 2
   },
@@ -7027,38 +6850,38 @@ const matchingQuestionsBase = [
     "id": "q_match_conv_022",
     "type": "matching",
     "tags": [
-      "grammarTenses",
+      "grammar_tenses",
       "modal_verbs",
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste modale werkwoord in context:",
-    "instructionTr": "Modâl (tarz) fiilleri anlamına uygun cümlelerle eşleştirin.",
-    "instructionEn": "Match the modal verbs according to context and meaning.",
+    "questionNl": "Kies het juiste werkwoord (moet, mag, kan, wil, zal):",
+    "instructionTr": "Zorunluluk, izin, yetenek, istek ve söz bildiren kelimeleri (moet, mag, kan, wil, zal) eşleştirin.",
+    "instructionEn": "Match the verbs (moet, mag, kan, wil, zal) according to context and meaning.",
     "items": [
       {
         "id": "m_c22_1",
-        "sentenceNl": "Het stoplicht staat op rood, u ___ hier stoppen (verplichting).",
+        "sentenceNl": "Het stoplicht staat op rood, dus u ___ hier stoppen.",
         "answer": "moet"
       },
       {
         "id": "m_c22_2",
-        "sentenceNl": "In het ziekenhuis ___ je absoluut niet roken (toestemming/verbod).",
+        "sentenceNl": "In het ziekenhuis ___ je niet roken; dat is verboden.",
         "answer": "mag"
       },
       {
         "id": "m_c22_3",
-        "sentenceNl": "Ali spreekt al heel goed Nederlands, hij ___ alles verstaan (bekwaamheid).",
+        "sentenceNl": "Ali spreekt al heel goed Nederlands, hij ___ alles verstaan.",
         "answer": "kan"
       },
       {
         "id": "m_c22_4",
-        "sentenceNl": "Het is koud buiten, ik ___ graag een warme kop thee drinken (wens).",
+        "sentenceNl": "Het is koud buiten, ik ___ graag een warme kop thee drinken.",
         "answer": "wil"
       },
       {
         "id": "m_c22_5",
-        "sentenceNl": "Maak je geen zorgen, ik ___ je vanavond zeker helpen (belofte).",
+        "sentenceNl": "Maak je geen zorgen, ik ___ je vanavond zeker helpen.",
         "answer": "zal"
       }
     ],
@@ -7080,42 +6903,42 @@ const matchingQuestionsBase = [
       "grammar",
       "matching"
     ],
-    "questionNl": "Kies het juiste scheidbare werkwoord (splitsbaar) in de hoofdzin:",
-    "instructionTr": "Ayrılabilen fiillerin ön eklerini (scheidbare werkwoorden) eşleştirin.",
-    "instructionEn": "Match the separable prefixes of separable verbs in main clauses.",
+    "questionNl": "Kies het juiste kleine woordje aan het einde (op, mee, aan, uit, af):",
+    "instructionTr": "İki parçalı fiillerin (opbellen, meenemen, aankomen, uittrekken, afrekenen) cümle sonundaki eklerini eşleştirin.",
+    "instructionEn": "Match the end words of split verbs (op, mee, aan, uit, af) in sentences.",
     "items": [
       {
         "id": "m_c23_1",
-        "sentenceNl": "Ik bel mijn moeder vanavond even rustig ___ (opbellen).",
+        "sentenceNl": "Ik bel mijn moeder vanavond even ___ om te vragen hoe het gaat.",
         "answer": "op"
       },
       {
         "id": "m_c23_2",
-        "sentenceNl": "Thomas neemt elke ochtend een lunchpakket ___ (meenemen).",
+        "sentenceNl": "Thomas neemt elke ochtend een lunchpakket ___ naar zijn werk.",
         "answer": "mee"
       },
       {
         "id": "m_c23_3",
-        "sentenceNl": "De trein komt over vijf minuten op spoor twee ___ (aankomen).",
+        "sentenceNl": "De trein komt over vijf minuten op spoor twee ___.",
         "answer": "aan"
       },
       {
         "id": "m_c23_4",
-        "sentenceNl": "Op zaterdagochtend sta ik altijd om acht uur ___ (opstaan).",
-        "answer": "op"
+        "sentenceNl": "Op warme dagen trekt hij zijn dikke winterjas meteen ___.",
+        "answer": "uit"
       },
       {
         "id": "m_c23_5",
-        "sentenceNl": "We rekenen het eten direct aan de kassa ___ (afrekenen).",
+        "sentenceNl": "We rekenen de boodschappen direct bij de kassa ___.",
         "answer": "af"
       }
     ],
     "distractors": [
       "in",
-      "uit"
+      "na"
     ],
-    "explanationTr": "Ayrılabilen fiil ön ekleri ana cümlede cümlenin en sonuna gider: opbellen -> belt op, meenemen -> neemt mee, aankomen -> komt aan, afrekenen -> rekent af.",
-    "explanationEn": "Separable prefixes move to the very end of the main clause: opbellen -> belt op, meenemen -> neemt mee, aankomen -> komt aan, afrekenen -> rekent af.",
+    "explanationTr": "Ayrılabilen fiillerde (opbellen, meenemen, aankomen, uittrekken, afrekenen) ön ek ana cümlede en sona gider.",
+    "explanationEn": "In separable verbs (opbellen, meenemen, aankomen, uittrekken, afrekenen), the prefix moves to the end of the main clause.",
     "difficulty": 1,
     "quality": 2
   },
@@ -7128,42 +6951,42 @@ const matchingQuestionsBase = [
       "communication",
       "matching"
     ],
-    "questionNl": "Kies de juiste begroeting of afscheidsgroet:",
+    "questionNl": "Kies de juiste begroeting of afscheidsgroet voor elke situatie:",
     "instructionTr": "Selamlaşma ve vedalaşma kalıplarını uygun zaman ve durumla eşleştirin.",
     "instructionEn": "Match greetings and farewells with the correct situation.",
     "items": [
       {
         "id": "m_c24_1",
-        "sentenceNl": "Wat zeg je als je iemand om 08:30 begroet?",
+        "sentenceNl": "Om 08:30 zeg ik tegen mijn collega op het werk: '___!'",
         "answer": "Goedemorgen"
       },
       {
         "id": "m_c24_2",
-        "sentenceNl": "Wat zeg je als je iemand om 14:00 begroet?",
+        "sentenceNl": "Om 14:00 begroet ik de buurman op straat met: '___!'",
         "answer": "Goedemiddag"
       },
       {
         "id": "m_c24_3",
-        "sentenceNl": "Wat zeg je als je iemand om 20:00 begroet?",
+        "sentenceNl": "Om 20:00 zeg ik bij binnenkomst tegen het bezoek: '___!'",
         "answer": "Goedenavond"
       },
       {
         "id": "m_c24_4",
-        "sentenceNl": "Wat zeg je als je 's avonds gaat slapen?",
+        "sentenceNl": "Als mijn kinderen 's avonds gaan slapen, zeg ik: '___!'",
         "answer": "Welterusten"
       },
       {
         "id": "m_c24_5",
-        "sentenceNl": "Wat zeg je informeel bij het weggaan tegen een vriend?",
-        "answer": "Tot ziens / Doei"
+        "sentenceNl": "Als ik na het werk naar huis ga, zeg ik tegen iedereen: '___!'",
+        "answer": "Tot ziens"
       }
     ],
     "distractors": [
       "Alsjeblieft",
       "Dankjewel"
     ],
-    "explanationTr": "Selamlaşma ve vedalaşma: Goedemorgen (günaydın), Goedemiddag (iyi günler), Goedenavond (iyi akşamlar), Welterusten (iyi uykular), Doei (hoşça kal).",
-    "explanationEn": "Greetings: Goedemorgen (morning), Goedemiddag (afternoon), Goedenavond (evening), Welterusten (goodnight), Doei (bye).",
+    "explanationTr": "Selamlaşma ve vedalaşma: Goedemorgen (günaydın), Goedemiddag (iyi günler), Goedenavond (iyi akşamlar), Welterusten (iyi uykular), Tot ziens (hoşça kal / görüşürüz).",
+    "explanationEn": "Greetings and farewells: Goedemorgen (good morning), Goedemiddag (good afternoon), Goedenavond (good evening), Welterusten (goodnight), Tot ziens (goodbye).",
     "difficulty": 1,
     "quality": 2
   },
@@ -7278,7 +7101,7 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_c27_1",
-        "sentenceNl": "Als het buiten regent, neem je een paraplu mee tegen de ___.",
+        "sentenceNl": "Als er veel water uit de lucht valt, neem je een paraplu mee tegen de ___.",
         "answer": "regen"
       },
       {
@@ -7352,7 +7175,7 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "halte",
-      "station"
+      "conducteur"
     ],
     "explanationTr": "Toplu taşıma: spoor (hat/ray), perron (peron), chipkaart (ulaşım kartı), vertraging (rötar/gecikme), overstappen (aktarma yapmak).",
     "explanationEn": "Public transport: spoor (track), perron (platform), chipkaart (smart card), vertraging (delay), overstappen (to transfer).",
@@ -7459,7 +7282,7 @@ const matchingQuestionsBase = [
     "id": "q_match_adv_001",
     "type": "matching",
     "tags": [
-      "summary_ch11",
+      "summary_ch9",
       "health",
       "ziek_melden",
       "matching"
@@ -7485,7 +7308,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv01_4",
-        "sentenceNl": "Zodra ik koortsvrij ben, neem ik weer contact met u ___.",
+        "sentenceNl": "Als ik geen koorts meer heb, neem ik weer contact met u ___.",
         "answer": "op"
       },
       {
@@ -7715,7 +7538,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv06_2",
-        "sentenceNl": "Werknemers hebben in Nederland recht op wettelijke betaalde vakantie-___.",
+        "sentenceNl": "Werknemers hebben in Nederland elk jaar recht op betaalde vakantie-___.",
         "answer": "dagen"
       },
       {
@@ -7854,17 +7677,17 @@ const matchingQuestionsBase = [
     "items": [
       {
         "id": "m_adv09_1",
-        "sentenceNl": "Schikt het jou als we elkaar aanstaande vrijdagmiddag ___?",
+        "sentenceNl": "Heb je tijd als we elkaar vrijdagmiddag ___?",
         "answer": "ontmoeten"
       },
       {
         "id": "m_adv09_2",
-        "sentenceNl": "Ik moet de afspraak helaas verzetten omdat ik plotseling verhinderd ___.",
+        "sentenceNl": "Ik moet de afspraak helaas verzetten omdat ik ziek ___.",
         "answer": "ben"
       },
       {
         "id": "m_adv09_3",
-        "sentenceNl": "Zullen we de datum meteen vastleggen in onze digitale ___?",
+        "sentenceNl": "Zullen we de datum meteen opschrijven in onze ___?",
         "answer": "agenda"
       },
       {
@@ -7874,7 +7697,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv09_5",
-        "sentenceNl": "We spreken af voor de hoofdingang van het centraal ___.",
+        "sentenceNl": "We spreken af voor de ingang van het centraal ___.",
         "answer": "station"
       }
     ],
@@ -7882,8 +7705,8 @@ const matchingQuestionsBase = [
       "tijd",
       "maken"
     ],
-    "explanationTr": "Randevu kalıpları: ontmoeten (buluşmak), ben (verhinderd ben - engelim var), agenda (ajanda), uit (goed uitkomen - uygun olmak), station (istasyon).",
-    "explanationEn": "Appointment terms: ontmoeten (meet), ben (unavailable), agenda (calendar), uit (suit you), station (station).",
+    "explanationTr": "Randevu kalıpları: ontmoeten (buluşmak), ben (ziek ben - hastayım), agenda (ajanda), uit (goed uitkomen - uygun olmak), station (istasyon).",
+    "explanationEn": "Appointment terms: ontmoeten (meet), ben (am sick), agenda (calendar), uit (suit you), station (station).",
     "difficulty": 3,
     "quality": 2
   },
@@ -7891,7 +7714,7 @@ const matchingQuestionsBase = [
     "id": "q_match_adv_010",
     "type": "matching",
     "tags": [
-      "summary_ch11",
+      "summary_ch9",
       "apotheek",
       "medicatie",
       "matching"
@@ -7970,7 +7793,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv11_5",
-        "sentenceNl": "Hartelijk dank voor de gastvrijheid en de gezellige ___ vanavond!",
+        "sentenceNl": "Hartelijk dank voor de gastvrijheid en de gezellige ___ bij jullie thuis!",
         "answer": "avond"
       }
     ],
@@ -8104,12 +7927,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv14_3",
-        "sentenceNl": "Veel succes morgen met je rijexamen! -> 'Dank je wel, ik hoop dat ik ga ___!'",
+        "sentenceNl": "Veel succes morgen met je rijexamen! -> 'Dank je wel, ik hoop dat ik zal ___!'",
         "answer": "slagen"
       },
       {
         "id": "m_adv14_4",
-        "sentenceNl": "Prettig weekend alvast en tot volgende week maandag! -> 'Insgelijks, rust lekker ___!'",
+        "sentenceNl": "Prettig weekend alvast en tot volgende week maandag! -> 'Jij ook, rust lekker ___!'",
         "answer": "uit"
       },
       {
@@ -8195,12 +8018,12 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv16_2",
-        "sentenceNl": "Een warme aromatische drank getrokken van kruiden of theeblaadjes is ___.",
+        "sentenceNl": "Een warme drank getrokken van gedroogde blaadjes of munt en kamille is ___.",
         "answer": "thee"
       },
       {
         "id": "m_adv16_3",
-        "sentenceNl": "Koud vers geperst sap van zoete oranje vruchten is sinaasappel-___.",
+        "sentenceNl": "Koude drank van vers geperste oranje vruchten is sinaasappel-___.",
         "answer": "sap"
       },
       {
@@ -8221,7 +8044,7 @@ const matchingQuestionsBase = [
     "explanationTr": "İçecekler: koffie (kahve), thee (çay), sap (meyve suyu), melk (süt), bier (bira).",
     "explanationEn": "Beverages: koffie (coffee), thee (tea), sap (juice), melk (milk), bier (beer).",
     "difficulty": 2,
-    "quality": 2
+    "quality": 1
   },
   {
     "id": "q_match_adv_017",
@@ -8344,7 +8167,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv19_3",
-        "sentenceNl": "Er zit te veel zout in de soep, het smaakt veel te ___.",
+        "sentenceNl": "Ik krijg veel dorst van deze chips en soep: het smaakt veel te ___.",
         "answer": "zout"
       },
       {
@@ -8354,7 +8177,7 @@ const matchingQuestionsBase = [
       },
       {
         "id": "m_adv19_5",
-        "sentenceNl": "Eet smakelijk allemaal! -> 'Dank je wel, jij ook ___!'",
+        "sentenceNl": "Ik wens jullie een lekkere maaltijd: ___!",
         "answer": "eet smakelijk"
       }
     ],
@@ -8408,12 +8231,277 @@ const matchingQuestionsBase = [
     ],
     "distractors": [
       "Engeland",
-      "stad"
+      "België"
     ],
     "explanationTr": "Köken ve dil: Turkije (Türkiye), Nederlands (Hollandaca), nationaliteit (milliyet), Frans (Fransızca), woonplaats (ikamet edilen yer).",
     "explanationEn": "Origins & languages: Turkije (Turkey), Nederlands (Dutch), nationaliteit (nationality), Frans (French), woonplaats (residence).",
     "difficulty": 1,
     "quality": 2
+  },
+  {
+    "id": "q_match_r3_001",
+    "type": "matching",
+    "tags": [
+      "matching",
+      "lezen",
+      "boodschappen"
+    ],
+    "skill": "lezen",
+    "image": "/images/quiz/match_supermarkt_bon.svg",
+    "imageAlt": "Een kassabon van een Nederlandse supermarkt met producten, prijzen en betaalgegevens.",
+    "imageCaptionTr": "Süpermarket fişi — boşlukları fişteki bilgilere göre doldurun.",
+    "imageCaptionEn": "Supermarket receipt — complete the blanks using the receipt.",
+    "questionNl": "Bekijk de kassabon en maak de vijf zinnen compleet:",
+    "instructionTr": "Süpermarket fişini inceleyin ve cümlelerdeki boşlukları doğru kelimelerle eşleştirin.",
+    "instructionEn": "Look at the supermarket receipt and match the blanks with the correct words or amounts.",
+    "items": [
+      {
+        "id": "m_r3_001_1",
+        "sentenceNl": "Volgens de kassabon kost één volkorenbrood € ___.",
+        "answer": "2,15"
+      },
+      {
+        "id": "m_r3_001_2",
+        "sentenceNl": "Het duurste product op de kassabon is ___.",
+        "answer": "kaas"
+      },
+      {
+        "id": "m_r3_001_3",
+        "sentenceNl": "De klant heeft de boodschappen betaald met de ___.",
+        "answer": "pinpas"
+      },
+      {
+        "id": "m_r3_001_4",
+        "sentenceNl": "Het totaalbedrag op de kassabon is € ___.",
+        "answer": "12,00"
+      },
+      {
+        "id": "m_r3_001_5",
+        "sentenceNl": "Met de kassabon mag je een product binnen ___ dagen ruilen.",
+        "answer": "zeven"
+      }
+    ],
+    "distractors": [
+      "creditcard",
+      "2,95",
+      "melk",
+      "veertien",
+      "14,50"
+    ],
+    "explanationTr": "Fişte tam buğday ekmeği (volkorenbrood) € 2,15, en pahalı ürün peynir (kaas: € 4,50; melk değil), ödeme yöntemi banka kartı (pinpas; creditcard değil), toplam tutar € 12,00 ve değişim süresi 7 (zeven; veertien değil) gündür (€ 2,95 elmaların fiyatıdır).",
+    "explanationEn": "On the receipt, wholewheat bread costs € 2,15, the most expensive item is 'kaas' (cheese € 4,50, not melk), payment was by 'pinpas' (debit card, not creditcard), the total is € 12,00 (not 14,50), and items can be exchanged within 'zeven' (7, not veertien) days (€ 2,95 is apples).",
+    "difficulty": 1,
+    "quality": 3
+  },
+  {
+    "id": "q_match_r3_002",
+    "type": "matching",
+    "tags": [
+      "matching",
+      "spreken",
+      "gesprekken"
+    ],
+    "skill": "spreken",
+    "questionNl": "Kies de juiste reactie voor elk alledaags gesprek:",
+    "instructionTr": "Günlük konuşma durumlarına en uygun cevabı seçerek boşlukları tamamlayın.",
+    "instructionEn": "Choose the most natural spoken response for each everyday dialogue.",
+    "items": [
+      {
+        "id": "m_r3_002_1",
+        "sentenceNl": "Medewerker: 'Wilt u melk en suiker in uw koffie?' Klant: '___, ik drink hem graag zwart.'",
+        "answer": "Nee, dank u"
+      },
+      {
+        "id": "m_r3_002_2",
+        "sentenceNl": "Vriend: 'Veel succes met je rijexamen vandaag!' Jij: '___, ik ben een beetje zenuwachtig.'",
+        "answer": "Dank je wel"
+      },
+      {
+        "id": "m_r3_002_3",
+        "sentenceNl": "Buurman: 'Hoe laat gaat de laatste trein naar Utrecht?' Jij: '___, ik reis bijna nooit met de trein.'",
+        "answer": "Sorry, dat weet ik niet"
+      },
+      {
+        "id": "m_r3_002_4",
+        "sentenceNl": "Collega: 'Eet smakelijk tijdens de pauze!' Jij: 'Dank je, ___!'",
+        "answer": "jij ook"
+      },
+      {
+        "id": "m_r3_002_5",
+        "sentenceNl": "Vriendin: 'Zullen we zaterdagmiddag samen gaan fietsen?' Jij: '___! Hoe laat spreken we af?'",
+        "answer": "Goed idee"
+      }
+    ],
+    "distractors": [
+      "Gefeliciteerd",
+      "Beterschap"
+    ],
+    "explanationTr": "Süt ve şeker istemezken 'Nee, dank u', başarı dileğine 'Dank je wel', bilmediğimiz soruda 'Sorry, dat weet ik niet', 'Dank je' sonrası dileği iade ederken 'jij ook', daveti kabul ederken 'Goed idee' kullanılır.",
+    "explanationEn": "Use 'Nee, dank u' to politely decline, 'Dank je wel' to thank for good wishes, 'Sorry, dat weet ik niet' when unsure, 'jij ook' to return a wish after 'Dank je', and 'Goed idee' to accept an invitation.",
+    "difficulty": 2,
+    "quality": 3
+  },
+  {
+    "id": "q_match_r3_003",
+    "type": "matching",
+    "tags": [
+      "matching",
+      "knm",
+      "huisarts",
+      "gezondheid"
+    ],
+    "skill": "knm",
+    "image": "/images/quiz/match_huisarts_brief.svg",
+    "imageAlt": "Een afsprakenkaart en recept van een Nederlandse huisartsenpraktijk.",
+    "imageCaptionTr": "Aile hekimi randevu kartı ve reçete — bilgileri okuyarak cümleleri tamamlayın.",
+    "imageCaptionEn": "GP appointment card and prescription — read the card to complete the sentences.",
+    "questionNl": "Lees de afsprakenkaart van de huisarts en vul de zinnen aan:",
+    "instructionTr": "Aile hekimi randevu kartını ve reçeteyi okuyarak cümlelerdeki boşlukları tamamlayın.",
+    "instructionEn": "Read the GP appointment card and prescription to fill in the blanks.",
+    "items": [
+      {
+        "id": "m_r3_003_1",
+        "sentenceNl": "Fatima heeft haar afspraak bij de huisarts op woensdag ___.",
+        "answer": "20 mei"
+      },
+      {
+        "id": "m_r3_003_2",
+        "sentenceNl": "Ze moet voor haar afspraak om kwart over ___ bij de praktijk zijn.",
+        "answer": "twee"
+      },
+      {
+        "id": "m_r3_003_3",
+        "sentenceNl": "Na binnenkomst wacht Fatima op de eerste verdieping bij ___.",
+        "answer": "wachtkamer 2"
+      },
+      {
+        "id": "m_r3_003_4",
+        "sentenceNl": "Voor de afspraak moet zij haar zorgpas en ___ meenemen.",
+        "answer": "ID-kaart"
+      },
+      {
+        "id": "m_r3_003_5",
+        "sentenceNl": "Vandaag na vier uur kan zij bij de apotheek haar ___ ophalen.",
+        "answer": "neusspray"
+      }
+    ],
+    "distractors": [
+      "15 mei",
+      "vier",
+      "balie 1",
+      "paspoort",
+      "pijnstillers"
+    ],
+    "explanationTr": "Kartta randevu tarihi 20 mei (15 mei değil), saat 14:15 (kwart over twee; vier değil), bekleme yeri wachtkamer 2 (balie 1 değil), belgeler zorgpas ve ID-kaart (paspoort değil), reçetedeki ilaç ise neusspray (pijnstillers değil) olarak belirtilmiştir.",
+    "explanationEn": "The appointment card specifies Wednesday '20 mei' (not 15 mei) at 14:15 (kwart over 'twee', not vier), 'wachtkamer 2' (not balie 1), bringing zorgpas and 'ID-kaart' (not paspoort), and picking up 'neusspray' (not pijnstillers) after 16:00.",
+    "difficulty": 3,
+    "quality": 3
+  },
+  {
+    "id": "q_match_r3_004",
+    "type": "matching",
+    "tags": [
+      "matching",
+      "luisteren",
+      "gemeente",
+      "knm"
+    ],
+    "skill": "luisteren",
+    "audioText": "Goedemorgen meneer Bakker, u spreekt met Sarah van de gemeente Utrecht. Uw nieuwe identiteitskaart ligt vanaf donderdagochtend negen uur voor u klaar bij balie vier. Vergeet niet om uw oude kaart en de brief van de gemeente mee te nemen. Als u donderdag niet kunt komen, bel dan naar nul drie nul, twee vier zes. Fijne dag!",
+    "questionNl": "Luister naar het spraakbericht van de gemeente en vul de vijf zinnen aan:",
+    "instructionTr": "Belediyeden gelen sesli mesajı dinleyin ve duyduğunuz bilgilere göre boşlukları eşleştirin.",
+    "instructionEn": "Listen to the voicemail from the municipality and match the blanks with the details you hear.",
+    "items": [
+      {
+        "id": "m_r3_004_1",
+        "sentenceNl": "Sarah belt namens de ___ Utrecht.",
+        "answer": "gemeente"
+      },
+      {
+        "id": "m_r3_004_2",
+        "sentenceNl": "Meneer Bakker kan vanaf donderdag zijn nieuwe ___ ophalen.",
+        "answer": "identiteitskaart"
+      },
+      {
+        "id": "m_r3_004_3",
+        "sentenceNl": "Het document ligt voor hem klaar op ___ om negen uur.",
+        "answer": "donderdagochtend"
+      },
+      {
+        "id": "m_r3_004_4",
+        "sentenceNl": "Hij moet zich bij aankomst melden bij ___ vier.",
+        "answer": "balie"
+      },
+      {
+        "id": "m_r3_004_5",
+        "sentenceNl": "Hij moet zijn oude kaart en de ___ meenemen.",
+        "answer": "brief"
+      }
+    ],
+    "distractors": [
+      "rijbewijs",
+      "vrijdagmiddag"
+    ],
+    "explanationTr": "Sesli mesajda Utrecht belediyesi (gemeente) yeni kimlik kartının (identiteitskaart) Perşembe sabahı (donderdagochtend) saat 09:00'da 4 numaralı gişede (balie vier) hazır olduğunu, eski kart ve belediye mektubunun (brief) getirilmesi gerektiğini bildiriyor.",
+    "explanationEn": "The voicemail from the municipality (gemeente) Utrecht says Mr. Bakker's new ID card (identiteitskaart) is ready on Thursday morning (donderdagochtend) at 9:00 at counter 4 (balie vier), and he must bring his old card and the letter (brief).",
+    "difficulty": 4,
+    "quality": 2
+  },
+  {
+    "id": "q_match_r3_005",
+    "type": "matching",
+    "tags": [
+      "matching",
+      "schrijven",
+      "ns_reizen",
+      "openbaar_vervoer"
+    ],
+    "skill": "schrijven",
+    "image": "/images/quiz/match_ns_vertrektijden.svg",
+    "imageAlt": "Een vertrekbord van de NS op een Nederlands treinstation met tijden, bestemmingen en spoornummers.",
+    "imageCaptionTr": "NS tren kalkış panosu — cümleleri panodaki bilgilere göre tamamlayın.",
+    "imageCaptionEn": "NS train departure board — complete the sentences based on the display.",
+    "questionNl": "Bekijk het NS-vertrekbord en maak de zinnen over de treinen compleet:",
+    "instructionTr": "NS kalkış panosunu inceleyin ve tren yolculuğu hakkındaki cümleleri doğru kelimelerle tamamlayın.",
+    "instructionEn": "Inspect the NS departure board and complete the travel sentences with the correct words.",
+    "items": [
+      {
+        "id": "m_r3_005_1",
+        "sentenceNl": "De trein van 09:12 naar Amsterdam Centraal vertrekt van spoor ___.",
+        "answer": "5"
+      },
+      {
+        "id": "m_r3_005_2",
+        "sentenceNl": "Volgens het bord staat er bij de trein van 09:12 naar Amsterdam Centraal: +5 min ___.",
+        "answer": "vertraging"
+      },
+      {
+        "id": "m_r3_005_3",
+        "sentenceNl": "De trein van 09:24 naar Arnhem Centraal is een ___ die ook in Driebergen stopt.",
+        "answer": "Sprinter"
+      },
+      {
+        "id": "m_r3_005_4",
+        "sentenceNl": "De Intercity van ___ naar Rotterdam Centraal rijdt op tijd.",
+        "answer": "09:18"
+      },
+      {
+        "id": "m_r3_005_5",
+        "sentenceNl": "De trein van 09:30 naar Schiphol Airport rijdt vandaag niet vanwege ___.",
+        "answer": "werkzaamheden"
+      }
+    ],
+    "distractors": [
+      "7",
+      "reistijd",
+      "Intercity",
+      "09:24",
+      "storing"
+    ],
+    "explanationTr": "Panoya göre Amsterdam treni 5. perondan (7 değil) 5 dakika gecikmeyle (vertraging) kalkıyor. 09:24 Arnhem treni Driebergen'de duran bir Sprinter'dır (Intercity değil). Rotterdam'a giden Intercity saat 09:18'de (09:24 değil) zamanında kalkıyor. Schiphol treni arıza (storing) değil bakım çalışması (werkzaamheden) nedeniyle çalışmıyor.",
+    "explanationEn": "On the board, the Amsterdam train leaves from platform 5 (not 7) with 5 minutes delay (vertraging). The 09:24 Arnhem train is a Sprinter (not Intercity). The on-time Intercity to Rotterdam is at 09:18 (not 09:24), and Schiphol is cancelled due to engineering works (werkzaamheden, not storing).",
+    "difficulty": 5,
+    "quality": 3
   }
 ];
 

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { createPortal } from 'react-dom';
 import { vocabulary } from '../data';
 import { globalDictionary } from '../data/globalDictionary';
 import { 
@@ -11,25 +10,9 @@ import {
   setSpeechRate 
 } from '../utils/speech';
 import { STUDIO_AUDIO_DATA } from '../data/studioAudio';
-import { calculatePopupPosition } from '../utils/popupPosition';
-
-const fallbackDictionary = {
-  "de": "the", "een": "a/an", "het": "the", "ik": "I", "u": "you (formal)", "we": "we", "ze": "they", "mijn": "my", "uw": "your",
-  "is": "is", "zijn": "are", "ben": "am", "heeft": "has", "hebt": "have", "hebben": "have", "heb": "have", "kunt": "can", "wil": "want",
-  "wat": "what", "waar": "where", "wanneer": "when", "hoe": "how", "waarom": "why",
-  "nou": "well", "hoef": "need to", "niet": "not", "te": "to", "vragen": "ask", "hier": "here", "komt": "comes", "doen": "do",
-  "nee": "no", "dat": "that", "wel": "indeed/well", "er": "there", "aan": "on", "hand": "hand", "ziet": "see", "zit": "sit/is", 
-  "onder": "under / covered in", "rode": "red", "zitten": "sit/are", "op": "on", "en": "and", "alleen": "only", "maar": "but", 
-  "niets": "nothing", "sinds": "since", "vertellen": "tell", "gisteren": "yesterday", "met": "with", "huis": "house", "naar": "to",
-  "nog": "still/yet", "biertje": "beer", "iets": "something", "eigenlijk": "actually", "dagen": "days", "o": "oh", "ja": "yes", 
-  "in": "in", "weekend": "weekend", "heel": "very", "veel": "much/many", "aardbeien": "strawberries", "tuin": "garden", "meer": "more", 
-  "dan": "than", "jaar": "year", "andere": "other", "verder": "further", "mee": "along", "graag": "gladly", "voor": "for", 
-  "volgende": "next", "week": "week", "nieuwe": "new", "maken": "make", "bedankt": "thanks", "tot": "until/see you",
-  "beetje": "a bit", "van": "from", "onze": "our", "zeg": "say", "je": "you", "heet": "is called", "ook": "also", "erg": "very",
-  "sorry": "sorry", "zegt": "say", "oud": "old", "dus": "so", "bent": "are", "hij": "he/it", "prima": "fine", "misschien": "maybe", 
-  "even": "just/briefly", "kijken": "look", "vanmorgen": "this morning", "goed": "good", "zal": "will", "hele": "whole", 
-  "weer": "again", "als": "like/as", "nieuw": "new", "woorden": "words", "morgen": "tomorrow", "overmorgen": "the day after tomorrow", "dag": "dag"
-};
+import WordLookupPopup from './WordLookupPopup';
+import { lookupWordMatches, getFallbackEntry, escapeRegExp } from '../utils/dictionaryLookup';
+import { safeParseJsonObject, safeParseJsonWordArray } from '../utils/safeStorage';
 
 export default function ReadingPassage({ 
   data, 
@@ -83,12 +66,9 @@ export default function ReadingPassage({
 
   // Kelime Popup ve Durum Yönetimi
   const [selectedWords, setSelectedWords] = useState(null);
-  const [popupPos, setPopupPos] = useState({ x: 0, y: 0, width: 300 });
+  const [popupAnchor, setPopupAnchor] = useState(null);
   const [clickedWordRaw, setClickedWordRaw] = useState("");
   const [wordStatuses, setWordStatuses] = useState({});
-
-  const popupRef = useRef(null);
-  const lastClickRef = useRef(null);
 
   const playAllSessionRef = useRef(0);
   const playAllTimeoutRef = useRef(null);
@@ -96,14 +76,16 @@ export default function ReadingPassage({
   useEffect(() => {
     setShowFavInput(false);
     setFavNote("");
+    setSelectedWords(null);
+    setPopupAnchor(null);
+    setClickedWordRaw("");
   }, [sectionId]);
 
   // Kelime durumlarını localStorage ve globalWordPool'dan al
   const fetchStatuses = useCallback(() => {
-    const saved = localStorage.getItem(`readingWordStatuses_${chapterId}`);
-    let statuses = saved ? JSON.parse(saved) : {};
+    const statuses = { ...safeParseJsonObject(`readingWordStatuses_${chapterId}`, {}) };
 
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     Object.entries(pool).forEach(([word, obj]) => {
       if (obj && obj.status && !statuses[word]) {
         statuses[word] = obj.status;
@@ -473,14 +455,14 @@ export default function ReadingPassage({
   // ========================================================
   // KELİME TIKLAMA VE POPUP İŞLEMLERİ (Yalın ve Taşmayan Konumlandırma)
   // ========================================================
-  const handleWordClick = (e, wordIndex, cleanWords) => {
+  const handleWordClick = (e, wordIndex, cleanWords, contextExample) => {
     e.stopPropagation();
     const cleanWord = cleanWords[wordIndex];
     if (!cleanWord) return;
     setClickedWordRaw(cleanWord);
 
     const targetRect = e.currentTarget?.getBoundingClientRect?.();
-    const clickData = {
+    setPopupAnchor({
       clickX: e.clientX,
       clickY: e.clientY,
       targetRect: targetRect ? {
@@ -491,81 +473,18 @@ export default function ReadingPassage({
         width: targetRect.width,
         height: targetRect.height
       } : null
-    };
-    lastClickRef.current = clickData;
-
-    const initialPos = calculatePopupPosition({
-      clickX: clickData.clickX,
-      clickY: clickData.clickY,
-      targetRect: clickData.targetRect,
-      preferredWidth: 300,
-      estimatedHeight: 220
     });
-    setPopupPos(initialPos);
 
-    const allVocab = [...vocabulary, ...globalDictionary];
-    const uniqueVocabMap = new Map();
-    allVocab.forEach(item => {
-      uniqueVocabMap.set(item.nl.toLowerCase(), item);
-    });
-    const uniqueVocab = Array.from(uniqueVocabMap.values());
-
-    let matches = [];
-    try {
-      const regex = new RegExp(`\\b${cleanWord}\\b`, 'i');
-      matches = uniqueVocab.filter(v => regex.test(v.nl) || regex.test(v.nl.replace(/['’]/g, '')));
-    } catch (err) {
-      console.error("Regex error:", err);
-    }
-
-    if (matches.length === 0) {
-      matches = uniqueVocab.filter(v => v.nl.toLowerCase().includes(cleanWord));
-    }
-
-    if (matches.length === 0) {
-      const fallback = fallbackDictionary[cleanWord];
-      matches = [{
-        nl: cleanWord,
-        en: fallback || "Translation not available",
-        tr: "Çeviri bulunamadı",
-        example: fallback ? "Uit de tekst" : (isTr ? "Sözlükte bulunamadı" : "Not found in dictionary")
-      }];
-    }
-
-    // Normal, yalın çalışma hali (v0.1.11 lean ranking)
-    matches.sort((a, b) => {
-      const getScore = (item) => {
-        const low = item.nl.toLowerCase();
-        const lowNoApos = low.replace(/['’]/g, '');
-        if (low === cleanWord || lowNoApos === cleanWord) return 100;
-        if (low === `de ${cleanWord}` || low === `het ${cleanWord}` || low === `een ${cleanWord}`) return 90;
-        if (low.startsWith(`${cleanWord} (`) || lowNoApos.startsWith(`${cleanWord} (`)) return 85;
-        if (low.includes(`(${cleanWord})`)) return 80;
-        return 50 - Math.min(item.nl.length, 40);
-      };
-      return getScore(b) - getScore(a);
+    const matches = lookupWordMatches(cleanWord, {
+      vocab: vocabulary,
+      dictionary: globalDictionary,
+      chapterId,
+      isTr,
+      contextExample: contextExample || (isTr ? 'Metinden' : 'Uit de tekst')
     });
 
     setSelectedWords(matches);
   };
-
-  // Ekran boyutu değiştiğinde açık olan popup'ı ekrandan taşmayacak şekilde yeniden konumlandır
-  useEffect(() => {
-    const handleResize = () => {
-      if (selectedWords && lastClickRef.current) {
-        const refinedPos = calculatePopupPosition({
-          clickX: lastClickRef.current.clickX,
-          clickY: lastClickRef.current.clickY,
-          targetRect: lastClickRef.current.targetRect,
-          preferredWidth: 300,
-          estimatedHeight: 220
-        });
-        setPopupPos(refinedPos);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [selectedWords]);
 
   // --- BULK (TOPLU) PARAGRAF KELİMELERİNİ BİLİYORUM İŞARETLEME ---
   const handleMarkParagraphAsKnown = (e, cleanWords) => {
@@ -575,9 +494,9 @@ export default function ReadingPassage({
     const uniqueVocabMap = new Map();
     allVocab.forEach(item => uniqueVocabMap.set(item.nl.toLowerCase(), item));
 
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     const storageKey = `readingUnknowns_${chapterId}`;
-    let existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    let existingUnknowns = safeParseJsonWordArray(storageKey, []);
     const newStatuses = { ...wordStatuses };
     let hasChanges = false;
 
@@ -603,7 +522,12 @@ export default function ReadingPassage({
         } else {
           // 3. Parantez içi veya cümle içi kelimeleri regex ile ara (örn: "gedroomd (dromen)")
           try {
-            const regex = new RegExp(`\\b${cleanWord}\\b`, 'i');
+            const escaped = escapeRegExp(cleanWord);
+            const startsWord = /^\w/.test(cleanWord);
+            const endsWord = /\w$/.test(cleanWord);
+            const left = startsWord ? '\\b' : '(?:^|[\\s.,?!:;–—"“”()[\\]/])';
+            const right = endsWord ? '\\b' : '(?=$|[\\s.,?!:;–—"“”()[\\]/])';
+            const regex = new RegExp(`${left}${escaped}${right}`, 'i');
             const boundaryMatch = allVocab.find(v => regex.test(v.nl));
             if (boundaryMatch) {
               wordObj = boundaryMatch;
@@ -614,11 +538,11 @@ export default function ReadingPassage({
 
       // 4. Eğer sözlükte hiç yoksa, fallback listesine bak veya genel nesne oluştur
       if (!wordObj) {
-        const fallback = fallbackDictionary[cleanWord];
+        const fallback = getFallbackEntry(cleanWord);
         wordObj = {
           nl: cleanWord,
-          en: fallback || "Translation not available",
-          tr: "Çeviri bulunamadı",
+          en: fallback ? fallback.en : "Translation not available",
+          tr: fallback ? fallback.tr : "Çeviri bulunamadı",
           example: fallback ? "Uit de tekst" : (isTr ? "Sözlükte bulunamadı" : "Not found in dictionary"),
           chapter: chapterId
         };
@@ -667,7 +591,7 @@ export default function ReadingPassage({
   };
 
   const saveToGlobalPool = (wordObj, status) => {
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     if (status === undefined) {
       delete pool[wordObj.nl.toLowerCase()];
     } else {
@@ -685,7 +609,7 @@ export default function ReadingPassage({
 
   const handleWordKnowledge = (wordObj, isKnown) => {
     const storageKey = `readingUnknowns_${chapterId}`;
-    const existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const existingUnknowns = safeParseJsonWordArray(storageKey, []);
     let updatedUnknowns;
 
     if (!isKnown) {
@@ -746,7 +670,7 @@ export default function ReadingPassage({
     }
 
     const storageKey = `readingUnknowns_${chapterId}`;
-    const existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const existingUnknowns = safeParseJsonWordArray(storageKey, []);
     let updatedUnknowns = existingUnknowns;
 
     if (newStatus === 'unknown') {
@@ -787,18 +711,6 @@ export default function ReadingPassage({
   const introText = typeof data.intro === 'object'
     ? (data.intro[lang] || data.intro.tr || data.intro.en)
     : data.intro;
-
-  // Slider renkleri
-  const rawStatus = wordStatuses[clickedWordRaw];
-  let trackColor = "bg-slate-700/80";
-  let thumbColor = "bg-slate-400";
-  let translateClass = "translate-x-[18px]"; 
-
-  if (rawStatus === 'unknown') {
-    trackColor = "bg-rose-900/60"; thumbColor = "bg-rose-500"; translateClass = "translate-x-[2px]"; 
-  } else if (rawStatus === 'known') {
-    trackColor = "bg-emerald-900/60"; thumbColor = "bg-emerald-500"; translateClass = "translate-x-[34px]"; 
-  }
 
   // Paragraftaki kelimeleri tıklanabilir, cümle gruplu ve ışıklı olarak render et
   const renderInteractiveParagraph = (text, isThisPlaying) => {
@@ -866,7 +778,7 @@ export default function ReadingPassage({
                         textDecorationStyle: 'dotted',
                         cursor: 'pointer'
                       }}
-                      onClick={(e) => handleWordClick(e, i, cleanWords)}
+                      onClick={(e) => handleWordClick(e, i, cleanWords, text)}
                       className={`transition-colors duration-150 rounded-sm ${
                         isWordActive 
                           ? 'bg-amber-400 text-slate-950' 
@@ -904,7 +816,7 @@ export default function ReadingPassage({
                 {data.level}
               </span>
             )}
-            {isFav && (
+            {isFav && typeof favorites?.[sectionId] === 'string' && favorites[sectionId] && (
               <span className="text-xs text-amber-400 font-medium flex items-center gap-1">
                 <i className="fa-solid fa-star text-[10px]"></i> {favorites[sectionId]}
               </span>
@@ -1026,8 +938,7 @@ export default function ReadingPassage({
         <div className="space-y-3 font-normal">
           {paragraphs.map((para, idx) => {
             const isThisPlaying = playingIdx === idx;
-            const paraWords = para.text.split(' ');
-            const cleanWords = paraWords.map(w => w.replace(/[.,?!:;–—"“”'‘’()]/g, '').toLowerCase()).filter(Boolean);
+            const cleanWords = parseTextTokens(para.text).map(t => t.clean).filter(Boolean);
             const areAllKnown = cleanWords.length > 0 && cleanWords.every(cw => wordStatuses[cw] === 'known');
 
             return (
@@ -1128,138 +1039,21 @@ export default function ReadingPassage({
       {/* ======================================================== */}
       {/* KELİME ÇEVİRİ VE İŞARETLEME POPUP MODAL                     */}
       {/* ======================================================== */}
-      {selectedWords && selectedWords.length > 0 && typeof document !== 'undefined' && createPortal(
-        <>
-          <div 
-            className="fixed inset-0 z-40" 
-            onClick={(e) => { e.stopPropagation(); setSelectedWords(null); }}
-          ></div>
-
-          <div 
-            ref={popupRef}
-            className="fixed bg-slate-800 border border-slate-600 p-3 sm:p-4 rounded-2xl shadow-2xl z-50 w-[290px] sm:w-[300px] max-w-[calc(100vw-24px)] box-border max-h-[min(380px,calc(100vh-80px))] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-600 animate-fadeIn" 
-            style={{ 
-              left: `${popupPos.x}px`, 
-              top: `${popupPos.y}px` 
-            }} 
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Üst Kısım: Seçilen Ham Kelime ve Hızlı Slider */}
-            <div className="mb-3 pb-3 border-b border-slate-700/80 flex justify-between items-center gap-3">
-              <div className="flex flex-col truncate min-w-0 flex-1">
-                <span className="text-[13px] font-bold text-slate-200 truncate">
-                  <i className="fa-solid fa-pen-nib text-indigo-400 mr-1.5"></i>
-                  {clickedWordRaw}
-                </span>
-                <span className="text-[10px] text-slate-400 leading-tight mt-0.5">
-                  {isTr ? "Sadece İşaretle" : "Mark Only"}
-                </span>
-              </div>
-              
-              <div className={`relative w-14 h-6 rounded-full transition-colors duration-300 flex-shrink-0 ${trackColor}`}>
-                <div 
-                  className="absolute left-0 w-1/2 h-full z-10 cursor-pointer rounded-l-full" 
-                  onClick={(e) => handleRawWordToggle('left', e)}
-                ></div>
-                <div 
-                  className="absolute right-0 w-1/2 h-full z-10 cursor-pointer rounded-r-full" 
-                  onClick={(e) => handleRawWordToggle('right', e)}
-                ></div>
-                <div className={`absolute top-[2px] w-5 h-5 rounded-full shadow-md transition-transform duration-300 ease-in-out ${thumbColor} ${translateClass}`}></div>
-              </div>
-            </div>
-
-            {/* Eşleşen Kelimeler Listesi */}
-            <div className="space-y-3">
-              {selectedWords.map((wordObj, idx) => {
-                const currentStatus = wordStatuses[wordObj.nl.toLowerCase()];
-
-                return (
-                  <div key={idx} className="border-b border-slate-700 last:border-0 pb-3 last:pb-0">
-                    <div className="flex justify-between items-center mb-1 gap-2">
-                      <h3 className="font-bold text-indigo-400 text-[15px] leading-tight truncate flex-1">{wordObj.nl}</h3>
-                      <button 
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); speakDutch(wordObj.nl); }} 
-                        className="text-slate-400 hover:text-indigo-300 p-1 flex-shrink-0 cursor-pointer"
-                        title={isTr ? 'Dinle' : 'Listen'}
-                      >
-                        <i className="fa-solid fa-volume-high text-xs"></i>
-                      </button>
-                    </div>
-                    
-                    <div className="leading-snug mb-1.5 flex flex-col gap-0.5">
-                      {isTr ? (
-                        <>
-                          {wordObj.tr && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">TR</span>
-                              <span className="text-[14px] font-bold text-slate-100">{wordObj.tr}</span>
-                            </div>
-                          )}
-                          {wordObj.en && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">GB</span>
-                              <span className="text-[13px] font-normal text-slate-400">{wordObj.en}</span>
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <>
-                          {wordObj.en && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">GB</span>
-                              <span className="text-[14px] font-bold text-slate-100">{wordObj.en}</span>
-                            </div>
-                          )}
-                          {wordObj.tr && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">TR</span>
-                              <span className="text-[13px] font-normal text-slate-400">{wordObj.tr}</span>
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-
-                    {wordObj.example && (
-                      <p className="text-[11px] text-slate-400 italic mb-2 leading-snug">"{wordObj.example}"</p>
-                    )}
-
-                    <div className="flex gap-2 mt-1.5">
-                      <button 
-                        type="button"
-                        onClick={() => handleWordKnowledge(wordObj, true)} 
-                        className={`flex-1 py-1.5 rounded-md text-xs transition-all border cursor-pointer ${
-                          currentStatus === 'known' 
-                            ? 'bg-emerald-600 border-emerald-500 text-white shadow-inner scale-[0.98]' 
-                            : 'bg-slate-700/50 border-slate-600 hover:bg-emerald-900/40 hover:border-emerald-700/50 text-slate-300'
-                        }`}
-                        title={isTr ? "Biliyorum" : "I know"}
-                      >
-                        <i className="fa-solid fa-check"></i>
-                      </button>
-                      <button 
-                        type="button"
-                        onClick={() => handleWordKnowledge(wordObj, false)} 
-                        className={`flex-1 py-1.5 rounded-md text-xs transition-all border cursor-pointer ${
-                          currentStatus === 'unknown' 
-                            ? 'bg-rose-600 border-rose-500 text-white shadow-inner scale-[0.98]' 
-                            : 'bg-slate-700/50 border-slate-600 hover:bg-rose-900/40 hover:border-rose-700/50 text-slate-300'
-                        }`}
-                        title={isTr ? "Bilmiyorum" : "I don't know"}
-                      >
-                        <i className="fa-solid fa-xmark"></i>
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </>,
-        document.body
-      )}
+      <WordLookupPopup
+        words={selectedWords}
+        anchorRect={popupAnchor}
+        onClose={() => setSelectedWords(null)}
+        onSpeak={(nlWord) => speakDutch(nlWord)}
+        onToggleKnown={handleWordKnowledge}
+        wordStatuses={wordStatuses}
+        clickedWordRaw={clickedWordRaw}
+        onRawWordToggle={handleRawWordToggle}
+        accentColor="indigo"
+        lang={lang}
+        isTr={isTr}
+        maxInitialItems={5}
+        zIndexClass="z-50"
+      />
     </div>
   );
 }

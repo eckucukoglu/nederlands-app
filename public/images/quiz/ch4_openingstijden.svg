@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#0f172a"/>
+  <!-- Glass Door Frame -->
+  <rect x="44" y="16" width="552" height="368" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+  <rect x="64" y="32" width="512" height="336" rx="8" fill="#e0f2fe"/>
+  <!-- Door Handle -->
+  <rect x="540" y="170" width="12" height="72" rx="6" fill="#334155"/>
+
+  <!-- Municipal Notice Plaque -->
+  <rect x="88" y="46" width="436" height="308" rx="10" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+  <rect x="88" y="46" width="436" height="48" rx="10" fill="#1e3a8a"/>
+  <rect x="88" y="80" width="436" height="14" fill="#1e3a8a"/>
+  <text x="108" y="77" font-size="17" font-weight="800" fill="#ffffff">BIBLIOTHEEK CENTRUM — OPENINGSTIJDEN</text>
+
+  <!-- Small Clock Icon -->
+  <circle cx="496" cy="70" r="14" fill="#dbeafe"/>
+  <line x1="496" y1="70" x2="496" y2="61" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+  <line x1="496" y1="70" x2="503" y2="73" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Opening Hours Rows -->
+  <g font-size="15" font-weight="700">
+    <text x="114" y="120" fill="#0f172a">maandag:</text>
+    <rect x="242" y="103" width="94" height="24" rx="12" fill="#fee2e2"/>
+    <text x="289" y="120" text-anchor="middle" font-size="13" fill="#b91c1c">gesloten</text>
+
+    <text x="114" y="150" fill="#0f172a">dinsdag:</text>
+    <text x="244" y="150" fill="#334155">09:00 – 17:00</text>
+
+    <text x="114" y="180" fill="#0f172a">woensdag:</text>
+    <text x="244" y="180" fill="#334155">09:00 – 17:00</text>
+
+    <rect x="104" y="192" width="404" height="30" rx="6" fill="#fef3c7"/>
+    <text x="114" y="212" fill="#92400e">donderdag:</text>
+    <text x="244" y="212" fill="#92400e">09:00 – 20:00</text>
+    <rect x="386" y="196" width="110" height="22" rx="11" fill="#d97706"/>
+    <text x="441" y="211" text-anchor="middle" font-size="12" fill="#ffffff">koopavond</text>
+
+    <text x="114" y="242" fill="#0f172a">vrijdag:</text>
+    <text x="244" y="242" fill="#334155">09:00 – 17:00</text>
+
+    <text x="114" y="272" fill="#0f172a">zaterdag:</text>
+    <text x="244" y="272" fill="#334155">10:00 – 14:00</text>
+
+    <text x="114" y="302" fill="#0f172a">zondag:</text>
+    <rect x="242" y="285" width="94" height="24" rx="12" fill="#fee2e2"/>
+    <text x="289" y="302" text-anchor="middle" font-size="13" fill="#b91c1c">gesloten</text>
+  </g>
+
+  <line x1="108" y1="320" x2="504" y2="320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="306" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Telefonisch: ma t/m vr 08:30 – 12:30</text>
+</svg>

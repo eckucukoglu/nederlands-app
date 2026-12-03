@@ -19,7 +19,7 @@
  * @param {number} [params.viewportHeight] - Viewport innerHeight (defaults to window.innerHeight)
  * @param {number} [params.margin=12] - Minimum margin from screen edge in pixels
  * @param {number} [params.spacing=8] - Gap between target and popup in pixels
- * @returns {{ x: number, y: number, width: number, placement: 'below'|'above' }}
+ * @returns {{ x: number, y: number, width: number, maxHeight: number, placement: 'below'|'above' }}
  */
 export function calculatePopupPosition({
   clickX,
@@ -93,19 +93,26 @@ export function calculatePopupPosition({
   }
   // 3. If neither fits fully outside the target, place where there's more room and clamp safely
   else {
+    const maxTopForHeight = Math.max(margin, safeViewportH - height - margin);
+    const minTop = Math.min(65, maxTopForHeight);
     if (spaceBelow >= spaceAbove) {
-      top = Math.max(65, Math.min(safeViewportH - height - margin, refBottom + spacing));
+      top = Math.max(minTop, Math.min(maxTopForHeight, refBottom + spacing));
       placement = 'below';
     } else {
-      top = Math.max(65, Math.min(safeViewportH - height - margin, refTop - height - spacing));
+      top = Math.max(minTop, Math.min(maxTopForHeight, refTop - height - spacing));
       placement = 'above';
     }
   }
 
+  const maxAllowedTop = Math.max(margin, safeViewportH - margin - 140);
+  const clampedTop = Math.round(Math.max(margin, Math.min(maxAllowedTop, top)));
+  const maxHeight = Math.max(140, Math.min(380, safeViewportH - clampedTop - margin));
+
   return {
     x: Math.round(clampedLeft),
-    y: Math.round(top),
+    y: clampedTop,
     width: Math.round(width),
+    maxHeight,
     placement
   };
 }

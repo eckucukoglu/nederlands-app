@@ -1,6 +1,5 @@
 // src/data/chapters/chapter6.js
 import React from 'react';
-import { generateSmartQuestions } from '../questionGenerator';
 
 export const chapter6Vocab = [
   { id: "6_1", chapter: 6, nl: "de vriendin", en: "(girl)friend", example: "Jasper gaat met zijn vriendin eten." },
@@ -71,7 +70,8 @@ export const chapter6Vocab = [
   { id: "6_66", chapter: 6, nl: "laat de rest maar zitten", en: "that's fine / keep the change", example: "Laat de rest maar zitten." },
   { id: "6_67", chapter: 6, nl: "laten", en: "leave", example: "Laat dat maar." },
   { id: "6_68", chapter: 6, nl: "dank u", en: "thank you (formal)", example: "Dank u wel." },
-  { id: "6_69", chapter: 6, nl: "de avond", en: "evening", example: "Een fijne avond verder." }
+  { id: "6_69", chapter: 6, nl: "de avond", en: "evening", example: "Een fijne avond verder." },
+  { id: "6_70", chapter: 6, nl: "de rest", en: "the rest", example: "Laat de rest maar zitten." }
 ];
 
 export const chapter6Dialogues = {
@@ -143,27 +143,31 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 1: Zijn de volgende zinnen waar of niet waar? (Are the following sentences true or false?)",
+        instruction: "Opdracht 1: Zijn de volgende zinnen waar of niet waar? (Are the following sentences true or false?)", instructionTr: "Alıştırma 1: Restoran diyaloguna göre cümlelerin doğru ('waar') veya yanlış ('niet waar') olduğunu seç.", instructionEn: "Exercise 1: Choose whether each statement is true ('waar') or false ('niet waar') based on the restaurant dialogue.",
         isExtra: false,
         questions: [
-          { id: "6.1_opd1_1", type: "multiple_choice", question: "1. Jasper en Christine willen bij het raam zitten.", options: ["waar", "niet waar"], correctAnswer: "waar" },
+          { id: "6.1_opd1_1", type: "multiple_choice", question: "1. Jasper en Christine willen bij het raam zitten.", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "Diyalogda Jasper ve Christine garsona 'Mogen we bij het raam zitten?' (Pencere kenarında oturabilir miyiz?) diye sorarlar; cümle doğrudur ('waar').", explanationEn: "In the dialogue they ask 'Mogen we bij het raam zitten?' (May we sit by the window?), so this is true ('waar')." },
 
 
-{ id: "6.1_opd1_2", type: "multiple_choice", question: "2. Jasper neemt alleen een hoofdgerecht.", options: ["waar", "niet waar"], correctAnswer: "niet waar" },
-          { id: "6.1_opd1_3", type: "multiple_choice", question: "3. Christine neemt de Spaanse salade als voorgerecht.", options: ["waar", "niet waar"], correctAnswer: "waar" },
-          { id: "6.1_opd1_4", type: "multiple_choice", question: "4. De serveerster moet nog een vork halen.", options: ["waar", "niet waar"], correctAnswer: "niet waar" },
-          { id: "6.1_opd1_5", type: "multiple_choice", question: "5. Jasper vindt de soep erg lekker.", options: ["waar", "niet waar"], correctAnswer: "waar" },
-          { id: "6.1_opd1_6", type: "multiple_choice", question: "6. Christine neemt een nagerecht.", options: ["waar", "niet waar"], correctAnswer: "waar" },
-          { id: "6.1_opd1_7", type: "multiple_choice", question: "7. Jasper geeft een fooi (bahşiş / tip).", options: ["waar", "niet waar"], correctAnswer: "waar" }
+{ id: "6.1_opd1_2", type: "multiple_choice", question: "2. Jasper neemt alleen een hoofdgerecht.", options: ["waar", "niet waar"], correctAnswer: "niet waar", explanationTr: "Jasper başlangıç ('voorgerecht') olarak çorba da ister; yani sadece ana yemek almaz. İfade yanlıştır ('niet waar').", explanationEn: "Jasper orders soup as a starter too, not just a main course, so this is false ('niet waar')." },
+          { id: "6.1_opd1_3", type: "multiple_choice", question: "3. Christine neemt de Spaanse salade als voorgerecht.", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "Christine başlangıç olarak İspanyol salatası ('de Spaanse salade') seçer; cümle doğrudur ('waar').", explanationEn: "Christine orders the Spanish salad as her starter, so this is true ('waar')." },
+          { id: "6.1_opd1_4", type: "multiple_choice", question: "4. De serveerster moet nog een vork halen.", options: ["waar", "niet waar"], correctAnswer: "niet waar", explanationTr: "Garson çatal ('vork') değil, çorba içmek için kaşık ('een lepel') getirmeye gider; cümle yanlıştır ('niet waar').", explanationEn: "The waitress has to fetch a spoon ('een lepel'), not a fork ('niet waar')." },
+          { id: "6.1_opd1_5", type: "multiple_choice", question: "5. Jasper vindt de soep erg lekker.", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "Christine çorbayı nasıl bulduğunu sorduğunda Jasper 'Heerlijk!' (Harika / Çok lezzetli!) diye cevap verir; cümle doğrudur ('waar').", explanationEn: "When asked how the soup is, Jasper says 'Heerlijk!' (Delicious!), so this is true ('waar')." },
+          { id: "6.1_opd1_6", type: "multiple_choice", question: "6. Christine neemt een nagerecht.", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "Yemeğin sonunda Christine tatlı ('een nagerecht') siparişi verir; cümle doğrudur ('waar').", explanationEn: "Christine does order a dessert ('nagerecht') later, so this is true ('waar')." },
+          { id: "6.1_opd1_7", type: "multiple_choice", question: "7. Jasper geeft een fooi (bahşiş / tip).", options: ["waar", "niet waar"], correctAnswer: "waar", explanationTr: "65 Euro'luk hesaba karşılık Jasper 70 Euro verip 'Laat de rest maar zitten' (Üstü kalsın) diyerek 5 Euro bahşiş bırakır; cümle doğrudur ('waar').", explanationEn: "Jasper gives €70 for a €65 bill and says 'Laat de rest maar zitten' (Keep the change), leaving a tip ('waar')." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Pedagogisch): Woorden en Begrip",
+        instruction: "Slimme Oefeningen (Pedagogisch): Woorden en Begrip", instructionTr: "Akıllı Alıştırmalar: Restoran Kelime Bilgisi ve Anlama", instructionEn: "Smart Exercises: Restaurant Vocabulary & Comprehension",
         isExtra: true,
         questions: [
-          { id: "6.1_smart_1", type: "multiple_choice", question: "Wat mist de serveerster (wat moet ze halen)?", options: ["een mes", "een vork", "een lepel"], correctAnswer: "een lepel" },
-          { id: "6.1_smart_2", type: "multiple_choice", question: "Waarmee (ne ile / with what) eet je soep?", options: ["Met een vork", "Met een mes", "Met een lepel"], correctAnswer: "Met een lepel" },
-          ...generateSmartQuestions(6, "Woordenlijst", 5, chapter6Vocab)
+          { id: "6.1_smart_1", type: "multiple_choice", question: "Wat mist de serveerster (wat moet ze halen)?", options: ["een mes", "een vork", "een lepel"], correctAnswer: "een lepel", explanationTr: "Diyalogda garson 'Momentje, ik moet even een lepel halen' (Bir saniye, bir kaşık getirmem lazım) der; eksik olan çatal değil kaşıktır ('een lepel').", explanationEn: "The waitress says she needs to fetch a spoon ('een lepel') for the soup." },
+          { id: "6.1_smart_2", type: "multiple_choice", question: "Waarmee (ne ile / with what) eet je soep?", options: ["Met een vork", "Met een mes", "Met een lepel"], correctAnswer: "Met een lepel", explanationTr: "Çorba ('soep') kaşıkla ('Met een lepel') içilir/yenir.", explanationEn: "You eat soup with a spoon ('Met een lepel')." },
+          { id: "6.1_smart_3", type: "fill_in", question: "Vul in: 'Ik neem water, ik heb ________.' (susadım / thirst)", correctAnswer: "dorst", hintTr: "'ik heb ...' (susadım) kalıbını tamamlayan 'susuzluk' anlamındaki isim.", hintEn: "Dutch noun meaning 'thirst' in the idiom 'ik heb ...' (I am thirsty).", explanationTr: "'Susadım' demek için Hollandaca'da 'Ik heb dorst' kalıbı kullanılır (tıpkı 'Ik heb honger' = 'Acıktım' gibi).", explanationEn: "'I am thirsty' is 'Ik heb dorst' in Dutch (literally 'I have thirst')." },
+          { id: "6.1_smart_4", type: "multiple_choice", question: "Wat eet je als eerste gang, vóór het hoofdgerecht?", options: ["Het voorgerecht", "Het nagerecht", "Het toetje", "De rekening"], correctAnswer: "Het voorgerecht", explanationTr: "Ana yemekten ('het hoofdgerecht') önce yenilen başlangıç yemeğine 'het voorgerecht' denir. ('Nagerecht/toetje' tatlıdır.)", explanationEn: "The starter/first course before the main course is 'het voorgerecht'." },
+          { id: "6.1_smart_5", type: "fill_in", question: "Vul in: 'Zij eet geen ________, zij kiest de vegetarische dagschotel.' (et / meat)", correctAnswer: "vlees", hintTr: "'et' (kırmızı/beyaz et) anlamına gelen Hollandaca isim.", hintEn: "Dutch noun for 'meat'.", explanationTr: "Vejetaryen yemek yiyen kişi et ('vlees') yemez: 'Zij eet geen vlees.'", explanationEn: "A vegetarian doesn't eat meat ('vlees'): 'Zij eet geen vlees.'" },
+          { id: "6.1_smart_6", type: "multiple_choice", question: "Wat betekent 'Laat de rest maar zitten' in het restaurant?", options: ["De serveerster mag het wisselgeld als fooi houden.", "Ik wil een andere tafel bij het raam.", "Het eten is een beetje vet.", "Ik heb nog geen menukaart."], correctAnswer: "De serveerster mag het wisselgeld als fooi houden.", explanationTr: "'Laat de rest maar zitten' (Üstü kalsın) ödemeden sonra garsonun para üstünü bahşiş olarak alabileceğini söylemenin kibar ve doğal yoludur.", explanationEn: "'Laat de rest maar zitten' literally means 'leave the rest', i.e., 'keep the change' as a tip." },
+          { id: "6.1_smart_7", type: "fill_in", question: "Vul in: 'Ik ________ niet zo van mosselen.' (sevmiyorum / like)", correctAnswer: "houd", hintTr: "'houden van' (sevmek/hoşlanmak) fiilinin 'ik' öznesi için kökü (sonunda '-d' var!).", hintEn: "Present tense stem of 'houden' (in 'houden van' = to like) for 'ik'.", explanationTr: "'Houden van' (sevmek) fiilinin 'ik' öznesiyle çekimi kök olan 'houd'dur: 'Ik houd niet zo van mosselen.'", explanationEn: "With 'ik', 'houden' takes the stem 'houd': 'Ik houd niet zo van mosselen.'" }
         ]
       }
     ]
@@ -188,8 +192,10 @@ export const chapter6Sections = [
               <p className="text-sm text-slate-300">Birine bir yemeği veya bir şeyi nasıl bulduğunu sormak için <strong>"Hoe vind je...?"</strong> veya <strong>"Wat vind je van...?"</strong> kalıpları kullanılır.</p>
               <ul style={{ margin: '10px 0', color: '#cbd5e1', listStyleType: 'disc', paddingLeft: '20px' }}>
                 <li>Hoe vind je de soep? (Çorbayı nasıl buldun?)</li>
-                <li>Wat vind je van de soep? (Çorba hakkında ne düşünüyorsun?)</li>
-                <li>Houd je van kip? (Tavuk sever misin?)</li>
+                <li>Wat vind je van de soep? / Wat vind je van stamppot? (Çorba / stamppot hakkında ne düşünüyorsun?)</li>
+                <li>Vind je de koffie lekker? (Kahveyi lezzetli buluyor musun?)</li>
+                <li>En hoe is jouw salade? (Peki senin salatan nasıl?)</li>
+                <li>Houd je van kip? / Hoe vind je mosselen? (Tavuk sever misin? / Midyeyi nasıl buluyorsun?)</li>
               </ul>
 
               <div className="bg-purple-900/30 p-4 rounded-xl mt-4 border border-purple-500/30">
@@ -212,6 +218,7 @@ export const chapter6Sections = [
                 <h4 className="font-bold text-rose-300 mb-2">❌ Negatieve meningen</h4>
                 <ul className="text-sm text-slate-300 space-y-1">
                   <li>+- <strong>het gaat wel</strong> (idare eder / so so)</li>
+                  <li>+- (ik vind het) <strong>niet zo lekker</strong> (pek lezzetli değil)</li>
                   <li>+- ik houd <strong>niet zo</strong> van... (pek sevmem)</li>
                   <li>-- ik houd <strong>niet</strong> van... (sevmem)</li>
                   <li>-- (ik vind het) <strong>niet lekker</strong> (lezzetsiz)</li>
@@ -227,8 +234,10 @@ export const chapter6Sections = [
               <p className="text-sm text-slate-300">To ask someone how they like a dish or something else, use the patterns <strong>"Hoe vind je...?"</strong> or <strong>"Wat vind je van...?"</strong>.</p>
               <ul style={{ margin: '10px 0', color: '#cbd5e1', listStyleType: 'disc', paddingLeft: '20px' }}>
                 <li>Hoe vind je de soep? (How do you find the soup?)</li>
-                <li>Wat vind je van de soep? (What do you think of the soup?)</li>
-                <li>Houd je van kip? (Do you like chicken?)</li>
+                <li>Wat vind je van de soep? / Wat vind je van stamppot? (What do you think of the soup / stamppot?)</li>
+                <li>Vind je de koffie lekker? (Do you find the coffee tasty?)</li>
+                <li>En hoe is jouw salade? (And how is your salad?)</li>
+                <li>Houd je van kip? / Hoe vind je mosselen? (Do you like chicken? / How do you find mussels?)</li>
               </ul>
 
               <div className="bg-purple-900/30 p-4 rounded-xl mt-4 border border-purple-500/30">
@@ -251,6 +260,7 @@ export const chapter6Sections = [
                 <h4 className="font-bold text-rose-300 mb-2">❌ Negative opinions</h4>
                 <ul className="text-sm text-slate-300 space-y-1">
                   <li>+- <strong>het gaat wel</strong> (it's okay / so so)</li>
+                  <li>+- (ik vind het) <strong>niet zo lekker</strong> (not so tasty)</li>
                   <li>+- ik houd <strong>niet zo</strong> van... (I don't really like...)</li>
                   <li>-- ik houd <strong>niet</strong> van... (I don't like...)</li>
                   <li>-- (ik vind het) <strong>niet lekker</strong> (not tasty)</li>
@@ -264,20 +274,20 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 2 (Aangepast): Reageer op de vragen over eten en drinken. (Respond to the questions)",
+        instruction: "Opdracht 2 (Aangepast): Reageer op de vragen over eten en drinken. (Respond to the questions)", instructionTr: "Alıştırma 2: Yiyecek ve içeceklerle ilgili sorulara istenen tonda (olumlu, olumsuz veya nötr) yanıt ver.", instructionEn: "Exercise 2: Respond to the questions about food and drinks with the requested attitude.",
         isExtra: false,
         questions: [
-          { id: "6.3_opd2_1", type: "multiple_choice", question: "Houd je van kip? (Positief antwoord)", options: ["Het gaat wel.", "Ja, ik houd van kip.", "Nee, ik vind het vies."], correctAnswer: "Ja, ik houd van kip." },
-          { id: "6.3_opd2_2", type: "multiple_choice", question: "Vind je koffie lekker? (Negatief antwoord)", options: ["Nee, ik vind koffie vies.", "Ja, ik vind het heerlijk.", "Ja, ik houd van koffie."], correctAnswer: "Nee, ik vind koffie vies." },
-          { id: "6.3_opd2_3", type: "multiple_choice", question: "Wat vind je van vlees? (+- Neutraal/So so)", options: ["Ik ben er gek op.", "Het gaat wel. Ik eet niet zoveel vlees.", "Het is hartstikke vies."], correctAnswer: "Het gaat wel. Ik eet niet zoveel vlees." }
+          { id: "6.3_opd2_1", type: "multiple_choice", question: "Houd je van kip? (Positief antwoord)", options: ["Het gaat wel.", "Ja, ik houd van kip.", "Nee, ik vind het vies."], correctAnswer: "Ja, ik houd van kip.", explanationTr: "'Houd je van kip?' (Tavuk sever misin?) sorusuna olumlu yanıt aynı fiille verilir: 'Ja, ik houd van kip.'", explanationEn: "A positive answer to 'Houd je van kip?' uses the same verb: 'Ja, ik houd van kip.'" },
+          { id: "6.3_opd2_2", type: "multiple_choice", question: "Vind je koffie lekker? (Negatief antwoord)", options: ["Nee, ik vind koffie vies.", "Ja, ik vind het heerlijk.", "Ja, ik houd van koffie."], correctAnswer: "Nee, ik vind koffie vies.", explanationTr: "Kahveyi sevmediğinizi belirten olumsuz yanıt 'Nee, ik vind koffie vies.' (Hayır, kahveyi kötü/iğrenç buluyorum.) olur.", explanationEn: "The negative response is 'Nee, ik vind koffie vies.' ('vies' = bad-tasting / gross)." },
+          { id: "6.3_opd2_3", type: "multiple_choice", question: "Wat vind je van vlees? (+- Neutraal/So so)", options: ["Ik ben er gek op.", "Het gaat wel. Ik eet niet zoveel vlees.", "Het is hartstikke vies."], correctAnswer: "Het gaat wel. Ik eet niet zoveel vlees.", explanationTr: "Ne çok sevdiğinizi ne de sevmediğinizi (nötr/idare eder) ifade etmek için 'Het gaat wel. Ik eet niet zoveel vlees.' denir.", explanationEn: "'Het gaat wel' expresses a neutral 'so-so' opinion ('Ik eet niet zoveel vlees' = I don't eat that much meat)." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Mening geven (Giving opinions)",
+        instruction: "Slimme Oefeningen (Smart Exercises): Mening geven (Giving opinions)", instructionTr: "Akıllı Alıştırmalar: Yemek Hakkında Fikir Belirtme", instructionEn: "Smart Exercises: Expressing Opinions on Food",
         isExtra: true,
         questions: [
-          { id: "6.3_smart_1", type: "multiple_choice", question: "Je eet een pizza, maar hij is heel slecht (very bad). Wat zeg je?", options: ["Ik vind de pizza heerlijk.", "Ik vind de pizza vies.", "Het gaat wel."], correctAnswer: "Ik vind de pizza vies." },
-          { id: "6.3_smart_2", type: "fill_in", question: "Vertaal (Translate): 'Tavuk sever misin? / Do you like chicken?' -> ________ je van kip?", correctAnswer: "Houd" }
+          { id: "6.3_smart_1", type: "multiple_choice", question: "Je eet een pizza, maar hij is heel slecht (very bad). Wat zeg je?", options: ["Ik vind de pizza heerlijk.", "Ik vind de pizza vies.", "Het gaat wel."], correctAnswer: "Ik vind de pizza vies.", explanationTr: "Yemek çok kötü olduğunda Hollandaca'da 'vies' (lezzetsiz/iğrenç) sıfatı kullanılır: 'Ik vind de pizza vies.'", explanationEn: "When food tastes very bad, Dutch uses 'vies': 'Ik vind de pizza vies.'" },
+          { id: "6.3_smart_2", type: "fill_in", question: "Vertaal (Translate): 'Tavuk sever misin? / Do you like chicken?' -> ________ je van kip?", correctAnswer: "Houd", hintTr: "'houden van' (sevmek) fiilinin soru devrik yapısında 'je' öznesi için çekimi (Dikkat: '-t' almaz, kökte '-d' kalır; büyük harfle).", hintEn: "Stem of 'houden' in inversion with 'je' (no '-t' added, keep the '-d', capitalized).", explanationTr: "'Houden van' fiili 'je' ile soru yapılırken '-t' düşer ve kök olan 'Houd' kalır: 'Houd je van kip?'", explanationEn: "In inversion with 'je', drop '-t' from 'houdt', leaving the stem 'Houd': 'Houd je van kip?'." }
         ]
       }
     ]
@@ -365,15 +375,15 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht: Herken het bestek en de gangen (Identify cutlery and courses)",
+        instruction: "Opdracht: Herken het bestek en de gangen (Identify cutlery and courses)", instructionTr: "Alıştırma: Çatal-bıçak takımlarını, yemek öğünlerini ve ödeme ifadelerini tanı.", instructionEn: "Exercise: Identify cutlery, meal courses, and restaurant payment terms.",
         isExtra: false,
         questions: [
-          { id: "6.4_opd_1", type: "multiple_choice", question: "Waarmee snijd je vlees in een restaurant?", options: ["Met een mes", "Met een lepel", "Met een glas"], correctAnswer: "Met een mes" },
-          { id: "6.4_opd_2", type: "multiple_choice", question: "Wat is 'ijs met chocoladesaus' in een driegangenmenu?", options: ["Het voorgerecht", "Het hoofdgerecht", "Het nagerecht (toetje)"], correctAnswer: "Het nagerecht (toetje)" },
-          { id: "6.4_opd_3", type: "fill_in", question: "Je wilt betalen. Wat zeg je tegen de ober? -> 'Mag ik de ________, alstublieft?'", correctAnswer: "rekening" },
-          { id: "6.4_opd_4", type: "multiple_choice", question: "Waarmee eet je soep in een restaurant?", options: ["Met een lepel", "Met een mes", "Met een vork", "Met een bord"], correctAnswer: "Met een lepel" },
-          { id: "6.4_opd_5", type: "multiple_choice", question: "Wat betekent 'pinnen' in een restaurant of café in Nederland?", options: ["Betalen met je pinpas / bankpas", "Contant met munten betalen", "Een cheque uitschrijven", "Op rekening kopen en later betalen"], correctAnswer: "Betalen met je pinpas / bankpas" },
-          { id: "6.4_opd_6", type: "multiple_choice", question: "Wat zeg je als je de rekening wilt afronden en de serveerster een fooi wilt geven?", options: ["Maak er maar 40 euro van.", "Ik wil gratis eten.", "Ik heb geen geld bij me.", "Geef mij de baas."], correctAnswer: "Maak er maar 40 euro van." }
+          { id: "6.4_opd_1", type: "multiple_choice", question: "Waarmee snijd je vlees in een restaurant?", options: ["Met een mes", "Met een lepel", "Met een glas"], correctAnswer: "Met een mes", explanationTr: "Et bıçakla ('Met een mes') kesilir. ('Lepel' = kaşık, 'glas' = bardak.)", explanationEn: "You cut meat with a knife ('Met een mes')." },
+          { id: "6.4_opd_2", type: "multiple_choice", question: "Wat is 'ijs met chocoladesaus' in een driegangenmenu?", options: ["Het voorgerecht", "Het hoofdgerecht", "Het nagerecht (toetje)"], correctAnswer: "Het nagerecht (toetje)", explanationTr: "Çikolata soslu dondurma ('ijs met chocoladesaus') üç aşamalı menüde tatlı yani 'Het nagerecht (toetje)' kısmıdır.", explanationEn: "Ice cream with chocolate sauce is dessert: 'Het nagerecht (toetje)'." },
+          { id: "6.4_opd_3", type: "fill_in", question: "Je wilt betalen. Wat zeg je tegen de ober? -> 'Mag ik de ________, alstublieft?'", correctAnswer: "rekening", hintTr: "Restoranda ödenen 'hesap / adisyon' anlamındaki Hollandaca isim ('de ...').", hintEn: "Dutch noun for 'the bill / check' in 'Mag ik de ...?'.", explanationTr: "Restoranda hesap isterken 'Mag ik de rekening, alstublieft?' (Hesabı alabilir miyim lütfen?) denir.", explanationEn: "'De rekening' means 'the bill': 'Mag ik de rekening, alstublieft?'." },
+          { id: "6.4_opd_4", type: "multiple_choice", question: "Waarmee eet je soep in een restaurant?", options: ["Met een lepel", "Met een mes", "Met een vork", "Met een bord"], correctAnswer: "Met een lepel", explanationTr: "Çorba kaşıkla ('Met een lepel') içilir.", explanationEn: "Soup is eaten with a spoon ('Met een lepel')." },
+          { id: "6.4_opd_5", type: "multiple_choice", question: "Wat betekent 'pinnen' in een restaurant of café in Nederland?", options: ["Betalen met je pinpas / bankpas", "Contant met munten betalen", "Een cheque uitschrijven", "Op rekening kopen en later betalen"], correctAnswer: "Betalen met je pinpas / bankpas", explanationTr: "'Pinnen' Hollanda'da banka kartıyla / PIN girerek ödeme yapmak ('Betalen met je pinpas / bankpas') anlamına gelir.", explanationEn: "'Pinnen' means paying by debit card ('Betalen met je pinpas / bankpas')." },
+          { id: "6.4_opd_6", type: "multiple_choice", question: "Wat zeg je als je de rekening wilt afronden en de serveerster een fooi wilt geven?", options: ["Maak er maar 40 euro van.", "Ik wil gratis eten.", "Ik heb geen geld bij me.", "Geef mij de baas."], correctAnswer: "Maak er maar 40 euro van.", explanationTr: "Hesabı yukarı yuvarlayıp bahşiş bırakmak için 'Maak er maar 40 euro van.' (40 Euro yapın / üstü kalsın.) denir.", explanationEn: "'Maak er maar 40 euro van.' (Make it 40 euros) is the standard way to round up a bill as a tip." }
         ]
       }
     ]
@@ -441,52 +451,63 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 4: Welk werkwoord is logisch in de zin? (Choose the correct modal verb)",
+        instruction: "Opdracht 4: Welk werkwoord is logisch in de zin? (Choose the correct modal verb)", instructionTr: "Alıştırma 4: Cümlenin anlamına en uygun kiplik fiili (modaal werkwoord) seç.", instructionEn: "Exercise 4: Choose the modal verb that logically fits each sentence.",
         isExtra: false,
         questions: [
-          { id: "6.5_opd4_1", type: "multiple_choice", question: "1. Wat ________ we drinken? Wijn?", options: ["zullen", "willen"], correctAnswer: "zullen" },
-          { id: "6.5_opd4_2", type: "multiple_choice", question: "2. Mijn ouders ________ niet op mijn verjaardag komen.", options: ["kunnen", "moeten"], correctAnswer: "kunnen" },
-          { id: "6.5_opd4_3", type: "multiple_choice", question: "3. Hans ________ een jaar in Canada wonen.", options: ["moet", "wil"], correctAnswer: "wil" },
-          { id: "6.5_opd4_4", type: "multiple_choice", question: "4. Aan mijn tafel ________ vier personen zitten.", options: ["kunnen", "willen"], correctAnswer: "kunnen" },
-          { id: "6.5_opd4_5", type: "multiple_choice", question: "5. Jullie ________ deze opdracht maken.", options: ["willen", "moeten"], correctAnswer: "moeten" },
-          { id: "6.5_opd4_6", type: "multiple_choice", question: "6. Jullie ________ samenwerken.", options: ["mogen", "willen"], correctAnswer: "mogen" },
-          { id: "6.5_opd4_7", type: "multiple_choice", question: "7. Ik ________ graag een rondje geven.", options: ["wil", "mag"], correctAnswer: "wil" },
-          { id: "6.5_opd4_8", type: "multiple_choice", question: "8. ________ ik u iets vragen?", options: ["Mag", "Zal"], correctAnswer: "Mag" },
-          { id: "6.5_opd4_9", type: "multiple_choice", question: "9. ________ ik morgen om half negen komen?", options: ["Wil", "Zal"], correctAnswer: "Zal" },
-          { id: "6.5_opd4_10", type: "multiple_choice", question: "10. ________ veel Nederlanders Engels spreken?", options: ["Kunnen", "Zullen"], correctAnswer: "Kunnen" }
+          { id: "6.5_opd4_1", type: "multiple_choice", question: "1. Wat ________ we drinken? Wijn?", options: ["zullen", "willen"], correctAnswer: "zullen", explanationTr: "Karşınızdakine birlikte ne içeceğinizi önerirken ('Ne içelim?') 'willen' yerine öneri fiili 'zullen' kullanılır: 'Wat zullen we drinken?'", explanationEn: "Making a joint suggestion ('What shall we drink?') uses 'zullen': 'Wat zullen we drinken?'." },
+          { id: "6.5_opd4_2", type: "multiple_choice", question: "2. Mijn ouders ________ niet op mijn verjaardag komen.", options: ["kunnen", "moeten"], correctAnswer: "kunnen", explanationTr: "Anlam olarak 'gelemiyorlar' (olanak/imkan yokluğu) ifade edildiği için 'kunnen' seçilir: 'Mijn ouders kunnen niet op mijn verjaardag komen.'", explanationEn: "'Kunnen' expresses ability/possibility: 'My parents cannot come to my birthday.'" },
+          { id: "6.5_opd4_3", type: "multiple_choice", question: "3. Hans ________ een jaar in Canada wonen.", options: ["moet", "wil"], correctAnswer: "wil", explanationTr: "Hans'ın kendi isteği/hayali anlatıldığı için 'moet' (zorunda) değil 'wil' (istiyor) mantıklıdır: 'Hans wil een jaar in Canada wonen.'", explanationEn: "Expressing a personal wish uses 'wil' (wants to): 'Hans wants to live in Canada for a year.'" },
+          { id: "6.5_opd4_4", type: "multiple_choice", question: "4. Aan mijn tafel ________ vier personen zitten.", options: ["kunnen", "willen"], correctAnswer: "kunnen", explanationTr: "Masanın kapasitesini ('4 kişi oturabilir') anlatırken 'kunnen' kullanılır: 'Aan mijn tafel kunnen vier personen zitten.'", explanationEn: "Capacity ('Four people can sit at my table') uses 'kunnen'." },
+          { id: "6.5_opd4_5", type: "multiple_choice", question: "5. Jullie ________ deze opdracht maken.", options: ["willen", "moeten"], correctAnswer: "moeten", explanationTr: "Bir ödev/görev zorunluluğu bildirildiği için 'moeten' (zorundasınız / yapmalısınız) seçilir: 'Jullie moeten deze opdracht maken.'", explanationEn: "An obligation/assignment uses 'moeten' (must): 'You must do this exercise.'" },
+          { id: "6.5_opd4_6", type: "multiple_choice", question: "6. Jullie ________ samenwerken.", options: ["mogen", "willen"], correctAnswer: "mogen", explanationTr: "İzin verildiğini ('birlikte çalışabilirsiniz / çalışmanıza izin var') ifade etmek için 'mogen' kullanılır.", explanationEn: "Granting permission uses 'mogen' (may / are allowed to): 'Jullie mogen samenwerken.'" },
+          { id: "6.5_opd4_7", type: "multiple_choice", question: "7. Ik ________ graag een rondje geven.", options: ["wil", "mag"], correctAnswer: "wil", explanationTr: "'Ik wil graag...' (Memnuniyetle ... yapmak istiyorum) kalıbı kendi isteğini ifade eder: 'Ik wil graag een rondje geven.'", explanationEn: "'Ik wil graag...' expresses your own desire/intention: 'I would like to buy a round.'" },
+          { id: "6.5_opd4_8", type: "multiple_choice", question: "8. ________ ik u iets vragen?", options: ["Mag", "Zal"], correctAnswer: "Mag", explanationTr: "Birinden izin isterken ('Size bir şey sorabilir miyim?') kibar izin fiili 'Mag' kullanılır: 'Mag ik u iets vragen?'", explanationEn: "Asking permission ('May I ask you something?') uses 'Mag': 'Mag ik u iets vragen?'." },
+          { id: "6.5_opd4_9", type: "multiple_choice", question: "9. ________ ik morgen om half negen komen?", options: ["Wil", "Zal"], correctAnswer: "Zal", explanationTr: "Karşı tarafa saat önerisi/teklifi sunarken ('Yarın saat 8.30'da geleyim mi?') 'Zal' kullanılır: 'Zal ik morgen om half negen komen?'", explanationEn: "Making an offer/suggestion ('Shall I come at 8:30 tomorrow?') uses 'Zal'." },
+          { id: "6.5_opd4_10", type: "multiple_choice", question: "10. ________ veel Nederlanders Engels spreken?", options: ["Kunnen", "Zullen"], correctAnswer: "Kunnen", explanationTr: "Yetenek/beceri sorarken ('Birçok Hollandalı İngilizce konuşabiliyor mu?') 'Kunnen' kullanılır.", explanationEn: "Asking about ability ('Can many Dutch people speak English?') uses 'Kunnen'." }
         ]
       },
       {
-        instruction: "Opdracht 5: Vul een vorm in van mogen, willen, moeten, kunnen of zullen. Wat is logisch? (Fill in a form of mogen, willen, moeten, kunnen or zullen.)",
+        instruction: "Opdracht 5: Vul een vorm in van mogen, willen, moeten, kunnen of zullen. Wat is logisch? (Fill in a form of mogen, willen, moeten, kunnen or zullen.)", instructionTr: "Alıştırma 5: Boşluklara anlam ve özneye uygun kiplik fiili ('mogen', 'willen', 'moeten', 'kunnen', 'zullen') yaz.", instructionEn: "Exercise 5: Fill in the logical conjugated form of 'mogen', 'willen', 'moeten', 'kunnen', or 'zullen'.",
         isExtra: false,
         questions: [
-          { id: "6.5_opd5_1", type: "fill_in", question: "1. _________ je in dit café ook iets eten?", correctAnswer: "Kun" },
-          { id: "6.5_opd5_2", type: "fill_in", question: "2. Je _________ deze soep eens proeven. Heerlijk!", correctAnswer: "moet" },
-          { id: "6.5_opd5_3", type: "fill_in", question: "3. Je _________ ook alleen een voorgerecht nemen. Dat is goed.", correctAnswer: "mag" },
-          { id: "6.5_opd5_4", type: "fill_in", question: "4. Ik houd van vis. Ik _________ de paella.", correctAnswer: "wil" },
-          { id: "6.5_opd5_5", type: "fill_in", question: "5. _________ je nu al Nederlands spreken? Wat goed!", correctAnswer: "Kun" },
-          { id: "6.5_opd5_6", type: "fill_in", question: "6. Mijn achternaam is Alasadi. _________ ik het even spellen? (Teklif/Offer)", correctAnswer: "Zal" },
-          { id: "6.5_opd5_7", type: "fill_in", question: "7. _________ ik twee koffie en een glas water alstublieft? (İzin/Rica - Request)", correctAnswer: "Mag" },
-          { id: "6.5_opd5_8", type: "fill_in", question: "8. Jonas is zestien jaar. Hij _________ bier bestellen in een café. (Yasak / Not allowed)", correctAnswer: "mag geen" }
+          { id: "6.5_opd5_1", type: "fill_in", question: "1. _________ je in dit café ook iets eten? (kunnen)", correctAnswer: "Kun", acceptedAnswers: ["Kun", "Kan"], hintTr: "'kunnen' (ebilmek) fiilinin soru devrik yapısında 'je' öznesi için biçimi ('Kun' veya 'Kan', büyük harfle).", hintEn: "Present tense of 'kunnen' (can) with 'je' in a question (capitalized).", explanationTr: "'Kunnen' fiili 'je' ile soru yapıldığında 'Kun je...?' (günlük dilde 'Kan je...?' da kabul edilir) şeklinde kullanılır.", explanationEn: "With 'je', 'kunnen' is 'Kun je...?' (or 'Kan je...?'): 'Kun je in dit café ook iets eten?'." },
+          { id: "6.5_opd5_2", type: "fill_in", question: "2. Je _________ deze soep eens proeven. Heerlijk!", correctAnswer: "moet", hintTr: "Güçlü tavsiye bildirirken ('Mutlaka tatmalısın!') kullanılan 'moeten' fiilinin 'je' çekimi.", hintEn: "Modal verb 'moeten' (must) conjugated for 'je' (used for strong recommendation).", explanationTr: "Bir yemeği şiddetle tavsiye ederken 'moeten' kullanılır: 'Je moet deze soep eens proeven!'", explanationEn: "Strong recommendations use 'moeten': 'Je moet deze soep eens proeven!'." },
+          { id: "6.5_opd5_3", type: "fill_in", question: "3. Je _________ ook alleen een voorgerecht nemen. Dat is goed.", correctAnswer: "mag", hintTr: "İzin/serbestlik bildirirken ('Sadece başlangıç da alabilirsin, sorun değil') kullanılan 'mogen' fiilinin 'je' çekimi.", hintEn: "Modal verb 'mogen' (may / be allowed to) conjugated for 'je'.", explanationTr: "Serbestlik ve izin verirken 'mogen' fiilinin tekil çekimi 'mag' kullanılır: 'Je mag ook alleen een voorgerecht nemen.'", explanationEn: "Giving permission/choice uses 'mogen' -> 'mag': 'Je mag ook alleen een voorgerecht nemen.'" },
+          { id: "6.5_opd5_4", type: "fill_in", question: "4. Ik houd van vis. Ik _________ de paella.", correctAnswer: "wil", hintTr: "Tercih/istek bildirirken ('Paella'yı istiyorum') 'willen' fiilinin 'ik' çekimi.", hintEn: "Modal verb 'willen' (want) conjugated for 'ik'.", explanationTr: "Balığı sevdiği için sipariş tercihini bildirirken 'willen' fiilinin 'ik' şekli 'wil' kullanılır: 'Ik wil de paella.'", explanationEn: "Expressing what you want to order uses 'wil': 'Ik wil de paella.'" },
+          { id: "6.5_opd5_5", type: "fill_in", question: "5. _________ je nu al Nederlands spreken? Wat goed! (kunnen)", correctAnswer: "Kun", acceptedAnswers: ["Kun", "Kan"], hintTr: "'kunnen' fiilinin 'je' öznesiyle soru başı çekimi (büyük harfle).", hintEn: "Form of 'kunnen' (can) for 'je' at the start of a question (capitalized).", explanationTr: "Yetenek/beceri sorarken ('Şimdiden Hollandaca konuşabiliyor musun?') 'Kun je...?' (veya 'Kan je...?') kullanılır.", explanationEn: "Asking about ability uses 'Kun' (or 'Kan'): 'Kun je nu al Nederlands spreken?'." },
+          { id: "6.5_opd5_6", type: "fill_in", question: "6. Mijn achternaam is Alasadi. _________ ik het even spellen? (Teklif/Offer)", correctAnswer: "Zal", hintTr: "Teklif/öneri sunarken ('Kodlayayım mı?') 'zullen' fiilinin 'ik' çekimi (büyük harfle).", hintEn: "Modal verb 'zullen' (shall) for 'ik' (capitalized).", explanationTr: "Kendi yapacağı bir yardımı teklif ederken 'Zal ik...?' kullanılır: 'Zal ik het even spellen?'", explanationEn: "Offering to do something uses 'Zal ik...?': 'Zal ik het even spellen?'." },
+          { id: "6.5_opd5_7", type: "fill_in", question: "7. _________ ik twee koffie en een glas water alstublieft? (İzin/Rica - Request)", correctAnswer: "Mag", hintTr: "Sipariş verirken kibar izin/rica ('... alabilir miyim?') için 'mogen' fiilinin 'ik' çekimi (büyük harfle).", hintEn: "Modal verb 'mogen' (may) for 'ik' in a polite request (capitalized).", explanationTr: "Kafede/restoranda bir şey rica ederken kibar kalıp 'Mag ik...?' kullanılır: 'Mag ik twee koffie...?'", explanationEn: "Polite ordering requests use 'Mag ik...?': 'Mag ik twee koffie en een glas water alstublieft?'." },
+          { id: "6.5_opd5_8", type: "fill_in", question: "8. Jonas is zestien jaar. _________ hij bier bestellen in een café? (mogen)", correctAnswer: "Mag", hintTr: "'mogen' (izinli olmak) fiilinin 3. tekil şahıs ('hij') çekimi (büyük harfle).", hintEn: "3rd person singular form of 'mogen' (may / allowed to) for 'hij' (capitalized).", explanationTr: "16 yaşındaki birinin yasal iznini sorarken 'mogen' fiilinin 'hij' çekimi 'Mag' kullanılır: 'Mag hij bier bestellen?'", explanationEn: "Asking whether someone is allowed to do something uses 'mogen' -> 'Mag': 'Mag hij bier bestellen?'." },
+          { id: "6.5_opd5_9", type: "fill_in", question: "9. Ik heb dorst. Ik _________ iets drinken. (willen)", correctAnswer: "wil", hintTr: "'willen' (istemek) fiilinin 'ik' öznesi için çekimi.", hintEn: "Present tense of 'willen' (to want) for 'ik'.", explanationTr: "'Susadım, bir şeyler içmek istiyorum' cümlesinde 'willen' fiilinin 'ik' şekli 'wil' kullanılır.", explanationEn: "'Ik' + 'willen' = 'wil': 'Ik wil iets drinken.'" },
+          { id: "6.5_opd5_10", type: "fill_in", question: "10. Bert komt vandaag niet. Hij _________ werken. (moeten)", correctAnswer: "moet", hintTr: "'moeten' (zorunda olmak) fiilinin 3. tekil şahıs ('hij') çekimi.", hintEn: "Present tense of 'moeten' (must / have to) for 'hij'.", explanationTr: "Zorunluluk ('çalışmak zorunda') bildirirken 'moeten' fiilinin 'hij' çekimi 'moet' kullanılır: 'Hij moet werken.'", explanationEn: "With 'hij', 'moeten' is 'moet': 'Hij moet werken.'" },
+          { id: "6.5_opd5_11", type: "fill_in", question: "11. Zijn de tomaten lekker? _________ ik een tomaat proeven? (mogen)", correctAnswer: "Mag", hintTr: "'mogen' (izin istemek) fiilinin 'ik' öznesi için çekimi (büyük harfle).", hintEn: "Present tense of 'mogen' (may) for 'ik' (capitalized).", explanationTr: "Pazarda tatmak için izin isterken 'Mag ik een tomaat proeven?' (Bir domates tadabilir miyim?) denir.", explanationEn: "Asking permission to taste something uses 'Mag': 'Mag ik een tomaat proeven?'." },
+          { id: "6.5_opd5_12", type: "fill_in", question: "12. _________ ik ijs met chocola krijgen, zonder vruchten? (kunnen)", correctAnswer: "Kan", hintTr: "'kunnen' (ebilmek) fiilinin 'ik' öznesi için çekimi (büyük harfle).", hintEn: "Present tense of 'kunnen' (can) for 'ik' (capitalized).", explanationTr: "'Kunnen' fiilinin 'ik' öznesiyle tekil çekimi 'Kan'dır: 'Kan ik ijs met chocola krijgen?'", explanationEn: "With 'ik', 'kunnen' is always 'Kan': 'Kan ik ijs met chocola krijgen...?'" },
+          { id: "6.5_opd5_13", type: "fill_in", question: "13. We weten het nog niet. We _________ even kijken. (moeten)", correctAnswer: "moeten", hintTr: "'moeten' fiilinin çoğul 'we' (biz) öznesiyle çekimi.", hintEn: "Plural form of 'moeten' (must / have to) for 'we'.", explanationTr: "Çoğul 'we' öznesiyle fiil '-en'li tam halinde kalır: 'We moeten even kijken.'", explanationEn: "With plural 'we', 'moeten' stays 'moeten': 'We moeten even kijken.'" },
+          { id: "6.5_opd5_14", type: "fill_in", question: "14. Ik heb een idee. _________ we in het weekend samen eten? (zullen)", correctAnswer: "Zullen", hintTr: "'zullen' fiilinin çoğul 'we' öznesiyle öneri sorusu çekimi (büyük harfle).", hintEn: "Plural form of 'zullen' (shall) for 'we' (capitalized).", explanationTr: "Çoğul 'we' ile birlikte öneri sorarken 'Zullen' kullanılır: 'Zullen we in het weekend samen eten?'", explanationEn: "With plural 'we', 'zullen' is 'Zullen': 'Zullen we in het weekend samen eten?'." }
         ]
       },
       {
-        instruction: "Opdracht 7: Een passend woord invullen.",
+        instruction: "Opdracht 7: Een passend woord invullen.", instructionTr: "Alıştırma 7: Restoran cümlelerindeki boşluklara uygun kelimeleri yerleştir.", instructionEn: "Exercise 7: Fill in the missing word in each restaurant sentence.",
         isExtra: false,
         questions: [
-          { id: "6.5_opd7_1", type: "fill_in", question: "1. Goedenavond, hebt u nog een tafel ________ twee personen?", correctAnswer: "voor" },
-          { id: "6.5_opd7_2", type: "fill_in", question: "2. ________ je dorst?", correctAnswer: "Heb" },
-          { id: "6.5_opd7_3", type: "fill_in", question: "3. Mag ________ ik twee biertjes? (Ik)", correctAnswer: "ik" },
-          { id: "6.5_opd7_4", type: "fill_in", question: "4. Wat neem jij ________ voorgerecht?", correctAnswer: "als" },
-          { id: "6.5_opd7_5", type: "fill_in", question: "5. Soep eet je met een ________.", correctAnswer: "lepel" }
+          { id: "6.5_opd7_1", type: "fill_in", question: "1. Goedenavond, hebt u nog een tafel ________ twee personen?", correctAnswer: "voor", hintTr: "'iki kişilik masa' ifadesinde kullanılan 'için' anlamındaki edat.", hintEn: "Dutch preposition meaning 'for' ('a table ... two people').", explanationTr: "'İki kişilik masa' Hollandaca'da 'een tafel voor twee personen' şeklinde söylenir.", explanationEn: "'A table for two people' uses 'voor': 'een tafel voor twee personen'." },
+          { id: "6.5_opd7_2", type: "fill_in", question: "2. ________ je dorst?", correctAnswer: "Heb", hintTr: "'hebben' (sahip olmak) fiilinin devrik soruda 'je' öznesiyle çekimi (Dikkat: '-t' düşer, büyük harfle!).", hintEn: "Form of 'hebben' in inversion with 'je' (drop '-t', capitalized).", explanationTr: "Soru cümlesinde 'je' fiilden hemen sonra geldiği için '-t' düşer: 'Heb je dorst?' (Susadın mı?)", explanationEn: "In inversion with 'je', 'hebt' drops '-t' to become 'Heb': 'Heb je dorst?'." },
+          { id: "6.5_opd7_3", type: "fill_in", question: "3. ________ ik twee biertjes? (mogen / toestemming vragen)", correctAnswer: "Mag", hintTr: "İzin/rica bildirirken 'ik' öznesiyle kullanılan 'mogen' fiili (büyük harfle).", hintEn: "Form of 'mogen' (may) for 'ik' in a polite request (capitalized).", explanationTr: "İçecek sipariş ederken izin/rica kalıbı olarak 'Mag ik twee biertjes?' kullanılır.", explanationEn: "Ordering politely uses 'Mag ik...?': 'Mag ik twee biertjes?'." },
+          { id: "6.5_opd7_4", type: "fill_in", question: "4. Wat neem jij ________ voorgerecht?", correctAnswer: "als", hintTr: "'Başlangıç olarak ne alıyorsun?' ('... voorgerecht') ifadesindeki edat/bağlaç.", hintEn: "Dutch word meaning 'as' in 'What are you having as a starter?'.", explanationTr: "Öğün/sıra belirtirken 'olarak' anlamında 'als' kullanılır: 'Wat neem jij als voorgerecht?'", explanationEn: "'As a starter' translates to 'als voorgerecht'." },
+          { id: "6.5_opd7_5", type: "fill_in", question: "5. Soep eet je met een ________.", correctAnswer: "lepel", hintTr: "Çorba içmeye yarayan mutfak gereci ('kaşık').", hintEn: "Dutch noun for 'spoon'.", explanationTr: "Çorba 'een lepel' (kaşık) ile yenir.", explanationEn: "You eat soup with a spoon ('een lepel')." },
+          { id: "6.5_opd7_6", type: "fill_in", question: "6. Een salade eet je met mes en ________.", correctAnswer: "vork", hintTr: "'bıçak ve çatal' ('mes en ...') ikilisini tamamlayan sözcük.", hintEn: "Dutch noun for 'fork' to complete 'mes en ...'.", explanationTr: "Salata bıçak ve çatalla ('met mes en vork') yenir.", explanationEn: "You eat salad with a knife and fork ('mes en vork')." },
+          { id: "6.5_opd7_7", type: "fill_in", question: "7. ________ je de paella lekker?", correctAnswer: "Vind", hintTr: "'vinden' (bulmak / düşünmek) fiilinin devrik soruda 'je' ile çekimi (Dikkat: '-t' düşer, büyük harfle!).", hintEn: "Stem of 'vinden' in inversion with 'je' (no '-t', capitalized).", explanationTr: "Devrik soruda 'je' öncesi '-t' düştüğü için 'vinden' fiilinin kökü 'Vind' yazılır: 'Vind je de paella lekker?'", explanationEn: "In inversion with 'je', drop '-t' leaving the stem 'Vind': 'Vind je de paella lekker?'." },
+          { id: "6.5_opd7_8", type: "fill_in", question: "8. ________ is jouw salade? Lekker?", correctAnswer: "Hoe", hintTr: "'Salatan nasıl?' ('... is jouw salade?') sorusunu başlatan soru kelimesi (büyük harfle).", hintEn: "Dutch question word for 'How' (capitalized).", explanationTr: "Yemeğin tadını sorarken 'Hoe is jouw salade?' (Salatan nasıl?) denir.", explanationEn: "'How is your salad?' uses 'Hoe': 'Hoe is jouw salade?'." },
+          { id: "6.5_opd7_9", type: "fill_in", question: "9. Ik wil alleen ijs, dus ________ slagroom.", correctAnswer: "zonder", hintTr: "'krem şantisiz / ... olmadan' anlamındaki edat ('met' kelimesinin zıttı).", hintEn: "Dutch preposition meaning 'without' (opposite of 'met').", explanationTr: "'... olmadan / -sız' anlamına gelen edat 'zonder'dir: 'dus zonder slagroom' (yani krem şantisiz).", explanationEn: "'Without' in Dutch is 'zonder': 'zonder slagroom' (without whipped cream)." },
+          { id: "6.5_opd7_10", type: "fill_in", question: "10. Hier is € 50,-. Laat de rest maar ________.", correctAnswer: "zitten", hintTr: "'Laat de rest maar ...' (Üstü kalsın) deyimini tamamlayan fiil.", hintEn: "Infinitive verb completing the Dutch tipping idiom 'Laat de rest maar ...'.", explanationTr: "Bahşiş bırakırken kullanılan kalıp ifade 'Laat de rest maar zitten' (Üstü kalsın) şeklindedir.", explanationEn: "'Keep the change' is the fixed Dutch expression 'Laat de rest maar zitten'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen: Woordvolgorde (Word Order)",
+        instruction: "Slimme Oefeningen: Woordvolgorde (Word Order)", instructionTr: "Akıllı Alıştırmalar: Kiplik Fiillerde Söz Dizimi", instructionEn: "Smart Exercises: Word Order with Modal Verbs",
         isExtra: true,
         questions: [
-          { id: "6.5_smart_1", type: "multiple_choice", question: "Welke zin is grammaticaal correct? (Let op de positie van het tweede werkwoord / Note the position of the second verb)", options: ["Ik wil bestellen een soep.", "Ik wil een soep bestellen.", "Ik bestel wil een soep."], correctAnswer: "Ik wil een soep bestellen." },
-          { id: "6.5_smart_2", type: "multiple_choice", question: "Vertaal: 'Garson bir kaşık getirmek zorunda. / The waitress must fetch a spoon.'", options: ["De serveerster halen moet een lepel.", "De serveerster moet halen een lepel.", "De serveerster moet een lepel halen."], correctAnswer: "De serveerster moet een lepel halen." }
+          { id: "6.5_smart_1", type: "multiple_choice", question: "Welke zin is grammaticaal correct? (Let op de positie van het tweede werkwoord / Note the position of the second verb)", options: ["Ik wil bestellen een soep.", "Ik wil een soep bestellen.", "Ik bestel wil een soep."], correctAnswer: "Ik wil een soep bestellen.", explanationTr: "Kiplik fiil ('wil') 2. sırada çekimli olarak bulunur, asıl fiil ('bestellen') ise mastar halinde cümlenin EN SONUNA gider: 'Ik wil een soep bestellen.'", explanationEn: "The modal verb ('wil') stands in 2nd position and the main verb ('bestellen') goes to the very end as an infinitive: 'Ik wil een soep bestellen.'" },
+          { id: "6.5_smart_2", type: "multiple_choice", question: "Vertaal: 'Garson bir kaşık getirmek zorunda. / The waitress must fetch a spoon.'", options: ["De serveerster halen moet een lepel.", "De serveerster moet halen een lepel.", "De serveerster moet een lepel halen."], correctAnswer: "De serveerster moet een lepel halen.", explanationTr: "Özne ('De serveerster') 1. sırada, kiplik fiil ('moet') 2. sırada, nesne ('een lepel') ortada ve mastar fiil ('halen') en sondadır: 'De serveerster moet een lepel halen.'", explanationEn: "With a modal verb ('moet'), the object ('een lepel') comes before the final infinitive ('halen'): 'De serveerster moet een lepel halen.'" }
         ]
       }
     ]
@@ -512,14 +533,14 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 9: Wat denkt de serveerster over de ik-persoon? (What does the waitress think?)",
+        instruction: "Opdracht 9: Wat denkt de serveerster over de ik-persoon? (What does the waitress think?)", instructionTr: "Alıştırma 9: Restoran hikayesi ve masa rezervasyonu hakkında soruları yanıtla.", instructionEn: "Exercise 9: Answer the questions about the restaurant story and reserving a table.",
         isExtra: false,
         questions: [
-          { id: "6.6_opd9_1", type: "multiple_choice", question: "Waarom zegt de serveerster: 'Dat moet u eerst aan die mensen vragen, meneer!'?", options: ["a) Hij kent de mensen aan die tafel niet (volgens de serveerster).", "b) Hij is niet goed genoeg voor dit restaurant.", "c) Hij wil bij zijn vrienden aan tafel zitten."], correctAnswer: "a) Hij kent de mensen aan die tafel niet (volgens de serveerster)." },
-          { id: "6.6_opd9_2", type: "multiple_choice", question: "Waarom had de man een rood hoofd toen hij in het restaurant aankwam?", options: ["Omdat hij heel hard gefietst had om op tijd te komen", "Omdat het restaurant heel heet was", "Omdat hij boos was op de ober", "Omdat hij pittig gegeten had"], correctAnswer: "Omdat hij heel hard gefietst had om op tijd te komen" },
-          { id: "6.6_opd9_3", type: "multiple_choice", question: "Waarom kon de man niet direct een eigen vrije tafel vinden?", options: ["Er was geen enkel tafeltje meer vrij in het restaurant.", "Het restaurant was al gesloten.", "Hij was zijn portemonnee vergeten.", "Hij had geen schoenen aan."], correctAnswer: "Er was geen enkel tafeltje meer vrij in het restaurant." },
-          { id: "6.6_opd9_4", type: "multiple_choice", question: "Wat moet je in Nederland doen als je met vrienden uit eten wilt gaan op een drukke zaterdagavond?", options: ["Van tevoren een tafel reserveren", "Gewoon onaangekondigd binnenlopen", "Buiten blijven wachten tot iemand weggaat", "De eigenaar van tevoren een brief sturen"], correctAnswer: "Van tevoren een tafel reserveren" },
-          { id: "6.6_opd9_5", type: "multiple_choice", question: "Hoe vraag je beleefd aan de telefoon of er een tafel vrij is voor vanavond?", options: ["Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?", "Hoi, ik wil nu eten, geef mij een tafel.", "Ik kom eraan, maak plaats.", "Waar is mijn tafel?"], correctAnswer: "Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?" }
+          { id: "6.6_opd9_1", type: "multiple_choice", question: "Waarom zegt de serveerster: 'Dat moet u eerst aan die mensen vragen, meneer!'?", options: ["a) Hij kent de mensen aan die tafel niet (volgens de serveerster).", "b) Hij is niet goed genoeg voor dit restaurant.", "c) Hij wil bij zijn vrienden aan tafel zitten."], correctAnswer: "a) Hij kent de mensen aan die tafel niet (volgens de serveerster).", explanationTr: "6.6 okuma parçasında garson, anlatıcının o masadaki insanları tanımadığını sandığı için ('Hij kent de mensen aan die tafel niet volgens de serveerster') önce onlara sorması gerektiğini söyler.", explanationEn: "The waitress assumes he doesn't know the people seated at that table, so she tells him he must ask them first." },
+          { id: "6.6_opd9_2", type: "multiple_choice", question: "Waarom had de man een rood hoofd toen hij in het restaurant aankwam?", options: ["Omdat hij heel hard gefietst had om op tijd te komen", "Omdat het restaurant heel heet was", "Omdat hij boos was op de ober", "Omdat hij pittig gegeten had"], correctAnswer: "Omdat hij heel hard gefietst had om op tijd te komen", explanationTr: "Metinde anlatıcı buluşmaya yetişmek için çok hızlı bisiklet sürdüğünden ('Omdat hij heel hard gefietst had om op tijd te komen') yüzü kıpkırmızı olmuştur.", explanationEn: "He had a red face because he had cycled very fast to arrive on time." },
+          { id: "6.6_opd9_3", type: "multiple_choice", question: "Waarom kon de man niet direct een eigen vrije tafel vinden?", options: ["Er was geen enkel tafeltje meer vrij in het restaurant.", "Het restaurant was al gesloten.", "Hij was zijn portemonnee vergeten.", "Hij had geen schoenen aan."], correctAnswer: "Er was geen enkel tafeltje meer vrij in het restaurant.", explanationTr: "Restoran tamamen dolu olduğu için ('Er was geen enkel tafeltje meer vrij') boş masa bulamamıştır.", explanationEn: "He couldn't find an empty table because there wasn't a single free table left in the restaurant." },
+          { id: "6.6_opd9_4", type: "multiple_choice", question: "Wat moet je in Nederland doen als je met vrienden uit eten wilt gaan op een drukke zaterdagavond?", options: ["Van tevoren een tafel reserveren", "Gewoon onaangekondigd binnenlopen", "Buiten blijven wachten tot iemand weggaat", "De eigenaar van tevoren een brief sturen"], correctAnswer: "Van tevoren een tafel reserveren", explanationTr: "Hollanda'da yoğun bir Cumartesi akşamında arkadaşlarla yemeğe gitmeden önce önceden masa ayırtmak ('Van tevoren een tafel reserveren') gerekir.", explanationEn: "On a busy Saturday night in the Netherlands, you should reserve a table in advance ('Van tevoren een tafel reserveren')." },
+          { id: "6.6_opd9_5", type: "multiple_choice", question: "Hoe vraag je beleefd aan de telefoon of er een tafel vrij is voor vanavond?", options: ["Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?", "Hoi, ik wil nu eten, geef mij een tafel.", "Ik kom eraan, maak plaats.", "Waar is mijn tafel?"], correctAnswer: "Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?", explanationTr: "Telefonla kibar bir şekilde masa sormanın yolu: 'Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?'", explanationEn: "A polite phone reservation request greets the listener and asks clearly for time and party size: 'Goedenavond, heeft u vanavond om zeven uur een tafel voor vier personen vrij?'." }
         ]
       }
     ]
@@ -533,27 +554,73 @@ export const chapter6Sections = [
         {lang === 'tr' ? (
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: i – ie</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 11 & 12:</strong> Hollandacada kısa 'i' (örn: ik, kip, rijst, zitten, vinden) ile uzun 'ie' (örn: biefstuk, frietjes, misschien, bier, vier) sesi arasındaki telaffuz farkı çok önemlidir. Kısa 'i' İngilizcedeki 'sit' kelimesindeki gibi, uzun 'ie' ise İngilizcedeki 'see' kelimesindeki gibi okunur.</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: i – ie (Opdracht 11 &amp; 12)</h3>
+              <p className="text-sm text-slate-300">Hollandacada kısa 'i' (İngilizce 'sit' gibi) ile uzun 'ie' (İngilizce 'see' gibi) sesi arasındaki fark çok önemlidir. <strong>Opdracht 11 (Labirent):</strong> <em>mevrouw Snippe</em>'nin kısa 'i' sesini duyduğunuzda sola, <em>mevrouw Pieters</em>'in uzun 'ie' sesini duyduğunuzda sağa gidersiniz.</p>
+              <ul className="text-xs text-slate-300 list-disc pl-5 mt-2 space-y-1">
+                <li><strong>Opdracht 12 — Kısa 'i':</strong> <em>dit, winter, drinken, ik, vinden, film, gisteren, gezin, middag</em> (ve <em>kip, zitten</em>).</li>
+                <li><strong>Opdracht 12 — Uzun 'ie':</strong> <em>drie, kiezen, misschien, iets, hier, nieuw, idee, kantine, prima, type, biertje</em> (ve <em>biefstuk, frietjes</em>).</li>
+              </ul>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Een fooi geven (Bahşiş Vermek)</h3>
-              <p className="text-sm text-slate-300">Hollanda'da bahşiş (fooi) vermek zorunlu değildir çünkü servis ücreti hesaba dahildir. Ancak restoranlarda iyi bir servis alındığında genellikle <strong>yüzde 5 ile 10 arasında</strong> bahşiş bırakılır.</p>
-              <p className="text-sm text-slate-300 mt-2">Çoğu kişi küsuratlı hesapları yuvarlamayı (afronden) tercih eder. Örneğin hesap €32 ise, "Maak er maar 35 van" (Bunu 35 yapalım) veya "Laat de rest maar zitten" (Üstü kalsın) denir.</p>
+              <p className="text-sm text-slate-300">Hollanda'da restoranlarda genellikle <strong>%5 ile %10 arasında</strong> bahşiş bırakılır veya hesap yuvarlanır (ör. €32 yerine €35: <em>"Maak er maar 35 van"</em> / <em>"Laat de rest maar zitten"</em>).</p>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-200">
+                <div className="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                  <strong>Aan wie geef je een fooi? (Kime bahşiş verilir?)</strong>
+                  <ul className="list-disc pl-4 mt-1 space-y-0.5">
+                    <li><em>serveerster / ober</em> (garson): ✅ evet</li>
+                    <li><em>taxichauffeur</em> (taksi şoförü): ✅ bazen / yuvarlama</li>
+                    <li><em>kapper</em> (kuaför): isteğe bağlı</li>
+                    <li><em>groenteboer, docent, dokter</em>: ❌ hayır</li>
+                  </ul>
+                </div>
+                <div className="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                  <strong>Nederlanders zeggen (Hollandalıların gerekçeleri):</strong>
+                  <ul className="list-disc pl-4 mt-1 space-y-0.5">
+                    <li><em>'De ober heeft dan een hoger salaris.'</em></li>
+                    <li><em>'Zo kan ik de kok en de ober bedanken voor het eten en de service.'</em></li>
+                    <li><em>'Een fooi geven vind ik normaal.'</em></li>
+                    <li><em>'Dan voel ik me goed.'</em></li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </>
         ) : (
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: i – ie (Pronunciation)</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 11 & 12:</strong> In Dutch, the pronunciation difference between a short 'i' (ex: ik, kip, rijst, zitten, vinden) and a long 'ie' sound (ex: biefstuk, frietjes, misschien, bier, vier) is very important. A short 'i' sounds like the 'i' in the English word 'sit', while a long 'ie' sounds like the 'ee' in the English word 'see'.</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: i – ie (Opdracht 11 &amp; 12)</h3>
+              <p className="text-sm text-slate-300">In Dutch, the difference between short 'i' (like 'sit') and long 'ie' (like 'see') is crucial. <strong>Opdracht 11 (Maze):</strong> Go left when you hear <em>mevrouw Snippe</em>'s short 'i', and right when you hear <em>mevrouw Pieters</em>'s long 'ie'.</p>
+              <ul className="text-xs text-slate-300 list-disc pl-5 mt-2 space-y-1">
+                <li><strong>Opdracht 12 — Short 'i':</strong> <em>dit, winter, drinken, ik, vinden, film, gisteren, gezin, middag</em> (and <em>kip, zitten</em>).</li>
+                <li><strong>Opdracht 12 — Long 'ie':</strong> <em>drie, kiezen, misschien, iets, hier, nieuw, idee, kantine, prima, type, biertje</em> (and <em>biefstuk, frietjes</em>).</li>
+              </ul>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🇳🇱 Cultuur: Een fooi geven (Tipping)</h3>
-              <p className="text-sm text-slate-300">Tipping (een fooi geven) is not mandatory in the Netherlands because service charge is included in the bill. However, when you receive good service in restaurants, it is common to leave a tip of <strong>between 5 and 10 percent</strong>.</p>
-              <p className="text-sm text-slate-300 mt-2">Most people prefer to round up the bill (afronden). For example, if the bill is €32, they say "Maak er maar 35 van" (Make it 35) or "Laat de rest maar zitten" (Keep the change).</p>
+              <p className="text-sm text-slate-300">In Dutch restaurants, people usually tip <strong>5 to 10 percent</strong> or round up the bill (e.g. €32 ➔ €35: <em>"Maak er maar 35 van"</em> / <em>"Laat de rest maar zitten"</em>).</p>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-200">
+                <div className="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                  <strong>Aan wie geef je een fooi? (Who do you tip?)</strong>
+                  <ul className="list-disc pl-4 mt-1 space-y-0.5">
+                    <li><em>serveerster / ober</em> (waiter/waitress): ✅ yes</li>
+                    <li><em>taxichauffeur</em> (taxi driver): ✅ sometimes / round up</li>
+                    <li><em>kapper</em> (hairdresser): optional</li>
+                    <li><em>groenteboer, docent, dokter</em>: ❌ no</li>
+                  </ul>
+                </div>
+                <div className="bg-slate-800/60 p-3 rounded-lg border border-slate-700">
+                  <strong>Nederlanders zeggen (Dutch tipping reasons):</strong>
+                  <ul className="list-disc pl-4 mt-1 space-y-0.5">
+                    <li><em>'De ober heeft dan een hoger salaris.'</em></li>
+                    <li><em>'Zo kan ik de kok en de ober bedanken voor het eten en de service.'</em></li>
+                    <li><em>'Een fooi geven vind ik normaal.'</em></li>
+                    <li><em>'Dan voel ik me goed.'</em></li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </>
         )}
@@ -561,15 +628,15 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Slimme Oefeningen: Uitspraak en Cultuur",
+        instruction: "Slimme Oefeningen: Uitspraak en Cultuur", instructionTr: "Akıllı Alıştırmalar: Telaffuz ('i' / 'ie') ve Bahşiş Kültürü", instructionEn: "Smart Exercises: Pronunciation ('i' vs 'ie') & Tipping Culture",
         isExtra: true,
         questions: [
-          { id: "6.7_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'ie' klank?", options: ["kip", "misschien", "zitten"], correctAnswer: "misschien" },
-          { id: "6.7_smart_2", type: "multiple_choice", question: "Hoeveel fooi geef je in een Nederlands restaurant als je tevreden bent?", options: ["Je geeft geen fooi, dat is onbeleefd.", "Tussen de 5 en 10 procent.", "Altijd 20 procent."], correctAnswer: "Tussen de 5 en 10 procent." },
-          { id: "6.7_smart_3", type: "fill_in", question: "De rekening is €28. Je geeft €30 en zegt: 'Laat de ________ maar zitten.' (Üstü kalsın / Keep the change).", correctAnswer: "rest" },
-          { id: "6.7_smart_4", type: "multiple_choice", question: "Welk woord heeft een KORTE 'i' klank?", options: ["kip", "bier", "biefstuk", "vier"], correctAnswer: "kip" },
-          { id: "6.7_smart_5", type: "multiple_choice", question: "Is een fooi geven in een Nederlands café verplicht bij een kopje koffie?", options: ["Nee, het is nooit verplicht, maar een klein bedrag afronden mag wel.", "Ja, het is wettelijk verplicht om 15% te geven.", "Nee, fooien zijn verboden in cafés.", "Alleen als de bediening vriendelijk glimlacht."], correctAnswer: "Nee, het is nooit verplicht, maar een klein bedrag afronden mag wel." },
-          { id: "6.7_smart_6", type: "multiple_choice", question: "Wat betekent 'apart afrekenen' als je met collega's uit eten bent?", options: ["Iedereen betaalt zijn eigen drankjes en eten apart.", "Eén persoon betaalt alles voor iedereen.", "De baas betaalt de hele rekening.", "De rekening wordt naar kantoor gestuurd."], correctAnswer: "Iedereen betaalt zijn eigen drankjes en eten apart." }
+          { id: "6.7_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'ie' klank?", options: ["kip", "misschien", "zitten"], correctAnswer: "misschien", explanationTr: "'Misschien' kelimesindeki 'ie' uzun 'i' sesi verir. 'Kip' ve 'zitten' tek 'i' ile kapalı hecede kısa 'i' sesi taşır.", explanationEn: "'Misschien' contains the digraph 'ie' (long 'ee' sound), whereas 'kip' and 'zitten' have short 'i'." },
+          { id: "6.7_smart_2", type: "multiple_choice", question: "Hoeveel fooi geef je in een Nederlands restaurant als je tevreden bent?", options: ["Je geeft geen fooi, dat is onbeleefd.", "Tussen de 5 en 10 procent.", "Altijd 20 procent."], correctAnswer: "Tussen de 5 en 10 procent.", explanationTr: "Hollanda restoranlarında servis ve yemekten memnunsanız genellikle hesabın %5 ile %10'u arasında ('Tussen de 5 en 10 procent') bahşiş bırakılır.", explanationEn: "When satisfied in a Dutch restaurant, a tip of around 5% to 10% is customary." },
+          { id: "6.7_smart_3", type: "fill_in", question: "De rekening is €28. Je geeft €30 en zegt: 'Laat de ________ maar zitten.' (Üstü kalsın / Keep the change).", correctAnswer: "rest", hintTr: "'kalan / üstü' anlamına gelen kelime ('Laat de ... maar zitten').", hintEn: "Dutch noun meaning 'the rest / change' in 'Laat de ... maar zitten'.", explanationTr: "Para üstünü bahşiş olarak bırakırken 'Laat de rest maar zitten' (Üstü kalsın) denir.", explanationEn: "'Keep the change' is 'Laat de rest maar zitten' ('de rest' = the remainder)." },
+          { id: "6.7_smart_4", type: "multiple_choice", question: "Welk woord heeft een KORTE 'i' klank?", options: ["kip", "bier", "biefstuk", "vier"], correctAnswer: "kip", explanationTr: "'Kip' kelimesinde tek 'i' iki ünsüz arasında olduğu için kısa 'i' sesi verir. 'Bier', 'biefstuk' ve 'vier' kelimelerinin hepsi uzun 'ie' seslidir.", explanationEn: "'Kip' has a short 'i' in a closed syllable; 'bier', 'biefstuk', and 'vier' all have the long 'ie' sound." },
+          { id: "6.7_smart_5", type: "multiple_choice", question: "Is een fooi geven in een Nederlands café verplicht bij een kopje koffie?", options: ["Nee, het is nooit verplicht, maar een klein bedrag afronden mag wel.", "Ja, het is wettelijk verplicht om 15% te geven.", "Nee, fooien zijn verboden in cafés.", "Alleen als de bediening vriendelijk glimlacht."], correctAnswer: "Nee, het is nooit verplicht, maar een klein bedrag afronden mag wel.", explanationTr: "Hollanda'da bahşiş vermek asla zorunlu değildir ('het is nooit verplicht'), ancak kafede hesabı küçük bir miktar yukarı yuvarlamak nazik bir jesttir.", explanationEn: "Tipping is never mandatory in the Netherlands, though rounding up a small amount at a cafe is appreciated." },
+          { id: "6.7_smart_6", type: "multiple_choice", question: "Wat betekent 'apart afrekenen' als je met collega's uit eten bent?", options: ["Iedereen betaalt zijn eigen drankjes en eten apart.", "Eén persoon betaalt alles voor iedereen.", "De baas betaalt de hele rekening.", "De rekening wordt naar kantoor gestuurd."], correctAnswer: "Iedereen betaalt zijn eigen drankjes en eten apart.", explanationTr: "'Apart afrekenen' herkesin kendi yediği ve içtiği ürünlerin hesabını ayrı ödemesi ('Iedereen betaalt zijn eigen drankjes en eten apart') demektir.", explanationEn: "'Apart afrekenen' means splitting the bill so everyone pays for their own food and drinks separately." }
         ]
       }
     ]
@@ -628,7 +695,7 @@ export const chapter6Sections = [
     },
     exerciseGroups: [
       {
-        instruction: "Deel 1: Direct Begrip & Diner (1-7: Doğrudan Bilgi ve Siparişler / Direct Facts)",
+        instruction: "Deel 1: Direct Begrip & Diner (1-7: Doğrudan Bilgi ve Siparişler / Direct Facts)", instructionTr: "Bölüm 1: Doğrudan Bilgi ve Akşam Yemeği Siparişleri (1-7)", instructionEn: "Part 1: Direct Comprehension & Dinner Orders (1-7)",
         isExtra: false,
         questions: [
           {
@@ -641,7 +708,7 @@ export const chapter6Sections = [
               "De aankoop van een nieuw huis",
               "Hun vertrek naar een andere stad"
             ],
-            correctAnswer: "Dat ze hun tussentijdse toets Nederlands met succes hebben afgerond"
+            correctAnswer: "Dat ze hun tussentijdse toets Nederlands met succes hebben afgerond", explanationTr: "Metinde Edit, Lucas ve Susy'nin ara Hollandaca sınavlarını başarıyla tamamlamalarını ('Dat ze hun tussentijdse toets Nederlands met succes hebben afgerond') kutladıkları yazmaktadır.", explanationEn: "They are celebrating having successfully passed their intermediate Dutch test."
           },
           {
             id: "reading_6_2",
@@ -653,7 +720,7 @@ export const chapter6Sections = [
               "De salade met geitenkaas",
               "Garnalencocktail"
             ],
-            correctAnswer: "De romige champignonsoep"
+            correctAnswer: "De romige champignonsoep", explanationTr: "Susy Lucas'a başlangıç olarak kremalı mantar çorbasını ('De romige champignonsoep') tavsiye eder.", explanationEn: "Susy recommends the creamy mushroom soup ('De romige champignonsoep') to Lucas."
           },
           {
             id: "reading_6_3",
@@ -665,7 +732,7 @@ export const chapter6Sections = [
               "Brood met kruidenboter",
               "Een kopje champignonsoep"
             ],
-            correctAnswer: "Een salade met geitenkaas"
+            correctAnswer: "Een salade met geitenkaas", explanationTr: "Edit başlangıç olarak keçi peynirli salata ('Een salade met geitenkaas') seçer.", explanationEn: "Edit chooses a salad with goat cheese ('Een salade met geitenkaas') as her starter."
           },
           {
             id: "reading_6_4",
@@ -677,7 +744,7 @@ export const chapter6Sections = [
               "Gegrilde biefstuk met frietjes",
               "Een pizza margherita"
             ],
-            correctAnswer: "Gegrilde biefstuk met frietjes"
+            correctAnswer: "Gegrilde biefstuk met frietjes", explanationTr: "Lucas ana yemek olarak patates kızartmalı ızgara biftek ('Gegrilde biefstuk met frietjes') sipariş eder.", explanationEn: "Lucas orders grilled steak with fries ('Gegrilde biefstuk met frietjes') as his main course."
           },
           {
             id: "reading_6_5",
@@ -689,7 +756,7 @@ export const chapter6Sections = [
               "Biefstuk met frietjes",
               "Kippensoep"
             ],
-            correctAnswer: "Een vegetarische pasta"
+            correctAnswer: "Een vegetarische pasta", explanationTr: "Susy ana yemek olarak vejetaryen makarna ('Een vegetarische pasta') sipariş eder.", explanationEn: "Susy orders a vegetarian pasta ('Een vegetarische pasta') as her main dish."
           },
           {
             id: "reading_6_6",
@@ -701,7 +768,7 @@ export const chapter6Sections = [
               "\"Hoe heet jullie docent?\"",
               "\"Gaan jullie morgen vroeg op?\""
             ],
-            correctAnswer: "\"Smaakt alles naar wens?\""
+            correctAnswer: "\"Smaakt alles naar wens?\"", explanationTr: "Yemek sırasında garson nazikçe her şeyin damak zevklerine uygun olup olmadığını sorar: 'Smaakt alles naar wens?'.", explanationEn: "The waitress politely checks on them by asking 'Smaakt alles naar wens?' (Is everything to your liking?)."
           },
           {
             id: "reading_6_7",
@@ -713,12 +780,12 @@ export const chapter6Sections = [
               "Alleen zwarte koffie",
               "Chocolademousse"
             ],
-            correctAnswer: "Warme appeltaart met slagroom"
+            correctAnswer: "Warme appeltaart met slagroom", explanationTr: "Lucas tatlı ('toetje') olarak krem şantili sıcak elmalı turta ('Warme appeltaart met slagroom') seçer.", explanationEn: "For dessert, Lucas chooses warm apple pie with whipped cream ('Warme appeltaart met slagroom')."
           }
         ]
       },
       {
-        instruction: "Deel 2: Prijzen, Rekening & Fooi (8-13: Fiyatlar, Hesap ve Bahşiş / Money & Tipping)",
+        instruction: "Deel 2: Prijzen, Rekening & Fooi (8-13: Fiyatlar, Hesap ve Bahşiş / Money & Tipping)", instructionTr: "Bölüm 2: Fiyatlar, Hesap ve Bahşiş (8-13)", instructionEn: "Part 2: Prices, Bill & Tipping (8-13)",
         isExtra: false,
         questions: [
           {
@@ -731,7 +798,7 @@ export const chapter6Sections = [
               "€ 90,00",
               "€ 100,00"
             ],
-            correctAnswer: "€ 84,50"
+            correctAnswer: "€ 84,50", explanationTr: "Metinde faturadaki resmi toplam tutarın € 84,50 olduğu belirtilir.", explanationEn: "The text states the official total on the bill was € 84.50."
           },
           {
             id: "reading_6_9",
@@ -743,7 +810,7 @@ export const chapter6Sections = [
               "€ 90,00",
               "€ 95,00"
             ],
-            correctAnswer: "€ 90,00"
+            correctAnswer: "€ 90,00", explanationTr: "Lucas banka kartıyla öderken tutarı yukarı yuvarlayarak € 90,00 öder.", explanationEn: "Lucas pays € 90.00 by debit card (rounding up from € 84.50)."
           },
           {
             id: "reading_6_10",
@@ -755,7 +822,7 @@ export const chapter6Sections = [
               "€ 10,00",
               "Helemaal niets"
             ],
-            correctAnswer: "€ 5,50"
+            correctAnswer: "€ 5,50", explanationTr: "Ödenen € 90,00 ile hesap € 84,50 arasındaki fark olan € 5,50 garsonun aldığı bahşiştir.", explanationEn: "€ 90.00 minus € 84.50 equals a € 5.50 tip for the waitress."
           },
           {
             id: "reading_6_11",
@@ -767,7 +834,7 @@ export const chapter6Sections = [
               "Omdat het verplicht is volgens de Nederlandse wet",
               "Omdat Lucas te veel geld bij zich had"
             ],
-            correctAnswer: "Omdat de bediening ontzettend vriendelijk was en het eten perfect smaakte"
+            correctAnswer: "Omdat de bediening ontzettend vriendelijk was en het eten perfect smaakte", explanationTr: "Servis çok samimi olduğu ve yemekler mükemmel lezzetli olduğu için cömert bir bahşiş vermeye karar verirler.", explanationEn: "They leave a generous tip because the service was very friendly and the food tasted great."
           },
           {
             id: "reading_6_12",
@@ -779,7 +846,7 @@ export const chapter6Sections = [
               "Een kopje sterke koffie",
               "Een verse muntthee"
             ],
-            correctAnswer: "Een kopje sterke koffie"
+            correctAnswer: "Een kopje sterke koffie", explanationTr: "Akşam yemeğinin kapanışında Susy sert bir fincan kahve ('Een kopje sterke koffie') sipariş eder.", explanationEn: "To finish the meal, Susy orders a cup of strong coffee ('Een kopje sterke koffie')."
           },
           {
             id: "reading_6_13",
@@ -791,12 +858,12 @@ export const chapter6Sections = [
               "Rond 21.30 uur (half tien)",
               "Rond 23.00 uur"
             ],
-            correctAnswer: "Rond 21.30 uur (half tien)"
+            correctAnswer: "Rond 21.30 uur (half tien)", explanationTr: "Lucas saat 21:30 civarında ('Rond 21.30 uur / half tien') hesabı ister.", explanationEn: "Lucas asks for the bill around 21:30 ('half tien')."
           }
         ]
       },
       {
-        instruction: "Deel 3: Modale Werkwoorden & Grammatica (14-20: Kiplik Fiiller ve Yapı / Modals & Grammar)",
+        instruction: "Deel 3: Modale Werkwoorden & Grammatica (14-20: Kiplik Fiiller ve Yapı / Modals & Grammar)", instructionTr: "Bölüm 3: Kiplik Fiiller ve Dilbilgisi (14-20)", instructionEn: "Part 3: Modal Verbs & Grammar (14-20)",
         isExtra: false,
         questions: [
           {
@@ -809,7 +876,7 @@ export const chapter6Sections = [
               "willen",
               "mogen"
             ],
-            correctAnswer: "willen"
+            correctAnswer: "willen", explanationTr: "'Willen' (istemek) fiili konuşanın arzusunu veya isteğini ifade eder: 'Ik wil graag beginnen met een soep.'", explanationEn: "The modal verb 'willen' expresses a wish or desire ('I would like to start with soup')."
           },
           {
             id: "reading_6_15",
@@ -821,7 +888,7 @@ export const chapter6Sections = [
               "willen (verlangen)",
               "zullen (toekomst)"
             ],
-            correctAnswer: "moeten (sterke aanbeveling of verplichting)"
+            correctAnswer: "moeten (sterke aanbeveling of verplichting)", explanationTr: "'Je moet echt de champignonsoep proeven!' cümlesinde 'moeten' güçlü bir tavsiye ('mutlaka denemelisin') anlamı taşır.", explanationEn: "In 'Je moet echt ... proeven!', 'moeten' conveys a strong recommendation ('you really must try')."
           },
           {
             id: "reading_6_16",
@@ -833,7 +900,7 @@ export const chapter6Sections = [
               "zullen",
               "willen"
             ],
-            correctAnswer: "mogen"
+            correctAnswer: "mogen", explanationTr: "Hesap istemek için izin/rica bildiren 'mogen' fiili kullanılır: 'Mevrouw, mogen we afrekenen?'", explanationEn: "Asking politely for permission to pay uses 'mogen': 'Mevrouw, mogen we afrekenen?'."
           },
           {
             id: "reading_6_17",
@@ -845,7 +912,7 @@ export const chapter6Sections = [
               "Het krijgt altijd een t-uitgang.",
               "Het verdwijnt uit de zin."
             ],
-            correctAnswer: "Het staat helemaal aan het einde van de zin in de infinitiefvorm (onbepaalde wijs)."
+            correctAnswer: "Het staat helemaal aan het einde van de zin in de infinitiefvorm (onbepaalde wijs).", explanationTr: "Kiplik fiilli ('willen, moeten, mogen, kunnen, zullen') cümlelerde ikinci fiil mastar halde ('infinitief') cümlenin EN SONUNDA yer alır.", explanationEn: "With a modal verb, the second (main) verb moves to the very end of the clause in its infinitive form."
           },
           {
             id: "reading_6_18",
@@ -857,7 +924,7 @@ export const chapter6Sections = [
               "De rekening splitsen in twee gelijke delen",
               "Om korting vragen aan de chef"
             ],
-            correctAnswer: "Het bedrag verhogen naar een rond getal als fooi (bijv. € 84,50 naar € 90,00)"
+            correctAnswer: "Het bedrag verhogen naar een rond getal als fooi (bijv. € 84,50 naar € 90,00)", explanationTr: "'Afronden naar boven' hesabı bahşiş olarak bir üst yuvarlak sayıya tamamlamak (örneğin € 84,50 yerine € 90,00 ödemek) demektir.", explanationEn: "'Afronden naar boven' means rounding the bill upward to a clean number as a tip (e.g., € 84.50 to € 90.00)."
           },
           {
             id: "reading_6_19",
@@ -869,7 +936,7 @@ export const chapter6Sections = [
               "\"Ik lust dit niet.\"",
               "\"Het smaakt nergens naar.\""
             ],
-            correctAnswer: "\"Het eten smaakt werkelijk verrukkelijk!\""
+            correctAnswer: "\"Het eten smaakt werkelijk verrukkelijk!\"", explanationTr: "Lucas ana yemekten çok memnun kalır ve bunu 'Het eten smaakt werkelijk verrukkelijk!' (Yemek gerçekten enfes!) diyerek ifade eder.", explanationEn: "Lucas expresses his delight by saying 'Het eten smaakt werkelijk verrukkelijk!' (The food tastes truly delicious!)."
           },
           {
             id: "reading_6_20",
@@ -881,7 +948,7 @@ export const chapter6Sections = [
               "Edit slaat het toetje over en drinkt alleen thee.",
               "Lucas rondt het bedrag af naar negentig euro bij het pinnen."
             ],
-            correctAnswer: "Edit slaat het toetje over en drinkt alleen thee."
+            correctAnswer: "Edit slaat het toetje over en drinkt alleen thee.", explanationTr: "Metinde Edit tatlıyı atlayıp sadece çay içmez (üç arkadaş keyifli bir yemek/tatlı kapanışı yapar); dolayısıyla 3. ifade yanlıştır.", explanationEn: "Edit does not skip dessert to only drink tea, making option 3 the false statement."
           }
         ]
       }
@@ -904,6 +971,9 @@ export const chapter6Sections = [
                 <li><strong>Wil je ook een kilo aardappels?</strong> ➔ Nee, ik wil 2 kilo aardappels.</li>
                 <li><strong>Hoeveel is het? / Hoeveel kost het?</strong> (Ne kadar tutuyor / Fiyatı ne kadar?)</li>
               </ul>
+              <div className="bg-blue-900/30 p-3 rounded-lg border border-blue-500/30 mt-3 text-xs text-slate-200">
+                <strong>🗣️ Warm-up Diyalog:</strong> <em>Ga jij graag naar een restaurant? ➔ Ik ga graag naar het restaurant.</em> • <strong>Ik vind het leuk / Ik houd van</strong> = I like it.
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #8b5cf6', marginBottom: '20px' }}>
@@ -913,7 +983,7 @@ export const chapter6Sections = [
                 <div>
                   <h4 className="font-bold text-purple-300 text-sm mb-1">Dialoog Samenvatting (Özet)</h4>
                   <ul className="text-sm text-slate-200 list-disc pl-5 space-y-1">
-                    <li><strong>Wie zijn er in het restaurant?</strong> ➔ Hun namen zijn Jasper en Christine. (Onların adları Jasper ve Christine.)</li>
+                    <li><strong>Wie zijn er in het restaurant?</strong> ➔ Hun namen zijn Jasper en Christine. (Onların adları Jasper ve Christine. <em>Ik heet... / Zij heten...</em>)</li>
                     <li><strong>Wat drinken ze?</strong> ➔ Jasper drinkt mineraalwater en Christine ook.</li>
                     <li><strong>Wat nemen ze als voorgerecht?</strong> ➔ Ze nemen mosterdsoep en Spaanse salade.</li>
                     <li><strong>Wat neemt Jasper als hoofdgerecht?</strong> ➔ Biefstuk met frietjes.</li>
@@ -1041,6 +1111,9 @@ export const chapter6Sections = [
                 <li><strong>Wil je ook een kilo aardappels?</strong> ➔ Nee, ik wil 2 kilo aardappels.</li>
                 <li><strong>Hoeveel is het? / Hoeveel kost het?</strong> (How much is it? / How much does it cost?)</li>
               </ul>
+              <div className="bg-blue-900/30 p-3 rounded-lg border border-blue-500/30 mt-3 text-xs text-slate-200">
+                <strong>🗣️ Warm-up Dialogue:</strong> <em>Ga jij graag naar een restaurant? ➔ Ik ga graag naar het restaurant.</em> • <strong>Ik vind het leuk / Ik houd van</strong> = I like it.
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #8b5cf6', marginBottom: '20px' }}>
@@ -1050,7 +1123,7 @@ export const chapter6Sections = [
                 <div>
                   <h4 className="font-bold text-purple-300 text-sm mb-1">Dialoog Samenvatting (Summary)</h4>
                   <ul className="text-sm text-slate-200 list-disc pl-5 space-y-1">
-                    <li><strong>Wie zijn er in het restaurant?</strong> ➔ Hun namen zijn Jasper en Christine. (Their names are Jasper and Christine.)</li>
+                    <li><strong>Wie zijn er in het restaurant?</strong> ➔ Hun namen zijn Jasper en Christine. (Their names are Jasper and Christine. <em>Ik heet... / Zij heten...</em>)</li>
                     <li><strong>Wat drinken ze?</strong> ➔ Jasper drinkt mineraalwater en Christine ook.</li>
                     <li><strong>Wat nemen ze als voorgerecht?</strong> ➔ Ze nemen mosterdsoep en Spaanse salade.</li>
                     <li><strong>Wat neemt Jasper als hoofdgerecht?</strong> ➔ Biefstuk met frietjes.</li>
@@ -1172,45 +1245,45 @@ export const chapter6Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "On-Class Oefening 1: Gangen en Bestek (Courses and Cutlery)",
+        instruction: "On-Class Oefening 1: Gangen en Bestek (Courses and Cutlery)", instructionTr: "Konu Pekiştirme 1: Öğünler (Gangen) ve Çatal-Bıçak", instructionEn: "Review Exercise 1: Courses and Cutlery",
         isExtra: false,
         questions: [
-          { id: "6_onclass_1_1", type: "fill_in", question: "Starter = ________", correctAnswer: "voorgerecht" },
-          { id: "6_onclass_1_2", type: "fill_in", question: "Dessert = het ________ (of toetje)", correctAnswer: "nagerecht" },
-          { id: "6_onclass_1_3", type: "fill_in", question: "Main course = ________", correctAnswer: "hoofdgerecht" },
-          { id: "6_onclass_1_4", type: "multiple_choice", question: "Waarmee eet je soep? (What do you eat soup with?)", options: ["met een vork", "met een mes", "met een lepel"], correctAnswer: "met een lepel" },
-          { id: "6_onclass_1_5", type: "fill_in", question: "What will you get for the main course? ➔ Wat ________ je als hoofdgerecht?", correctAnswer: "neem" }
+          { id: "6_onclass_1_1", type: "fill_in", question: "Starter = ________", correctAnswer: "voorgerecht", hintTr: "Üç aşamalı menüde ilk yemek ('başlangıç', 'het ...' olmadan tek kelime).", hintEn: "Dutch noun for 'starter / appetizer' (without 'het').", explanationTr: "'Başlangıç yemeği / Starter' Hollandaca'da 'voorgerecht'tir ('voor' = önce + 'gerecht' = yemek).", explanationEn: "'Starter' is 'voorgerecht' ('voor' = before + 'gerecht' = dish)." },
+          { id: "6_onclass_1_2", type: "fill_in", question: "Dessert = het ________ (of toetje)", correctAnswer: "nagerecht", hintTr: "Menüde ana yemekten sonraki 'tatlı' ('het ...', 'voorgerecht'in zıttı).", hintEn: "Dutch noun for 'dessert' after 'het' (opposite of 'voorgerecht').", explanationTr: "Tatlı öğünü Hollandaca'da 'het nagerecht' (veya 'toetje') olarak adlandırılır ('na' = sonra).", explanationEn: "'Dessert' is 'het nagerecht' ('na' = after + 'gerecht' = dish)." },
+          { id: "6_onclass_1_3", type: "fill_in", question: "Main course = ________", correctAnswer: "hoofdgerecht", hintTr: "'ana yemek' anlamına gelen Hollandaca kelime.", hintEn: "Dutch noun for 'main course'.", explanationTr: "'Ana yemek / Main course' Hollandaca'da 'hoofdgerecht'tir ('hoofd' = ana/baş + 'gerecht' = yemek).", explanationEn: "'Main course' is 'hoofdgerecht'." },
+          { id: "6_onclass_1_4", type: "multiple_choice", question: "Waarmee eet je soep? (What do you eat soup with?)", options: ["met een vork", "met een mes", "met een lepel"], correctAnswer: "met een lepel", explanationTr: "Çorba kaşıkla ('met een lepel') yenir.", explanationEn: "You eat soup with a spoon ('met een lepel')." },
+          { id: "6_onclass_1_5", type: "fill_in", question: "What will you get for the main course? ➔ Wat ________ je als hoofdgerecht?", correctAnswer: "neem", hintTr: "'nemen' (almak / tercih etmek) fiilinin devrik soruda 'je' öznesiyle çekimi (Dikkat: '-t' almaz, uzun 'ee'!).", hintEn: "Stem of 'nemen' (to take/have) in inversion with 'je' (no '-t', keep 'ee').", explanationTr: "'Ana yemek olarak ne alırsın?' sorusunda 'je' fiilden sonra geldiği için 'nemen' fiilinin '-t'siz kökü 'neem' kullanılır: 'Wat neem je als hoofdgerecht?'", explanationEn: "In inversion with 'je', 'nemen' drops '-t' and uses the stem 'neem': 'Wat neem je als hoofdgerecht?'." }
         ]
       },
       {
-        instruction: "On-Class Oefening 2: Meningen Uiten (Expressing Opinions)",
+        instruction: "On-Class Oefening 2: Meningen Uiten (Expressing Opinions)", instructionTr: "Konu Pekiştirme 2: Fikir Belirtme ('Lekker / Vies / Houden van')", instructionEn: "Review Exercise 2: Expressing Opinions",
         isExtra: false,
         questions: [
-          { id: "6_onclass_2_1", type: "multiple_choice", question: "Vertaal (Translate): 'I think it is delicious.'", options: ["Ik vind het vies.", "Ik vind het heerlijk.", "Het gaat wel."], correctAnswer: "Ik vind het heerlijk." },
-          { id: "6_onclass_2_2", type: "multiple_choice", question: "Vertaal (Translate): 'I don't find it very tasty.'", options: ["Ik vind het niet zo lekker.", "Ik vind het stom.", "Ik vind het heet."], correctAnswer: "Ik vind het niet zo lekker." },
-          { id: "6_onclass_2_3", type: "fill_in", question: "Do you like chicken? ➔ ________ je van kip?", correctAnswer: "Houd" },
-          { id: "6_onclass_2_4", type: "multiple_choice", question: "Als het eten echt heel slecht is (bad), dan zeg je:", options: ["Het gaat wel.", "Ik vind het vies.", "Ik vind het mooi."], correctAnswer: "Ik vind het vies." }
+          { id: "6_onclass_2_1", type: "multiple_choice", question: "Vertaal (Translate): 'I think it is delicious.'", options: ["Ik vind het vies.", "Ik vind het heerlijk.", "Het gaat wel."], correctAnswer: "Ik vind het heerlijk.", explanationTr: "'I think it is delicious' cümlesinin karşılığı 'Ik vind het heerlijk.'tır. ('Vies' = kötü/iğrenç, 'Het gaat wel' = idare eder.)", explanationEn: "'I think it is delicious' translates to 'Ik vind het heerlijk.'" },
+          { id: "6_onclass_2_2", type: "multiple_choice", question: "Vertaal (Translate): 'I don't find it very tasty.'", options: ["Ik vind het niet zo lekker.", "Ik vind het stom.", "Ik vind het heet."], correctAnswer: "Ik vind het niet zo lekker.", explanationTr: "'I don't find it very tasty' cümlesinin tam karşılığı 'Ik vind het niet zo lekker.'dır.", explanationEn: "'I don't find it very tasty' translates directly to 'Ik vind het niet zo lekker.'" },
+          { id: "6_onclass_2_3", type: "fill_in", question: "Do you like chicken? ➔ ________ je van kip?", correctAnswer: "Houd", hintTr: "'houden van' fiilinin devrik soruda 'je' öznesiyle çekimi (kökte 'd' var, '-t' yok; büyük harfle).", hintEn: "Stem of 'houden' in inversion with 'je' (keep 'd', no '-t', capitalized).", explanationTr: "'Houden van' fiili 'je' ile soru yapıldığında '-t' düşer ve kök olan 'Houd' kalır: 'Houd je van kip?'", explanationEn: "In inversion with 'je', 'houden' drops '-t' leaving 'Houd': 'Houd je van kip?'." },
+          { id: "6_onclass_2_4", type: "multiple_choice", question: "Als het eten echt heel slecht is (bad), dan zeg je:", options: ["Het gaat wel.", "Ik vind het vies.", "Ik vind het mooi."], correctAnswer: "Ik vind het vies.", explanationTr: "Yemek çok kötü olduğunda 'Ik vind het vies.' (Kötü/iğrenç buluyorum.) denir.", explanationEn: "If the food tastes very bad, say 'Ik vind het vies.'" }
         ]
       },
       {
-        instruction: "On-Class Oefening 3: Modale Werkwoorden (Modal Verbs)",
+        instruction: "On-Class Oefening 3: Modale Werkwoorden (Modal Verbs)", instructionTr: "Konu Pekiştirme 3: Kiplik Fiiller (Modale Werkwoorden)", instructionEn: "Review Exercise 3: Modal Verbs",
         isExtra: true,
         questions: [
-          { id: "6_onclass_3_1", type: "fill_in", question: "Ik ________ soep bestellen. (want to)", correctAnswer: "wil" },
-          { id: "6_onclass_3_2", type: "fill_in", question: "Wij ________ bij het raam zitten. (are allowed to)", correctAnswer: "mogen" },
-          { id: "6_onclass_3_3", type: "fill_in", question: "De serveerster ________ een lepel halen. (must)", correctAnswer: "moet" },
-          { id: "6_onclass_3_4", type: "fill_in", question: "Jullie ________ daar gaan zitten. (can)", correctAnswer: "kunnen" },
-          { id: "6_onclass_3_5", type: "fill_in", question: "________ we later een nagerecht kiezen? (shall)", correctAnswer: "Zullen" },
-          { id: "6_onclass_3_6", type: "multiple_choice", question: "Welke zin is grammaticaal correct? (Let op de positie van het werkwoord! / Note the verb position!)", options: ["Ik wil bestellen soep.", "Ik wil soep bestellen.", "Ik soep wil bestellen."], correctAnswer: "Ik wil soep bestellen." }
+          { id: "6_onclass_3_1", type: "fill_in", question: "Ik ________ soep bestellen. (want to)", correctAnswer: "wil", hintTr: "'willen' (istemek) fiilinin 'ik' öznesiyle çekimi.", hintEn: "Present tense of 'willen' (want to) for 'ik'.", explanationTr: "'Ik' öznesiyle 'willen' fiili 'wil' olarak çekimlenir: 'Ik wil soep bestellen.'", explanationEn: "For 'ik', 'willen' is 'wil': 'Ik wil soep bestellen.'" },
+          { id: "6_onclass_3_2", type: "fill_in", question: "Wij ________ bij het raam zitten. (are allowed to)", correctAnswer: "mogen", hintTr: "'mogen' (izni olmak) fiilinin çoğul 'wij' öznesiyle çekimi.", hintEn: "Plural form of 'mogen' (be allowed to) for 'wij'.", explanationTr: "Çoğul 'wij' öznesiyle 'mogen' fiili mastar halinde kalır: 'Wij mogen bij het raam zitten.'", explanationEn: "With plural 'wij', 'mogen' keeps its full plural form 'mogen'." },
+          { id: "6_onclass_3_3", type: "fill_in", question: "De serveerster ________ een lepel halen. (must)", correctAnswer: "moet", hintTr: "'moeten' (zorunda olmak) fiilinin 3. tekil şahıs ('De serveerster') çekimi.", hintEn: "3rd person singular form of 'moeten' (must) for 'De serveerster'.", explanationTr: "3. tekil şahıs 'De serveerster' ile 'moeten' fiili 'moet' olur: 'De serveerster moet een lepel halen.'", explanationEn: "For 3rd person singular 'De serveerster', 'moeten' is 'moet'." },
+          { id: "6_onclass_3_4", type: "fill_in", question: "Jullie ________ daar gaan zitten. (can)", correctAnswer: "kunnen", hintTr: "'kunnen' (ebilmek) fiilinin çoğul 'jullie' öznesiyle çekimi.", hintEn: "Plural form of 'kunnen' (can) for 'jullie'.", explanationTr: "Çoğul 'jullie' öznesiyle tüm fiiller gibi 'kunnen' de '-en'li tam halinde kullanılır: 'Jullie kunnen daar gaan zitten.'", explanationEn: "With plural 'jullie', 'kunnen' takes its full plural form 'kunnen'." },
+          { id: "6_onclass_3_5", type: "fill_in", question: "________ we later een nagerecht kiezen? (shall)", correctAnswer: "Zullen", hintTr: "'zullen' fiilinin çoğul 'we' öznesiyle soru başı çekimi (büyük harfle).", hintEn: "Plural form of 'zullen' (shall) for 'we' (capitalized).", explanationTr: "'We' çoğul özne olduğu için öneri sorusu 'Zullen' ile başlar: 'Zullen we later een nagerecht kiezen?'", explanationEn: "With plural 'we', use 'Zullen': 'Zullen we later een nagerecht kiezen?'." },
+          { id: "6_onclass_3_6", type: "multiple_choice", question: "Welke zin is grammaticaal correct? (Let op de positie van het werkwoord! / Note the verb position!)", options: ["Ik wil bestellen soep.", "Ik wil soep bestellen.", "Ik soep wil bestellen."], correctAnswer: "Ik wil soep bestellen.", explanationTr: "Kiplik fiil ('wil') 2. sırada, nesne ('soep') ortada, ana fiilin mastar hali ('bestellen') ise cümle sonunda bulunur: 'Ik wil soep bestellen.'", explanationEn: "Modal verb ('wil') stays in 2nd position and the infinitive ('bestellen') moves to the end: 'Ik wil soep bestellen.'" }
         ]
       },
       {
-        instruction: "On-Class Oefening 4: Herhaling Les 5 (Markt / Review)",
+        instruction: "On-Class Oefening 4: Herhaling Les 5 (Markt / Review)", instructionTr: "Konu Pekiştirme 4: 5. Ünite Tekrarı (Pazar Alışverişi)", instructionEn: "Review Exercise 4: Chapter 5 Review (Market)",
         isExtra: true,
         questions: [
-          { id: "6_onclass_4_1", type: "fill_in", question: "Vertaal (Translate): 'How much does it cost?' ➔ ________ kost het?", correctAnswer: "Hoeveel" },
-          { id: "6_onclass_4_2", type: "fill_in", question: "Ik wil twee ________ tomaten. (kilos)", correctAnswer: "kilo" },
-          { id: "6_onclass_4_3", type: "multiple_choice", question: "Wat antwoord je op: 'Wil je ook een kilo aardappels?'", options: ["Nee, ik wil 2 kilo aardappels.", "Ik vind het lekker.", "Met een mes."], correctAnswer: "Nee, ik wil 2 kilo aardappels." }
+          { id: "6_onclass_4_1", type: "fill_in", question: "Vertaal (Translate): 'How much does it cost?' ➔ ________ kost het?", correctAnswer: "Hoeveel", hintTr: "Fiyat sorarken 'Ne kadar?' anlamındaki soru kelimesi (büyük harfle).", hintEn: "Dutch question word for 'How much' (capitalized).", explanationTr: "'Fiyatı ne kadar?' sorusu 'Hoeveel kost het?' şeklinde sorulur.", explanationEn: "'How much does it cost?' is 'Hoeveel kost het?'." },
+          { id: "6_onclass_4_2", type: "fill_in", question: "Ik wil twee ________ tomaten. (kilos)", correctAnswer: "kilo", hintTr: "Ağırlık birimi 'kilo' sayıdan sonra tekil mi çoğul mu yazılır?", hintEn: "Unit of weight ('kilo') — note that measurement units stay singular after numbers!", explanationTr: "Ölçü birimleri ('kilo', 'gram', 'euro') sayıdan sonra tekil kalır: 'Ik wil twee kilo tomaten.'", explanationEn: "Measurement units remain singular after numbers in Dutch: 'twee kilo tomaten'." },
+          { id: "6_onclass_4_3", type: "multiple_choice", question: "Wat antwoord je op: 'Wil je ook een kilo aardappels?'", options: ["Nee, ik wil 2 kilo aardappels.", "Ik vind het lekker.", "Met een mes."], correctAnswer: "Nee, ik wil 2 kilo aardappels.", explanationTr: "'1 kilo patates de ister misin?' sorusuna miktar düzelterek verilen mantıklı yanıt 'Nee, ik wil 2 kilo aardappels.' (Hayır, 2 kilo patates istiyorum.) olur.", explanationEn: "The only logical reply to 'Do you also want 1 kilo of potatoes?' is 'Nee, ik wil 2 kilo aardappels.'" }
         ]
       }
     ]

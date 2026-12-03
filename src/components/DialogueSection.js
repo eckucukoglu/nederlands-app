@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { createPortal } from 'react-dom';
 import { vocabulary, dialogues, bookSections } from '../data';
 import { globalDictionary } from '../data/globalDictionary'; 
 import { useLanguage } from '../contexts/LanguageContext'; 
@@ -13,24 +12,32 @@ import {
 } from '../utils/speech'; 
 import { STUDIO_AUDIO_DATA } from '../data/studioAudio'; 
 import ExerciseResultToast from './ExerciseResultToast'; 
-import { calculatePopupPosition } from '../utils/popupPosition'; 
+import WordLookupPopup from './WordLookupPopup';
+import { lookupWordMatches, getFallbackEntry, escapeRegExp } from '../utils/dictionaryLookup';
+import { safeParseJsonObject, safeParseJsonWordArray } from '../utils/safeStorage';
 
-const fallbackDictionary = {
-  "de": "the", "een": "a/an", "het": "the", "ik": "I", "u": "you (formal)", "we": "we", "ze": "they", "mijn": "my", "uw": "your",
-  "is": "is", "zijn": "are", "ben": "am", "heeft": "has", "hebt": "have", "hebben": "have", "heb": "have", "kunt": "can", "wil": "want",
-  "wat": "what", "waar": "where", "wanneer": "when", "hoe": "how", "waarom": "why",
-  "nou": "well", "hoef": "need to", "niet": "not", "te": "to", "vragen": "ask", "hier": "here", "komt": "comes", "doen": "do",
-  "nee": "no", "dat": "that", "wel": "indeed/well", "er": "there", "aan": "on", "hand": "hand", "ziet": "see", "zit": "sit/is", 
-  "onder": "under / covered in", "rode": "red", "zitten": "sit/are", "op": "on", "en": "and", "alleen": "only", "maar": "but", 
-  "niets": "nothing", "sinds": "since", "vertellen": "tell", "gisteren": "yesterday", "met": "with", "huis": "house", "naar": "to",
-  "nog": "still/yet", "biertje": "beer", "iets": "something", "eigenlijk": "actually", "dagen": "days", "o": "oh", "ja": "yes", 
-  "in": "in", "weekend": "weekend", "heel": "very", "veel": "much/many", "aardbeien": "strawberries", "tuin": "garden", "meer": "more", 
-  "dan": "than", "jaar": "year", "andere": "other", "verder": "further", "mee": "along", "graag": "gladly", "voor": "for", 
-  "volgende": "next", "week": "week", "nieuwe": "new", "maken": "make", "bedankt": "thanks", "tot": "until/see you",
-  "beetje": "a bit", "van": "from", "onze": "our", "zeg": "say", "je": "you", "heet": "is called", "ook": "also", "erg": "very",
-  "sorry": "sorry", "zegt": "say", "oud": "old", "dus": "so", "bent": "are", "hij": "he/it", "prima": "fine", "misschien": "maybe", 
-  "even": "just/briefly", "kijken": "look", "vanmorgen": "this morning", "goed": "good", "zal": "will", "hele": "whole", 
-  "weer": "again", "als": "like/as", "nieuw": "new", "woorden": "words", "morgen": "tomorrow", "overmorgen": "the day after tomorrow", "dag": "dag"
+const normalizeExerciseAnswer = (value) =>
+  String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+
+const isQuestionCorrect = (userAns, q) => {
+  const norm = normalizeExerciseAnswer(userAns);
+  if (!norm || !q) return false;
+  const valid = [
+    q.correctAnswer,
+    ...(Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : [])
+  ]
+    .filter(val => val !== null && val !== undefined && String(val).trim() !== '')
+    .map(a => normalizeExerciseAnswer(a));
+  return valid.includes(norm);
+};
+
+const resolveExerciseAssetUrl = (path) => {
+  if (!path || typeof path !== 'string') return '';
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  const prefix = process.env.PUBLIC_URL || '';
+  if (prefix && path.startsWith(prefix)) return path;
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${prefix}${normalized}`;
 };
 
 const speakerColorPalette = [
@@ -43,37 +50,29 @@ const speakerColorPalette = [
 ];
 
 export default function DialogueSection({ sectionId, favorites, toggleFavorite, completed, toggleCompleted }) {
-  const { lang, t } = useLanguage(); 
+  const { lang } = useLanguage();
+  const isTr = lang === 'tr';
   const chapterId = sectionId.split('.')[0];
   const sectionData = bookSections.find(s => s.id === sectionId);
   
   const [selectedWords, setSelectedWords] = useState(null);
-  const [popupPos, setPopupPos] = useState({ x: 0, y: 0, width: 300 });
+  const [popupAnchor, setPopupAnchor] = useState(null);
   const [clickedWordRaw, setClickedWordRaw] = useState("");
-  
-  const popupRef = useRef(null);
-  const lastClickRef = useRef(null);
   
   const [showFavInput, setShowFavInput] = useState(false);
   const [favNote, setFavNote] = useState("");
   
-  const [wordStatuses, setWordStatuses] = useState(() => {
-    const saved = localStorage.getItem(`dialogueWordStatuses_${chapterId}`);
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [wordStatuses, setWordStatuses] = useState(() =>
+    safeParseJsonObject(`dialogueWordStatuses_${chapterId}`, {})
+  );
 
   const [answers, setAnswers] = useState({});
-  const [savedResult, setSavedResult] = useState(() => {
-    try {
-      const saved = localStorage.getItem(`sectionExerciseResult_${sectionId}`);
-      return saved ? JSON.parse(saved) : null;
-    } catch (e) {
-      return null;
-    }
-  });
+  const [savedResult, setSavedResult] = useState(() =>
+    safeParseJsonObject(`sectionExerciseResult_${sectionId}`, null)
+  );
   const [showResults, setShowResults] = useState(false);
   const [activeToast, setActiveToast] = useState(null);
-  const [qStats, setQStats] = useState(JSON.parse(localStorage.getItem('questionStats')) || {});
+  const [qStats, setQStats] = useState(() => safeParseJsonObject('questionStats', {}));
   const [currentSpeechRate, setCurrentSpeechRate] = useState(getSpeechRate());
   const [isPlayingAll, setIsPlayingAll] = useState(false);
   const [playingLineIdx, setPlayingLineIdx] = useState(null);
@@ -104,8 +103,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
 
   useEffect(() => {
     const fetchStatuses = () => {
-      const saved = localStorage.getItem(`dialogueWordStatuses_${chapterId}`);
-      setWordStatuses(saved ? JSON.parse(saved) : {});
+      setWordStatuses(safeParseJsonObject(`dialogueWordStatuses_${chapterId}`, {}));
     };
     fetchStatuses();
     window.addEventListener('wordStatusUpdated', fetchStatuses);
@@ -159,13 +157,11 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
   useEffect(() => {
     setAnswers({});
     setShowResults(false);
-    try {
-      const savedRes = localStorage.getItem(`sectionExerciseResult_${sectionId}`);
-      setSavedResult(savedRes ? JSON.parse(savedRes) : null);
-    } catch (e) {
-      setSavedResult(null);
-    }
+    setSavedResult(safeParseJsonObject(`sectionExerciseResult_${sectionId}`, null));
     setActiveToast(null);
+    setSelectedWords(null);
+    setPopupAnchor(null);
+    setClickedWordRaw("");
     stopPlayingAll();
   }, [sectionId, stopPlayingAll]);
 
@@ -473,9 +469,9 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
     const uniqueVocabMap = new Map();
     allVocab.forEach(item => uniqueVocabMap.set(item.nl.toLowerCase(), item));
 
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     const storageKey = `dialogueUnknowns_${chapterId}`;
-    let existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    let existingUnknowns = safeParseJsonWordArray(storageKey, []);
     const newStatuses = { ...wordStatuses };
     let hasChanges = false;
 
@@ -501,7 +497,12 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         } else {
           // 3. Parantez içi veya cümle içi kelimeleri regex ile ara (örn: "gedroomd (dromen)")
           try {
-            const regex = new RegExp(`\\b${cleanWord}\\b`, 'i');
+            const escaped = escapeRegExp(cleanWord);
+            const startsWord = /^\w/.test(cleanWord);
+            const endsWord = /\w$/.test(cleanWord);
+            const left = startsWord ? '\\b' : '(?:^|[\\s.,?!:;–—"“”()[\\]/])';
+            const right = endsWord ? '\\b' : '(?=$|[\\s.,?!:;–—"“”()[\\]/])';
+            const regex = new RegExp(`${left}${escaped}${right}`, 'i');
             const boundaryMatch = allVocab.find(v => regex.test(v.nl));
             if (boundaryMatch) {
               wordObj = boundaryMatch;
@@ -512,12 +513,12 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
 
       // 4. Eğer sözlükte hiç yoksa, fallback listesine bak (bağlaçlar vb.)
       if (!wordObj) {
-        const fallback = fallbackDictionary[cleanWord];
+        const fallback = getFallbackEntry(cleanWord);
         if (fallback) {
           wordObj = {
             nl: cleanWord,
-            en: fallback,
-            tr: "Çeviri bulunamadı",
+            en: fallback.en,
+            tr: fallback.tr,
             example: "Uit de dialoog",
             chapter: chapterId
           };
@@ -567,14 +568,13 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
   };
   // -------------------------------------------------------
 
-  const handleWordClick = (e, wordIndex, cleanWords) => {
+  const openLookupForWord = (e, cleanWord, contextExample) => {
     e.stopPropagation();
-    const cleanWord = cleanWords[wordIndex];
     if (!cleanWord) return;
     setClickedWordRaw(cleanWord);
 
     const targetRect = e.currentTarget?.getBoundingClientRect?.();
-    const clickData = {
+    setPopupAnchor({
       clickX: e.clientX,
       clickY: e.clientY,
       targetRect: targetRect ? {
@@ -585,84 +585,74 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         width: targetRect.width,
         height: targetRect.height
       } : null
-    };
-    lastClickRef.current = clickData;
-
-    const initialPos = calculatePopupPosition({
-      clickX: clickData.clickX,
-      clickY: clickData.clickY,
-      targetRect: clickData.targetRect,
-      preferredWidth: 300,
-      estimatedHeight: 220
     });
-    setPopupPos(initialPos);
 
-    const allVocab = [...vocabulary, ...globalDictionary];
-    const uniqueVocabMap = new Map();
-    allVocab.forEach(item => {
-      uniqueVocabMap.set(item.nl.toLowerCase(), item);
-    });
-    const uniqueVocab = Array.from(uniqueVocabMap.values());
-
-    let matches = [];
-    try {
-      const regex = new RegExp(`\\b${cleanWord}\\b`, 'i');
-      matches = uniqueVocab.filter(v => regex.test(v.nl) || regex.test(v.nl.replace(/['’]/g, '')));
-    } catch (err) {
-      console.error("Regex error:", err);
-    }
-
-    if (matches.length === 0) {
-      matches = uniqueVocab.filter(v => v.nl.toLowerCase().includes(cleanWord));
-    }
-
-    if (matches.length === 0) {
-      const fallback = fallbackDictionary[cleanWord];
-      matches = [{ 
-        nl: cleanWord, 
-        en: fallback || "Translation not available", 
-        tr: "Çeviri bulunamadı",
-        example: fallback ? "Uit de dialoog" : t('notFound')
-      }];
-    }
-
-    // Normal, yalın çalışma hali (v0.1.11 lean ranking)
-    matches.sort((a, b) => {
-      const getScore = (item) => {
-        const low = item.nl.toLowerCase();
-        const lowNoApos = low.replace(/['’]/g, '');
-        if (low === cleanWord || lowNoApos === cleanWord) return 100;
-        if (low === `de ${cleanWord}` || low === `het ${cleanWord}` || low === `een ${cleanWord}`) return 90;
-        if (low.startsWith(`${cleanWord} (`) || lowNoApos.startsWith(`${cleanWord} (`)) return 85;
-        if (low.includes(`(${cleanWord})`)) return 80;
-        return 50 - Math.min(item.nl.length, 40);
-      };
-      return getScore(b) - getScore(a);
+    const matches = lookupWordMatches(cleanWord, {
+      vocab: vocabulary,
+      dictionary: globalDictionary,
+      chapterId,
+      isTr,
+      contextExample: contextExample || (isTr ? 'Diyalogdan' : 'Uit de dialoog')
     });
 
     setSelectedWords(matches);
   };
 
-  // Ekran boyutu değiştiğinde açık olan popup'ı ekrandan taşmayacak şekilde yeniden konumlandır
-  useEffect(() => {
-    const handleResize = () => {
-      if (selectedWords && lastClickRef.current) {
-        const refinedPos = calculatePopupPosition({
-          clickX: lastClickRef.current.clickX,
-          clickY: lastClickRef.current.clickY,
-          targetRect: lastClickRef.current.targetRect,
-          preferredWidth: 300,
-          estimatedHeight: 220
-        });
-        setPopupPos(refinedPos);
+  const handleWordClick = (e, wordIndex, cleanWords, contextExample) => {
+    openLookupForWord(e, cleanWords[wordIndex], contextExample);
+  };
+
+  const renderClickableQuestion = (questionText) => {
+    if (!questionText || typeof questionText !== 'string') return questionText;
+    const tokens = parseTextTokens(questionText);
+    if (tokens.length === 0) return questionText;
+
+    const nodes = [];
+    let cursor = 0;
+
+    tokens.forEach((token, idx) => {
+      if (token.startChar > cursor) {
+        nodes.push(questionText.slice(cursor, token.startChar));
       }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [selectedWords]);
+      const isBlank = /_{2,}/.test(token.raw);
+      const hasWordChar = /[a-zA-ZÀ-ÿ0-9]/.test(token.clean);
+
+      if (isBlank || !hasWordChar) {
+        nodes.push(token.raw);
+      } else {
+        const status = wordStatuses[token.clean];
+        let wordColor = 'inherit';
+        if (status === 'known') wordColor = '#34d399';
+        if (status === 'unknown') wordColor = '#fb7185';
+
+        nodes.push(
+          <span
+            key={`dq-tok-${idx}-${token.startChar}`}
+            style={{
+              color: wordColor,
+              textDecoration: 'underline',
+              textDecorationStyle: 'dotted',
+              cursor: 'pointer'
+            }}
+            onClick={(e) => openLookupForWord(e, token.clean, questionText)}
+            className="transition-colors duration-150 rounded-sm hover:text-brand-300"
+          >
+            {token.raw}
+          </span>
+        );
+      }
+      cursor = token.endChar;
+    });
+
+    if (cursor < questionText.length) {
+      nodes.push(questionText.slice(cursor));
+    }
+
+    return nodes;
+  };
 
   const saveToGlobalPool = (wordObj, status) => {
-    const pool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
+    const pool = safeParseJsonObject('globalWordPool', {});
     if (status === undefined) {
       delete pool[wordObj.nl.toLowerCase()];
     } else {
@@ -680,7 +670,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
 
   const handleWordKnowledge = (wordObj, isKnown) => {
     const storageKey = `dialogueUnknowns_${chapterId}`;
-    const existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const existingUnknowns = safeParseJsonWordArray(storageKey, []);
     let updatedUnknowns;
 
     if (!isKnown) {
@@ -741,7 +731,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
     }
 
     const storageKey = `dialogueUnknowns_${chapterId}`;
-    const existingUnknowns = JSON.parse(localStorage.getItem(storageKey)) || [];
+    const existingUnknowns = safeParseJsonWordArray(storageKey, []);
     let updatedUnknowns = existingUnknowns;
 
     if (newStatus === 'unknown') {
@@ -810,7 +800,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
       group.questions.forEach(q => {
         total += 1;
         const userAns = answers[q.id]?.toLowerCase().trim() || "";
-        const isCorrect = Boolean(userAns && q.correctAnswer && userAns === q.correctAnswer.toLowerCase().trim());
+        const isCorrect = isQuestionCorrect(userAns, q);
         if (!userAns) {
           unanswered += 1;
           incorrect += 1;
@@ -841,17 +831,6 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
     setActiveToast(resultData);
   };
 
-  const rawStatus = wordStatuses[clickedWordRaw];
-  let trackColor = "bg-slate-700/80";
-  let thumbColor = "bg-slate-400";
-  let translateClass = "translate-x-[18px]"; 
-
-  if (rawStatus === 'unknown') {
-    trackColor = "bg-rose-900/60"; thumbColor = "bg-rose-500"; translateClass = "translate-x-[2px]"; 
-  } else if (rawStatus === 'known') {
-    trackColor = "bg-emerald-900/60"; thumbColor = "bg-emerald-500"; translateClass = "translate-x-[34px]"; 
-  }
-
   return (
     <div className="space-y-6" onClick={() => { setSelectedWords(null); setShowFavInput(false); }}>
       
@@ -862,7 +841,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
             <i className="fa-solid fa-comments text-brand-400 text-lg"></i>
             <div>
               <h3 className="text-lg font-bold text-slate-100 leading-tight">Dialoog Lezen en Luisteren</h3>
-              {isFav && (
+              {isFav && typeof favorites?.[sectionId] === 'string' && favorites[sectionId] && (
                 <span className="text-xs text-amber-400 font-medium flex items-center gap-1 mt-0.5">
                   <i className="fa-solid fa-star text-[10px]"></i> {favorites[sectionId]}
                 </span>
@@ -1096,7 +1075,7 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
                                     textDecorationStyle: 'dotted', 
                                     cursor: 'pointer' 
                                   }} 
-                                  onClick={(e) => handleWordClick(e, i, cleanWords)}
+                                  onClick={(e) => handleWordClick(e, i, cleanWords, line.text)}
                                   className={`transition-colors duration-150 rounded-sm ${
                                     isWordActive 
                                       ? 'bg-amber-400 text-slate-950' 
@@ -1138,30 +1117,80 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
             <span>{lang === 'tr' ? 'Bölüm Soruları' : 'Section Questions'}</span>
           </h3>
 
-          {sectionData.exerciseGroups.map((group, gIdx) => (
+          {sectionData.exerciseGroups.map((group, gIdx) => {
+            const groupInstruction =
+              (isTr
+                ? (group.instructionTr || group.instructionEn)
+                : (group.instructionEn || group.instructionTr)) ||
+              group.instruction ||
+              group.instructions;
+
+            return (
             <div key={gIdx} className="space-y-6 mb-8">
               <h4 className="font-bold text-brand-400 border-b border-slate-700/50 pb-2 flex items-center space-x-2">
-                <span>{group.instruction}</span>
+                <i className="fa-solid fa-circle-question text-xs text-brand-400/70"></i>
+                <span>{groupInstruction}</span>
               </h4>
 
               {group.questions.filter(q => q && q.question).map((q, idx) => {
                 const userAns = answers[q.id];
-                const isCorrect = Boolean(userAns && q.correctAnswer && userAns.toLowerCase().trim() === q.correctAnswer.toLowerCase().trim());
+                const isCorrect = isQuestionCorrect(userAns, q);
+                const localizedQuestion = isTr ? (q.questionTr || q.questionEn) : (q.questionEn || q.questionTr);
+                const fillInHint = isTr ? (q.hintTr || q.hintEn) : (q.hintEn || q.hintTr);
+                const primaryCorrect = q.correctAnswer || (Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers[0] : '') || '';
+                const altAccepted = (Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : []).filter(
+                  (ans) =>
+                    ans !== null &&
+                    ans !== undefined &&
+                    String(ans).trim() !== '' &&
+                    normalizeExerciseAnswer(ans) !== normalizeExerciseAnswer(primaryCorrect)
+                );
+                const explanationText = isTr
+                  ? (q.explanationTr || q.explanationEn)
+                  : (q.explanationEn || q.explanationTr);
+                const fallbackExplanation = isTr
+                  ? 'İpucu: Yukarıdaki bölüm açıklaması ve kelime listesiyle bu cümledeki dil bilgisini kontrol edin.'
+                  : 'Note: Review the section grammar notes and vocabulary above for this sentence pattern.';
 
                 return (
                   <div key={q.id} className="p-4 rounded-xl border border-slate-700 bg-slate-900/50 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <span className="font-extrabold text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md">Q{idx + 1}</span>
-                      <p className="flex-1 font-semibold text-sm text-slate-200">{q.question}</p>
-                      <button onClick={(e) => speakDutch(q.question, e)} className="text-slate-500 hover:text-brand-400 text-xs transition-colors">
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-sm text-slate-200 break-words">
+                          {renderClickableQuestion(q.question)}
+                        </p>
+                        {localizedQuestion && localizedQuestion !== q.question && (
+                          <p className="text-xs text-slate-400 italic mt-1 break-words">
+                            {localizedQuestion}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        aria-label={isTr ? 'Sesli dinle' : 'Listen'}
+                        onClick={(e) => speakDutch(q.audioText || q.question, e)}
+                        className="text-slate-500 hover:text-brand-400 text-xs transition-colors cursor-pointer"
+                      >
                         <i className="fa-solid fa-volume-high"></i>
                       </button>
                     </div>
 
+                    {q.image && (
+                      <div className="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950/60 p-2 flex justify-center">
+                        <img
+                          src={resolveExerciseAssetUrl(q.image)}
+                          alt={q.imageAlt || ''}
+                          className="max-h-56 w-auto object-contain rounded-lg"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+
                     <div className="pt-1">
-                      {q.type === 'multiple_choice' ? (
+                      {(q.type === 'multiple_choice' || q.type === 'image_multiple_choice') ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {q.options.map(opt => {
+                          {(q.options || []).map((opt, oIdx) => {
                             let btnClass = "bg-slate-800 border-slate-600 text-slate-300 hover:border-brand-500 hover:bg-slate-700";
                             if (userAns === opt) btnClass = "bg-brand-600 text-white border-brand-500 shadow-sm";
                             if (showResults) {
@@ -1169,36 +1198,65 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
                               else if (userAns === opt && !isCorrect) btnClass = "bg-rose-600 text-white border-rose-500";
                             }
                             return (
-                              <button key={opt} onClick={() => handleAnswerChange(q.id, opt)} className={`p-3 rounded-lg border text-xs text-left font-medium transition-all flex items-center justify-between ${btnClass}`}>
-                                <span>{opt}</span>
-                                {showResults && opt === q.correctAnswer && <i className="fa-solid fa-circle-check text-emerald-200 text-sm"></i>}
-                                {showResults && userAns === opt && !isCorrect && <i className="fa-solid fa-circle-xmark text-rose-200 text-sm"></i>}
+                              <button type="button" key={`${opt}_${oIdx}`} onClick={() => handleAnswerChange(q.id, opt)} className={`p-3 rounded-lg border text-xs text-left font-medium transition-all flex items-center justify-between gap-2 ${btnClass}`}>
+                                <span className="break-words">{opt}</span>
+                                {showResults && opt === q.correctAnswer && <i className="fa-solid fa-circle-check text-emerald-200 text-sm flex-shrink-0"></i>}
+                                {showResults && userAns === opt && !isCorrect && <i className="fa-solid fa-circle-xmark text-rose-200 text-sm flex-shrink-0"></i>}
                               </button>
                             );
                           })}
                         </div>
                       ) : (
-                        <input 
-                          type="text" 
-                          placeholder={lang === 'tr' ? "Cevabını yaz..." : "Type your answer..."} 
-                          value={userAns || ''} 
-                          onChange={(e) => handleAnswerChange(q.id, e.target.value)}
-                          className="p-3 w-full max-w-sm text-sm rounded-xl border border-slate-600 bg-slate-900 text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-brand-500 outline-none"
-                        />
+                        <div>
+                          <input 
+                            type="text" 
+                            placeholder={isTr ? "Cevabını yaz..." : "Type your answer..."} 
+                            value={userAns || ''} 
+                            onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+                            className="p-3 w-full max-w-sm text-sm rounded-xl border border-slate-600 bg-slate-900 text-slate-200 placeholder-slate-500 focus:ring-2 focus:ring-brand-500 outline-none"
+                          />
+                          {fillInHint && (
+                            <div className="mt-2 inline-flex items-start gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/30 border border-amber-700/40 text-amber-200/90 text-[11px] leading-snug">
+                              <i className="fa-solid fa-circle-info text-amber-400 mt-0.5 flex-shrink-0 text-[10px]"></i>
+                              <span>
+                                <strong className="text-amber-300 mr-1">{isTr ? 'İpucu:' : 'Hint:'}</strong>
+                                {fillInHint}
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       )}
                     </div>
 
                     {showResults && (
                       <div className={`p-3 rounded-lg text-xs leading-relaxed ${isCorrect ? "bg-emerald-900/30 text-emerald-300 border border-emerald-800" : "bg-rose-900/30 text-rose-300 border border-rose-800"}`}>
-                        <span className="font-bold">{isCorrect ? (lang === 'tr' ? "✔️ Juist! (Doğru)" : "✔️ Juist! (Correct)") : (lang === 'tr' ? "❌ Onjuist. (Yanlış)" : "❌ Onjuist. (Incorrect)")} </span>
-                        {!isCorrect && <span>{lang === 'tr' ? "Doğru cevap (Het goede antwoord is): " : "The correct answer is (Het goede antwoord is): "}<strong className="text-white">{q.correctAnswer}</strong></span>}
+                        <div>
+                          <span className="font-bold">{isCorrect ? (isTr ? "✔️ Juist! (Doğru)" : "✔️ Juist! (Correct)") : (isTr ? "❌ Onjuist. (Yanlış)" : "❌ Onjuist. (Incorrect)")} </span>
+                          {!isCorrect && (
+                            <span>
+                              {isTr ? "Doğru cevap (Het goede antwoord is): " : "The correct answer is (Het goede antwoord is): "}
+                              <strong className="text-white">{primaryCorrect}</strong>
+                            </span>
+                          )}
+                        </div>
+                        {!isCorrect && altAccepted.length > 0 && (
+                          <div className="mt-1 text-[11px] opacity-90">
+                            <span>{isTr ? 'Kabul edilen diğer cevaplar:' : 'Also accepted:'} </span>
+                            <strong className="text-white">{altAccepted.join(', ')}</strong>
+                          </div>
+                        )}
+                        <div className="mt-2 pt-2 border-t border-slate-700/60 flex items-start gap-2 text-slate-200/90 italic">
+                          <i className="fa-solid fa-lightbulb text-amber-400 mt-0.5 flex-shrink-0 text-xs"></i>
+                          <span>{explanationText || fallbackExplanation}</span>
+                        </div>
                       </div>
                     )}
                   </div>
                 );
               })}
             </div>
-          ))}
+            );
+          })}
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-700">
             {savedResult ? (
@@ -1235,113 +1293,21 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
       />
 
       {/* 4. MODALS (Kelime Çeviri) */}
-      {selectedWords && selectedWords.length > 0 && typeof document !== 'undefined' && createPortal(
-        <>
-          <div className="fixed inset-0 z-40" onClick={(e) => { e.stopPropagation(); setSelectedWords(null); }}></div>
-          <div 
-            ref={popupRef}
-            className="fixed bg-slate-800 border border-slate-600 p-3 sm:p-4 rounded-2xl shadow-2xl z-50 w-[290px] sm:w-[300px] max-w-[calc(100vw-24px)] box-border max-h-[min(380px,calc(100vh-80px))] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-600 animate-fadeIn" 
-            style={{ 
-              left: `${popupPos.x}px`, 
-              top: `${popupPos.y}px` 
-            }} 
-            onClick={(e) => e.stopPropagation()}
-          >
-            
-            <div className="mb-3 pb-3 border-b border-slate-700/80 flex justify-between items-center gap-3">
-              <div className="flex flex-col truncate min-w-0 flex-1">
-                <span className="text-[13px] font-bold text-slate-200 truncate">
-                  <i className="fa-solid fa-pen-nib text-brand-400 mr-1.5"></i>
-                  {clickedWordRaw}
-                </span>
-                <span className="text-[10px] text-slate-400 leading-tight mt-0.5">{lang === 'tr' ? "Sadece İşaretle" : "Mark Only"}</span>
-              </div>
-              
-              <div className={`relative w-14 h-6 rounded-full transition-colors duration-300 flex-shrink-0 ${trackColor}`}>
-                <div className="absolute left-0 w-1/2 h-full z-10 cursor-pointer rounded-l-full" onClick={(e) => handleRawWordToggle('left', e)}></div>
-                <div className="absolute right-0 w-1/2 h-full z-10 cursor-pointer rounded-r-full" onClick={(e) => handleRawWordToggle('right', e)}></div>
-                <div className={`absolute top-[2px] w-5 h-5 rounded-full shadow-md transition-transform duration-300 ease-in-out ${thumbColor} ${translateClass}`}></div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {selectedWords.map((wordObj, idx) => {
-                const currentStatus = wordStatuses[wordObj.nl.toLowerCase()];
-                return (
-                  <div key={idx} className="border-b border-slate-700 last:border-0 pb-3 last:pb-0">
-                    <div className="flex justify-between items-center mb-1 gap-2">
-                      <h3 className="font-bold text-brand-400 text-[15px] leading-tight truncate flex-1">{wordObj.nl}</h3>
-                      <button onClick={(e) => speakDutch(wordObj.nl, e)} className="text-slate-400 hover:text-brand-300 p-1 flex-shrink-0" title={lang === 'tr' ? 'Dinle' : 'Listen'}>
-                        <i className="fa-solid fa-volume-high text-xs"></i>
-                      </button>
-                    </div>
-                    
-                    <div className="leading-snug mb-1.5 flex flex-col gap-0.5">
-                      {lang === 'tr' ? (
-                        <>
-                          {wordObj.tr && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">TR</span>
-                              <span className="text-[14px] font-bold text-slate-100">{wordObj.tr}</span>
-                            </div>
-                          )}
-                          {wordObj.en && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">GB</span>
-                              <span className="text-[13px] font-normal text-slate-400">{wordObj.en}</span>
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <>
-                          {wordObj.en && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-400 mr-1 tracking-wider">GB</span>
-                              <span className="text-[14px] font-bold text-slate-100">{wordObj.en}</span>
-                            </div>
-                          )}
-                          {wordObj.tr && (
-                            <div>
-                              <span className="text-[10px] font-bold text-slate-500 mr-1 tracking-wider">TR</span>
-                              <span className="text-[13px] font-normal text-slate-400">{wordObj.tr}</span>
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-
-                    {wordObj.example && <p className="text-[11px] text-slate-400 italic mb-2 leading-snug">"{wordObj.example}"</p>}
-
-                    <div className="flex gap-2 mt-1.5">
-                      <button 
-                        onClick={() => handleWordKnowledge(wordObj, true)} 
-                        className={`flex-1 py-1.5 rounded-md text-xs transition-all border ${
-                          currentStatus === 'known' 
-                            ? 'bg-emerald-600 border-emerald-500 text-white shadow-inner scale-[0.98]' 
-                            : 'bg-slate-700/50 border-slate-600 hover:bg-emerald-900/40 hover:border-emerald-700/50 text-slate-300'
-                        }`}
-                      >
-                        <i className="fa-solid fa-check"></i>
-                      </button>
-                      <button 
-                        onClick={() => handleWordKnowledge(wordObj, false)} 
-                        className={`flex-1 py-1.5 rounded-md text-xs transition-all border ${
-                          currentStatus === 'unknown' 
-                            ? 'bg-rose-600 border-rose-500 text-white shadow-inner scale-[0.98]' 
-                            : 'bg-slate-700/50 border-slate-600 hover:bg-rose-900/40 hover:border-rose-700/50 text-slate-300'
-                        }`}
-                      >
-                        <i className="fa-solid fa-xmark"></i>
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </>,
-        document.body
-      )}
+      <WordLookupPopup
+        words={selectedWords}
+        anchorRect={popupAnchor}
+        onClose={() => setSelectedWords(null)}
+        onSpeak={(nlWord, e) => speakDutch(nlWord, e)}
+        onToggleKnown={handleWordKnowledge}
+        wordStatuses={wordStatuses}
+        clickedWordRaw={clickedWordRaw}
+        onRawWordToggle={handleRawWordToggle}
+        accentColor="brand"
+        lang={lang}
+        isTr={isTr}
+        maxInitialItems={5}
+        zIndexClass="z-50"
+      />
     </div>
   );
 }

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Plattegrond van een bovenwoning met afmetingen van de kamers" font-family="system-ui, sans-serif">
+  <rect width="640" height="420" fill="#f8fafc" />
+  <rect x="20" y="18" width="600" height="384" rx="16" fill="#ffffff" stroke="#334155" stroke-width="2" />
+
+  <text x="320" y="48" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">Plattegrond: Bovenwoning — 3e verdieping</text>
+
+  <!-- Floor plan outer frame -->
+  <rect x="44" y="68" width="552" height="310" fill="#f1f5f9" stroke="#1e293b" stroke-width="4" />
+
+  <!-- Balkon (west) -->
+  <rect x="44" y="68" width="84" height="186" fill="#ecfdf5" stroke="#1e293b" stroke-width="3" />
+  <text x="86" y="156" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">Balkon</text>
+  <text x="86" y="176" font-size="12" fill="#047857" text-anchor="middle">(west)</text>
+
+  <!-- Woonkamer (35 m²) -->
+  <rect x="128" y="68" width="236" height="186" fill="#fffbeb" stroke="#1e293b" stroke-width="3" />
+  <text x="246" y="154" font-size="18" font-weight="700" fill="#78350f" text-anchor="middle">Woonkamer</text>
+  <text x="246" y="180" font-size="17" font-weight="800" fill="#b45309" text-anchor="middle">35 m²</text>
+
+  <!-- Open keuken -->
+  <rect x="364" y="68" width="232" height="106" fill="#fff7ed" stroke="#1e293b" stroke-width="3" />
+  <text x="480" y="116" font-size="16" font-weight="700" fill="#9a3412" text-anchor="middle">Open keuken</text>
+  <text x="480" y="138" font-size="13" fill="#c2410c" text-anchor="middle">9 m²</text>
+
+  <!-- Gang -->
+  <rect x="364" y="174" width="232" height="80" fill="#e2e8f0" stroke="#1e293b" stroke-width="3" />
+  <text x="480" y="218" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">Gang</text>
+
+  <!-- Slaapkamer 1 (14 m²) -->
+  <rect x="44" y="254" width="184" height="124" fill="#eff6ff" stroke="#1e293b" stroke-width="3" />
+  <text x="136" y="310" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">Slaapkamer 1</text>
+  <text x="136" y="334" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">14 m²</text>
+
+  <!-- Slaapkamer 2 (11 m²) -->
+  <rect x="228" y="254" width="166" height="124" fill="#eff6ff" stroke="#1e293b" stroke-width="3" />
+  <text x="311" y="310" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">Slaapkamer 2</text>
+  <text x="311" y="334" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">11 m²</text>
+
+  <!-- WC -->
+  <rect x="394" y="254" width="84" height="124" fill="#f8fafc" stroke="#1e293b" stroke-width="3" />
+  <text x="436" y="320" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">WC</text>
+
+  <!-- Badkamer (douche) -->
+  <rect x="478" y="254" width="118" height="124" fill="#e0f2fe" stroke="#1e293b" stroke-width="3" />
+  <text x="537" y="310" font-size="15" font-weight="700" fill="#0369a1" text-anchor="middle">Badkamer</text>
+  <text x="537" y="332" font-size="12" fill="#0284c7" text-anchor="middle">(douche)</text>
+</svg>

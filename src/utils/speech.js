@@ -279,6 +279,21 @@ export const cancelDutchSpeech = () => {
   }
 };
 
+// Kelime tokenını noktalama işaretlerinden temizle (iç kesme işaretlerini, 's ön ekini ve HH.MM saatlerini koru)
+export const cleanTextToken = (raw) => {
+  if (!raw || typeof raw !== 'string') return '';
+  let s = raw.trim().replace(/[’‘]/g, "'");
+  // Dış noktalama ve çift tırnakları temizle
+  s = s.replace(/^[.,?!:;–—"“”()[\]…]+/, '').replace(/[.,?!:;–—"“”()[\]…]+$/, '');
+  // "'s" ön ekini koru ('s morgens, 's avonds vb.)
+  if (/^'s$/i.test(s)) {
+    return "'s";
+  }
+  // Dış tek tırnakları temizle, kelime içi kesme işaretlerini (zo'n, hobby's, edit's) koru
+  s = s.replace(/^'+/, '').replace(/'+$/, '');
+  return s.toLowerCase();
+};
+
 // Metni kelime ve cümle tokenlarına ayırarak karakter konumlarını hesapla
 export const parseTextTokens = (text) => {
   if (!text || typeof text !== 'string') return [];
@@ -291,7 +306,7 @@ export const parseTextTokens = (text) => {
     const raw = match[0];
     const startChar = match.index;
     const endChar = match.index + raw.length;
-    const clean = raw.replace(/[.,?!:;–—"“”'‘’()]/g, '').toLowerCase();
+    const clean = cleanTextToken(raw);
 
     tokens.push({
       raw,

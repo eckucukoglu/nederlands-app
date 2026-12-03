@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" font-family="system-ui, sans-serif">
+  <rect width="800" height="480" fill="#0f172a" rx="16"/>
+  <rect x="24" y="22" width="752" height="436" rx="12" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/>
+  <rect x="24" y="22" width="752" height="64" rx="12" fill="#facc15"/>
+  <rect x="24" y="66" width="752" height="20" fill="#facc15"/>
+  <text x="48" y="62" fill="#1e3a8a" font-size="24" font-weight="900">VERTREKTIJDEN • UTRECHT CENTRAAL</text>
+  <rect x="650" y="36" width="102" height="36" rx="6" fill="#1e3a8a"/>
+  <text x="701" y="60" text-anchor="middle" fill="#facc15" font-size="17" font-weight="800">09:05</text>
+
+  <rect x="40" y="100" width="720" height="38" rx="6" fill="#172554"/>
+  <text x="58" y="125" fill="#93c5fd" font-size="15" font-weight="700">Tijd</text>
+  <text x="148" y="125" fill="#93c5fd" font-size="15" font-weight="700">Bestemming</text>
+  <text x="380" y="125" fill="#93c5fd" font-size="15" font-weight="700">Trein</text>
+  <text x="492" y="125" fill="#93c5fd" font-size="15" font-weight="700">Spoor</text>
+  <text x="576" y="125" fill="#93c5fd" font-size="15" font-weight="700">Opmerking</text>
+
+  <rect x="40" y="148" width="720" height="64" rx="8" fill="#ffffff"/>
+  <text x="58" y="187" fill="#0f172a" font-size="20" font-weight="800">09:12</text>
+  <text x="148" y="187" fill="#0f172a" font-size="19" font-weight="700">Amsterdam Centraal</text>
+  <text x="380" y="187" fill="#1e3a8a" font-size="16" font-weight="700">Intercity</text>
+  <rect x="492" y="164" width="60" height="34" rx="6" fill="#1e3a8a"/>
+  <text x="522" y="187" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">5</text>
+  <text x="576" y="186" fill="#dc2626" font-size="16" font-weight="800">+5 min vertraging</text>
+
+  <rect x="40" y="222" width="720" height="64" rx="8" fill="#eff6ff"/>
+  <text x="58" y="261" fill="#0f172a" font-size="20" font-weight="800">09:18</text>
+  <text x="148" y="261" fill="#0f172a" font-size="19" font-weight="700">Rotterdam Centraal</text>
+  <text x="380" y="261" fill="#1e3a8a" font-size="16" font-weight="700">Intercity</text>
+  <rect x="492" y="238" width="60" height="34" rx="6" fill="#1e3a8a"/>
+  <text x="522" y="261" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">11</text>
+  <text x="576" y="260" fill="#15803d" font-size="16" font-weight="800">Rijdt op tijd</text>
+
+  <rect x="40" y="296" width="720" height="64" rx="8" fill="#ffffff"/>
+  <text x="58" y="335" fill="#0f172a" font-size="20" font-weight="800">09:24</text>
+  <text x="148" y="335" fill="#0f172a" font-size="19" font-weight="700">Arnhem Centraal</text>
+  <text x="380" y="335" fill="#0369a1" font-size="16" font-weight="700">Sprinter</text>
+  <rect x="492" y="312" width="60" height="34" rx="6" fill="#1e3a8a"/>
+  <text x="522" y="335" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">3</text>
+  <text x="576" y="334" fill="#334155" font-size="15" font-weight="600">Stopt in Driebergen</text>
+
+  <rect x="40" y="370" width="720" height="68" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <text x="58" y="409" fill="#991b1b" font-size="20" font-weight="800">09:30</text>
+  <text x="148" y="409" fill="#991b1b" font-size="19" font-weight="700">Schiphol Airport</text>
+  <text x="380" y="409" fill="#991b1b" font-size="16" font-weight="700">Intercity</text>
+  <rect x="492" y="386" width="60" height="34" rx="6" fill="#991b1b"/>
+  <text x="522" y="409" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">7</text>
+  <text x="576" y="399" fill="#b91c1c" font-size="15" font-weight="800">Trein rijdt niet</text>
+  <text x="576" y="420" fill="#7f1d1d" font-size="15" font-weight="700">(werkzaamheden)</text>
+</svg>

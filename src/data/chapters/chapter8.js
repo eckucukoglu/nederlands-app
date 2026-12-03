@@ -122,13 +122,21 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 1: Geef een reactie op de vragen over de dialoog. (Respond to the questions about the dialogue.)",
+        instructionTr: "Alıştırma 1: Emlakçıdaki diyalogla ilgili sorulara doğru cevabı seçin.",
+        instructionEn: "Exercise 1: Choose the correct answer to each question about the dialogue at the real estate agent's.",
         isExtra: false,
         questions: [
-          { id: "8.1_opd1_1", type: "multiple_choice", question: "Waar is Patricia? Waarom?", options: ["In de supermarkt om eten te kopen.", "Bij een makelaar, ze zoekt woonruimte.", "In het ziekenhuis."], correctAnswer: "Bij een makelaar, ze zoekt woonruimte." },
-          { id: "8.1_opd1_2", type: "multiple_choice", question: "Zoekt Patricia een bepaald type woning?", options: ["Ja, een villa.", "Nee, ze heeft geen idee.", "Ja, een boerderij."], correctAnswer: "Nee, ze heeft geen idee." },
-          { id: "8.1_opd1_3", type: "multiple_choice", question: "Is de eerste bovenwoning in het centrum?", options: ["Ja, in het centrum.", "Nee, het is ver van het centrum.", "Niet ver van het centrum."], correctAnswer: "Niet ver van het centrum." },
-          { id: "8.1_opd1_4", type: "multiple_choice", question: "Hoeveel kamers heeft de eerste bovenwoning?", options: ["Drie (woonkamer + 2 slaapkamers)", "Twee (woonkamer + 1 slaapkamer)", "Vier"], correctAnswer: "Drie (woonkamer + 2 slaapkamers)" },
-          { id: "8.1_opd1_5", type: "multiple_choice", question: "Wat zijn de verschillen tussen de bovenwoning en de benedenwoning?", options: ["Bovenwoning: ongemeubileerd, balkon. Benedenwoning: gemeubileerd, duurder, tuin.", "Ze zijn precies hetzelfde.", "Bovenwoning is duurder en heeft een tuin."], correctAnswer: "Bovenwoning: ongemeubileerd, balkon. Benedenwoning: gemeubileerd, duurder, tuin." }
+          { id: "8.1_opd1_1", type: "multiple_choice", question: "Waar is Patricia? Waarom?", options: ["In de supermarkt om eten te kopen.", "Bij een makelaar, ze zoekt woonruimte.", "In het ziekenhuis."], correctAnswer: "Bij een makelaar, ze zoekt woonruimte.", explanationTr: "Diyaloğun girişinde Patricia'nın şehirde yaşanacak bir yer aramak için emlakçıda (‘bij een makelaar, ze zoekt woonruimte’) olduğu belirtilir.", explanationEn: "The narrator states Patricia is at a real estate agent's to look for accommodation (‘bij een makelaar, ze zoekt woonruimte’)." },
+          { id: "8.1_opd1_2", type: "multiple_choice", question: "Zoekt Patricia een bepaald type woning?", options: ["Ja, een villa.", "Nee, ze heeft geen idee.", "Ja, een boerderij."], correctAnswer: "Nee, ze heeft geen idee.", explanationTr: "Emlakçı belirli bir ev tipi arayıp aramadığını sorduğunda Patricia ‘Ik heb geen idee’ (Hiçbir fikrim yok) diye cevap verir.", explanationEn: "When asked if she is looking for a specific type of house, Patricia replies ‘Ik heb geen idee’ (I have no idea)." },
+          { id: "8.1_opd1_3", type: "multiple_choice", question: "Is de eerste bovenwoning in het centrum?", options: ["Ja, in het centrum.", "Nee, het is ver van het centrum.", "Niet ver van het centrum."], correctAnswer: "Niet ver van het centrum.", explanationTr: "Emlakçı üst kat dairesinin tam merkezde değil, ‘niet ver van het centrum’ (merkezden uzak değil) konumunda olduğunu söyler.", explanationEn: "The agent describes the upstairs flat as ‘niet ver van het centrum’ (not far from the city centre)." },
+          { id: "8.1_opd1_4", type: "multiple_choice", question: "Hoeveel kamers heeft de eerste bovenwoning?", options: ["Drie (woonkamer + 2 slaapkamers)", "Twee (woonkamer + 1 slaapkamer)", "Vier"], correctAnswer: "Drie (woonkamer + 2 slaapkamers)", explanationTr: "İlk dairede bir oturma odası (woonkamer) ve iki geniş yatak odası (twee ruime slaapkamers) vardır; Hollanda'da toplam 3 oda (‘driekamerappartement’) sayılır.", explanationEn: "The upstairs flat has one living room and two spacious bedrooms, making three rooms in total." },
+          { id: "8.1_opd1_5", type: "multiple_choice", question: "Wat zijn de verschillen tussen de bovenwoning en de benedenwoning?", options: ["Bovenwoning: ongemeubileerd, balkon. Benedenwoning: gemeubileerd, duurder, tuin.", "Ze zijn precies hetzelfde.", "Bovenwoning is duurder en heeft een tuin."], correctAnswer: "Bovenwoning: ongemeubileerd, balkon. Benedenwoning: gemeubileerd, duurder, tuin.", explanationTr: "Diyalogda üst kat dairesinin (bovenwoning) balkonu olduğu ve eşyasız olduğu, zemin kat dairesinin (benedenwoning) ise mobilyalı (gemeubileerd), daha pahalı ve bahçeli olduğu anlatılır.", explanationEn: "The upstairs flat is unfurnished with a balcony, while the ground-floor flat is furnished (‘gemeubileerd’), more expensive, and has a garden." },
+          { id: "8.1_opd1_6", type: "multiple_choice", question: "Is de bovenwoning in een oude of nieuwe buurt?", options: ["In een oude buurt.", "In een nieuwe buurt.", "In een dorp."], correctAnswer: "In een oude buurt.", explanationTr: "Emlakçı üst kat dairesini tanıtırken ‘in een oude buurt’ (eski bir mahallede) ifadesini kullanır.", explanationEn: "The agent states the upstairs flat is ‘in een oude buurt’ (in an old neighbourhood)." },
+          { id: "8.1_opd1_7", type: "multiple_choice", question: "Hoe groot is de woonkamer?", options: ["25 vierkante meter.", "35 vierkante meter.", "45 vierkante meter."], correctAnswer: "35 vierkante meter.", explanationTr: "Emlakçı oturma odasının büyüklüğünü ‘een woonkamer van 35 vierkante meter’ (35 metrekare) olarak belirtir.", explanationEn: "The agent mentions ‘een woonkamer van 35 vierkante meter’ (35 square metres)." },
+          { id: "8.1_opd1_8", type: "multiple_choice", question: "Heeft de bovenwoning een tuin?", options: ["Ja, een grote tuin.", "Nee, de bovenwoning heeft een balkon (geen tuin).", "Ja, een voortuin."], correctAnswer: "Nee, de bovenwoning heeft een balkon (geen tuin).", explanationTr: "Üst kat dairesinde bahçe yoktur; batıya bakan küçük bir balkonu vardır (‘een klein balkon op het westen’).", explanationEn: "The upstairs flat has no garden; it has a small west-facing balcony." },
+          { id: "8.1_opd1_9", type: "multiple_choice", question: "Waarom wil Patricia geen bad?", options: ["Omdat het bad kapot is.", "Omdat ze het toch niet gebruiken.", "Omdat een bad te duur is."], correctAnswer: "Omdat ze het toch niet gebruiken.", explanationTr: "Patricia ‘wij hoeven geen bad. Dat gebruiken we toch niet’ (küvete ihtiyacımız yok, zaten kullanmıyoruz) der.", explanationEn: "Patricia explains ‘Dat gebruiken we toch niet’ (we don't use a bath anyway)." },
+          { id: "8.1_opd1_10", type: "multiple_choice", question: "Wat is een gemeubileerde woning?", options: ["Een woning zonder vloer en gordijnen.", "Een woning met meubels (kasten, bedden, een tafel en stoelen).", "Een woning alleen voor één persoon."], correctAnswer: "Een woning met meubels (kasten, bedden, een tafel en stoelen).", explanationTr: "Diyalogda ‘gemeubileerd’ ifadesi içinde dolaplar, yataklar, masa, sandalyeler, çalışma masası ve kanepe bulunan mobilyalı ev olarak açıklanır.", explanationEn: "In the dialogue, ‘gemeubileerd’ (furnished) means a dwelling equipped with furniture such as cupboards, beds, a table, and chairs." },
+          { id: "8.1_opd1_11", type: "multiple_choice", question: "Huren Patricia en haar vriend de bovenwoning of de benedenwoning?", options: ["Ze huren meteen de bovenwoning.", "Ze weten het nog niet; Patricia wil het eerst met haar vriend overleggen.", "Ze kopen de benedenwoning."], correctAnswer: "Ze weten het nog niet; Patricia wil het eerst met haar vriend overleggen.", explanationTr: "Patricia henüz karar vermez; ‘Ik wil dit even met mijn vriend overleggen’ diyerek önce erkek arkadaşıyla konuşup sonra arayacağını söyler.", explanationEn: "They haven't decided yet; Patricia says she wants to discuss it with her boyfriend first (‘met mijn vriend overleggen’)." }
         ]
       }
     ]
@@ -190,14 +198,16 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht: Begrip van woonruimtes (Housing types comprehension)",
+        instructionTr: "Alıştırma: Konut ve ev tiplerini anlama soruları.",
+        instructionEn: "Exercise: Housing types comprehension.",
         isExtra: false,
         questions: [
-          { id: "8.3_opd_1", type: "multiple_choice", question: "Wat is 'de begane grond' in het Engels of Turks?", options: ["The basement / Bodrum", "The roof / Çatı", "The ground floor / Zemin kat"], correctAnswer: "The ground floor / Zemin kat" },
-          { id: "8.3_opd_2", type: "multiple_choice", question: "Een woning op de tweede etage met een balkon noem je meestal een...", options: ["benedenwoning", "bovenwoning", "garage"], correctAnswer: "bovenwoning" },
-          { id: "8.3_opd_3", type: "fill_in", question: "Vertaal (Translate): 'I rent an apartment.' -> Ik huur een ________.", correctAnswer: "appartement" },
-          { id: "8.3_opd_4", type: "multiple_choice", question: "Wat is een 'rijtjeshuis' in Nederland?", options: ["Een eengezinswoning die aan beide kanten aan andere huizen vastzit", "Een vrijstaand huis midden in het bos", "Een studio op de tiende etage", "Een woonboot op de gracht"], correctAnswer: "Een eengezinswoning die aan beide kanten aan andere huizen vastzit" },
-          { id: "8.3_opd_5", type: "multiple_choice", question: "Wat is het verschil tussen 'huren' en 'kopen'?", options: ["Bij huren betaal je elke maand aan de eigenaar, bij kopen word je zelf eigenaar.", "Huren is altijd duurder dan kopen.", "Bij kopen mag je geen meubels neerzetten.", "Er is geen enkel verschil."], correctAnswer: "Bij huren betaal je elke maand aan de eigenaar, bij kopen word je zelf eigenaar." },
-          { id: "8.3_opd_6", type: "multiple_choice", question: "Wat is de rol van een makelaar bij het zoeken naar een woning?", options: ["Hij helpt bij het kopen, verkopen of huren van een woning.", "Hij bezorgt meubels bij je thuis.", "Hij repareert lekkende kranen.", "Hij int de gemeentebelastingen."], correctAnswer: "Hij helpt bij het kopen, verkopen of huren van een woning." }
+          { id: "8.3_opd_1", type: "multiple_choice", question: "Wat is 'de begane grond' in het Engels of Turks?", options: ["The basement / Bodrum", "The roof / Çatı", "The ground floor / Zemin kat"], correctAnswer: "The ground floor / Zemin kat", explanationTr: "‘de begane grond’ ‘zemin / giriş kat’ (0. kat) demektir. Bodrum ‘de kelder’, çatı ise ‘het dak’tır.", explanationEn: "‘de begane grond’ means ‘the ground floor’ (floor 0 in the Netherlands)." },
+          { id: "8.3_opd_2", type: "multiple_choice", question: "Een woning op de tweede etage met een balkon noem je meestal een...", options: ["benedenwoning", "bovenwoning", "garage"], correctAnswer: "bovenwoning", explanationTr: "Üst katlarda yer alan ve genellikle balkonu olan daireye ‘bovenwoning’ (üst kat dairesi) denir. Zemin katta olan ise ‘benedenwoning’dir.", explanationEn: "An apartment on an upper floor with a balcony is called a ‘bovenwoning’ (upstairs flat)." },
+          { id: "8.3_opd_3", type: "fill_in", question: "Vertaal (Translate): 'I rent an apartment.' -> Ik huur een ________.", correctAnswer: "appartement", hintTr: "‘daire / apartman dairesi’ anlamına gelen ‘het ...’ kelimesi.", hintEn: "Dutch noun for ‘apartment’.", explanationTr: "‘apartment’ kelimesinin Hollandacası ‘het appartement’tır: ‘Ik huur een appartement.’", explanationEn: "‘Ik huur een appartement’ translates ‘I rent an apartment.’" },
+          { id: "8.3_opd_4", type: "multiple_choice", question: "Wat is een 'rijtjeshuis' in Nederland?", options: ["Een eengezinswoning die aan beide kanten aan andere huizen vastzit", "Een vrijstaand huis midden in het bos", "Een studio op de tiende etage", "Een woonboot op de gracht"], correctAnswer: "Een eengezinswoning die aan beide kanten aan andere huizen vastzit", explanationTr: "‘rijtjeshuis’ (sıra ev), Hollanda'da çok yaygın olan ve her iki yanından komşu evlere bitişik tek ailelik ev tipidir.", explanationEn: "A ‘rijtjeshuis’ (terraced house) is a single-family house attached to neighbouring houses on both sides." },
+          { id: "8.3_opd_5", type: "multiple_choice", question: "Wat is het verschil tussen 'huren' en 'kopen'?", options: ["Bij huren betaal je elke maand aan de eigenaar, bij kopen word je zelf eigenaar.", "Huren is altijd duurder dan kopen.", "Bij kopen mag je geen meubels neerzetten.", "Er is geen enkel verschil."], correctAnswer: "Bij huren betaal je elke maand aan de eigenaar, bij kopen word je zelf eigenaar.", explanationTr: "‘huren’ (kiralamak) ev sahibine aylık kira ödemektir; ‘kopen’ (satın almak) ise evin mülkiyetini alıp kendi ev sahibi olmaktır.", explanationEn: "‘huren’ means paying monthly rent to a landlord, whereas ‘kopen’ means buying the house and becoming the owner." },
+          { id: "8.3_opd_6", type: "multiple_choice", question: "Wat is de rol van een makelaar bij het zoeken naar een woning?", options: ["Hij helpt bij het kopen, verkopen of huren van een woning.", "Hij bezorgt meubels bij je thuis.", "Hij repareert lekkende kranen.", "Hij int de gemeentebelastingen."], correctAnswer: "Hij helpt bij het kopen, verkopen of huren van een woning.", explanationTr: "‘de makelaar’ (emlakçı / emlak danışmanı) ev satın alma, satma veya kiralama süreçlerinde aracılık ve yardım eder.", explanationEn: "A ‘makelaar’ (real estate agent) assists people in buying, selling, or renting a home." }
         ]
       }
     ]
@@ -220,6 +230,7 @@ export const chapter8Sections = [
                 <div><strong>de badkamer:</strong> banyo (duş veya küvet olan yer)</div>
                 <div><strong>de wc / het toilet:</strong> tuvalet (Hollanda evlerinde banyo ve wc genelde ayrıdır)</div>
                 <div><strong>de gang / de hal:</strong> koridor / antre</div>
+                <div><strong>het raam / de deur:</strong> pencere / kapı</div>
                 <div><strong>de zolder:</strong> tavan arası</div>
                 <div><strong>de kelder:</strong> bodrum</div>
               </div>
@@ -246,6 +257,7 @@ export const chapter8Sections = [
                 <div><strong>de badkamer:</strong> bathroom</div>
                 <div><strong>de wc / het toilet:</strong> toilet (often separate in NL)</div>
                 <div><strong>de gang / de hal:</strong> hallway / corridor</div>
+                <div><strong>het raam / de deur:</strong> window / door</div>
                 <div><strong>de zolder:</strong> attic</div>
                 <div><strong>de kelder:</strong> basement</div>
               </div>
@@ -266,14 +278,16 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht: Waar bevindt het zich? (Where is it located?)",
+        instructionTr: "Alıştırma: Evdeki odalar ve eklentilerle ilgili sorular.",
+        instructionEn: "Exercise: Rooms and areas in and around the house.",
         isExtra: false,
         questions: [
-          { id: "8.4_opd_1", type: "multiple_choice", question: "Waar slaap je meestal in huis?", options: ["In de keuken", "In de slaapkamer", "In de schuur"], correctAnswer: "In de slaapkamer" },
-          { id: "8.4_opd_2", type: "multiple_choice", question: "Waar zet je je fiets vaak neer bij een Nederlands rijtjeshuis?", options: ["In het schuurtje of de tuin", "In de badkamer", "In de slaapkamer"], correctAnswer: "In het schuurtje of de tuin" },
-          { id: "8.4_opd_3", type: "fill_in", question: "In een flat zonder lift neem je altijd de ________ om naar boven te gaan.", correctAnswer: "trap" },
-          { id: "8.4_opd_4", type: "multiple_choice", question: "Waar vind je de wasmachine vaak in een Nederlands huis?", options: ["Op zolder, in de badkamer of in de bijkeuken", "In de voortuin", "Op het dak", "In de brievenbus"], correctAnswer: "Op zolder, in de badkamer of in de bijkeuken" },
-          { id: "8.4_opd_5", type: "multiple_choice", question: "Wat is een 'zolder'?", options: ["De hoogste verdieping van een huis direct onder het dak (tavan arası)", "De kelder onder de grond", "De parkeerplaats voor de auto", "Het balkon aan de voorzijde"], correctAnswer: "De hoogste verdieping van een huis direct onder het dak (tavan arası)" },
-          { id: "8.4_opd_6", type: "multiple_choice", question: "Waarom hebben veel huizen in Nederland een 'schuurtje' in de achtertuin?", options: ["Om fietsen, tuingereedschap en containers veilig neer te zetten", "Om in te slapen tijdens de zomer", "Om een winkel te beginnen", "Om de auto in te parkeren"], correctAnswer: "Om fietsen, tuingereedschap en containers veilig neer te zetten" }
+          { id: "8.4_opd_1", type: "multiple_choice", question: "Waar slaap je meestal in huis?", options: ["In de keuken", "In de slaapkamer", "In de schuur"], correctAnswer: "In de slaapkamer", explanationTr: "Uyuduğumuz oda ‘de slaapkamer’ (yatak odası)dır. ‘de keuken’ mutfak, ‘de schuur’ ise bahçe kulübesidir.", explanationEn: "You sleep in ‘de slaapkamer’ (bedroom), cook in ‘de keuken’, and store bikes in ‘de schuur’." },
+          { id: "8.4_opd_2", type: "multiple_choice", question: "Waar zet je je fiets vaak neer bij een Nederlands rijtjeshuis?", options: ["In het schuurtje of de tuin", "In de badkamer", "In de slaapkamer"], correctAnswer: "In het schuurtje of de tuin", explanationTr: "Hollanda'daki sıra evlerde (rijtjeshuis) bisikletler genellikle arka bahçede veya bahçedeki ‘schuurtje’ (bisiklet/eşya kulübesi) içinde saklanır.", explanationEn: "At Dutch terraced houses, bicycles are commonly kept in the back garden or the shed (‘het schuurtje’)." },
+          { id: "8.4_opd_3", type: "fill_in", question: "In een flat zonder lift neem je altijd de ________ om naar boven te gaan.", correctAnswer: "trap", hintTr: "‘merdiven’ anlamına gelen ‘de ...’ kelimesi.", hintEn: "Dutch noun for ‘stairs’.", explanationTr: "Asansör (‘lift’) olmayan bir apartmanda yukarı çıkmak için ‘de trap’ (merdiven) kullanılır.", explanationEn: "In a building without a lift, you take ‘de trap’ (the stairs) to go upstairs." },
+          { id: "8.4_opd_4", type: "multiple_choice", question: "Waar vind je de wasmachine vaak in een Nederlands huis?", options: ["Op zolder, in de badkamer of in de bijkeuken", "In de voortuin", "Op het dak", "In de brievenbus"], correctAnswer: "Op zolder, in de badkamer of in de bijkeuken", explanationTr: "Hollanda evlerinde çamaşır makinesi genellikle çatı katında (‘op zolder’), banyoda (‘in de badkamer’) veya yardımcı odada (‘in de bijkeuken’) bulunur.", explanationEn: "In Dutch homes, the washing machine is typically placed in the attic (‘op zolder’), bathroom, or utility room (‘bijkeuken’)." },
+          { id: "8.4_opd_5", type: "multiple_choice", question: "Wat is een 'zolder'?", options: ["De hoogste verdieping van een huis direct onder het dak (tavan arası)", "De kelder onder de grond", "De parkeerplaats voor de auto", "Het balkon aan de voorzijde"], correctAnswer: "De hoogste verdieping van een huis direct onder het dak (tavan arası)", explanationTr: "‘de zolder’, bir evin doğrudan çatının altındaki en üst katı, yani ‘tavan arası’dır. Yer altındaki kat ise ‘de kelder’dir.", explanationEn: "‘de zolder’ is the attic—the top floor directly under the roof." },
+          { id: "8.4_opd_6", type: "multiple_choice", question: "Waarom hebben veel huizen in Nederland een 'schuurtje' in de achtertuin?", options: ["Om fietsen, tuingereedschap en containers veilig neer te zetten", "Om in te slapen tijdens de zomer", "Om een winkel te beginnen", "Om de auto in te parkeren"], correctAnswer: "Om fietsen, tuingereedschap en containers veilig neer te zetten", explanationTr: "Arka bahçedeki ‘het schuurtje’ (kulübe/depo), bisikletleri, bahçe aletlerini ve çöp konteynerlerini yağmurdan koruyup güvenle saklamak için kullanılır.", explanationEn: "A garden shed (‘schuurtje’) is used to safely store bicycles, garden tools, and waste bins." }
         ]
       }
     ]
@@ -292,7 +306,7 @@ export const chapter8Sections = [
               <div className="bg-pink-900/20 p-4 rounded-xl border border-pink-500/20 space-y-1.5">
                 <h4 className="font-bold text-pink-300 border-b border-pink-500/30 pb-1 mb-2">De Meubels (Mobilyalar):</h4>
                 <div><strong>de tafel / de salontafel:</strong> masa / sehpa</div>
-                <div><strong>de stoel / de fauteuil:</strong> sandalye / koltuk</div>
+                <div><strong>de stoel / de kruk / de fauteuil:</strong> sandalye / tabure / koltuk</div>
                 <div><strong>de bank:</strong> kanepe / divan</div>
                 <div><strong>het bed:</strong> yatak</div>
                 <div><strong>de kast / de kledingkast:</strong> dolap / gardırop</div>
@@ -308,6 +322,7 @@ export const chapter8Sections = [
                 <div><strong>kaal:</strong> tamamen boş (zemin ve lamba bile yok!)</div>
               </div>
             </div>
+            <p className="mt-3 text-xs text-pink-200"><strong>Konuşma Pratiği (Opdracht 2):</strong> <em>Hoe groot is je kamer? Woon je alleen? Op welke verdieping woon je? Is je kamer gemeubileerd?</em></p>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #ec4899', marginBottom: '20px' }}>
@@ -317,7 +332,7 @@ export const chapter8Sections = [
               <div className="bg-pink-900/20 p-4 rounded-xl border border-pink-500/20 space-y-1.5">
                 <h4 className="font-bold text-pink-300 border-b border-pink-500/30 pb-1 mb-2">Furniture (De Meubels):</h4>
                 <div><strong>de tafel:</strong> table</div>
-                <div><strong>de stoel:</strong> chair</div>
+                <div><strong>de stoel / de kruk:</strong> chair / stool</div>
                 <div><strong>de bank:</strong> sofa / couch</div>
                 <div><strong>het bed:</strong> bed</div>
                 <div><strong>de kast:</strong> cupboard / wardrobe</div>
@@ -333,6 +348,7 @@ export const chapter8Sections = [
                 <div><strong>kaal:</strong> unfurnished / bare shell (no flooring, no lamps)</div>
               </div>
             </div>
+            <p className="mt-3 text-xs text-pink-200"><strong>Speaking Practice (Opdracht 2):</strong> <em>Hoe groot is je kamer? Woon je alleen? Op welke verdieping woon je? Is je kamer gemeubileerd?</em></p>
           </div>
         )}
       </>
@@ -340,14 +356,16 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht: Meubels & Inrichting (Practice)",
+        instructionTr: "Alıştırma: Mobilyalar ve kiralama durumları (eşyalı/eşyasız) üzerine pratik.",
+        instructionEn: "Exercise: Furniture and interior rental conditions practice.",
         isExtra: false,
         questions: [
-          { id: "8.5_opd_1", type: "multiple_choice", question: "Een woning huren zonder meubels, maar met vloer en gordijnen heet...", options: ["gemeubileerd", "gestoffeerd", "kaal"], correctAnswer: "gestoffeerd" },
-          { id: "8.5_opd_2", type: "multiple_choice", question: "Waarop zit je als je tv kijkt in de woonkamer?", options: ["Op de bank of een comfortabele stoel", "Op de koelkast", "Op de lamp", "Op de boekenkast"], correctAnswer: "Op de bank of een comfortabele stoel" },
-          { id: "8.5_opd_3", type: "multiple_choice", question: "Wat betekent 'gemeubileerd huren'?", options: ["De woning heeft al tafels, stoelen, een bed en kasten.", "De woning heeft geen vloer en geen gordijnen.", "De woning wordt gedeeld met 10 studenten.", "De woning heeft alleen een fornuis."], correctAnswer: "De woning heeft al tafels, stoelen, een bed en kasten." },
-          { id: "8.5_opd_4", type: "multiple_choice", question: "Wat betekent het als een advertentie zegt dat een huis 'kaal' wordt opgeleverd?", options: ["Er ligt geen vloer en er hangen geen lampen of gordijnen in.", "Het huis is volledig ingericht met luxe meubels.", "Het huis heeft geen dak.", "Het huis heeft een grote tuin."], correctAnswer: "Er ligt geen vloer en er hangen geen lampen of gordijnen in." },
-          { id: "8.5_opd_5", type: "multiple_choice", question: "Waar hang je je jassen en kleren in op?", options: ["In de kledingkast", "Onder het bed", "In de koelkast", "Op de vensterbank"], correctAnswer: "In de kledingkast" },
-          { id: "8.5_opd_6", type: "multiple_choice", question: "Waarop zet je borden en kopjes tijdens het ontbijt of diner?", options: ["Op de eettafel", "Op het bureau", "Op de wasmachine", "Op het tapijt"], correctAnswer: "Op de eettafel" }
+          { id: "8.5_opd_1", type: "multiple_choice", question: "Een woning huren zonder meubels, maar met vloer en gordijnen heet...", options: ["gemeubileerd", "gestoffeerd", "kaal"], correctAnswer: "gestoffeerd", explanationTr: "Mobilyasız ama zemini (parke/halı) ve perdeleri hazır olan kiralama şekline ‘gestoffeerd’ denir. ‘gemeubileerd’ mobilyalı, ‘kaal’ ise zeminsiz/boş demektir.", explanationEn: "‘gestoffeerd’ means semi-furnished (flooring and curtains included, without furniture). ‘gemeubileerd’ is furnished and ‘kaal’ is bare shell." },
+          { id: "8.5_opd_2", type: "multiple_choice", question: "Waarop zit je als je tv kijkt in de woonkamer?", options: ["Op de bank of een comfortabele stoel", "Op de koelkast", "Op de lamp", "Op de boekenkast"], correctAnswer: "Op de bank of een comfortabele stoel", explanationTr: "Oturma odasında televizyon izlerken kanepeye (‘de bank’) veya rahat bir koltuğa (‘stoel / fauteuil’) oturulur.", explanationEn: "When watching TV in the living room, you sit on ‘de bank’ (sofa) or a comfortable chair." },
+          { id: "8.5_opd_3", type: "multiple_choice", question: "Wat betekent 'gemeubileerd huren'?", options: ["De woning heeft al tafels, stoelen, een bed en kasten.", "De woning heeft geen vloer en geen gordijnen.", "De woning wordt gedeeld met 10 studenten.", "De woning heeft alleen een fornuis."], correctAnswer: "De woning heeft al tafels, stoelen, een bed en kasten.", explanationTr: "‘gemeubileerd huren’ (eşyalı kiralamak), evin içinde masa, sandalye, yatak ve dolap gibi mobilyaların zaten hazır olması demektir.", explanationEn: "‘gemeubileerd huren’ means renting a home that already comes with tables, chairs, a bed, and cupboards." },
+          { id: "8.5_opd_4", type: "multiple_choice", question: "Wat betekent het als een advertentie zegt dat een huis 'kaal' wordt opgeleverd?", options: ["Er ligt geen vloer en er hangen geen lampen of gordijnen in.", "Het huis is volledig ingericht met luxe meubels.", "Het huis heeft geen dak.", "Het huis heeft een grote tuin."], correctAnswer: "Er ligt geen vloer en er hangen geen lampen of gordijnen in.", explanationTr: "Hollanda'da bir evin ‘kaal’ (çıplak/boş) teslim edilmesi, içinde zemin kaplaması, lamba veya perde bulunmadığı anlamına gelir.", explanationEn: "A ‘kaal’ rental property has no flooring, lamps, or curtains installed yet." },
+          { id: "8.5_opd_5", type: "multiple_choice", question: "Waar hang je je jassen en kleren in op?", options: ["In de kledingkast", "Onder het bed", "In de koelkast", "Op de vensterbank"], correctAnswer: "In de kledingkast", explanationTr: "Montlar ve kıyafetler gardıroba / elbise dolabına (‘in de kledingkast’) asılır.", explanationEn: "Coats and clothes are hung in ‘de kledingkast’ (wardrobe / closet)." },
+          { id: "8.5_opd_6", type: "multiple_choice", question: "Waarop zet je borden en kopjes tijdens het ontbijt of diner?", options: ["Op de eettafel", "Op het bureau", "Op de wasmachine", "Op het tapijt"], correctAnswer: "Op de eettafel", explanationTr: "Kahvaltı ve akşam yemeğinde tabak ve fincanlar yemek masasının (‘op de eettafel’) üzerine konur.", explanationEn: "Plates and cups for meals are placed on ‘de eettafel’ (dining table)." }
         ]
       }
     ]
@@ -445,41 +463,52 @@ export const chapter8Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 3: Maak de zin negatief. B leest de ontkennende zin. (Make the sentence negative.)",
+        instruction: "Opdracht 3: Maak de zin negatief. (Make the sentence negative.)",
+        instructionTr: "Alıştırma 3: Cümleleri ‘geen’ veya ‘niet’ kullanarak olumsuz yapın.",
+        instructionEn: "Exercise 3: Make each sentence negative using ‘geen’ or ‘niet’.",
         isExtra: false,
         questions: [
-          { id: "8.6_opd3_1", type: "fill_in", question: "Ik bestel een toetje. -> Ik bestel ________ toetje.", correctAnswer: "geen" },
-          { id: "8.6_opd3_2", type: "fill_in", question: "Hij krijgt een lepel. -> Hij krijgt ________ lepel.", correctAnswer: "geen" },
-          { id: "8.6_opd3_3", type: "fill_in", question: "Ik help hem. -> Ik help hem ________.", correctAnswer: "niet" },
-          { id: "8.6_opd3_4", type: "fill_in", question: "Ik vind kip lekker. -> Ik vind kip ________ lekker.", correctAnswer: "niet" },
-          { id: "8.6_opd3_5", type: "fill_in", question: "Ahmet drinkt koffie. -> Ahmet drinkt ________ koffie.", correctAnswer: "geen" },
-          { id: "8.6_opd3_6", type: "fill_in", question: "Jullie mogen het boek gebruiken. -> Jullie mogen het boek ________ gebruiken.", correctAnswer: "niet" },
-          { id: "8.6_opd3_7", type: "fill_in", question: "We gebruiken een boek. -> We gebruiken ________ boek.", correctAnswer: "geen" },
-          { id: "8.6_opd3_8", type: "fill_in", question: "Die computer is van mij. -> Die computer is ________ van mij.", correctAnswer: "niet" },
-          { id: "8.6_opd3_9", type: "fill_in", question: "In mijn straat is een café. -> In mijn straat is ________ café.", correctAnswer: "geen" },
-          { id: "8.6_opd3_10", type: "fill_in", question: "Mijn ouders hebben vakantie. -> Mijn ouders hebben ________ vakantie.", correctAnswer: "geen" }
+          { id: "8.6_opd3_1", type: "fill_in", question: "Ik bestel een toetje. -> Ik bestel ________ toetje.", correctAnswer: "geen", hintTr: "‘een toetje’ belirsiz bir isim olduğu için kullanılan olumsuzluk kelimesi.", hintEn: "Negation word replacing ‘een’ before a noun.", explanationTr: "‘een toetje’ önünde ‘een’ (belirsiz artikel) olan bir isimdir; ‘een’ yerine ‘geen’ gelir (‘Ik bestel geen toetje’).", explanationEn: "Because ‘een toetje’ has the indefinite article ‘een’, negation uses ‘geen’ instead of ‘niet een’." },
+          { id: "8.6_opd3_2", type: "fill_in", question: "Hij krijgt een lepel. -> Hij krijgt ________ lepel.", correctAnswer: "geen", hintTr: "‘een lepel’ ifadesini olumsuz yapan kelime (‘een’ yerine geçer).", hintEn: "Negation word used before an indefinite noun (‘een lepel’).", explanationTr: "‘een lepel’ belirsiz tekil bir isim olduğundan ‘een’ yerine ‘geen’ kullanılır: ‘Hij krijgt geen lepel.’", explanationEn: "‘een lepel’ is an indefinite noun, so ‘geen’ replaces ‘een’: ‘Hij krijgt geen lepel.’" },
+          { id: "8.6_opd3_3", type: "fill_in", question: "Ik help hem. -> Ik help hem ________.", correctAnswer: "niet", hintTr: "Fiili ve zamirli nesneyi (‘hem’) olumsuz yapan kelime.", hintEn: "Negation word used with a verb and pronoun object.", explanationTr: "‘hem’ bir kişi zamiridir ve cümlede fiili olumsuz yapmak için cümle sonuna ‘niet’ gelir: ‘Ik help hem niet.’", explanationEn: "To negate the verb with a pronoun object (‘hem’), use ‘niet’ at the end: ‘Ik help hem niet.’" },
+          { id: "8.6_opd3_4", type: "fill_in", question: "Ik vind kip lekker. -> Ik vind kip ________ lekker.", correctAnswer: "niet", hintTr: "Sıfattan (‘lekker’) önce gelen olumsuzluk kelimesi.", hintEn: "Negation word placed before an adjective (‘lekker’).", explanationTr: "‘lekker’ bir sıfattır; sıfatları olumsuz yaparken sıfattan hemen önce ‘niet’ kullanılır: ‘Ik vind kip niet lekker.’", explanationEn: "‘lekker’ is an adjective; adjectives are always negated with ‘niet’ right before them." },
+          { id: "8.6_opd3_5", type: "fill_in", question: "Ahmet drinkt koffie. -> Ahmet drinkt ________ koffie.", correctAnswer: "geen", hintTr: "Artikelsiz genel bir isimden (‘koffie’) önce gelen olumsuzluk kelimesi.", hintEn: "Negation word before a noun without an article (‘koffie’).", explanationTr: "‘koffie’ önünde artikel (de/het) veya iyelik zamiri olmayan genel bir isimdir; bu yüzden ‘geen koffie’ denir.", explanationEn: "‘koffie’ is an indefinite noun with no article, so it is negated with ‘geen’: ‘geen koffie’." },
+          { id: "8.6_opd3_6", type: "fill_in", question: "Jullie mogen het boek gebruiken. -> Jullie mogen het boek ________ gebruiken.", correctAnswer: "niet", hintTr: "Belirli isim (‘het boek’) içeren cümlede kullanılan olumsuzluk kelimesi.", hintEn: "Negation word used when the noun is definite (‘het boek’).", explanationTr: "‘het boek’ belirli bir isim (het-woord) olduğu için ‘geen’ kullanılamaz; fiili/belirli ifadeyi olumsuz yapan ‘niet’ kullanılır.", explanationEn: "Because ‘het boek’ has the definite article ‘het’, you cannot use ‘geen’; use ‘niet’." },
+          { id: "8.6_opd3_7", type: "fill_in", question: "We gebruiken een boek. -> We gebruiken ________ boek.", correctAnswer: "geen", hintTr: "‘een boek’ belirsiz ismini olumsuz yapan kelime.", hintEn: "Negation word replacing ‘een’ before ‘boek’.", explanationTr: "‘een boek’ belirsiz (‘een’) bir isim olduğundan ‘een’ yerine ‘geen’ gelir: ‘We gebruiken geen boek.’", explanationEn: "Since ‘een boek’ is indefinite (‘een’), replace ‘een’ with ‘geen’: ‘We gebruiken geen boek.’" },
+          { id: "8.6_opd3_8", type: "fill_in", question: "Die computer is van mij. -> Die computer is ________ van mij.", correctAnswer: "niet", hintTr: "‘van mij’ ifadesinden önce gelen olumsuzluk kelimesi.", hintEn: "Negation word placed before ‘van mij’.", explanationTr: "Burada isim değil ‘van mij’ (benim) edat öbeği olumsuz yapılmaktadır; bu yüzden ‘niet’ kullanılır.", explanationEn: "This negates the prepositional phrase ‘van mij’ (not a bare noun), so use ‘niet’." },
+          { id: "8.6_opd3_9", type: "fill_in", question: "In mijn straat is een café. -> In mijn straat is ________ café.", correctAnswer: "geen", hintTr: "‘een café’ ifadesindeki ‘een’ yerine gelen kelime.", hintEn: "Negation word replacing ‘een’ before ‘café’.", explanationTr: "‘een café’ belirsiz isim olduğu için olumsuz biçimi ‘geen café’dir.", explanationEn: "‘een café’ is an indefinite noun, so its negation is ‘geen café’." },
+          { id: "8.6_opd3_10", type: "fill_in", question: "Mijn ouders hebben vakantie. -> Mijn ouders hebben ________ vakantie.", correctAnswer: "geen", hintTr: "Artikelsiz isim (‘vakantie’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before an article-less noun (‘vakantie’).", explanationTr: "‘vakantie’ burada artikelsiz genel bir isimdir (‘hebben vakantie’); bu nedenle ‘geen vakantie’ kullanılır.", explanationEn: "‘vakantie’ has no article here, so it takes ‘geen’: ‘hebben geen vakantie’." },
+          { id: "8.6_opd3_11", type: "fill_in", question: "Ik moet een rekening betalen. -> Ik hoef ________ rekening te betalen.", correctAnswer: "geen", hintTr: "‘een rekening’ belirsiz ismini olumsuz yapan kelime (‘niet hoeft ...’ yapısında).", hintEn: "Negation word replacing ‘een’ before ‘rekening’.", explanationTr: "‘moeten’ fiilinin olumsuz karşılığı ‘niet hoeven te’dir ve ‘een rekening’ belirsiz isim olduğu için ‘een’ yerine ‘geen’ gelir: ‘Ik hoef geen rekening te betalen.’", explanationEn: "The negative of ‘moeten’ is ‘hoeven te’, and ‘een rekening’ becomes ‘geen rekening’." },
+          { id: "8.6_opd3_12", type: "fill_in", question: "Mayssa moet het huiswerk maken. -> Mayssa hoeft het huiswerk ________ te maken.", correctAnswer: "niet", hintTr: "Belirli isim (‘het huiswerk’) ile kullanılan olumsuzluk kelimesi.", hintEn: "Negation word used before ‘te maken’ with definite noun ‘het huiswerk’.", explanationTr: "‘het huiswerk’ belirli (‘het’) bir isim olduğu için ‘geen’ kullanılmaz; ‘hoeft ... niet te maken’ şeklinde ‘niet’ kullanılır.", explanationEn: "‘het huiswerk’ is definite (‘het’), so use ‘niet’ before ‘te maken’: ‘hoeft het huiswerk niet te maken’." },
+          { id: "8.6_opd3_13", type: "fill_in", question: "Said moet de huur betalen. -> Said hoeft de huur ________ te betalen.", correctAnswer: "niet", hintTr: "Belirli isim (‘de huur’) ile kullanılan olumsuzluk kelimesi.", hintEn: "Negation word used with definite noun ‘de huur’.", explanationTr: "‘de huur’ belirli (‘de’) bir isim olduğu için ‘geen’ değil ‘niet’ kullanılır: ‘hoeft de huur niet te betalen’.", explanationEn: "Because ‘de huur’ is definite (‘de’), use ‘niet’ rather than ‘geen’." },
+          { id: "8.6_opd3_14", type: "fill_in", question: "Jij moet een nieuw boek kopen. -> Jij hoeft ________ nieuw boek te kopen.", correctAnswer: "geen", hintTr: "‘een nieuw boek’ belirsiz isim öbeğini olumsuz yapan kelime.", hintEn: "Negation word replacing ‘een’ before ‘nieuw boek’.", explanationTr: "‘een nieuw boek’ belirsiz (‘een’) olduğu için ‘een’ yerine ‘geen’ gelir: ‘Jij hoeft geen nieuw boek te kopen.’", explanationEn: "‘een nieuw boek’ is an indefinite noun phrase, so ‘een’ turns into ‘geen’." }
         ]
       },
       {
         instruction: "Opdracht 4: Geef een reactie op de vragen. Gebruik niet en geen. (Respond using niet and geen.)",
+        instructionTr: "Alıştırma 4: Sorulara ‘geen’ veya ‘niet’ kullanarak olumsuz cevap verin.",
+        instructionEn: "Exercise 4: Answer the questions negatively using ‘geen’ or ‘niet’.",
         isExtra: false,
         questions: [
-          { id: "8.6_opd4_1", type: "fill_in", question: "Is de flat ver van het centrum? -> Nee, de flat is ________ ver van het centrum.", correctAnswer: "niet" },
-          { id: "8.6_opd4_2", type: "fill_in", question: "Heb je een balkon? -> Nee, ik heb ________ balkon.", correctAnswer: "geen" },
-          { id: "8.6_opd4_3", type: "fill_in", question: "Is jullie tuin groot? -> Nee, onze tuin is ________ groot.", correctAnswer: "niet" },
-          { id: "8.6_opd4_4", type: "fill_in", question: "Ga je samenwonen? -> Nee, ik ga ________ samenwonen.", correctAnswer: "niet" },
-          { id: "8.6_opd4_5", type: "fill_in", question: "Moet je mijn naam spellen? -> Nee, je moet je naam ________ spellen.", correctAnswer: "niet" },
-          { id: "8.6_opd4_6", type: "fill_in", question: "Heb je blond haar? -> Nee, ik heb ________ blond haar.", correctAnswer: "geen" },
-          { id: "8.6_opd4_7", type: "fill_in", question: "Is het huis gemeubileerd? -> Nee, het huis is ________ gemeubileerd.", correctAnswer: "niet" }
+          { id: "8.6_opd4_1", type: "fill_in", question: "Is de flat ver van het centrum? -> Nee, de flat is ________ ver van het centrum.", correctAnswer: "niet", hintTr: "Sıfat (‘ver’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before an adjective (‘ver’).", explanationTr: "‘ver’ (uzak) bir sıfattır; sıfatı olumsuz yaparken önüne ‘niet’ gelir (‘niet ver van het centrum’).", explanationEn: "‘ver’ is an adjective, so it is negated with ‘niet’ (‘niet ver’)." },
+          { id: "8.6_opd4_2", type: "fill_in", question: "Heb je een balkon? -> Nee, ik heb ________ balkon.", correctAnswer: "geen", hintTr: "‘een balkon’ belirsiz ismini olumsuz yapan kelime.", hintEn: "Negation word for an indefinite noun (‘een balkon’).", explanationTr: "‘Heb je een balkon?’ sorusunda ‘een balkon’ belirsiz isimdir; olumsuz cevap ‘geen balkon’ olur.", explanationEn: "‘een balkon’ is an indefinite noun, so the negative answer uses ‘geen’ (‘geen balkon’)." },
+          { id: "8.6_opd4_3", type: "fill_in", question: "Is jullie tuin groot? -> Nee, onze tuin is ________ groot.", correctAnswer: "niet", hintTr: "Sıfattan (‘groot’) önce kullanılan olumsuzluk kelimesi.", hintEn: "Negation word placed before the adjective ‘groot’.", explanationTr: "‘groot’ (büyük) bir sıfat olduğundan önüne ‘niet’ gelir: ‘onze tuin is niet groot’.", explanationEn: "‘groot’ is an adjective, so use ‘niet’ before it: ‘niet groot’." },
+          { id: "8.6_opd4_4", type: "fill_in", question: "Ga je samenwonen? -> Nee, ik ga ________ samenwonen.", correctAnswer: "niet", hintTr: "Fiili (‘samenwonen’) olumsuz yapan kelime.", hintEn: "Negation word used to negate the verb ‘samenwonen’.", explanationTr: "Burada isim değil ‘samenwonen’ (birlikte yaşamak) eylemi olumsuz yapıldığı için ‘niet’ kullanılır.", explanationEn: "Here the verb ‘ga samenwonen’ is negated, so ‘niet’ is required." },
+          { id: "8.6_opd4_5", type: "fill_in", question: "Moet ik mijn naam spellen? -> Nee, je hoeft je naam ________ te spellen.", correctAnswer: "niet", hintTr: "Belirli isim (‘je naam’) + ‘te spellen’ yapısında kullanılan olumsuzluk kelimesi.", hintEn: "Negation word used with possessive noun ‘je naam’.", explanationTr: "‘je naam’ önünde iyelik zamiri (‘je’) bulunan belirli bir isimdir; bu yüzden ‘geen’ değil ‘niet’ kullanılır (‘je hoeft je naam niet te spellen’).", explanationEn: "‘je naam’ has a possessive pronoun (‘je’), making it definite, so use ‘niet’." },
+          { id: "8.6_opd4_6", type: "fill_in", question: "Heb je blond haar? -> Nee, ik heb ________ blond haar.", correctAnswer: "geen", hintTr: "Artikelsiz genel isim öbeği (‘blond haar’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before an indefinite noun phrase without an article (‘blond haar’).", explanationTr: "‘blond haar’ önünde artikel veya iyelik eki olmayan belirsiz bir isim grubudur; bu yüzden ‘geen blond haar’ denir.", explanationEn: "‘blond haar’ has no article or possessive pronoun, so it is negated with ‘geen’." },
+          { id: "8.6_opd4_7", type: "fill_in", question: "Is het huis gemeubileerd? -> Nee, het huis is ________ gemeubileerd.", correctAnswer: "niet", hintTr: "Sıfat (‘gemeubileerd’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before the adjective ‘gemeubileerd’.", explanationTr: "‘gemeubileerd’ (eşyalı) bir sıfat/durum bildirdiği için ‘niet’ ile olumsuz yapılır: ‘het huis is niet gemeubileerd’.", explanationEn: "‘gemeubileerd’ is an adjective describing the house, so it takes ‘niet’." },
+          { id: "8.6_opd4_8", type: "fill_in", question: "Moet je een nieuwe tafel kopen? -> Nee, ik hoef ________ nieuwe tafel te kopen.", correctAnswer: "geen", hintTr: "‘een nieuwe tafel’ belirsiz isim öbeğini olumsuz yapan kelime.", hintEn: "Negation word replacing ‘een’ before ‘nieuwe tafel’.", explanationTr: "‘een nieuwe tafel’ önünde ‘een’ bulunan belirsiz bir isim olduğundan ‘geen nieuwe tafel’ şeklinde olumsuz yapılır.", explanationEn: "Because ‘een nieuwe tafel’ starts with ‘een’, negate it with ‘geen’." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): NIET of GEEN?",
+        instructionTr: "Akıllı Alıştırmalar: ‘niet’ mi yoksa ‘geen’ mi?",
+        instructionEn: "Smart Exercises: ‘niet’ or ‘geen’?",
         isExtra: true,
         questions: [
-          { id: "8.6_smart_1", type: "multiple_choice", question: "Vertaal (Translate): 'Bu benim köpeğim değil. / This is not my dog.'", options: ["Dat is geen mijn hond.", "Dat is niet mijn hond.", "Dat is mijn hond niet."], correctAnswer: "Dat is niet mijn hond." },
-          { id: "8.6_smart_2", type: "multiple_choice", question: "Waarom gebruik je GEEN in de zin: 'Ik heb geen tijd'?", options: ["Omdat tijd een werkwoord is.", "Omdat tijd een substantief (isim/noun) is zonder artikel of bezittelijk voornaamwoord.", "Omdat het in de toekomst is."], correctAnswer: "Omdat tijd een substantief (isim/noun) is zonder artikel of bezittelijk voornaamwoord." },
-          { id: "8.6_smart_3", type: "multiple_choice", question: "Vertaal: 'Erken kalkmak zorunda değilsin.' (You don't have to get up early).", options: ["Je moet niet vroeg opstaan.", "Je hoeft niet vroeg op te staan.", "Je mag niet vroeg opstaan."], correctAnswer: "Je hoeft niet vroeg op te staan." }
+          { id: "8.6_smart_1", type: "multiple_choice", question: "Vertaal (Translate): 'Bu benim köpeğim değil. / This is not my dog.'", options: ["Dat is geen mijn hond.", "Dat is niet mijn hond.", "Dat is mijn hond niet."], correctAnswer: "Dat is niet mijn hond.", explanationTr: "‘mijn hond’ iyelik zamiri (‘mijn’) aldığı için belirli bir isimdir; bu yüzden ‘geen’ kullanılmaz. ‘niet’ belirli isim öbeğinin önüne gelir: ‘Dat is niet mijn hond.’", explanationEn: "‘mijn hond’ is definite because of ‘mijn’, so you cannot use ‘geen’; ‘niet’ goes before ‘mijn hond’: ‘Dat is niet mijn hond.’" },
+          { id: "8.6_smart_2", type: "multiple_choice", question: "Waarom gebruik je GEEN in de zin: 'Ik heb geen tijd'?", options: ["Omdat tijd een werkwoord is.", "Omdat tijd een substantief (isim/noun) is zonder artikel of bezittelijk voornaamwoord.", "Omdat het in de toekomst is."], correctAnswer: "Omdat tijd een substantief (isim/noun) is zonder artikel of bezittelijk voornaamwoord.", explanationTr: "‘tijd’ önünde de/het veya mijn/jouw bulunmayan genel bir isim olduğu için ‘geen’ ile olumsuz yapılır (‘Ik heb geen tijd’).", explanationEn: "‘tijd’ is an indefinite noun without an article or possessive pronoun, so it is negated with ‘geen’." },
+          { id: "8.6_smart_3", type: "multiple_choice", question: "Vertaal: 'Erken kalkmak zorunda değilsin.' (You don't have to get up early).", options: ["Je moet niet vroeg opstaan.", "Je hoeft niet vroeg op te staan.", "Je mag niet vroeg opstaan."], correctAnswer: "Je hoeft niet vroeg op te staan.", explanationTr: "‘Zorunda değilsin / gerek yok’ anlamı Hollandacada ‘moeten niet’ ile değil ‘niet hoeven te’ ile ifade edilir: ‘Je hoeft niet vroeg op te staan.’", explanationEn: "‘You don't have to’ is always expressed with ‘niet hoeven te’ (‘Je hoeft niet vroeg op te staan’), never ‘moeten niet’." }
         ]
       }
     ]
@@ -512,7 +541,7 @@ export const chapter8Sections = [
                   <li><strong>onder:</strong> Altında: <em>De kat ligt onder het bed.</em></li>
                   <li><strong>naast / bij:</strong> Yanında / yakınında: <em>De bank staat naast de kast.</em></li>
                   <li><strong>voor / achter:</strong> Önünde / arkasında: <em>De auto staat voor het huis.</em></li>
-                  <li><strong>tussen / tegenover:</strong> Arasında / karşısında: <em>De stoel staat tussen twee tafels.</em></li>
+                  <li><strong>tussen / tegenover / om:</strong> Arasında / karşısında / etrafında: <em>De stoel staat tussen twee tafels. De stoelen staan om de tafel.</em></li>
                 </ul>
               </div>
             </div>
@@ -539,7 +568,7 @@ export const chapter8Sections = [
                   <li><strong>onder:</strong> Under: <em>De kat ligt onder het bed.</em></li>
                   <li><strong>naast / bij:</strong> Next to / near: <em>De bank staat naast de kast.</em></li>
                   <li><strong>voor / achter:</strong> In front of / behind: <em>De auto staat voor het huis.</em></li>
-                  <li><strong>tussen / tegenover:</strong> Between / opposite: <em>De stoel staat tegenover de deur.</em></li>
+                  <li><strong>tussen / tegenover / om:</strong> Between / opposite / around: <em>De stoel staat tegenover de deur. De stoelen staan om de tafel.</em></li>
                 </ul>
               </div>
             </div>
@@ -550,26 +579,37 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 7: Vul de prepositie in (in de dialoog van de makelaar). (Fill in the preposition)",
+        instructionTr: "Alıştırma 7: Emlakçı diyaloğundaki boşluklara uygun edatı (prepositie) yazın.",
+        instructionEn: "Exercise 7: Fill in the correct preposition in the real estate agent dialogue.",
         isExtra: false,
         questions: [
-          { id: "8.7_opd7_1", type: "fill_in", question: "Makelaar: Dus u zoekt woonruimte ________ de stad.", correctAnswer: "in" },
-          { id: "8.7_opd7_2", type: "fill_in", question: "Patricia: Twee. ________ mezelf en mijn vriend. Wij gaan samenwonen.", correctAnswer: "Voor" },
-          { id: "8.7_opd7_3", type: "fill_in", question: "Makelaar: Zoekt u een bepaald type woning? ________ een tuin?", correctAnswer: "Met" },
-          { id: "8.7_opd7_4", type: "fill_in", question: "Makelaar: Ik zie op uw formulier de maximale huurprijs. Ik zal u een paar woningen laten zien ________ de computer.", correctAnswer: "op" },
-          { id: "8.7_opd7_5", type: "fill_in", question: "Makelaar: Dit is een leuke bovenwoning ________ de derde verdieping.", correctAnswer: "op" },
-          { id: "8.7_opd7_6", type: "fill_in", question: "Makelaar: Niet ver van het centrum. Het is dicht ________ het park.", correctAnswer: "bij" },
-          { id: "8.7_opd7_7", type: "fill_in", question: "Makelaar: Een balkon ________ het westen. (Batıya bakan / West-facing)", correctAnswer: "op" },
-          { id: "8.7_opd7_8", type: "fill_in", question: "Makelaar: ________ de gang is de wc.", correctAnswer: "In" },
-          { id: "8.7_opd7_9", type: "fill_in", question: "Makelaar: Een eenvoudige badkamer, ________ alleen een douche.", correctAnswer: "met" },
-          { id: "8.7_opd7_10", type: "fill_in", question: "Patricia: Dat lijkt me fantastisch! Ik wil dit even ________ mijn vriend overleggen.", correctAnswer: "met" }
+          { id: "8.7_opd7_1", type: "fill_in", question: "Makelaar: Dus u zoekt woonruimte ________ de stad.", correctAnswer: "in", hintTr: "‘şehirde’ anlamında yer edatı.", hintEn: "Preposition meaning ‘in’ (inside the city).", explanationTr: "Şehir veya ülke içinde bulunma anlamında ‘in’ edatı kullanılır: ‘in de stad’ (şehirde).", explanationEn: "To say ‘in the city’, Dutch uses ‘in’: ‘in de stad’." },
+          { id: "8.7_opd7_2", type: "fill_in", question: "Patricia: Twee. ________ mezelf en mijn vriend. Wij gaan samenwonen.", correctAnswer: "Voor", hintTr: "‘... için’ anlamındaki edat (cümle başında büyük harfle).", hintEn: "Preposition meaning ‘for’ (capitalized at start of sentence).", explanationTr: "Bir kişi için olma anlamında ‘voor’ kullanılır: ‘Voor mezelf en mijn vriend’ (Kendim ve erkek arkadaşım için).", explanationEn: "‘Voor’ means ‘for’: ‘Voor mezelf en mijn vriend’." },
+          { id: "8.7_opd7_3", type: "fill_in", question: "Makelaar: Zoekt u een bepaald type woning? ________ een tuin?", correctAnswer: "Met", hintTr: "‘... ile / bahçeli’ anlamındaki edat (cümle başında büyük harfle).", hintEn: "Preposition meaning ‘with’ (capitalized).", explanationTr: "Bir özelliğe sahip olma anlamında ‘met’ (ile / -li) kullanılır: ‘Met een tuin?’ (Bahçeli mi?).", explanationEn: "‘Met’ means ‘with’: ‘Met een tuin?’ (With a garden?)." },
+          { id: "8.7_opd7_4", type: "fill_in", question: "Makelaar: Ik zie op uw formulier de maximale huurprijs. Ik zal u een paar woningen laten zien ________ de computer.", correctAnswer: "op", hintTr: "‘bilgisayarda / ekranda’ anlamında kullanılan edat.", hintEn: "Preposition used with screens/computers (‘... de computer’).", explanationTr: "Bilgisayar, televizyon veya telefon ekranında bir şey gösterirken Hollandacada ‘op’ edatı kullanılır: ‘op de computer’.", explanationEn: "In Dutch, showing something on a computer/screen uses ‘op’: ‘op de computer’." },
+          { id: "8.7_opd7_5", type: "fill_in", question: "Makelaar: Dit is een leuke bovenwoning ________ de derde verdieping.", correctAnswer: "op", hintTr: "Kat belirtirken (‘üçüncü katta’) kullanılan edat.", hintEn: "Preposition used for floors of a building (‘... de derde verdieping’).", explanationTr: "Bina katlarını söylerken her zaman ‘op’ edatı kullanılır: ‘op de derde verdieping’ (üçüncü katta).", explanationEn: "Floors in Dutch always take the preposition ‘op’: ‘op de derde verdieping’." },
+          { id: "8.7_opd7_6", type: "fill_in", question: "Makelaar: Niet ver van het centrum. Het is dicht ________ het park.", correctAnswer: "bij", hintTr: "‘dicht ...’ (yakın) kalıbını tamamlayan edat.", hintEn: "Preposition completing ‘dicht ...’ (close to).", explanationTr: "‘dicht bij’ (yakınında) sabit bir eşdizimdir: ‘dicht bij het park’ (parka yakın).", explanationEn: "‘dicht bij’ is a fixed expression meaning ‘close to’ (‘dicht bij het park’)." },
+          { id: "8.7_opd7_7", type: "fill_in", question: "Makelaar: Een balkon ________ het westen. (Batıya bakan / West-facing)", correctAnswer: "op", hintTr: "Yön belirtirken (‘batıya bakan’) kullanılan edat.", hintEn: "Preposition used for compass directions (‘... het westen’).", explanationTr: "Balkon veya bahçenin baktığı yönü söylerken ‘op’ kullanılır: ‘op het westen’ (batı cephesinde).", explanationEn: "For compass orientation (facing west/south), Dutch uses ‘op’: ‘op het westen’." },
+          { id: "8.7_opd7_8", type: "fill_in", question: "Makelaar: ________ de gang is de wc.", correctAnswer: "In", hintTr: "‘koridorda’ anlamında kullanılan edat (cümle başında büyük harfle).", hintEn: "Preposition meaning ‘in’ (the hallway), capitalized.", explanationTr: "Koridor veya oda içinde olma durumunda ‘in’ edatı kullanılır: ‘In de gang’ (Koridorda).", explanationEn: "‘In de gang’ means ‘In the hallway’." },
+          { id: "8.7_opd7_9", type: "fill_in", question: "Makelaar: Een eenvoudige badkamer, ________ alleen een douche.", correctAnswer: "met", hintTr: "‘sadece duşlu / duş ile’ anlamındaki edat.", hintEn: "Preposition meaning ‘with’ (‘... alleen een douche’).", explanationTr: "Banyonun içindeki donanımı belirtirken ‘met’ (ile) kullanılır: ‘met alleen een douche’.", explanationEn: "‘met’ means ‘with’: ‘met alleen een douche’ (with only a shower)." },
+          { id: "8.7_opd7_10", type: "fill_in", question: "Patricia: Dat lijkt me fantastisch! Ik wil dit even ________ mijn vriend overleggen.", correctAnswer: "met", hintTr: "‘overleggen ...’ (biriyle görüşmek/danışmak) fiilinin edatı.", hintEn: "Preposition used with ‘overleggen’ (discuss with someone).", explanationTr: "Birisiyle bir konuyu görüşmek anlamına gelen ‘overleggen’ fiili ‘met’ edatıyla kullanılır: ‘met mijn vriend overleggen’.", explanationEn: "‘overleggen met’ means ‘to discuss with’ someone." },
+          { id: "8.7_opd7_11", type: "fill_in", question: "Makelaar: ________ hoeveel personen?", correctAnswer: "Voor", hintTr: "‘Kaç kişi için?’ sorusunun başındaki edat (büyük harfle).", hintEn: "Preposition meaning ‘for’ (‘... hoeveel personen?’), capitalized.", explanationTr: "‘Voor hoeveel personen?’ = ‘Kaç kişi için?’.", explanationEn: "‘Voor hoeveel personen?’ means ‘For how many people?’." },
+          { id: "8.7_opd7_12", type: "fill_in", question: "Makelaar: Ik zie ________ uw formulier de maximale huurprijs.", correctAnswer: "op", hintTr: "Belge/form üzerinde (‘formda’) anlamındaki edat.", hintEn: "Preposition meaning ‘on’ (‘... uw formulier’).", explanationTr: "Bir form veya kağıt üzerindeki bilgiyi söylerken ‘op’ edatı kullanılır: ‘op uw formulier’.", explanationEn: "Information written on a form uses ‘op’: ‘op uw formulier’." },
+          { id: "8.7_opd7_13", type: "fill_in", question: "Makelaar: ...in een oude buurt, niet ver ________ het centrum.", correctAnswer: "van", hintTr: "‘niet ver ...’ (...’dan uzak değil) kalıbındaki edat.", hintEn: "Preposition completing ‘niet ver ...’ (not far from).", explanationTr: "‘ver van’ (...’dan uzak) kalıbı ‘van’ edatı alır: ‘niet ver van het centrum’ (merkezden uzak değil).", explanationEn: "‘ver van’ means ‘far from’ (‘niet ver van het centrum’)." },
+          { id: "8.7_opd7_14", type: "fill_in", question: "Makelaar: De woning heeft een woonkamer ________ 35 vierkante meter.", correctAnswer: "van", hintTr: "Ölçü/büyüklük belirtirken (‘35 metrekarelik’) kullanılan edat.", hintEn: "Preposition used before a size measurement (‘... 35 vierkante meter’).", explanationTr: "Alan veya ölçü belirtirken ‘van’ kullanılır: ‘een woonkamer van 35 vierkante meter’.", explanationEn: "Measurements/dimensions take ‘van’: ‘een woonkamer van 35 vierkante meter’." },
+          { id: "8.7_opd7_15", type: "fill_in", question: "Makelaar: Ja, dit huisje is erg leuk ________ twee personen.", correctAnswer: "voor", hintTr: "‘iki kişi için’ anlamındaki edat.", hintEn: "Preposition meaning ‘for’ (‘... twee personen’).", explanationTr: "‘erg leuk voor twee personen’ = ‘iki kişi için çok güzel’.", explanationEn: "‘voor’ means ‘for’: ‘leuk voor twee personen’ (nice for two people)." },
+          { id: "8.7_opd7_16", type: "fill_in", question: "Makelaar: ...want we verhuren dit gemeubileerd, dus ________ kasten, bedden, een tafel en stoelen.", correctAnswer: "met", hintTr: "‘dolaplar ve yataklarla birlikte’ anlamındaki edat.", hintEn: "Preposition meaning ‘with’ (‘... kasten, bedden’).", explanationTr: "Eşyaları sayarken ‘ile birlikte’ anlamında ‘met’ kullanılır: ‘met kasten, bedden...’.", explanationEn: "‘met’ means ‘with’: ‘met kasten, bedden, een tafel en stoelen’." },
+          { id: "8.7_opd7_17", type: "fill_in", question: "Patricia: Ik bel u zo snel mogelijk ________ een nieuwe afspraak.", correctAnswer: "voor", hintTr: "‘yeni bir randevu için’ anlamındaki edat.", hintEn: "Preposition meaning ‘for’ (‘... een nieuwe afspraak’).", explanationTr: "Arama sebebini veya amacını belirtirken ‘voor’ (için) kullanılır: ‘voor een nieuwe afspraak’.", explanationEn: "‘voor’ expresses purpose here: ‘voor een nieuwe afspraak’ (for a new appointment)." }
         ]
       },
       {
         instruction: "Slimme Oefeningen (Smart Exercises): Preposities",
+        instructionTr: "Akıllı Alıştırmalar: Yer bildiren edatlar (preposities).",
+        instructionEn: "Smart Exercises: Prepositions of place.",
         isExtra: true,
         questions: [
-          { id: "8.7_smart_1", type: "multiple_choice", question: "De foto hangt ________ de muur (duvar / wall).", options: ["op", "in", "aan"], correctAnswer: "aan" },
-          { id: "8.7_smart_2", type: "multiple_choice", question: "De wasmachine staat ________ de deur (kapının karşısında / opposite the door).", options: ["naast", "tegenover", "tussen"], correctAnswer: "tegenover" }
+          { id: "8.7_smart_1", type: "multiple_choice", question: "De foto hangt ________ de muur (duvar / wall).", options: ["op", "in", "aan"], correctAnswer: "aan", explanationTr: "Duvar gibi dikey bir yüzeye asılı/bitişik nesneler için ‘op’ değil ‘aan’ edatı kullanılır: ‘aan de muur’.", explanationEn: "For vertical surfaces like a wall, Dutch uses ‘aan’: ‘aan de muur’ (on the wall)." },
+          { id: "8.7_smart_2", type: "multiple_choice", question: "De wasmachine staat ________ de deur (kapının karşısında / opposite the door).", options: ["naast", "tegenover", "tussen"], correctAnswer: "tegenover", explanationTr: "‘tegenover’ ‘karşısında’ (opposite) demektir. ‘naast’ yanında, ‘tussen’ arasında anlamına gelir.", explanationEn: "‘tegenover’ means ‘opposite / across from’. ‘naast’ is next to and ‘tussen’ is between." }
         ]
       }
     ]
@@ -584,16 +624,26 @@ export const chapter8Sections = [
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Tekst: Hart van mijn huis</h3>
-              <p className="text-sm text-slate-300">11 yaşındaki Anne Koning, evdeki favori alanını (de wc) anlatıyor. Eskiden tuvaletleri mavi, beyaz ve gri renkliymiş ve çok çirkinmiş (lelijk). Şimdi ise kırmızı ve beyaz noktalıymış (rood met witte stippen). Anne kırmızıyı çok sevse de babası ve kardeşi sevmiyormuş. Tuvalet rulo tutucusu (toiletrolhouder) ise İspanyol bir kadını tasvir ediyormuş.</p>
+              <p className="text-sm text-slate-300">11 yaşındaki Anne Koning, evdeki favori alanını (de wc) anlatıyor. Eskiden tuvaletleri mavi, beyaz ve gri renkliymiş ve çok çirkinmiş (lelijk). Şimdi ise kırmızı ve beyaz noktalıymış (rood met witte stippen). Anne kırmızıyı çok sevse de babası ve erkek kardeşi sevmiyormuş (onların favori rengi mor/paars). Anne'nin teyzesinden gelen kırmızı-beyaz noktalı kıyafetleri de varmış (rokjes, bloezen, broeken, jurk). Tuvalet rulo tutucusu (toiletrolhouder) ise annesinin yaptığı İspanyol kadınlarını (Spaanse dames) tasvir ediyormuş.</p>
+            </div>
+
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🗣️ 8.9 Uitspraak: Zinsaccent &amp; ij/ei – eu – ie (Opdracht 12–14)</h3>
+              <p className="text-sm text-slate-300 mb-2"><strong>Zinsaccent (Cümle Vurgusu):</strong> Hollandacada soru ve cevaplarda yeni veya zıt bilgi taşıyan kelimeler vurgulanır (örn. <em>Heb je een <strong>tuin</strong> of een <strong>balkon</strong>?</em>).</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-cyan-100 bg-cyan-950/30 p-3 rounded-lg border border-cyan-500/20">
+                <div><strong>ij / ei:</strong> altijd, vrijdag, blijven, grijs, kijken, allerlei, klein, seizoen, weinig, allebei</div>
+                <div><strong>eu:</strong> leuk, keuken, beurt, deur, euro, kleur</div>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Cultuur: Huizen in Nederland</h3>
               <p className="text-sm text-slate-300">Yabancılar Hollanda evleri hakkında ne düşünüyor?</p>
-              <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
-                <li><strong>Julia (İrlanda):</strong> Evler çok küçük, merdivenler çok dik (steile trappen).</li>
-                <li><strong>Hannah (Çekya):</strong> Pencereler çok büyük, içerisi çok aydınlık ama mahremiyet (privacy) yok. İnsanlar akşamları içeri bakabiliyor.</li>
-                <li><strong>Margaret (ABD):</strong> Tuvaletler çok küçük (piepklein).</li>
+              <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
+                <li><strong>Julia (İrlanda):</strong> Hollanda evleri çok küçük, merdivenler ise çok dik (steile trappen).</li>
+                <li><strong>Hannah (Çekya):</strong> Büyük pencereli eski evleri çok güzel buluyorum; odada çok ışık oluyor. Büyük apartman bloklarını (grote blokken flats) çirkin buluyorum.</li>
+                <li><strong>Alfredo (Arjantin):</strong> Hollandalılar mahremiyete (privacy) pek önem vermiyor; akşamları herkesin evinin içine bakabiliyorsunuz.</li>
+                <li><strong>Margaret (ABD):</strong> Tuvaletler çok küçük, minicik (piepklein).</li>
               </ul>
             </div>
           </>
@@ -601,16 +651,26 @@ export const chapter8Sections = [
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Text: Hart van mijn huis (Heart of my house)</h3>
-              <p className="text-sm text-slate-300">11-year-old Anne Koning describes her favorite space in the house (the toilet). Previously, the toilets were blue, white, and gray and very ugly (lelijk). Now it is red with white polka dots (rood met witte stippen). Although Anne loves red very much, her father and brother do not. The toilet roll holder (toiletrolhouder) depicts a Spanish woman.</p>
+              <p className="text-sm text-slate-300">11-year-old Anne Koning describes her favorite place in the house (the toilet). Previously, the toilets were blue, white, and gray and very ugly (lelijk). Now it is red with white polka dots (rood met witte stippen). Although Anne loves red, her father and little brother don't (their favorite color is purple/paars). She also wears red-and-white dotted clothes (skirts, blouses, trousers, and a dress from Spain). The toilet roll holder (toiletrolhouder) made by her mother depicts Spanish ladies (Spaanse dames).</p>
+            </div>
+
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🗣️ 8.9 Uitspraak: Zinsaccent &amp; ij/ei – eu – ie (Opdracht 12–14)</h3>
+              <p className="text-sm text-slate-300 mb-2"><strong>Sentence Stress (Zinsaccent):</strong> In Dutch questions and answers, words carrying new or contrasting information receive the stress (e.g., <em>Heb je een <strong>tuin</strong> of een <strong>balkon</strong>?</em>).</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-cyan-100 bg-cyan-950/30 p-3 rounded-lg border border-cyan-500/20">
+                <div><strong>ij / ei:</strong> altijd, vrijdag, blijven, grijs, kijken, allerlei, klein, seizoen, weinig, allebei</div>
+                <div><strong>eu:</strong> leuk, keuken, beurt, deur, euro, kleur</div>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Cultuur: Huizen in Nederland</h3>
               <p className="text-sm text-slate-300">What do foreigners think about Dutch houses?</p>
-              <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
-                <li><strong>Julia (Ireland):</strong> Houses are too small, stairs are too steep (steile trappen).</li>
-                <li><strong>Hannah (Czech Republic):</strong> The windows are very big, it is very bright inside but there is no privacy. People can look inside in the evenings.</li>
-                <li><strong>Margaret (USA):</strong> The toilets are tiny (piepklein).</li>
+              <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
+                <li><strong>Julia (Ireland):</strong> Dutch houses are very small, and the stairs are very steep (steile trappen).</li>
+                <li><strong>Hannah (Czech Republic):</strong> I find old houses with big windows very pretty; there is lots of light in the room. Big blocks of flats I find ugly.</li>
+                <li><strong>Alfredo (Argentina):</strong> Dutch people don't care for privacy; in the evenings you can look inside everyone's home.</li>
+                <li><strong>Margaret (USA):</strong> The toilet is tiny (piepklein).</li>
               </ul>
             </div>
           </>
@@ -620,20 +680,35 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Opdracht 11: Begrip over de tekst 'Hart van mijn huis'. (Reading comprehension)",
+        instructionTr: "Alıştırma 11: ‘Hart van mijn huis’ okuma metnini anlama soruları.",
+        instructionEn: "Exercise 11: Reading comprehension for ‘Hart van mijn huis’.",
         isExtra: false,
         questions: [
-          { id: "8.8_opd11_1", type: "multiple_choice", question: "Hoe ziet de wc er nu uit?", options: ["Blauw, wit en grijs", "Rood met witte stippen", "Helemaal zwart"], correctAnswer: "Rood met witte stippen" },
-          { id: "8.8_opd11_2", type: "multiple_choice", question: "Wat is de favoriete kleur van de vader en broer van Anne?", options: ["Rood", "Ze houden niet van rood. Ze vinden paars mooi.", "Geel"], correctAnswer: "Ze houden niet van rood. Ze vinden paars mooi." }
+          { id: "8.8_opd11_1", type: "multiple_choice", question: "Hoe ziet de wc er nu uit?", options: ["Blauw, wit en grijs", "Rood met witte stippen", "Helemaal zwart"], correctAnswer: "Rood met witte stippen", explanationTr: "Metinde Anne, tuvaletin eskiden mavi, beyaz ve gri olduğunu ama artık beyaz puanlı kırmızı (‘rood met witte stippen’) olduğunu anlatır.", explanationEn: "In the text, Anne explains that the toilet used to be blue, white, and grey, and is now red with white polka dots (‘rood met witte stippen’)." },
+          { id: "8.8_opd11_2", type: "multiple_choice", question: "Wat is de favoriete kleur van de vader en broer van Anne?", options: ["Rood", "Ze houden niet van rood. Ze vinden paars mooi.", "Geel"], correctAnswer: "Ze houden niet van rood. Ze vinden paars mooi.", explanationTr: "Metinde babasının ve küçük erkek kardeşinin kırmızıyı sevmediği, favori renklerinin mor (‘paars’) olduğu belirtilir.", explanationEn: "The text says her father and little brother don't like red; their favourite colour is purple (‘paars’)." },
+          { id: "8.8_opd11_3", type: "multiple_choice", question: "Welke dingen in de tekst zijn rood met witte stippen?", options: ["De wc en de kleren van Anne (rokjes, bloezen, broeken, jurk)", "Alleen de slaapkamer en de woonkamer", "Alleen de trap"], correctAnswer: "De wc en de kleren van Anne (rokjes, bloezen, broeken, jurk)", explanationTr: "Anne hem tuvaletin hem de etek, bluz, pantolon ve İspanya'dan aldığı elbisenin beyaz puanlı kırmızı olduğunu söyler.", explanationEn: "Both the toilet and Anne's clothes (skirts, blouses, trousers, and her dress from Spain) are red with white polka dots." }
+        ]
+      },
+      {
+        instruction: "8.9 Uitspraak (Opdracht 13 & 14): Hoor je ij/ei of eu?",
+        instructionTr: "8.9 Telaffuz (Alıştırma 13 & 14): ‘ij/ei’ mi yoksa ‘eu’ sesi mi duyuyorsunuz?",
+        instructionEn: "8.9 Pronunciation (Exercises 13 & 14): Do you hear ‘ij/ei’ or ‘eu’?",
+        isExtra: false,
+        questions: [
+          { id: "8.9_uit_1", type: "multiple_choice", question: "Welke klank hoor je in 'keuken', 'deur' en 'kleur'?", options: ["ij / ei", "eu", "ie"], correctAnswer: "eu", explanationTr: "‘keuken’, ‘deur’ ve ‘kleur’ kelimelerinin hepsinde yuvarlak ‘eu’ ünlü sesi duyulur.", explanationEn: "‘keuken’, ‘deur’, and ‘kleur’ all contain the rounded ‘eu’ vowel sound." },
+          { id: "8.9_uit_2", type: "multiple_choice", question: "Welke klank hoor je in 'altijd', 'grijs' en 'seizoen'?", options: ["ij / ei", "eu", "ie"], correctAnswer: "ij / ei", explanationTr: "‘altijd’, ‘grijs’ ve ‘seizoen’ kelimelerinde ‘ij’ ve ‘ei’ aynı ikili ünlü (diftong) sesini verir.", explanationEn: "‘altijd’, ‘grijs’, and ‘seizoen’ all share the ‘ij / ei’ diphthong sound." }
         ]
       },
       {
         instruction: "Cultuur Test: Wat vinden buitenlanders van de huizen in Nederland? (What do foreigners think about Dutch houses?)",
+        instructionTr: "Kültür Testi: Yabancılar Hollanda'daki evler hakkında ne düşünüyor?",
+        instructionEn: "Culture Test: What do foreigners think about houses in the Netherlands?",
         isExtra: true,
         questions: [
-          { id: "8.9_cult_1", type: "multiple_choice", question: "Wat is een typisch kenmerk van Hollandse huizen volgens buitenlanders?", options: ["Grote ramen met veel licht, maar weinig privacy 's avonds.", "De trappen zijn heel erg breed en plat.", "De wc's zijn enorm ruim.", "De huizen hebben geen ramen."], correctAnswer: "Grote ramen met veel licht, maar weinig privacy 's avonds." },
-          { id: "8.9_cult_2", type: "multiple_choice", question: "Waarom verbazen veel nieuwkomers zich over de gordijnen in Nederlandse huizen?", options: ["Omdat veel Nederlanders 's avonds de gordijnen open laten", "Omdat er nergens gordijnen te koop zijn", "Omdat gordijnen verplicht zwart moeten zijn", "Omdat gordijnen alleen van wol zijn"], correctAnswer: "Omdat veel Nederlanders 's avonds de gordijnen open laten" },
-          { id: "8.9_cult_3", type: "multiple_choice", question: "Wat is typerend voor de trappen in traditionele oude Nederlandse herenhuizen?", options: ["Ze zijn vaak erg steil en smal.", "Ze zijn heel breed met zachte kussens.", "Ze hebben altijd een automatische lift.", "Er zijn geen trappen, alleen hellingen."], correctAnswer: "Ze zijn vaak erg steil en smal." },
-          { id: "8.9_cult_4", type: "multiple_choice", question: "Wat is 'huurtoeslag' in Nederland?", options: ["Een financiële bijdrage van de overheid om de huur te betalen voor mensen met een lager inkomen", "Een extra belasting op dure villa's", "Een boete als je te laat betaalt", "Een korting op meubels"], correctAnswer: "Een financiële bijdrage van de overheid om de huur te betalen voor mensen met een lager inkomen" }
+          { id: "8.9_cult_1", type: "multiple_choice", question: "Wat is een typisch kenmerk van Hollandse huizen volgens buitenlanders?", options: ["Grote ramen met veel licht, maar weinig privacy 's avonds.", "De trappen zijn heel erg breed en plat.", "De wc's zijn enorm ruim.", "De huizen hebben geen ramen."], correctAnswer: "Grote ramen met veel licht, maar weinig privacy 's avonds.", explanationTr: "Kültür bölümünde yabancıların Hollanda evlerini büyük pencereli ve bol ışıklı bulduğu (Hannah), ancak akşamları perdeler açık olduğu için mahremiyetin az olduğunu (Alfredo) düşündüğü anlatılır.", explanationEn: "Foreigners note that Dutch houses have big windows with lots of light, but very little privacy in the evenings." },
+          { id: "8.9_cult_2", type: "multiple_choice", question: "Waarom verbazen veel nieuwkomers zich over de gordijnen in Nederlandse huizen?", options: ["Omdat veel Nederlanders 's avonds de gordijnen open laten", "Omdat er nergens gordijnen te koop zijn", "Omdat gordijnen verplicht zwart moeten zijn", "Omdat gordijnen alleen van wol zijn"], correctAnswer: "Omdat veel Nederlanders 's avonds de gordijnen open laten", explanationTr: "Hollanda'da pek çok kişi akşamları bile perdelerini (‘gordijnen’) açık bırakır ve ışıklar yanarken içerisi dışarıdan görülebilir.", explanationEn: "Many newcomers are surprised that Dutch residents leave their curtains open in the evening." },
+          { id: "8.9_cult_3", type: "multiple_choice", question: "Wat is typerend voor de trappen in traditionele oude Nederlandse herenhuizen?", options: ["Ze zijn vaak erg steil en smal.", "Ze zijn heel breed met zachte kussens.", "Ze hebben altijd een automatische lift.", "Er zijn geen trappen, alleen hellingen."], correctAnswer: "Ze zijn vaak erg steil en smal.", explanationTr: "Eski Hollanda şehir evlerindeki merdivenler (özellikle Julia'nın belirttiği gibi) çok dik (‘steil’) ve dardır (‘smal’).", explanationEn: "Stairs in traditional old Dutch townhouses are famously steep (‘steil’) and narrow (‘smal’)." },
+          { id: "8.9_cult_4", type: "multiple_choice", question: "Wat is 'huurtoeslag' in Nederland?", options: ["Een financiële bijdrage van de overheid om de huur te betalen voor mensen met een lager inkomen", "Een extra belasting op dure villa's", "Een boete als je te laat betaalt", "Een korting op meubels"], correctAnswer: "Een financiële bijdrage van de overheid om de huur te betalen voor mensen met een lager inkomen", explanationTr: "‘huurtoeslag’, geliri belirli bir sınırın altında olan kiracılara devletin (Belastingdienst) ödediği kira yardımıdır.", explanationEn: "‘huurtoeslag’ is a Dutch government rent allowance for lower-income tenants." }
         ]
       }
     ]
@@ -692,6 +767,8 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "Deel 1: Direct Begrip & Huurwoning (1-7: Doğrudan Bilgi ve Konut / Direct Facts)",
+        instructionTr: "Bölüm 1: Okuma parçasındaki doğrudan bilgiler ve kiralık ev detayları (1-7).",
+        instructionEn: "Part 1: Direct facts and rental property details from the reading passage (1-7).",
         isExtra: false,
         questions: [
           {
@@ -704,7 +781,9 @@ export const chapter8Sections = [
               "Omdat ze makelaar willen worden",
               "Omdat de buren te veel lawaai maken"
             ],
-            correctAnswer: "Omdat hun huidige huurcontract over twee maanden afloopt en ze een yeni woning zoeken"
+            correctAnswer: "Omdat hun huidige huurcontract over twee maanden afloopt en ze een nieuwe woning zoeken",
+            explanationTr: "İlk paragrafta mevcut kira sözleşmelerinin iki ay içinde biteceği ve yeni bir yaşam alanı aramaları gerektiği (‘huidige huurcontract loopt over twee maanden af’) yazar.",
+            explanationEn: "Paragraph 1 states their current rental contract expires in two months, so they need a new place to live."
           },
           {
             id: "reading_8_2",
@@ -716,7 +795,9 @@ export const chapter8Sections = [
               "Een grote villa met een zwembad",
               "Een woonboot op de gracht"
             ],
-            correctAnswer: "Een ruim driekamerappartement met twee aparte slaapkamers en een lichte woonkamer"
+            correctAnswer: "Een ruim driekamerappartement met twee aparte slaapkamers en een lichte woonkamer",
+            explanationTr: "İkinci paragrafta Lucas, iki ayrı yatak odalı ve aydınlık bir oturma odasına sahip geniş bir üç odalı daire (‘ruim driekamerappartement’) aradıklarını söyler.",
+            explanationEn: "In paragraph 2, Lucas says they want a spacious three-room apartment with two separate bedrooms and a bright living room."
           },
           {
             id: "reading_8_3",
@@ -728,7 +809,9 @@ export const chapter8Sections = [
               "Op de tweede verdieping",
               "Op de zolder"
             ],
-            correctAnswer: "Op de tweede verdieping"
+            correctAnswer: "Op de tweede verdieping",
+            explanationTr: "İkinci paragrafta A Konutu'nun Singel kenarında ikinci katta (‘op de tweede verdieping’) olduğu yazmaktadır.",
+            explanationEn: "Paragraph 2 says Property A is on the second floor (‘op de tweede verdieping’)."
           },
           {
             id: "reading_8_4",
@@ -740,7 +823,9 @@ export const chapter8Sections = [
               "Woning B ligt in het centrum van Madrid.",
               "Woning A is veel te donker."
             ],
-            correctAnswer: "Woning A is volledig gemeubileerd, terwijl Woning B helemaal ongemeubileerd is."
+            correctAnswer: "Woning A is volledig gemeubileerd, terwijl Woning B helemaal ongemeubileerd is.",
+            explanationTr: "İkinci paragrafın sonunda A Konutu'nun tamamen mobilyalı (‘volledig gemeubileerd’), B Konutu'nun ise tamamen eşyasız (‘helemaal ongemeubileerd’) olduğu belirtilir.",
+            explanationEn: "Paragraph 2 contrasts Property A (fully furnished) with Property B (completely unfurnished)."
           },
           {
             id: "reading_8_5",
@@ -752,7 +837,9 @@ export const chapter8Sections = [
               "Aan de overkant van de straat",
               "In de woonkamer"
             ],
-            correctAnswer: "Onder het gebouw"
+            correctAnswer: "Onder het gebouw",
+            explanationTr: "Üçüncü paragrafta kilitli bisiklet park yerinin binanın altında (‘Onder het gebouw’) bulunduğu yazar.",
+            explanationEn: "Paragraph 3 states that the locked bicycle storage is under the building (‘Onder het gebouw’)."
           },
           {
             id: "reading_8_6",
@@ -764,7 +851,9 @@ export const chapter8Sections = [
               "Een café",
               "Een treinstation"
             ],
-            correctAnswer: "Een grote supermarkt"
+            correctAnswer: "Een grote supermarkt",
+            explanationTr: "Üçüncü paragrafın sonunda ana girişin hemen yanında büyük bir süpermarket (‘direct naast de hoofdingang zit een grote supermarkt’) olduğu geçer.",
+            explanationEn: "Paragraph 3 notes that a large supermarket is right next to the main entrance."
           },
           {
             id: "reading_8_7",
@@ -776,12 +865,16 @@ export const chapter8Sections = [
               "Op het balkon",
               "Onder de keuken"
             ],
-            correctAnswer: "Tussen de twee slaapkamers"
+            correctAnswer: "Tussen de twee slaapkamers",
+            explanationTr: "Üçüncü paragrafta banyonun iki yatak odasının arasında (‘tussen de twee slaapkamers’) yer aldığı belirtilir.",
+            explanationEn: "Paragraph 3 says the bathroom is located between the two bedrooms (‘tussen de twee slaapkamers’)."
           }
         ]
       },
       {
         instruction: "Deel 2: Huurprijs, Tijd & Afspraak (8-13: Kira, Saat ve Randevu / Rent & Viewing)",
+        instructionTr: "Bölüm 2: Kira bedeli, saat ve ev görme randevusu (8-13).",
+        instructionEn: "Part 2: Rent price, time, and viewing appointment (8-13).",
         isExtra: false,
         questions: [
           {
@@ -794,7 +887,9 @@ export const chapter8Sections = [
               "€ 1.200",
               "€ 1.500"
             ],
-            correctAnswer: "€ 1.000"
+            correctAnswer: "€ 1.000",
+            explanationTr: "Dördüncü paragrafta emlakçı çıplak kiranın (‘De kale huur’) aylık 1.000 euro (‘duizend euro’) olduğunu söyler.",
+            explanationEn: "In paragraph 4, the agent states the base rent (‘kale huur’) is €1,000 per month."
           },
           {
             id: "reading_8_9",
@@ -806,7 +901,9 @@ export const chapter8Sections = [
               "€ 1.200",
               "€ 1.400"
             ],
-            correctAnswer: "€ 1.200"
+            correctAnswer: "€ 1.200",
+            explanationTr: "Dördüncü paragrafta aidat ve gaz, su, elektrik avansı dahil toplam aylık tutarın 1.200 euro (‘twaalfhonderd euro’) olduğu belirtilir.",
+            explanationEn: "With service charges and utilities included, the total monthly rent is €1,200."
           },
           {
             id: "reading_8_10",
@@ -818,7 +915,9 @@ export const chapter8Sections = [
               "Voor zaterdagochtend om 10.00 uur",
               "Pas over twee weken"
             ],
-            correctAnswer: "Voor morgenmiddag (dinsdag) om 16.00 uur (vier uur)"
+            correctAnswer: "Voor morgenmiddag (dinsdag) om 16.00 uur (vier uur)",
+            explanationTr: "Metin Pazartesi sabahı geçer ve emlakçı ‘morgenmiddag om vier uur’ (yarın öğleden sonra saat 16.00, yani Salı 16.00) için ev görme randevusu önerir; Lucas da kabul eder.",
+            explanationEn: "The visit takes place on Monday morning, and they agree to view the apartment tomorrow afternoon (Tuesday) at 4:00 PM (16:00)."
           },
           {
             id: "reading_8_11",
@@ -830,7 +929,9 @@ export const chapter8Sections = [
               "Over zes maanden",
               "Morgen al"
             ],
-            correctAnswer: "Over twee maanden"
+            correctAnswer: "Over twee maanden",
+            explanationTr: "İlk paragrafta mevcut kira kontratlarının iki ay içinde sona ereceği (‘over twee maanden’) yazılıdır.",
+            explanationEn: "Paragraph 1 specifies their current contract ends in two months (‘over twee maanden’)."
           },
           {
             id: "reading_8_12",
@@ -842,7 +943,9 @@ export const chapter8Sections = [
               "Het betalen van de borgsom",
               "Het verven van de muren"
             ],
-            correctAnswer: "Het bezichtigen en bekijken van een woning ter plaatse"
+            correctAnswer: "Het bezichtigen en bekijken van een woning ter plaatse",
+            explanationTr: "‘de bezichtiging’, kiralanacak veya satın alınacak bir evi yerinde gidip görme ve gezme işlemidir.",
+            explanationEn: "‘bezichtiging’ means an on-site property viewing."
           },
           {
             id: "reading_8_13",
@@ -854,12 +957,16 @@ export const chapter8Sections = [
               "Omdat Lucas buschauffeur is",
               "Omdat autorijden verboden is in Utrecht"
             ],
-            correctAnswer: "Omdat ze zelf geen auto bezitten"
+            correctAnswer: "Omdat ze zelf geen auto bezitten",
+            explanationTr: "Üçüncü paragrafta Mateo ‘Wij hebben ook geen auto’ (Arabamız da yok) diyerek bu yüzden toplu taşımaya yakın oturmak istediklerini söyler.",
+            explanationEn: "In paragraph 3, Mateo explains they have no car (‘geen auto’), so they need to live near public transport."
           }
         ]
       },
       {
         instruction: "Deel 3: Geen vs Niet & Voorzetsels (14-20: Olumsuzluk ve Edatlar / Negation & Prepositions)",
+        instructionTr: "Bölüm 3: ‘geen’ vs ‘niet’ olumsuzluğu ve yer edatları (14-20).",
+        instructionEn: "Part 3: Negation (geen vs niet) and prepositions of place (14-20).",
         isExtra: false,
         questions: [
           {
@@ -872,7 +979,9 @@ export const chapter8Sections = [
               "geen niet",
               "wel"
             ],
-            correctAnswer: "geen"
+            correctAnswer: "geen",
+            explanationTr: "‘meubels’ önünde artikel veya iyelik zamiri olmayan çoğul bir isim olduğu için ‘geen’ ile olumsuz yapılır: ‘geen meubels’.",
+            explanationEn: "‘meubels’ is an indefinite noun without an article, so it is negated with ‘geen’."
           },
           {
             id: "reading_8_15",
@@ -884,7 +993,9 @@ export const chapter8Sections = [
               "Omdat 'niet' altijd aan het begin van een zin staat.",
               "Het is een vaste uitzondering."
             ],
-            correctAnswer: "Omdat 'schikken' een werkwoord is en werkwoorden ontkend worden met 'niet'."
+            correctAnswer: "Omdat 'schikken' een werkwoord is en werkwoorden ontkend worden met 'niet'.",
+            explanationTr: "‘schikken’ (uymak/uygun düşmek) bir fiildir; fiilleri olumsuz yapmak için her zaman ‘niet’ kullanılır (‘schikt ons beslist niet’).",
+            explanationEn: "‘schikken’ is a verb, and verbs are always negated with ‘niet’, never ‘geen’."
           },
           {
             id: "reading_8_16",
@@ -896,7 +1007,9 @@ export const chapter8Sections = [
               "'Geen' ontkent bijvoeglijke naamwoorden.",
               "'Geen' wordt alleen in vragen gebruikt."
             ],
-            correctAnswer: "'Geen' ontkent zelfstandige naamwoorden zonder lidwoord of met een onbepaald lidwoord ('een')."
+            correctAnswer: "'Geen' ontkent zelfstandige naamwoorden zonder lidwoord of met een onbepaald lidwoord ('een').",
+            explanationTr: "‘geen’, önünde artikel olmayan (çoğul veya sayılamayan) ya da belirsiz artikel ‘een’ alan isimleri olumsuz yapmak için kullanılır.",
+            explanationEn: "‘geen’ negates nouns that have no article or the indefinite article ‘een’."
           },
           {
             id: "reading_8_17",
@@ -908,7 +1021,9 @@ export const chapter8Sections = [
               "tussen",
               "op"
             ],
-            correctAnswer: "tussen"
+            correctAnswer: "tussen",
+            explanationTr: "‘tussen’ iki şeyin ‘arasında’ (between) anlamını verir (‘tussen de twee slaapkamers’). ‘onder’ altında, ‘naast’ yanında, ‘op’ üstünde demektir.",
+            explanationEn: "‘tussen’ means ‘between’ two objects."
           },
           {
             id: "reading_8_18",
@@ -920,7 +1035,9 @@ export const chapter8Sections = [
               "in",
               "achter"
             ],
-            correctAnswer: "onder"
+            correctAnswer: "onder",
+            explanationTr: "Metinde bisiklet park yerinin binanın altında olduğu ‘Onder het gebouw’ şeklinde ifade edildiği için doğru edat ‘onder’dır.",
+            explanationEn: "The passage states the bike storage is ‘onder het gebouw’ (under the building)."
           },
           {
             id: "reading_8_19",
@@ -932,7 +1049,9 @@ export const chapter8Sections = [
               "Dat de woning heel oud is.",
               "Dat er alleen een keukenblok aanwezig is."
             ],
-            correctAnswer: "Dat de woning al voorzien is van tafels, stoelen, bedden en kasten."
+            correctAnswer: "Dat de woning al voorzien is van tafels, stoelen, bedden en kasten.",
+            explanationTr: "‘gemeubileerd’, evin zaten masa, sandalye, yatak ve dolap gibi mobilyalarla donatılmış olması demektir.",
+            explanationEn: "‘gemeubileerd’ means the home already comes equipped with furniture."
           },
           {
             id: "reading_8_20",
@@ -944,7 +1063,9 @@ export const chapter8Sections = [
               "De totale huur voor appartement A is twaalfhonderd euro inclusief nutsvoorzieningen.",
               "De bezichtiging staat gepland voor morgen om 16.00 uur."
             ],
-            correctAnswer: "Lucas en Mateo kiezen direct voor het ongemeubileerde huis B in de buitenwijk."
+            correctAnswer: "Lucas en Mateo kiezen direct voor het ongemeubileerde huis B in de buitenwijk.",
+            explanationTr: "Lucas ve Mateo eşyasız olan B evini seçmezler; tam tersine eşyaları olmadığı için A dairesini beğenip Salı günü görmeye karar verirler.",
+            explanationEn: "This statement is false because they reject unfurnished House B and arrange to view furnished Apartment A instead."
           }
         ]
       }
@@ -958,6 +1079,25 @@ export const chapter8Sections = [
       <>
         {lang === 'tr' ? (
           <>
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🔄 Herhaling Les 7 &amp; Voorzetsels (Les 7 Tekrarı ve Edatlar)</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-200">
+                <div>
+                  <h4 className="font-bold text-cyan-300 mb-1">Herhaling Les 7:</h4>
+                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Wat draag je vandaag?</strong> (Bugün ne giyiyorsun?)</li>
+                    <li><strong>Welke maat heb je?</strong> ➔ Ik heb maat S / 40.</li>
+                    <li><strong>Waar zijn de paskamers?</strong> / <strong>Heb je een kleinere maat?</strong></li>
+                    <li><strong>even ... als (aynı / kadar):</strong> <em>Dit huis is even groot als dat huis.</em></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold text-cyan-300 mb-1">Preposities (Sınıf İçi Edat Özeti):</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed"><strong>in</strong> (içinde), <strong>op</strong> (üstünde), <strong>onder</strong> (altında), <strong>boven</strong> (yukarısında), <strong>naast</strong> (yanında), <strong>tussen</strong> (arasında), <strong>voor</strong> (önünde/için), <strong>achter</strong> (arkasında), <strong>bij</strong> (yakınında), <strong>tegenover</strong> (karşısında), <strong>tegen</strong> (dayalı), <strong>aan</strong> (duvarda/asılı), <strong>om</strong> (etrafında/saat), <strong>van</strong> (-in/den), <strong>dichtbij</strong> (yakın).</p>
+                </div>
+              </div>
+            </div>
+
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🚫 Ontkenning (Olumsuzluk): GEEN vs. NIET</h3>
               <p className="text-sm text-slate-300 mb-2">Hollandacada İngilizcedeki "not" kelimesinin karşılığı olarak iki farklı kelime kullanılır: <strong>niet</strong> ve <strong>geen</strong>.</p>
@@ -1017,8 +1157,8 @@ export const chapter8Sections = [
                     <li>Ik werk <strong>niet</strong>. (I don't work.)</li>
                     <li>Ik slaap <strong>niet</strong>.</li>
                     <li className="mt-1 italic text-slate-400">Ekstra bilgi varsa (Extra information):</li>
-                    <li>Ik werk <strong>niet</strong> vandaag.</li>
-                    <li>Hij komt <strong>niet</strong> morgen.</li>
+                    <li>Ik werk <strong>niet</strong> vandaag. / Ik werk vandaag <strong>niet</strong>.</li>
+                    <li>Hij komt morgen <strong>niet</strong>. <span className="text-xs text-slate-400">(Standart)</span> / Hij komt <strong>niet</strong> morgen <span className="text-xs text-slate-400">(vurgu: yarın değil)</span>.</li>
                   </ul>
 
                   <h4 className="font-bold text-emerald-300 text-sm mb-1">4. Met specifieke nouns (Belirli isimlerle)</h4>
@@ -1042,6 +1182,25 @@ export const chapter8Sections = [
           </>
         ) : (
           <>
+            <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #06b6d4', marginBottom: '20px' }}>
+              <h3 style={{ margin: '0 0 10px 0', color: '#22d3ee' }}>🔄 Herhaling Les 7 &amp; Voorzetsels (Lesson 7 Review &amp; Prepositions)</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-200">
+                <div>
+                  <h4 className="font-bold text-cyan-300 mb-1">Herhaling Les 7:</h4>
+                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                    <li><strong>Wat draag je vandaag?</strong> (What are you wearing today?)</li>
+                    <li><strong>Welke maat heb je?</strong> ➔ Ik heb maat S / 40.</li>
+                    <li><strong>Waar zijn de paskamers?</strong> / <strong>Heb je een kleinere maat?</strong></li>
+                    <li><strong>even ... als (as ... as):</strong> <em>Dit huis is even groot als dat huis.</em></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-bold text-cyan-300 mb-1">Prepositions Summary:</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed"><strong>in</strong> (in), <strong>op</strong> (on), <strong>onder</strong> (under), <strong>boven</strong> (above), <strong>naast</strong> (next to), <strong>tussen</strong> (between), <strong>voor</strong> (in front of/for), <strong>achter</strong> (behind), <strong>bij</strong> (by/at), <strong>tegenover</strong> (opposite), <strong>tegen</strong> (against), <strong>aan</strong> (on/to), <strong>om</strong> (around/at), <strong>van</strong> (of/from), <strong>dichtbij</strong> (nearby).</p>
+                </div>
+              </div>
+            </div>
+
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🚫 Ontkenning (Negation): GEEN vs. NIET</h3>
               <p className="text-sm text-slate-300 mb-2">In Dutch, two different words are used for the English word "not/no": <strong>niet</strong> and <strong>geen</strong>.</p>
@@ -1101,8 +1260,8 @@ export const chapter8Sections = [
                     <li>Ik werk <strong>niet</strong>. (I don't work.)</li>
                     <li>Ik slaap <strong>niet</strong>.</li>
                     <li className="mt-1 italic text-slate-400">If there is extra information:</li>
-                    <li>Ik werk <strong>niet</strong> vandaag.</li>
-                    <li>Hij komt <strong>niet</strong> morgen.</li>
+                    <li>Ik werk <strong>niet</strong> vandaag. / Ik werk vandaag <strong>niet</strong>.</li>
+                    <li>Hij komt morgen <strong>niet</strong>. <span className="text-xs text-slate-400">(Standard)</span> / Hij komt <strong>niet</strong> morgen <span className="text-xs text-slate-400">(contrast: not tomorrow)</span>.</li>
                   </ul>
 
                   <h4 className="font-bold text-emerald-300 text-sm mb-1">4. Met specifieke nouns (With definite nouns)</h4>
@@ -1130,43 +1289,51 @@ export const chapter8Sections = [
     exerciseGroups: [
       {
         instruction: "On-Class Oefening 1: Geen of Niet? (Geen or Niet?)",
+        instructionTr: "Sınıf İçi Tekrar 1: ‘geen’ mi yoksa ‘niet’ mi?",
+        instructionEn: "On-Class Practice 1: ‘geen’ or ‘niet’?",
         isExtra: false,
         questions: [
-          { id: "8_onclass_1_1", type: "multiple_choice", question: "Ik heb ________ auto.", options: ["geen", "niet"], correctAnswer: "geen" },
-          { id: "8_onclass_1_2", type: "multiple_choice", question: "Zij drinkt ________ koffie.", options: ["geen", "niet"], correctAnswer: "geen" },
-          { id: "8_onclass_1_3", type: "multiple_choice", question: "Ik werk ________ vandaag.", options: ["geen", "niet"], correctAnswer: "niet" },
-          { id: "8_onclass_1_4", type: "multiple_choice", question: "Dat is ________ mijn auto.", options: ["geen", "niet"], correctAnswer: "niet" },
-          { id: "8_onclass_1_5", type: "multiple_choice", question: "Ik ben ________ moe.", options: ["geen", "niet"], correctAnswer: "niet" }
+          { id: "8_onclass_1_1", type: "multiple_choice", question: "Ik heb ________ auto.", options: ["geen", "niet"], correctAnswer: "geen", explanationTr: "‘een auto’ belirsiz bir isim olduğundan olumsuzunda ‘een’ yerine ‘geen’ gelir: ‘Ik heb geen auto.’", explanationEn: "‘auto’ is an indefinite noun here (‘een auto’), so use ‘geen’." },
+          { id: "8_onclass_1_2", type: "multiple_choice", question: "Zij drinkt ________ koffie.", options: ["geen", "niet"], correctAnswer: "geen", explanationTr: "‘koffie’ önünde artikel bulunmayan genel bir isim olduğu için ‘geen’ ile olumsuz yapılır: ‘Zij drinkt geen koffie.’", explanationEn: "‘koffie’ has no article (indefinite mass noun), so it takes ‘geen’." },
+          { id: "8_onclass_1_3", type: "multiple_choice", question: "Ik werk ________ vandaag.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "Burada isim değil ‘werken’ fiili olumsuz yapılıyor; fiiller ‘niet’ alır (‘Ik werk niet vandaag’).", explanationEn: "You are negating the verb ‘werk’, so use ‘niet’." },
+          { id: "8_onclass_1_4", type: "multiple_choice", question: "Dat is ________ mijn auto.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "‘mijn auto’ iyelik zamiri (‘mijn’) aldığı için belirli bir isimdir; belirli isimlerden önce ‘geen’ değil ‘niet’ gelir.", explanationEn: "‘mijn auto’ is definite because of ‘mijn’, so use ‘niet’ instead of ‘geen’." },
+          { id: "8_onclass_1_5", type: "multiple_choice", question: "Ik ben ________ moe.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "‘moe’ (yorgun) bir sıfattır; sıfatlar her zaman ‘niet’ ile olumsuz yapılır (‘Ik ben niet moe’).", explanationEn: "‘moe’ is an adjective, and adjectives always take ‘niet’." }
         ]
       },
       {
         instruction: "On-Class Oefening 2: Zinnen Negatief Maken met GEEN (Making Sentences Negative with GEEN)",
+        instructionTr: "Sınıf İçi Tekrar 2: ‘geen’ ile cümleleri olumsuz yapma.",
+        instructionEn: "On-Class Practice 2: Making sentences negative with ‘geen’.",
         isExtra: false,
         questions: [
-          { id: "8_onclass_2_1", type: "multiple_choice", question: "Maak de zin negatief: 'Ik heb een fiets.'", options: ["Ik heb niet een fiets.", "Ik heb geen een fiets.", "Ik heb geen fiets."], correctAnswer: "Ik heb geen fiets." },
-          { id: "8_onclass_2_2", type: "multiple_choice", question: "Maak de zin negatief: 'Wij hebben kinderen.'", options: ["Wij hebben niet kinderen.", "Wij hebben geen kinderen.", "Wij geen hebben kinderen."], correctAnswer: "Wij hebben geen kinderen." },
-          { id: "8_onclass_2_3", type: "fill_in", question: "Hij heeft werk. ➔ Hij heeft ________ werk.", correctAnswer: "geen" },
-          { id: "8_onclass_2_4", type: "fill_in", question: "Ik heb katten. ➔ Ik heb ________ katten.", correctAnswer: "geen" }
+          { id: "8_onclass_2_1", type: "multiple_choice", question: "Maak de zin negatief: 'Ik heb een fiets.'", options: ["Ik heb niet een fiets.", "Ik heb geen een fiets.", "Ik heb geen fiets."], correctAnswer: "Ik heb geen fiets.", explanationTr: "‘een fiets’ olumsuz yapılırken ‘een’ tamamen düşer ve yerine ‘geen’ gelir (‘geen een’ asla denmez): ‘Ik heb geen fiets.’", explanationEn: "To negate ‘een fiets’, replace ‘een’ with ‘geen’ (never ‘geen een’ or ‘niet een’)." },
+          { id: "8_onclass_2_2", type: "multiple_choice", question: "Maak de zin negatief: 'Wij hebben kinderen.'", options: ["Wij hebben niet kinderen.", "Wij hebben geen kinderen.", "Wij geen hebben kinderen."], correctAnswer: "Wij hebben geen kinderen.", explanationTr: "‘kinderen’ artikelsiz çoğul bir isimdir; önüne ‘geen’ gelir ve fiil 2. sırada kalır: ‘Wij hebben geen kinderen.’", explanationEn: "‘kinderen’ is an indefinite plural noun, so ‘geen’ goes directly before it: ‘Wij hebben geen kinderen.’" },
+          { id: "8_onclass_2_3", type: "fill_in", question: "Hij heeft werk. ➔ Hij heeft ________ werk.", correctAnswer: "geen", hintTr: "Artikelsiz genel isim (‘werk’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before the indefinite noun ‘werk’.", explanationTr: "‘werk’ artikelsiz genel bir isim olduğu için ‘geen werk’ şeklinde olumsuz yapılır.", explanationEn: "‘werk’ is an article-less noun, so negate it with ‘geen’." },
+          { id: "8_onclass_2_4", type: "fill_in", question: "Ik heb katten. ➔ Ik heb ________ katten.", correctAnswer: "geen", hintTr: "Artikelsiz çoğul isim (‘katten’) önünde kullanılan olumsuzluk kelimesi.", hintEn: "Negation word before the plural noun ‘katten’.", explanationTr: "‘katten’ artikelsiz çoğul isim olduğu için önüne ‘geen’ gelir: ‘Ik heb geen katten.’", explanationEn: "‘katten’ is an indefinite plural noun, so use ‘geen’." }
         ]
       },
       {
         instruction: "On-Class Oefening 3: De positie van NIET (Position of NIET)",
+        instructionTr: "Sınıf İçi Tekrar 3: Cümlede ‘niet’in doğru konumu.",
+        instructionEn: "On-Class Practice 3: Correct placement of ‘niet’.",
         isExtra: true,
         questions: [
-          { id: "8_onclass_3_1", type: "multiple_choice", question: "Kies de juiste zin (Adjectief):", options: ["Het huis is groot niet.", "Het huis is niet groot.", "Niet het huis is groot."], correctAnswer: "Het huis is niet groot." },
-          { id: "8_onclass_3_2", type: "multiple_choice", question: "Kies de juiste zin (Plaats/Location):", options: ["Ik woon niet in Amsterdam.", "Ik woon in Amsterdam niet.", "Niet ik woon in Amsterdam."], correctAnswer: "Ik woon niet in Amsterdam." },
-          { id: "8_onclass_3_3", type: "multiple_choice", question: "Kies de juiste zin (Werkwoord/Verb):", options: ["Ik niet weet het.", "Ik weet het niet.", "Niet ik weet het."], correctAnswer: "Ik weet het niet." },
-          { id: "8_onclass_3_4", type: "multiple_choice", question: "Kies de juiste zin met extra informatie:", options: ["Hij komt morgen niet.", "Hij komt niet morgen.", "Hij niet komt morgen."], correctAnswer: "Hij komt niet morgen." }
+          { id: "8_onclass_3_1", type: "multiple_choice", question: "Kies de juiste zin (Adjectief):", options: ["Het huis is groot niet.", "Het huis is niet groot.", "Niet het huis is groot."], correctAnswer: "Het huis is niet groot.", explanationTr: "‘niet’, sıfatlardan (‘groot’) hemen önce yer alır: ‘Het huis is niet groot.’", explanationEn: "‘niet’ comes directly before adjectives: ‘Het huis is niet groot.’" },
+          { id: "8_onclass_3_2", type: "multiple_choice", question: "Kies de juiste zin (Plaats/Location):", options: ["Ik woon niet in Amsterdam.", "Ik woon in Amsterdam niet.", "Niet ik woon in Amsterdam."], correctAnswer: "Ik woon niet in Amsterdam.", explanationTr: "‘niet’, yer bildiren edat öbeklerinden (‘in Amsterdam’) önce gelir: ‘Ik woon niet in Amsterdam.’", explanationEn: "‘niet’ precedes prepositional place phrases: ‘Ik woon niet in Amsterdam.’" },
+          { id: "8_onclass_3_3", type: "multiple_choice", question: "Kies de juiste zin (Werkwoord/Verb):", options: ["Ik niet weet het.", "Ik weet het niet.", "Niet ik weet het."], correctAnswer: "Ik weet het niet.", explanationTr: "‘Ik weet het’ cümlesinde nesne zamiri (‘het’) varken ‘niet’ cümlenin sonuna gelir: ‘Ik weet het niet.’", explanationEn: "With a short verb + object pronoun (‘het’), ‘niet’ goes at the end: ‘Ik weet het niet.’" },
+          { id: "8_onclass_3_4", type: "multiple_choice", question: "Kies de juiste standaard zin met extra informatie (Hij / morgen / komen / niet):", options: ["Hij morgen komt niet.", "Hij komt morgen niet.", "Hij niet komt morgen."], correctAnswer: "Hij komt morgen niet.", explanationTr: "Standart cümle diziliminde zaman zarfı (‘morgen’) fiilden sonra gelir ve ‘niet’ zaman zarfının ardından cümle sonunda yer alır: ‘Hij komt morgen niet.’", explanationEn: "In neutral word order, time adverbs (‘morgen’) precede ‘niet’: ‘Hij komt morgen niet.’" }
         ]
       },
       {
         instruction: "On-Class Oefening 4: Specifieke Nouns (Belirli İsimler / Definite Nouns)",
+        instructionTr: "Sınıf İçi Tekrar 4: Belirli isimlerde (de/het/mijn) olumsuzluk.",
+        instructionEn: "On-Class Practice 4: Negation with definite nouns.",
         isExtra: true,
         questions: [
-          { id: "8_onclass_4_1", type: "multiple_choice", question: "Dat is ________ het boek.", options: ["geen", "niet"], correctAnswer: "niet" },
-          { id: "8_onclass_4_2", type: "multiple_choice", question: "Dit is ________ mijn fiets.", options: ["geen", "niet"], correctAnswer: "niet" },
-          { id: "8_onclass_4_3", type: "multiple_choice", question: "Dat is ________ de auto van Jan.", options: ["geen", "niet"], correctAnswer: "niet" },
-          { id: "8_onclass_4_4", type: "fill_in", question: "Ik heb een auto. Dat is ________ mijn auto.", correctAnswer: "niet" }
+          { id: "8_onclass_4_1", type: "multiple_choice", question: "Dat is ________ het boek.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "‘het boek’ belirli (‘het’) bir isim olduğu için ‘geen’ değil ‘niet’ kullanılır: ‘Dat is niet het boek.’", explanationEn: "‘het boek’ has the definite article ‘het’, so it takes ‘niet’." },
+          { id: "8_onclass_4_2", type: "multiple_choice", question: "Dit is ________ mijn fiets.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "‘mijn fiets’ iyelik zamiri (‘mijn’) içeren belirli bir isim olduğundan ‘niet’ kullanılır.", explanationEn: "‘mijn fiets’ is a definite noun phrase (‘mijn’), so use ‘niet’." },
+          { id: "8_onclass_4_3", type: "multiple_choice", question: "Dat is ________ de auto van Jan.", options: ["geen", "niet"], correctAnswer: "niet", explanationTr: "‘de auto van Jan’ belirli (‘de’) bir isim olduğu için ‘niet’ ile olumsuz yapılır.", explanationEn: "Because ‘de auto’ is definite (‘de’), negate with ‘niet’." },
+          { id: "8_onclass_4_4", type: "fill_in", question: "Ik heb een auto. Dat is ________ mijn auto.", correctAnswer: "niet", hintTr: "‘mijn auto’ belirli isim öbeğinden önce gelen olumsuzluk kelimesi.", hintEn: "Negation word used before the definite noun phrase ‘mijn auto’.", explanationTr: "‘mijn auto’ önünde ‘mijn’ iyelik zamiri olduğu için belirli isimdir ve ‘niet’ alır.", explanationEn: "‘mijn auto’ is definite because of ‘mijn’, so it requires ‘niet’." }
         ]
       }
     ]

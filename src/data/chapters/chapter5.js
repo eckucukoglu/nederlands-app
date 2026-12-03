@@ -55,7 +55,16 @@ export const chapter5Vocab = [
   { id: "5_51", chapter: 5, nl: "erbij", en: "with it", example: "Heb je er dertig cent bij?" },
   { id: "5_52", chapter: 5, nl: "geeft niet", en: "doesn't matter", example: "Geeft niet, hier is uw wisselgeld." },
   { id: "5_53", chapter: 5, nl: "prettig", en: "nice", example: "Prettig weekend." },
-  { id: "5_54", chapter: 5, nl: "het weekend", en: "weekend", example: "Prettig weekend!" }
+  { id: "5_54", chapter: 5, nl: "het weekend", en: "weekend", example: "Prettig weekend!" },
+  { id: "5_55", chapter: 5, nl: "de sperzieboon", en: "green bean", example: "Ik koop een pond sperziebonen." },
+  { id: "5_56", chapter: 5, nl: "de sla", en: "lettuce", example: "Een krop sla, alstublieft." },
+  { id: "5_57", chapter: 5, nl: "de broccoli", en: "broccoli", example: "Broccoli is een gezonde groente." },
+  { id: "5_58", chapter: 5, nl: "de kool", en: "cabbage", example: "Kool is lekker in de winter." },
+  { id: "5_59", chapter: 5, nl: "de witte kool", en: "white cabbage", example: "Ik maak salade met witte kool." },
+  { id: "5_60", chapter: 5, nl: "de rode kool", en: "red cabbage", example: "Rode kool met appeltjes." },
+  { id: "5_61", chapter: 5, nl: "de boerenkool", en: "curly kale", example: "Stamppot met boerenkool en rookworst." },
+  { id: "5_62", chapter: 5, nl: "de zuurkool", en: "sauerkraut", example: "Ik eet graag stamppot zuurkool." },
+  { id: "5_63", chapter: 5, nl: "de aubergine", en: "eggplant / aubergine", example: "Twee mooie aubergines alstublieft." }
 ];
 
 export const chapter5Dialogues = {
@@ -120,16 +129,19 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 1: Geef een reactie op de vragen (Okuduğunu Anlama / Reading Comprehension).",
+        instruction: "Opdracht 1: Geef een reactie op de vragen (Okuduğunu Anlama / Reading Comprehension).", instructionTr: "Alıştırma 1: Pazardaki diyaloga göre soruları yanıtla.", instructionEn: "Exercise 1: Answer the questions based on the market dialogue.",
         isExtra: false,
         questions: [
-          { id: "5.1_opd1_1", type: "multiple_choice", question: "Waar is Hans?", options: ["In de supermarkt", "Op de markt", "In de kantine"], correctAnswer: "Op de markt" },
-          { id: "5.1_opd1_2", type: "multiple_choice", question: "Met wie praat Hans?", options: ["Met de slager", "Met de docent", "Met Jasper, de groenteboer"], correctAnswer: "Met Jasper, de groenteboer" },
-          { id: "5.1_opd1_3", type: "multiple_choice", question: "Wanneer komen de buren bij Hans eten?", options: ["Volgende week", "Morgen", "Vandaag"], correctAnswer: "Morgen" },
-          { id: "5.1_opd1_4", type: "multiple_choice", question: "Wat gaan ze eten?", options: ["Spaghetti carbonara", "Stamppot andijvie met spekjes", "Alleen groenten"], correctAnswer: "Stamppot andijvie met spekjes" },
-          { id: "5.1_opd1_5", type: "multiple_choice", question: "Waar moet Hans de spekjes kopen?", options: ["Bij de groenteboer", "Bij de slager", "In Venetië"], correctAnswer: "Bij de slager" },
-          { id: "5.1_opd1_6", type: "multiple_choice", question: "Koopt Hans komkommers?", options: ["Ja, drie stuks", "Nee, hij gaat op vakantie", "Nee, hij vindt ze niet lekker"], correctAnswer: "Nee, hij gaat op vakantie" },
-          { id: "5.1_opd1_7", type: "multiple_choice", question: "Hoeveel moet Hans betalen?", options: ["Acht euro dertig (€8,30)", "Tien euro (€10,00)", "Acht euro vijftig (€8,50)"], correctAnswer: "Acht euro dertig (€8,30)" }
+          { id: "5.1_opd1_1", type: "multiple_choice", question: "Waar is Hans?", options: ["In de supermarkt", "Op de markt", "In de kantine"], correctAnswer: "Op de markt", explanationTr: "5.1 diyalogunda Hans haftalık pazar yerinde ('Op de markt') alışveriş yapmaktadır.", explanationEn: "In Dialogue 5.1, Hans is shopping at the outdoor market ('Op de markt')." },
+          { id: "5.1_opd1_2", type: "multiple_choice", question: "Met wie praat Hans?", options: ["Met de slager", "Met de docent", "Met Jasper, de groenteboer"], correctAnswer: "Met Jasper, de groenteboer", explanationTr: "Hans manav tezgahının sahibi Jasper ('Met Jasper, de groenteboer') ile konuşmaktadır.", explanationEn: "Hans is speaking with Jasper, the greengrocer ('de groenteboer')." },
+          { id: "5.1_opd1_3", type: "multiple_choice", question: "Wanneer komen de buren bij Hans eten?", options: ["Volgende week", "Morgen", "Vandaag"], correctAnswer: "Morgen", explanationTr: "Hans diyalogda komşularının yarın ('Morgen') yemeğe geleceğini söyler.", explanationEn: "Hans mentions that his neighbors are coming for dinner tomorrow ('Morgen')." },
+          { id: "5.1_opd1_4", type: "multiple_choice", question: "Wat gaan ze eten?", options: ["Spaghetti carbonara", "Stamppot andijvie met spekjes", "Alleen groenten"], correctAnswer: "Stamppot andijvie met spekjes", explanationTr: "Hans geleneksel Hollanda yemeği olan pastırmalı/domuz yağlı hindiba ezmesi ('Stamppot andijvie met spekjes') yapacaktır.", explanationEn: "They are going to eat 'Stamppot andijvie met spekjes' (endive mash with bacon bits)." },
+          { id: "5.1_opd1_5", type: "multiple_choice", question: "Waar moet Hans de spekjes kopen?", options: ["Bij de groenteboer", "Bij de slager", "In Venetië"], correctAnswer: "Bij de slager", explanationTr: "'Spekjes' (pastırma/et parçaları) sebze tezgahında satılmaz; bu yüzden Hans onları kasaptan ('Bij de slager') almalıdır.", explanationEn: "Jasper tells Hans he needs to buy the bacon bits ('spekjes') at the butcher ('Bij de slager')." },
+          { id: "5.1_opd1_6", type: "multiple_choice", question: "Koopt Hans komkommers?", options: ["Ja, drie stuks", "Nee, hij gaat op vakantie", "Nee, hij vindt ze niet lekker"], correctAnswer: "Nee, hij gaat op vakantie", explanationTr: "Hans gelecek hafta tatile gideceği ('hij gaat op vakantie') için evde kalıp bozulmasın diye salatalık almaz.", explanationEn: "Hans doesn't buy cucumbers because he is going on holiday next week." },
+          { id: "5.1_opd1_7", type: "multiple_choice", question: "Hoeveel moet Hans betalen?", options: ["Acht euro dertig (€8,30)", "Tien euro (€10,00)", "Acht euro vijftig (€8,50)"], correctAnswer: "Acht euro dertig (€8,30)", explanationTr: "Manav Jasper alışverişin sonunda toplam tutarın 8,30 Euro ('Acht euro dertig') olduğunu söyler.", explanationEn: "Jasper tells Hans the total is €8.30 ('Acht euro dertig')." },
+          { id: "5.1_opd1_8", type: "multiple_choice", question: "Hoeveel tomaten koopt Hans?", options: ["Zes mooie tomaten", "Twee tomaten", "Tien tomaten"], correctAnswer: "Zes mooie tomaten", explanationTr: "Hans diyalogda 'Mag ik zes mooie tomaten?' diyerek 6 adet güzel domates ('Zes mooie tomaten') ister.", explanationEn: "Hans asks for six nice tomatoes ('zes mooie tomaten')." },
+          { id: "5.1_opd1_9", type: "multiple_choice", question: "Is de andijvie goedkoop?", options: ["Ja, de andijvie is goedkoop.", "Nee, de andijvie is heel duur."], correctAnswer: "Ja, de andijvie is goedkoop.", explanationTr: "Diyalogda hindibanın fiyatının uygun/ucuz olduğu ('Ja, de andijvie is goedkoop') belirtilir.", explanationEn: "In the dialogue, the endive is inexpensive ('goedkoop')." },
+          { id: "5.1_opd1_10", type: "multiple_choice", question: "Waar gaat Hans volgende week naartoe?", options: ["Naar Venetië", "Naar Parijs", "Naar Amsterdam"], correctAnswer: "Naar Venetië", explanationTr: "Hans gelecek hafta tatil için Venedik'e ('Naar Venetië') gidecektir.", explanationEn: "Next week Hans is going to Venice ('Naar Venetië')." }
         ]
       }
     ]
@@ -159,15 +171,22 @@ export const chapter5Sections = [
                   <li><strong>de andijvie:</strong> hindiba (geleneksel stamppot için)</li>
                   <li><strong>de aubergine:</strong> patlıcan</li>
                   <li><strong>de bloemkool:</strong> karnabahar</li>
+                  <li><strong>de boerenkool:</strong> kıvırcık lahana (karalahana)</li>
+                  <li><strong>het boontje:</strong> fasulye</li>
+                  <li><strong>de broccoli:</strong> brokoli</li>
                   <li><strong>de courgette:</strong> kabak</li>
                   <li><strong>de champignon:</strong> mantar</li>
                   <li><strong>de knoflook:</strong> sarımsak</li>
                   <li><strong>de komkommer:</strong> salatalık</li>
+                  <li><strong>de kool / witte kool / rode kool:</strong> lahana / beyaz lahana / kırmızı lahana</li>
                   <li><strong>de paprika:</strong> dolmalık biber</li>
                   <li><strong>de peterselie:</strong> maydanoz</li>
+                  <li><strong>de sla:</strong> marul / salata</li>
+                  <li><strong>de sperzieboon:</strong> taze fasulye</li>
                   <li><strong>de tomaat:</strong> domates</li>
                   <li><strong>de ui:</strong> soğan</li>
                   <li><strong>de wortel:</strong> havuç</li>
+                  <li><strong>de zuurkool:</strong> lahana turşusu</li>
                 </ul>
               </div>
               <div className="bg-indigo-900/20 p-4 rounded-xl border border-indigo-500/20">
@@ -200,15 +219,22 @@ export const chapter5Sections = [
                   <li><strong>de andijvie:</strong> endive (for traditional stamppot)</li>
                   <li><strong>de aubergine:</strong> eggplant / aubergine</li>
                   <li><strong>de bloemkool:</strong> cauliflower</li>
+                  <li><strong>de boerenkool:</strong> curly kale</li>
+                  <li><strong>het boontje:</strong> bean</li>
+                  <li><strong>de broccoli:</strong> broccoli</li>
                   <li><strong>de courgette:</strong> zucchini / courgette</li>
                   <li><strong>de champignon:</strong> mushroom</li>
                   <li><strong>de knoflook:</strong> garlic</li>
                   <li><strong>de komkommer:</strong> cucumber</li>
+                  <li><strong>de kool / witte kool / rode kool:</strong> cabbage / white cabbage / red cabbage</li>
                   <li><strong>de paprika:</strong> bell pepper</li>
                   <li><strong>de peterselie:</strong> parsley</li>
+                  <li><strong>de sla:</strong> lettuce</li>
+                  <li><strong>de sperzieboon:</strong> green bean</li>
                   <li><strong>de tomaat:</strong> tomato</li>
                   <li><strong>de ui:</strong> onion</li>
                   <li><strong>de wortel:</strong> carrot</li>
+                  <li><strong>de zuurkool:</strong> sauerkraut</li>
                 </ul>
               </div>
               <div className="bg-indigo-900/20 p-4 rounded-xl border border-indigo-500/20">
@@ -234,24 +260,27 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 2: Anagrammen. Welke woorden (groente en fruit) vind je hier terug? (Anagrams)",
+        instruction: "Opdracht 2: Anagrammen. Welke woorden (groente en fruit) vind je hier terug? (Anagrams)", instructionTr: "Alıştırma 2: Karışık harfleri (anagramları) düzenleyerek sebze ve meyve isimlerini bul.", instructionEn: "Exercise 2: Unscramble the anagrams to find the vegetable and fruit names.",
         isExtra: false,
         questions: [
-          { id: "5.3_opd2_1", type: "fill_in", question: "lapderaap (hint: pata... / pota...)", correctAnswer: "aardappel" },
-          { id: "5.3_opd2_2", type: "fill_in", question: "ifrud (hint: üzüm / grape)", correctAnswer: "druif" },
-          { id: "5.3_opd2_3", type: "fill_in", question: "kippara (hint: biber / pepper)", correctAnswer: "paprika" },
-          { id: "5.3_opd2_4", type: "fill_in", question: "weltro (hint: havuç / carrot)", correctAnswer: "wortel" },
-          { id: "5.3_opd2_5", type: "fill_in", question: "ommokmerk (hint: salatalık / cucumber)", correctAnswer: "komkommer" },
-          { id: "5.3_opd2_6", type: "fill_in", question: "noklofok (hint: sarımsak / garlic)", correctAnswer: "knoflook" },
-          { id: "5.3_opd2_7", type: "fill_in", question: "omatat (hint: domates / tomato)", correctAnswer: "tomaat" }
+          { id: "5.3_opd2_1", type: "fill_in", question: "lapderaap (hint: pata... / pota...)", correctAnswer: "aardappel", hintTr: "'lapderaap' harflerini düzenle: 'patates' (9 harf, 'aa' ile başlar).", hintEn: "Unscramble 'lapderaap': Dutch word for 'potato' (9 letters, starts with 'aa').", explanationTr: "'lapderaap' harfleri düzenlendiğinde 'aardappel' (patates) kelimesi çıkar.", explanationEn: "Unscrambling 'lapderaap' gives 'aardappel' (potato)." },
+          { id: "5.3_opd2_2", type: "fill_in", question: "ifrud (hint: üzüm / grape)", correctAnswer: "druif", hintTr: "'ifrud' harflerini düzenle: 'üzüm' (5 harf, 'd' ile başlar).", hintEn: "Unscramble 'ifrud': Dutch word for 'grape' (5 letters, starts with 'd').", explanationTr: "'ifrud' harflerinden 'druif' (üzüm) kelimesi oluşur.", explanationEn: "Unscrambling 'ifrud' gives 'druif' (grape)." },
+          { id: "5.3_opd2_3", type: "fill_in", question: "kippara (hint: biber / pepper)", correctAnswer: "paprika", hintTr: "'kippara' harflerini düzenle: 'biber' (7 harf, 'p' ile başlar).", hintEn: "Unscramble 'kippara': Dutch word for 'bell pepper' (7 letters, starts with 'p').", explanationTr: "'kippara' harfleri 'paprika' (dolmalık/tatlı biber) kelimesini oluşturur.", explanationEn: "Unscrambling 'kippara' gives 'paprika' (bell pepper)." },
+          { id: "5.3_opd2_4", type: "fill_in", question: "weltro (hint: havuç / carrot)", correctAnswer: "wortel", hintTr: "'weltro' harflerini düzenle: 'havuç' (6 harf, 'w' ile başlar).", hintEn: "Unscramble 'weltro': Dutch word for 'carrot' (6 letters, starts with 'w').", explanationTr: "'weltro' harfleri düzenlenince 'wortel' (havuç) ortaya çıkar.", explanationEn: "Unscrambling 'weltro' gives 'wortel' (carrot)." },
+          { id: "5.3_opd2_5", type: "fill_in", question: "ommokmerk (hint: salatalık / cucumber)", correctAnswer: "komkommer", hintTr: "'ommokmerk' harflerini düzenle: 'salatalık' (9 harf, 'k' ile başlar).", hintEn: "Unscramble 'ommokmerk': Dutch word for 'cucumber' (9 letters, starts with 'k').", explanationTr: "'ommokmerk' anagramının çözümü 'komkommer' (salatalık) kelimesidir.", explanationEn: "Unscrambling 'ommokmerk' gives 'komkommer' (cucumber)." },
+          { id: "5.3_opd2_6", type: "fill_in", question: "noklofok (hint: sarımsak / garlic)", correctAnswer: "knoflook", hintTr: "'noklofok' harflerini düzenle: 'sarımsak' (8 harf, 'k' ile başlar).", hintEn: "Unscramble 'noklofok': Dutch word for 'garlic' (8 letters, starts with 'k').", explanationTr: "'noklofok' harflerinden 'knoflook' (sarımsak) kelimesi elde edilir.", explanationEn: "Unscrambling 'noklofok' gives 'knoflook' (garlic)." },
+          { id: "5.3_opd2_7", type: "fill_in", question: "omatat (hint: domates / tomato)", correctAnswer: "tomaat", hintTr: "'omatat' harflerini düzenle: 'domates' (6 harf, 't' ile başlar, 'aa' içerir).", hintEn: "Unscramble 'omatat': Dutch word for 'tomato' (6 letters, starts with 't').", explanationTr: "'omatat' harflerinin doğru dizilişi 'tomaat' (domates) kelimesidir.", explanationEn: "Unscrambling 'omatat' gives 'tomaat' (tomato)." },
+          { id: "5.3_opd2_8", type: "fill_in", question: "koenorboel (hint: kıvırcık lahana / curly kale)", correctAnswer: "boerenkool", hintTr: "'koenorboel' harflerini düzenle: 'kara/kıvırcık lahana' (10 harf, 'b' ile başlar).", hintEn: "Unscramble 'koenorboel': Dutch word for 'curly kale' (10 letters, starts with 'b').", explanationTr: "'koenorboel' anagramının çözümü kış sebzesi 'boerenkool' (kıvırcık lahana) olur.", explanationEn: "Unscrambling 'koenorboel' gives 'boerenkool' (curly kale)." },
+          { id: "5.3_opd2_9", type: "fill_in", question: "zolokuur (hint: lahana turşusu / sauerkraut)", correctAnswer: "zuurkool", hintTr: "'zolokuur' harflerini düzenle: 'lahana turşusu' (8 harf, 'z' ile başlar).", hintEn: "Unscramble 'zolokuur': Dutch word for 'sauerkraut' (8 letters, starts with 'z').", explanationTr: "'zolokuur' harfleri düzenlendiğinde 'zuurkool' (lahana turşusu) kelimesi çıkar.", explanationEn: "Unscrambling 'zolokuur' gives 'zuurkool' (sauerkraut)." },
+          { id: "5.3_opd2_10", type: "fill_in", question: "danrijman (hint: mandalina / mandarin)", correctAnswer: "mandarijn", hintTr: "'danrijman' harflerini düzenle: 'mandalina' (9 harf, 'm' ile başlar).", hintEn: "Unscramble 'danrijman': Dutch word for 'mandarin' (9 letters, starts with 'm').", explanationTr: "'danrijman' harflerinin doğru sıralanması 'mandarijn' (mandalina) olur.", explanationEn: "Unscrambling 'danrijman' gives 'mandarijn' (mandarin)." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Groente & Fruit Kennis",
+        instruction: "Slimme Oefeningen (Smart Exercises): Groente & Fruit Kennis", instructionTr: "Akıllı Alıştırmalar: Sebze ve Meyve Bilgisi", instructionEn: "Smart Exercises: Fruit & Vegetable Knowledge",
         isExtra: true,
         questions: [
-          { id: "5.3_smart_1", type: "multiple_choice", question: "Welke groente is essentieel voor de traditionele Nederlandse stamppot?", options: ["De andijvie", "De banaan", "De kiwi"], correctAnswer: "De andijvie" },
-          { id: "5.3_smart_2", type: "multiple_choice", question: "Wat is 'de sinaasappel'?", options: ["Portakal / Orange", "Elma / Apple", "Armut / Pear"], correctAnswer: "Portakal / Orange" }
+          { id: "5.3_smart_1", type: "multiple_choice", question: "Welke groente is essentieel voor de traditionele Nederlandse stamppot?", options: ["De andijvie", "De banaan", "De kiwi"], correctAnswer: "De andijvie", explanationTr: "Geleneksel Hollanda stamppot yemeği patatesle birlikte hindiba ('andijvie') veya kıvırcık lahana ('boerenkool') gibi sebzelerle yapılır; muz ve kivi kullanılmaz.", explanationEn: "Traditional Dutch stamppot uses vegetables like endive ('andijvie') or kale, never sweet fruits like banana or kiwi." },
+          { id: "5.3_smart_2", type: "multiple_choice", question: "Wat is 'de sinaasappel'?", options: ["Portakal / Orange", "Elma / Apple", "Armut / Pear"], correctAnswer: "Portakal / Orange", explanationTr: "'De sinaasappel' portakal ('Portakal / Orange') anlamına gelir. ('Elma' = de appel, 'Armut' = de peer.)", explanationEn: "'De sinaasappel' means 'orange' ('appel' = apple, 'peer' = pear)." }
         ]
       }
     ]
@@ -269,16 +298,16 @@ export const chapter5Sections = [
             
             <h4 className="font-bold text-white mt-4">1. Ne zaman '-s' eklenir?</h4>
             <ul className="text-sm text-slate-300 list-disc pl-5 mt-2 space-y-1">
-              <li>Son hecesinde vurgu olmayan <strong>-el, -em, -en, -er</strong> ile biten kelimeler: <em>tafels, bezems, jongens, kamers, buitenlanders.</em></li>
+              <li>Son hecesinde vurgu olmayan <strong>-el, -em, -en, -er</strong> ile biten kelimeler: <em>tafels, bezems, jongens, kamers, buitenlanders, aardappels (veya aardappelen).</em></li>
               <li>Tüm küçültme (Diminutief) ekleri <strong>-je</strong> ile biten kelimeler: <em>meisjes, boontjes, spekjes.</em></li>
-              <li>İngilizce/Fransızca gibi yabancı dillerden gelen kelimeler: <em>computers, cafés, champignons.</em></li>
+              <li>İngilizce/Fransızca gibi yabancı dillerden veya <strong>-e</strong> ile biten kelimeler: <em>computers, cafés, champignons, de kantine ➔ de kantines.</em></li>
             </ul>
 
             <h4 className="font-bold text-white mt-4">2. Ne zaman -'s (Kesme işareti) eklenir?</h4>
             <p className="text-sm text-slate-300 mt-2">Sesli harflerle (a, i, o, u, y) biten uzun sesli kelimelerde, sesi korumak için kesme işareti konur: <em>foto ➔ foto's, paprika ➔ paprika's, menu ➔ menu's.</em> (Eğer sadece -s koysaydık fotos diye kısa okunurdu).</p>
 
             <h4 className="font-bold text-white mt-4">3. Geri Kalan Çoğu Kelime '-en' alır:</h4>
-            <p className="text-sm text-slate-300 mt-2"><em>de boodschap ➔ de boodschappen, de tomaat ➔ de tomaten.</em></p>
+            <p className="text-sm text-slate-300 mt-2"><em>de boodschap ➔ de boodschappen, de tomaat ➔ de tomaten, de persoon ➔ de personen.</em></p>
             
             <div className="bg-emerald-900/40 p-4 rounded-xl mt-5 border border-emerald-500/50">
               <h4 className="text-emerald-300 font-bold mb-1">⚠️ BÜYÜK İSTİSNA (ÖLÇÜ BİRİMLERİ)</h4>
@@ -293,16 +322,16 @@ export const chapter5Sections = [
             
             <h4 className="font-bold text-white mt-4">1. When to add '-s'?</h4>
             <ul className="text-sm text-slate-300 list-disc pl-5 mt-2 space-y-1">
-              <li>Words ending in unstressed <strong>-el, -em, -en, -er</strong>: <em>tafels, bezems, jongens, kamers, buitenlanders.</em></li>
-              <li>All diminutives ending in <strong>-je</strong>: <em>meisjes, boontjes, spekjes.</em></li>
-              <li>Foreign loanwords (from English/French): <em>computers, cafés, champignons.</em></li>
+              <li>Words ending in unstressed <strong>-el, -em, -en, -er</strong>: <em>tafels, bezems, jongens, kamers, buitenlanders, aardappels (or aardappelen).</em></li>
+              <li>All diminutive words ending in <strong>-je</strong>: <em>meisjes, boontjes, spekjes.</em></li>
+              <li>Foreign loanwords or words ending in <strong>-e</strong>: <em>computers, cafés, champignons, de kantine ➔ de kantines.</em></li>
             </ul>
 
             <h4 className="font-bold text-white mt-4">2. When to add -'s (Apostrophe)?</h4>
             <p className="text-sm text-slate-300 mt-2">For words ending in a long vowel (a, i, o, u, y), an apostrophe is used to protect the long vowel sound: <em>foto ➔ foto's, paprika ➔ paprika's, menu ➔ menu's.</em></p>
 
             <h4 className="font-bold text-white mt-4">3. Most other words take '-en':</h4>
-            <p className="text-sm text-slate-300 mt-2"><em>de boodschap ➔ de boodschappen, de tomaat ➔ de tomaten.</em></p>
+            <p className="text-sm text-slate-300 mt-2"><em>de boodschap ➔ de boodschappen, de tomaat ➔ de tomaten, de persoon ➔ de personen.</em></p>
             
             <div className="bg-emerald-900/40 p-4 rounded-xl mt-5 border border-emerald-500/50">
               <h4 className="text-emerald-300 font-bold mb-1">⚠️ BIG EXCEPTION (UNITS OF MEASUREMENT)</h4>
@@ -315,27 +344,37 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 3: Opschepper! (Gösteriş Yap! / Show off!). Maak het woord meervoud (plural).",
+        instruction: "Opdracht 3: Opschepper! (Gösteriş Yap! / Show off!). Maak het woord meervoud (plural).", instructionTr: "Alıştırma 3: Verilen tekil isimlerin Hollandaca çoğul (meervoud) biçimlerini yaz.", instructionEn: "Exercise 3: Write the plural ('meervoud') form of each noun.",
         isExtra: false,
         questions: [
-          { id: "5.4_opd3_1", type: "fill_in", question: "Ik heb een foto. -> Ik heb ________.", correctAnswer: "foto's" },
-          { id: "5.4_opd3_2", type: "fill_in", question: "Ik heb een bril. -> Ik heb ________.", correctAnswer: "brillen" },
-          { id: "5.4_opd3_3", type: "fill_in", question: "Ik heb een paprika. -> Ik heb ________.", correctAnswer: "paprika's" },
-          { id: "5.4_opd3_4", type: "fill_in", question: "Wij hebben een kantine. -> Wij hebben ________.", correctAnswer: "kantines" },
-          { id: "5.4_opd3_5", type: "fill_in", question: "Ik eet een tomaat. -> Ik eet ________.", correctAnswer: "tomaten" },
-          { id: "5.4_opd3_6", type: "fill_in", question: "Ik eet een komkommer. -> Ik eet ________.", correctAnswer: "komkommers" },
-          { id: "5.4_opd3_7", type: "fill_in", question: "Ik heb een broer. -> Ik heb ________.", correctAnswer: "broers" },
-          { id: "5.4_opd3_8", type: "fill_in", question: "Ik woon hier een week. -> Ik woon hier ________.", correctAnswer: "weken" },
-          { id: "5.4_opd3_9", type: "fill_in", question: "Ik drink een biertje. -> Ik drink ________.", correctAnswer: "biertjes" },
-          { id: "5.4_opd3_10", type: "fill_in", question: "Ik eet een aardappel. -> Ik eet ________.", correctAnswer: "aardappels" }
+          { id: "5.4_opd3_1", type: "fill_in", question: "Ik heb een foto. -> Ik heb ________.", correctAnswer: "foto's", hintTr: "Sonu tek sesli 'o' harfiyle biten kelimelere uzun sesi korumak için kesme işaretiyle '-s' ('s) eklenir.", hintEn: "Nouns ending in a single vowel like '-o' add apostrophe + s ('s) to keep the vowel long.", explanationTr: "'Foto' kelimesi tek 'o' seslisiyle bittiği için çoğulda kesme işaretiyle '-s' alır: 'foto's' ('fotos' yazılırsa kısa 'o' gibi okunurdu).", explanationEn: "Nouns ending in a single vowel ('a, i, o, u, y') take ''s' to preserve the long vowel sound: 'foto's'." },
+          { id: "5.4_opd3_2", type: "fill_in", question: "Ik heb een bril. -> Ik heb ________.", correctAnswer: "brillen", hintTr: "Tek heceli ve kısa sesli harfli ('bril') kelimede '-en' eklenmeden önce son ünsüz çiftlenir!", hintEn: "Short-vowel one-syllable noun: double the final consonant ('l') before adding '-en'.", explanationTr: "'Bril' kelimesindeki kısa 'i' sesini korumak için '-en' eklerken son 'l' çiftlenir: 'brillen'.", explanationEn: "To keep the short 'i' sound in 'bril', double the 'l' before '-en': 'brillen'." },
+          { id: "5.4_opd3_3", type: "fill_in", question: "Ik heb een paprika. -> Ik heb ________.", correctAnswer: "paprika's", hintTr: "Sonu tek sesli 'a' ile biten kelimeye kesme işareti + s ('s) eklenir.", hintEn: "Noun ending in single '-a': add apostrophe + s ('s).", explanationTr: "'Paprika' tek sesli '-a' ile bittiği için çoğulda uzun 'a' sesini korumak amacıyla ''s' alır: 'paprika's'.", explanationEn: "'Paprika' ends in a single vowel '-a', so its plural takes ''s': 'paprika's'." },
+          { id: "5.4_opd3_4", type: "fill_in", question: "Wij hebben een kantine. -> Wij hebben ________.", correctAnswer: "kantines", hintTr: "Vurgusuz '-e' ile biten iki/çok heceli kelimeler kesme işaretsiz doğrudan '-s' alır.", hintEn: "Words ending in unstressed '-e' take '-s' directly (no apostrophe).", explanationTr: "'Kantine' vurgusuz '-e' ile bittiği için çoğulda doğrudan '-s' eklenir: 'kantines'.", explanationEn: "'Kantine' ends in unstressed '-e', so simply add '-s': 'kantines'." },
+          { id: "5.4_opd3_5", type: "fill_in", question: "Ik eet een tomaat. -> Ik eet ________.", correctAnswer: "tomaten", hintTr: "Son hecedeki uzun 'aa' sesi çoğulda açık heceye geçtiği için tek 'a'ya düşer + '-en' alır!", hintEn: "Add '-en' and drop one 'a' in the open syllable ('to-ma-...').", explanationTr: "'Tomaat' çoğul yapılırken '-en' eklenir; 'to-ma-ten' şeklinde açık heceye geçildiği için çift 'aa' tek 'a'ya düşer: 'tomaten'.", explanationEn: "In 'to-ma-ten', the second syllable becomes open, so double 'aa' simplifies to single 'a': 'tomaten'." },
+          { id: "5.4_opd3_6", type: "fill_in", question: "Ik eet een komkommer. -> Ik eet ________.", correctAnswer: "komkommers", hintTr: "Vurgusuz '-er' ile biten kelimeler çoğulda doğrudan '-s' alır.", hintEn: "Nouns ending in unstressed '-er' take '-s'.", explanationTr: "'Komkommer' vurgusuz '-er' ekiyle bittiği için çoğul eki olarak '-s' alır: 'komkommers'.", explanationEn: "Nouns ending in unstressed '-er' take '-s': 'komkommers'." },
+          { id: "5.4_opd3_7", type: "fill_in", question: "Ik heb een broer. -> Ik heb ________.", correctAnswer: "broers", hintTr: "Vurgusuz '-er' ile biten 'broer' kelimesinin '-s'li çoğulu.", hintEn: "Plural of 'broer' (add '-s').", explanationTr: "'Broer' kelimesinin standart çoğulu '-s' ile yapılır: 'broers'.", explanationEn: "The plural of 'broer' is 'broers'." },
+          { id: "5.4_opd3_8", type: "fill_in", question: "Ik woon hier een week. -> Ik woon hier ________.", correctAnswer: "weken", hintTr: "'week' kelimesine '-en' eklenince açık hecede tek 'e'ye düşer!", hintEn: "Add '-en' to 'week' and simplify 'ee' to single 'e' in the open syllable.", explanationTr: "'Week' kelimesine '-en' gelince 'we-ken' açık hecesi oluşur; bu yüzden çift 'ee' tek 'e'ye düşer: 'weken'.", explanationEn: "Adding '-en' creates an open syllable ('we-ken'), so 'ee' becomes single 'e': 'weken'." },
+          { id: "5.4_opd3_9", type: "fill_in", question: "Ik drink een biertje. -> Ik drink ________.", correctAnswer: "biertjes", hintTr: "Sonu '-je' (küçültme eki) ile biten tüm kelimeler çoğulda doğrudan '-s' alır.", hintEn: "All diminutives ending in '-je' form their plural with '-s'.", explanationTr: "Tüm küçültme kelimeleri (-je/-tje) çoğulda yalnızca '-s' alır: 'biertjes'.", explanationEn: "All diminutives ending in '-je' simply add '-s': 'biertjes'." },
+          { id: "5.4_opd3_10", type: "fill_in", question: "Ik eet een aardappel. -> Ik eet ________.", correctAnswer: "aardappels", acceptedAnswers: ["aardappels", "aardappelen"], hintTr: "Vurgusuz '-el' ile biten kelimeye '-s' (veya '-en') eklenir.", hintEn: "Plural of 'aardappel' (ends in unstressed '-el', takes '-s' or '-en').", explanationTr: "'Aardappel' kelimesinin günlük kullanımda en yaygın çoğulu '-s' ile 'aardappels'tır ('aardappelen' de doğrudur).", explanationEn: "'Aardappel' commonly takes '-s' ('aardappels'), though 'aardappelen' is also accepted." },
+          { id: "5.4_opd3_11", type: "fill_in", question: "Ik heb een voornaam. -> Ik heb ________.", correctAnswer: "voornamen", hintTr: "'voornaam' kelimesine '-en' eklenince son hecedeki 'aa' açık hecede tek 'a'ya düşer.", hintEn: "Add '-en' to 'voornaam' and drop one 'a' in the open syllable.", explanationTr: "'Voornaam' kelimesine '-en' eklendiğinde 'voor-na-men' açık hecesi nedeniyle tek 'a' yazılır: 'voornamen'.", explanationEn: "Adding '-en' opens the syllable ('na-men'), so 'aa' simplifies to 'a': 'voornamen'." },
+          { id: "5.4_opd3_12", type: "fill_in", question: "Ik heb een film. -> Ik heb ________.", correctAnswer: "films", hintTr: "'film' kelimesi çoğulda '-s' eki alır.", hintEn: "Plural of 'film' (takes '-s').", explanationTr: "'Film' kelimesinin çoğulu '-s' ile 'films' şeklinde yapılır.", explanationEn: "The plural of 'film' is 'films'." },
+          { id: "5.4_opd3_13", type: "fill_in", question: "Ik heb een docent. -> Ik heb ________.", correctAnswer: "docenten", hintTr: "Son hecesi vurgulu '-ent' ile biten kelimeye '-en' eklenir.", hintEn: "Plural of 'docent' (add '-en').", explanationTr: "'Docent' kelimesinin çoğulu '-en' ekiyle 'docenten' olur.", explanationEn: "The plural of 'docent' is 'docenten'." },
+          { id: "5.4_opd3_14", type: "fill_in", question: "Ik ga naar een café. -> Ik ga naar ________.", correctAnswer: "cafés", hintTr: "Sonu vurgulu '-é' ile biten kelimeye doğrudan (kesmesiz!) '-s' eklenir.", hintEn: "Words ending in stressed '-é' add '-s' directly (no apostrophe).", explanationTr: "Sonu '-é' ile biten kelimeler ('café') aksan işareti sayesinde uzun okunduğu için kesme işareti olmadan '-s' alır: 'cafés'.", explanationEn: "Words ending in accented '-é' take '-s' directly without an apostrophe: 'cafés'." },
+          { id: "5.4_opd3_15", type: "fill_in", question: "Wij hebben een pauze. -> Wij hebben ________.", correctAnswer: "pauzes", hintTr: "Vurgusuz '-e' ile biten 'pauze' kelimesinin '-s'li çoğulu.", hintEn: "Plural of 'pauze' (ends in unstressed '-e', add '-s').", explanationTr: "'Pauze' vurgusuz '-e' ile bittiği için çoğulda '-s' alır: 'pauzes'.", explanationEn: "'Pauze' ends in unstressed '-e', so its plural is 'pauzes'." },
+          { id: "5.4_opd3_16", type: "fill_in", question: "Ik koop een boek. -> Ik koop ________.", correctAnswer: "boeken", hintTr: "'boek' kelimesine '-en' çoğul ekini getir ('oe' iki farklı harf olduğundan değişmez).", hintEn: "Plural of 'boek' (add '-en'; 'oe' digraph stays unchanged).", explanationTr: "'Boek' kelimesine doğrudan '-en' eklenir: 'boeken' (iki farklı sesliden oluşan 'oe' hiçbir zaman kısalmaz).", explanationEn: "Add '-en' to 'boek': 'boeken' (digraphs like 'oe' never shorten)." },
+          { id: "5.4_opd3_17", type: "fill_in", question: "Ik heb een zus. -> Ik heb ________.", correctAnswer: "zussen", hintTr: "Kısa 'u' sesli 'zus' kelimesinde '-en' eklenmeden önce son 's' çiftlenir!", hintEn: "Short-vowel noun 'zus': double the final 's' before adding '-en'.", explanationTr: "'Zus' kelimesindeki kısa 'u' sesini korumak için '-en' eklenmeden önce 's' çiftlenir: 'zussen'.", explanationEn: "Double the 's' in 'zus' to keep the short 'u' sound before '-en': 'zussen'." },
+          { id: "5.4_opd3_18", type: "fill_in", question: "Ik woon hier een maand. -> Ik woon hier ________.", correctAnswer: "maanden", hintTr: "'maand' kelimesi iki ünsüzle (-nd) bittiği için 'aa' değişmeden '-en' alır.", hintEn: "Plural of 'maand' (add '-en'; 'aa' stays because of '-nd').", explanationTr: "'Maand' kelimesinin sonunda iki ünsüz (-nd) olduğu için ilk hece kapalı kalır; 'aa' düşmeden '-en' eklenir: 'maanden'.", explanationEn: "Because 'maand' ends in two consonants (-nd), the syllable stays closed and keeps 'aa': 'maanden'." },
+          { id: "5.4_opd3_19", type: "fill_in", question: "Ik drink een kopje koffie. -> Ik drink ________ koffie.", correctAnswer: "kopjes", hintTr: "Küçültme eki '-je' ile biten 'kopje' kelimesinin '-s'li çoğulu.", hintEn: "Plural of diminutive 'kopje' (add '-s').", explanationTr: "'Kopje' (-je ile biten küçültme) çoğulda doğrudan '-s' alır: 'kopjes'.", explanationEn: "'Kopje' ends in '-je', so its plural is 'kopjes'." },
+          { id: "5.4_opd3_20", type: "fill_in", question: "Ik heb een leuke buurman. -> Ik heb leuke ________.", correctAnswer: "buurmannen", acceptedAnswers: ["buurmannen", "buren"], hintTr: "'buurman' kelimesinin çoğulu ('buurmannen' veya genel 'buren').", hintEn: "Plural of 'buurman' ('buurmannen' or general 'buren').", explanationTr: "'Buurman' (erkek komşu) kelimesinin çoğulu 'buurmannen'dir; genel olarak 'komşular' anlamında 'buren' de kullanılır.", explanationEn: "The plural of 'buurman' is 'buurmannen' (or 'buren' for neighbors in general)." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Pedagogisch / Smart Exercises): Pluralis Uitzonderingen",
+        instruction: "Slimme Oefeningen (Pedagogisch / Smart Exercises): Pluralis Uitzonderingen", instructionTr: "Akıllı Alıştırmalar: Çoğul Yapma İstisnaları", instructionEn: "Smart Exercises: Plural Exceptions",
         isExtra: true,
         questions: [
-          { id: "5.4_smart_1", type: "multiple_choice", question: "Welke zin is grammaticaal correct?", options: ["Dat kost drie euro's.", "Ik woon hier vijf jaren.", "Ik heb twee uur pauze."], correctAnswer: "Ik heb twee uur pauze." },
-          { id: "5.4_smart_2", type: "multiple_choice", question: "Waarom krijgt 'paprika' een apostrof-s (paprika's)?", options: ["Omdat het een Engels woord is.", "Om de lange 'a' klank (ses / sound) te behouden.", "Omdat het een klein woord is."], correctAnswer: "Om de lange 'a' klank (ses / sound) te behouden." }
+          { id: "5.4_smart_1", type: "multiple_choice", question: "Welke zin is grammaticaal correct?", options: ["Dat kost drie euro's.", "Ik woon hier vijf jaren.", "Ik heb twee uur pauze."], correctAnswer: "Ik heb twee uur pauze.", explanationTr: "Ölçü, ağırlık ve para birimleri ('euro', 'kilo', 'uur', 'jaar') sayıdan sonra genellikle tekil kalır: 'Ik heb twee uur pauze.' ('Drie euro's' ve 'vijf jaren' burada standart değildir.)", explanationEn: "Units of currency, weight, and time ('euro', 'uur', 'kilo') usually stay singular after a number: 'twee uur pauze'." },
+          { id: "5.4_smart_2", type: "multiple_choice", question: "Waarom krijgt 'paprika' een apostrof-s (paprika's)?", options: ["Omdat het een Engels woord is.", "Om de lange 'a' klank (ses / sound) te behouden.", "Omdat het een klein woord is."], correctAnswer: "Om de lange 'a' klank (ses / sound) te behouden.", explanationTr: "'Paprika' kelimesinin sonundaki tek 'a' açık hecede uzun okunur. Eğer 'paprikas' yazılsaydı sondaki '-as' kapalı hecede kısa 'a' gibi okunurdu; uzun 'a' sesini korumak için kesme işaretiyle 'paprika's' yazılır.", explanationEn: "Adding ''s' keeps the final syllable open in pronunciation, preserving the long 'a' sound ('paprika's')." }
         ]
       }
     ]
@@ -363,7 +402,7 @@ export const chapter5Sections = [
                 <p className="text-xs text-amber-300 font-bold mb-1">Meervoud / Çoğullar (Her zaman -e alır!)</p>
                 <ul className="text-sm text-slate-200">
                   <li>grote komkommers</li>
-                  <li>grote café's</li>
+                  <li>grote cafés</li>
                 </ul>
               </div>
             </div>
@@ -377,6 +416,7 @@ export const chapter5Sections = [
                 <li className="text-rose-300 font-bold"><strong>een</strong> groot huis (İşte İstisna! 'een' ve 'het-kelimesi' bir araya gelirse -e almaz!)</li>
                 <li className="text-rose-300 font-bold"><strong>een</strong> groot café</li>
               </ul>
+              <p className="text-xs text-slate-300 mt-3"><strong>İsimden sonra (Predikatif) '-e' ALMAZ:</strong> <em>De courgette is klein. / Het bosje is klein. / Het gerecht is heerlijk.</em></p>
             </div>
           </div>
         ) : (
@@ -396,7 +436,7 @@ export const chapter5Sections = [
                 <p className="text-xs text-amber-300 font-bold mb-1">Plurals (Always get -e!)</p>
                 <ul className="text-sm text-slate-200">
                   <li>grote komkommers</li>
-                  <li>grote café's</li>
+                  <li>grote cafés</li>
                 </ul>
               </div>
             </div>
@@ -410,6 +450,7 @@ export const chapter5Sections = [
                 <li className="text-rose-300 font-bold"><strong>een</strong> groot huis (The Exception! When 'een' and a 'het-word' come together, no -e!)</li>
                 <li className="text-rose-300 font-bold"><strong>een</strong> groot café</li>
               </ul>
+              <p className="text-xs text-slate-300 mt-3"><strong>After the noun (Predicative) NO '-e':</strong> <em>De courgette is klein. / Het bosje is klein. / Het gerecht is heerlijk.</em></p>
             </div>
           </div>
         )}
@@ -417,26 +458,29 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 4: Kies de goede vorm van het adjectief. (Choose the correct form of the adjective.)",
+        instruction: "Opdracht 4: Kies de goede vorm van het adjectief. (Choose the correct form of the adjective.)", instructionTr: "Alıştırma 4: İsmin cinsine ve artikeline göre doğru sıfat biçimini (+e veya eksiz) seç.", instructionEn: "Exercise 4: Choose the correct adjective form (with or without -e).",
         isExtra: false,
         questions: [
-          { id: "5.5_opd4_1", type: "multiple_choice", question: "1. Dat is een _________ idee. (idee = het-woord)", options: ["goed", "goede"], correctAnswer: "goed" },
-          { id: "5.5_opd4_2", type: "multiple_choice", question: "2. Dit is een _________ film. (film = de-woord)", options: ["fantastisch", "fantastische"], correctAnswer: "fantastische" },
-          { id: "5.5_opd4_3", type: "multiple_choice", question: "3. Je hebt een _________ bril! (bril = de-woord)", options: ["leuk", "leuke"], correctAnswer: "leuke" },
-          { id: "5.5_opd4_4", type: "multiple_choice", question: "4. Tot maandag! _________ weekend. (weekend = het-woord, geen artikel/no article)", options: ["Prettig", "Prettige"], correctAnswer: "Prettig" },
-          { id: "5.5_opd4_5", type: "multiple_choice", question: "5. Ha, een _________ kopje koffie! (kopje = het-woord (diminutief))", options: ["lekker", "lekkere"], correctAnswer: "lekker" },
-          { id: "5.5_opd4_6", type: "multiple_choice", question: "6. _________ koffie, heerlijk! (koffie = de-woord)", options: ["Vers", "Verse"], correctAnswer: "Verse" },
-          { id: "5.5_opd4_7", type: "multiple_choice", question: "7. Irene heeft een _________ achternaam. (achternaam = de-woord)", options: ["Arabisch", "Arabische"], correctAnswer: "Arabische" },
-          { id: "5.5_opd4_8", type: "multiple_choice", question: "8. Hans komt uit een _________ gezin. (gezin = het-woord)", options: ["groot", "grote"], correctAnswer: "groot" },
-          { id: "5.5_opd4_9", type: "multiple_choice", question: "9. We hebben _________ tomaten. (meervoud / plural)", options: ["mooi", "mooie"], correctAnswer: "mooie" }
+          { id: "5.5_opd4_1", type: "multiple_choice", question: "1. Dat is een _________ idee. (idee = het-woord)", options: ["goed", "goede"], correctAnswer: "goed", explanationTr: "'Het idee' bir 'het'-kelimesidir ve önünde belirsiz artikel 'een' vardır. Altın kural: 'een' + tekil 'het'-kelimesinde sıfata '-e' GELMEZ -> 'een goed idee'.", explanationEn: "'Idee' is a 'het'-word after 'een', so the adjective takes NO '-e': 'een goed idee'." },
+          { id: "5.5_opd4_2", type: "multiple_choice", question: "2. Dit is een _________ film. (film = de-woord)", options: ["fantastisch", "fantastische"], correctAnswer: "fantastische", explanationTr: "'De film' bir 'de'-kelimesidir. 'De'-kelimelerinde sıfata her zaman '-e' eklenir: 'een fantastische film'.", explanationEn: "'Film' is a 'de'-word, so the adjective always gets '-e': 'een fantastische film'." },
+          { id: "5.5_opd4_3", type: "multiple_choice", question: "3. Je hebt een _________ bril! (bril = de-woord)", options: ["leuk", "leuke"], correctAnswer: "leuke", explanationTr: "'De bril' bir 'de'-kelimesidir; bu nedenle 'een' olsa bile sıfat '-e' alır: 'een leuke bril'.", explanationEn: "'Bril' is a 'de'-word, so the adjective takes '-e': 'een leuke bril'." },
+          { id: "5.5_opd4_4", type: "multiple_choice", question: "4. Tot maandag! _________ weekend. (weekend = het-woord, geen artikel/no article)", options: ["Prettig", "Prettige"], correctAnswer: "Prettig", explanationTr: "'Het weekend' tekil bir 'het'-kelimesidir ve önünde hiçbir artikel yoktur ('geen artikel'). Tekil 'het'-kelimeleri artikelsizken de '-e' almaz: 'Prettig weekend'.", explanationEn: "'Weekend' is a singular 'het'-word with no article, so the adjective takes NO '-e': 'Prettig weekend'." },
+          { id: "5.5_opd4_5", type: "multiple_choice", question: "5. Ha, een _________ kopje koffie! (kopje = het-woord (diminutief))", options: ["lekker", "lekkere"], correctAnswer: "lekker", explanationTr: "Tüm küçültme kelimeleri ('het kopje') 'het'-kelimesidir. Önünde 'een' olduğu için sıfat '-e' almaz: 'een lekker kopje koffie'.", explanationEn: "Diminutives ('het kopje') are 'het'-words. After 'een', the adjective takes NO '-e': 'een lekker kopje koffie'." },
+          { id: "5.5_opd4_6", type: "multiple_choice", question: "6. _________ koffie, heerlijk! (koffie = de-woord)", options: ["Vers", "Verse"], correctAnswer: "Verse", explanationTr: "'De koffie' bir 'de'-kelimesidir; önünde artikel olmasa bile 'de'-kelimesi önünde sıfat '-e' alır: 'Verse koffie'.", explanationEn: "'Koffie' is a 'de'-word, so even without an article the adjective takes '-e': 'Verse koffie'." },
+          { id: "5.5_opd4_7", type: "multiple_choice", question: "7. Irene heeft een _________ achternaam. (achternaam = de-woord)", options: ["Arabisch", "Arabische"], correctAnswer: "Arabische", explanationTr: "'De achternaam' bir 'de'-kelimesidir, bu yüzden sıfat '-e' eki alır: 'een Arabische achternaam'.", explanationEn: "'Achternaam' is a 'de'-word, so the adjective gets '-e': 'een Arabische achternaam'." },
+          { id: "5.5_opd4_8", type: "multiple_choice", question: "8. Hans komt uit een _________ gezin. (gezin = het-woord)", options: ["groot", "grote"], correctAnswer: "groot", explanationTr: "'Het gezin' tekil bir 'het'-kelimesidir ve önünde 'een' vardır; bu nedenle sıfata '-e' gelmez: 'een groot gezin'.", explanationEn: "'Gezin' is a singular 'het'-word after 'een', so NO '-e' is added: 'een groot gezin'." },
+          { id: "5.5_opd4_9", type: "multiple_choice", question: "9. We hebben _________ tomaten. (meervoud / plural)", options: ["mooi", "mooie"], correctAnswer: "mooie", explanationTr: "'Tomaten' çoğul bir isimdir. Tüm çoğul isimlerden önce gelen sıfatlar her zaman '-e' alır: 'mooie tomaten'.", explanationEn: "'Tomaten' is plural, and adjectives before plural nouns always take '-e': 'mooie tomaten'." },
+          { id: "5.5_opd4_10", type: "multiple_choice", question: "10. Jorn heeft een _________ moeder en een Amerikaanse vader. (moeder = de-woord)", options: ["Nederlands", "Nederlandse"], correctAnswer: "Nederlandse", explanationTr: "'De moeder' bir 'de'-kelimesidir; bu nedenle sıfat '-e' alır: 'een Nederlandse moeder'.", explanationEn: "'Moeder' is a 'de'-word, so the adjective gets '-e': 'een Nederlandse moeder'." },
+          { id: "5.5_opd4_11", type: "multiple_choice", question: "11. Hier hebben ze _________, vers fruit. (fruit = het-woord, geen artikel)", options: ["mooi", "mooie"], correctAnswer: "mooi", explanationTr: "'Het fruit' tekil bir 'het'-kelimesidir ve önünde artikel yoktur; bu nedenle sıfat eksiz kalır: 'mooi, vers fruit'.", explanationEn: "'Fruit' is a singular 'het'-word without an article, so the adjective takes NO '-e': 'mooi, vers fruit'." },
+          { id: "5.5_opd4_12", type: "multiple_choice", question: "12. In deze straat zijn veel _________ cafés. (meervoud / plural)", options: ["leuk", "leuke"], correctAnswer: "leuke", explanationTr: "'Cafés' çoğul bir isimdir; çoğullardan önce sıfat her zaman '-e' alır: 'veel leuke cafés'.", explanationEn: "'Cafés' is plural, so the adjective must take '-e': 'veel leuke cafés'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen (Pedagogisch): Adjectief Uitzonderingen",
+        instruction: "Slimme Oefeningen (Pedagogisch): Adjectief Uitzonderingen", instructionTr: "Akıllı Alıştırmalar: Sıfat Çekimi İstisnaları", instructionEn: "Smart Exercises: Adjective Inflection Rules",
         isExtra: true,
         questions: [
-          { id: "5.5_smart_1", type: "multiple_choice", question: "Waarom zeg je 'een klein huis' en NIET 'een kleine huis'?", options: ["Omdat huis een de-woord is.", "Omdat huis meervoud is.", "Omdat huis een het-woord is, en bij 'een' krijgt het geen -e."], correctAnswer: "Omdat huis een het-woord is, en bij 'een' krijgt het geen -e." },
-          { id: "5.5_smart_2", type: "fill_in", question: "Vul in (mooi): Ik koop een ________ auto (de auto).", correctAnswer: "mooie" }
+          { id: "5.5_smart_1", type: "multiple_choice", question: "Waarom zeg je 'een klein huis' en NIET 'een kleine huis'?", options: ["Omdat huis een de-woord is.", "Omdat huis meervoud is.", "Omdat huis een het-woord is, en bij 'een' krijgt het geen -e."], correctAnswer: "Omdat huis een het-woord is, en bij 'een' krijgt het geen -e.", explanationTr: "Hollandaca sıfat kuralı: Sıfat tekil bir 'het'-kelimesinin ('het huis') önüne 'een' ile (veya artikelsiz) geldiğinde '-e' almaz -> 'een klein huis' ('het kleine huis' ise 'het' olduğu için '-e' alır).", explanationEn: "Because 'huis' is a singular 'het'-word, after 'een' the adjective drops '-e': 'een klein huis'." },
+          { id: "5.5_smart_2", type: "fill_in", question: "Vul in (mooi): Ik koop een ________ auto (de auto).", correctAnswer: "mooie", hintTr: "'auto' bir 'de'-kelimesi ('de auto') olduğu için 'mooi' sıfatına '-e' eklenir mi?", hintEn: "'Auto' is a 'de'-word ('de auto'): add '-e' to 'mooi'.", explanationTr: "'Auto' bir 'de'-kelimesi olduğu için 'een' ile bile kullanılsa sıfat '-e' alır: 'een mooie auto'.", explanationEn: "'Auto' is a 'de'-word, so the adjective takes '-e' even after 'een': 'een mooie auto'." }
         ]
       }
     ]
@@ -488,27 +532,27 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 7: Maak het gesprek bij de groenteboer compleet. (Complete the conversation at the greengrocer.)",
+        instruction: "Opdracht 7: Maak het gesprek bij de groenteboer compleet. (Complete the conversation at the greengrocer.)", instructionTr: "Alıştırma 7: Manav tezgahındaki alışveriş konuşmasını uygun kelimelerle tamamla.", instructionEn: "Exercise 7: Complete the shopping conversation at the greengrocer.",
         isExtra: false,
         questions: [
-          { id: "5.6_opd7_1", type: "fill_in", question: "Groenteboer: Wie is er aan ________?", correctAnswer: "de beurt" },
-          { id: "5.6_opd7_2", type: "fill_in", question: "Klant: Ik. / Groenteboer: ________ het maar.", correctAnswer: "Zeg" },
-          { id: "5.6_opd7_3", type: "fill_in", question: "Klant: Ik wil graag twee komkommers. En een bloemkool. / Groenteboer: Natuurlijk! Grote of kleine? / Klant: Kleine. En ________ die maar.", correctAnswer: "doe" },
-          { id: "5.6_opd7_4", type: "fill_in", question: "Groenteboer: ________ was het?", correctAnswer: "Dat" },
-          { id: "5.6_opd7_5", type: "fill_in", question: "Klant: Nee, ik wil ________ een bakje champignons.", correctAnswer: "ook nog" },
-          { id: "5.6_opd7_6", type: "fill_in", question: "Groenteboer: Alstublieft. Verder ________ iets?", correctAnswer: "nog" },
-          { id: "5.6_opd7_7", type: "fill_in", question: "Klant: Nee, ________ was het.", correctAnswer: "dat" },
-          { id: "5.6_opd7_8", type: "fill_in", question: "Groenteboer: (de klant geeft €50,-) Hebt u ________ twintig cent bij?", correctAnswer: "er" },
-          { id: "5.6_opd7_9", type: "fill_in", question: "Klant: Nee, sorry. / Groenteboer: Hebt u een ________?", correctAnswer: "tasje" },
-          { id: "5.6_opd7_10", type: "fill_in", question: "Klant: Ja, alstublieft. / Groenteboer: Prettig weekend. / Klant: ________.", correctAnswer: "Hetzelfde" }
+          { id: "5.6_opd7_1", type: "fill_in", question: "Groenteboer: Wie is er aan ________?", correctAnswer: "de beurt", hintTr: "Tezgahtaki 'Sıra kimde?' sorusunu ('Wie is er aan ...?') tamamlayan 2 kelime.", hintEn: "Two-word phrase completing 'Who is next?' ('Wie is er aan ...?').", explanationTr: "Pazarda veya dükkanda satıcının sorduğu 'Sıra kimde?' sorusu 'Wie is er aan de beurt?' kalıbıyla kurulur.", explanationEn: "'Who is next?' at a counter or market stall is the fixed expression 'Wie is er aan de beurt?'." },
+          { id: "5.6_opd7_2", type: "fill_in", question: "Klant: Ik. / Groenteboer: ________ het maar.", correctAnswer: "Zeg", hintTr: "'Buyurun, söyleyin' anlamında '... het maar' kalıbını başlatan fiil (büyük harfle).", hintEn: "Imperative verb starting 'Zeg het maar' ('Go ahead / What can I get you?'), capitalized.", explanationTr: "Satıcı müşteriye 'Buyurun, ne arzu edersiniz?' anlamında 'Zeg het maar.' der.", explanationEn: "The vendor invites the order with 'Zeg het maar.' ('Go ahead / Tell me')." },
+          { id: "5.6_opd7_3", type: "fill_in", question: "Klant: Ik wil graag twee komkommers. En een bloemkool. / Groenteboer: Natuurlijk! Grote of kleine? / Klant: Kleine. / Groenteboer: Drie voor twee euro. / Klant: ________ die maar.", correctAnswer: "Doe", hintTr: "'... die maar' ('Onları verin / Onlardan olsun') kalıbını başlatan fiil (büyük harfle).", hintEn: "Imperative verb in '... die maar' ('I'll take those / Make it those'), capitalized.", explanationTr: "Müşteri küçük karnabaharlardan üç tanesini seçerken 'Doe die maar.' (Onları verin / Onlardan alayım.) der.", explanationEn: "To pick an offered item, say 'Doe die maar.' (I'll take those)." },
+          { id: "5.6_opd7_4", type: "fill_in", question: "Groenteboer: ________ was het?", correctAnswer: "Dat", hintTr: "'Hepsi bu kadar mıydı?' sorusunu ('... was het?') başlatan işaret zamiri (büyük harfle).", hintEn: "Demonstrative pronoun starting '... was het?' ('Was that everything?'), capitalized.", explanationTr: "Satıcının 'Bu kadar mıydı?' sorusu 'Dat was het?' şeklindedir.", explanationEn: "The vendor checks if you are done by asking 'Dat was het?'." },
+          { id: "5.6_opd7_5", type: "fill_in", question: "Klant: Nee, ik wil ________ een bakje champignons.", correctAnswer: "ook nog", acceptedAnswers: ["ook nog", "nog"], hintTr: "'bir de / ayrıca ... daha istiyorum' anlamındaki ifade (2 kelime: 'ook ...' veya 1 kelime).", hintEn: "Phrase meaning 'also / in addition' ('ik wil ... een bakje champignons').", explanationTr: "Alışverişe ekleme yaparken 'ik wil ook nog een bakje champignons' (bir kap da mantar istiyorum) denir.", explanationEn: "To add another item to your order, say 'ik wil ook nog...' (or 'nog')." },
+          { id: "5.6_opd7_6", type: "fill_in", question: "Groenteboer: Alstublieft. Verder ________ iets?", correctAnswer: "nog", hintTr: "'Başka bir şey var mı?' ('Verder ... iets?') sorusunu tamamlayan kelime.", hintEn: "Adverb completing 'Verder ... iets?' ('Anything else?').", explanationTr: "Satıcının 'Başka bir şey ister misiniz?' sorusu 'Verder nog iets?' kalıbıyla sorulur.", explanationEn: "'Anything else?' is commonly asked as 'Verder nog iets?'." },
+          { id: "5.6_opd7_7", type: "fill_in", question: "Klant: Nee, ________ was het.", correctAnswer: "dat", hintTr: "'Hayır, hepsi bu kadardı' ('Nee, ... was het.') ifadesini tamamlayan işaret zamiri.", hintEn: "Demonstrative pronoun in 'Nee, ... was het.' ('No, that was all.').", explanationTr: "Alışverişi bitirirken 'Nee, dat was het.' (Hayır, hepsi bu kadardı.) denir.", explanationEn: "To confirm you're finished ordering, say 'Nee, dat was het.'." },
+          { id: "5.6_opd7_8", type: "fill_in", question: "Groenteboer: (de klant geeft €50,-) Hebt u ________ twintig cent bij?", correctAnswer: "er", hintTr: "'Yanında 20 sent bozukluğun var mı?' ('Hebt u ... twintig cent bij?') kalıbındaki kısa sözcük.", hintEn: "Short word in 'Hebt u ... twintig cent bij?' ('Do you happen to have 20 cents with it?').", explanationTr: "Satıcı para üstünü kolay verebilmek için bozuk para sorarken 'Hebt u er twintig cent bij?' kalıbını kullanır ('er...bij' = bunun yanında).", explanationEn: "'Hebt u er twintig cent bij?' asks if you have 20 cents to add so change is easier ('er' refers to the payment)." },
+          { id: "5.6_opd7_9", type: "fill_in", question: "Klant: Nee, sorry. / Groenteboer: Hebt u het niet ________? (smaller change)", correctAnswer: "kleiner", hintTr: "'klein' (küçük) sıfatının karşılaştırma hali ('daha küçük banknot / bozuk').", hintEn: "Comparative form of 'klein' (meaning 'smaller' bills/change).", explanationTr: "Büyük banknot yerine daha küçük para sorarken 'klein' sıfatının karşılaştırma hali 'kleiner' kullanılır: 'Hebt u het niet kleiner?'", explanationEn: "'Do you have smaller bills/change?' uses the comparative 'kleiner': 'Hebt u het niet kleiner?'." },
+          { id: "5.6_opd7_10", type: "fill_in", question: "Klant: Ja, alstublieft. / Groenteboer: Prettig weekend. / Klant: ________.", correctAnswer: "Hetzelfde", hintTr: "'İyi hafta sonları!' dileğine 'Size de / Aynen!' diye karşılık veren tek kelime (büyük harfle).", hintEn: "Single Dutch word meaning 'Same to you!' (capitalized).", explanationTr: "'Prettig weekend' gibi iyi dileklere 'Hetzelfde!' (Size de / Aynı şekilde!) diyerek karşılık verilir.", explanationEn: "'Hetzelfde' means 'Same to you' in response to wishes like 'Prettig weekend'." }
         ]
       },
       {
-        instruction: "Slimme Oefeningen: Prijzen en Afrekenen op de markt",
+        instruction: "Slimme Oefeningen: Prijzen en Afrekenen op de markt", instructionTr: "Akıllı Alıştırmalar: Pazardaki Fiyatlar ve Ödeme", instructionEn: "Smart Exercises: Market Prices & Paying",
         isExtra: true,
         questions: [
-          { id: "5.6_smart_1", type: "fill_in", question: "Vertaal de vraag: 'Ne kadar tutuyor? / Fiyatı ne kadar?' (How much does it cost?) -> Hoeveel ________ het?", correctAnswer: "kost" },
-          { id: "5.6_smart_2", type: "multiple_choice", question: "De groenteboer vraagt: 'Hebt u er twintig cent bij?'. Waarom vraagt hij dat?", options: ["Omdat de groente duurder is geworden.", "Om gemakkelijk wisselgeld terug te kunnen geven.", "Omdat pinnen verboden is."], correctAnswer: "Om gemakkelijk wisselgeld terug te kunnen geven." }
+          { id: "5.6_smart_1", type: "fill_in", question: "Vertaal de vraag: 'Ne kadar tutuyor? / Fiyatı ne kadar?' (How much does it cost?) -> Hoeveel ________ het?", correctAnswer: "kost", hintTr: "'kosten' (mal olmak / tutmak) fiilinin 3. tekil şahıs ('het') çekimi.", hintEn: "Present tense of 'kosten' (to cost) for 'het'.", explanationTr: "'Fiyatı ne kadar?' sorusu 'Hoeveel kost het?' (veya 'Wat kost het?') şeklinde sorulur.", explanationEn: "'How much does it cost?' is 'Hoeveel kost het?'." },
+          { id: "5.6_smart_2", type: "multiple_choice", question: "De groenteboer vraagt: 'Hebt u er twintig cent bij?'. Waarom vraagt hij dat?", options: ["Omdat de groente duurder is geworden.", "Om gemakkelijk wisselgeld terug te kunnen geven.", "Omdat pinnen verboden is."], correctAnswer: "Om gemakkelijk wisselgeld terug te kunnen geven.", explanationTr: "Satıcı bozuk para eklemenizi istediğinde amacı para üstünü ('wisselgeld') tam ve kolay bir şekilde geri verebilmektir.", explanationEn: "Vendors ask for extra cents so they can give back clean, easy change ('wisselgeld')." }
         ]
       }
     ]
@@ -581,15 +625,15 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht: Maak de imperatief vriendelijk (Make the imperative polite)",
+        instruction: "Opdracht: Maak de imperatief vriendelijk (Make the imperative polite)", instructionTr: "Alıştırma: Emir kipini (imperatief) tanıyıp 'maar, even, eens' ile kibar hale getir.", instructionEn: "Exercise: Form and soften the imperative politely.",
         isExtra: false,
         questions: [
-          { id: "5.8_smart_1", type: "multiple_choice", question: "Hoe maak je een commando/imperatief vriendelijk (kibar / polite)?", options: ["Je gebruikt het hele werkwoord.", "Je gebruikt woorden zoals 'maar', 'even' of 'eens'.", "Je zegt altijd 'alstublieft' twee keer."], correctAnswer: "Je gebruikt woorden zoals 'maar', 'even' of 'eens'." },
-          { id: "5.8_smart_2", type: "multiple_choice", question: "De groenteboer kijkt je vriendelijk aan en vraagt wat je wilt. Wat zegt hij?", options: ["Zeg het maar!", "Zeg jij!", "U zegt nu!"], correctAnswer: "Zeg het maar!" },
-          { id: "5.8_smart_3", type: "fill_in", question: "Maak de zin vriendelijk: 'Kom ________ binnen.' (İçeri gelin buyrun / Come right in).", correctAnswer: "maar" },
-          { id: "5.8_smart_4", type: "multiple_choice", question: "Wat is de imperatief (emir kipi) van het werkwoord 'luisteren'?", options: ["Luister goed!", "Luistert u!", "Luisteren!", "Je luistert!"], correctAnswer: "Luister goed!" },
-          { id: "5.8_smart_5", type: "multiple_choice", question: "De dokter onderzoekt je en zegt: '________ rustig adem!'", options: ["Haal", "Ademt", "Ademen", "Ademden"], correctAnswer: "Haal" },
-          { id: "5.8_smart_6", type: "multiple_choice", question: "Waarom voegt men woorden zoals 'maar', 'even' of 'eens' toe aan een imperatief?", options: ["Om de instructie vriendelijker en minder bevelend te maken", "Omdat het grammaticaal verplicht is in het meervoud", "Om te laten zien dat het gisteren gebeurde", "Om er een vraagzin van te maken"], correctAnswer: "Om de instructie vriendelijker en minder bevelend te maken" }
+          { id: "5.8_smart_1", type: "multiple_choice", question: "Hoe maak je een commando/imperatief vriendelijk (kibar / polite)?", options: ["Je gebruikt het hele werkwoord.", "Je gebruikt woorden zoals 'maar', 'even' of 'eens'.", "Je zegt altijd 'alstublieft' twee keer."], correctAnswer: "Je gebruikt woorden zoals 'maar', 'even' of 'eens'.", explanationTr: "Hollandaca'da emir kipi (imperatief) sert duyulmasın diye cümleye 'maar', 'even' veya 'eens' gibi yumuşatıcı sözcükler eklenir (ör. 'Kom maar binnen').", explanationEn: "Adding softening particles like 'maar', 'even', or 'eens' makes a Dutch imperative sound friendly and polite." },
+          { id: "5.8_smart_2", type: "multiple_choice", question: "De groenteboer kijkt je vriendelijk aan en vraagt wat je wilt. Wat zegt hij?", options: ["Zeg het maar!", "Zeg jij!", "U zegt nu!"], correctAnswer: "Zeg het maar!", explanationTr: "Manav nazikçe 'Buyurun söyleyin!' demek için 'Zeg het maar!' ifadesini kullanır.", explanationEn: "'Zeg het maar!' is the polite, friendly imperative a vendor uses to invite your order." },
+          { id: "5.8_smart_3", type: "fill_in", question: "Maak de zin vriendelijk: 'Kom ________ binnen.' (İçeri gelin buyrun / Come right in).", correctAnswer: "maar", hintTr: "Emir kipini yumuşatan 'buyurun / rahatça' anlamındaki kısa sözcük ('Kom ... binnen').", hintEn: "Softening particle in 'Kom ... binnen' ('Come right in').", explanationTr: "'Kom maar binnen' (Buyurun içeri girin) ifadesinde 'maar' emri nazik bir davete dönüştürür.", explanationEn: "Adding 'maar' turns 'Kom binnen' into a warm, polite invitation: 'Kom maar binnen'." },
+          { id: "5.8_smart_4", type: "multiple_choice", question: "Wat is de imperatief (emir kipi) van het werkwoord 'luisteren'?", options: ["Luister goed!", "Luistert u!", "Luisteren!", "Je luistert!"], correctAnswer: "Luister goed!", explanationTr: "Emir kipi (imperatief) fiilin yalın köküdür: 'luisteren' -> 'Luister!' ('Luister goed!').", explanationEn: "The imperative is simply the verb stem: 'luisteren' -> 'Luister!' ('Luister goed!')." },
+          { id: "5.8_smart_5", type: "multiple_choice", question: "De dokter onderzoekt je en zegt: '________ rustig adem!'", options: ["Haal", "Ademt", "Ademen", "Ademden"], correctAnswer: "Haal", explanationTr: "Doktorun söylediği 'Sakin nefes alın!' cümlesi ayrılabilir 'ademhalen' fiilinin emir kipiyle kurulur: 'Haal rustig adem!'", explanationEn: "'Haal rustig adem!' uses the imperative stem of the separable verb 'ademhalen' ('Haal ... adem')." },
+          { id: "5.8_smart_6", type: "multiple_choice", question: "Waarom voegt men woorden zoals 'maar', 'even' of 'eens' toe aan een imperatief?", options: ["Om de instructie vriendelijker en minder bevelend te maken", "Omdat het grammaticaal verplicht is in het meervoud", "Om te laten zien dat het gisteren gebeurde", "Om er een vraagzin van te maken"], correctAnswer: "Om de instructie vriendelijker en minder bevelend te maken", explanationTr: "Emir cümlelerine 'maar', 'even' veya 'eens' eklenmesi direktifi daha nazik ve daha az emredici ('vriendelijker en minder bevelend') hale getirir.", explanationEn: "Particles like 'maar', 'even', and 'eens' soften the command so it sounds friendly rather than bossy." }
         ]
       }
     ]
@@ -603,20 +647,26 @@ export const chapter5Sections = [
       <>
         {lang === 'tr' ? (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Tekst: Stamppot Andijvie met Spekjes</h3>
-            <p className="text-sm text-slate-300">Hollanda'nın klasik kış yemeği *Stamppot*'un tarifini okuyoruz.</p>
-            <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
-              <li><strong>Ingrediënten:</strong> Aardappels, andijvie, spekjes, cherrytomaten, kaas in blokjes, melk, rookworst, boter, peper en zout.</li>
-              <li><strong>Bereiding:</strong> Schil de aardappels en kook ze in 20 minuten gaar. Maak de andijvie schoon en snijd de bladeren. Bak de spekjes. Stamp de aardappels tot puree. Voeg de andijvie, spekjes, kaas en tomaten toe.</li>
+            <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Tekst: Echte Hollandse winterkost (Stamppot Andijvie met Spekjes)</h3>
+            <p className="text-sm text-slate-300 mb-3"><em>Lekkere gerechten? De Universiteitskrant kijkt in studentenkeukens. Deze week: stamppot andijvie met spekjes. Eet smakelijk!</em></p>
+            <p className="text-xs text-slate-300 mb-3 bg-indigo-950/30 p-3 rounded-lg border border-indigo-500/20">
+              Kok van de avond is Tim (22), student aan de Hanzehogeschool, samen met studiegenoten Jorik (19) en Willard (21). Tim serveert in zijn kamer het hoofdgerecht. Op twee van de zes borden ligt een portie pasta, van gisteren. Met rookworst. Jorik en Willard houden niet zo van stamppot, wel van worst. Tim schilt twee kilo aardappels, voor de eerste keer in zijn leven. Tim en Jorik gaan morgen op studiereis naar Noorwegen. Het regent in Noorwegen en het is er koud. <em>'Brr, gauw nog maar een hap van de warme stamppot.'</em>
+            </p>
+            <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
+              <li><strong>Ingrediënten (voor zes personen):</strong> 2 kilo aardappels, 500 gram andijvie, 250 gram spekjes, 300 gram cherrytomaten, 300 gram kaas (in blokjes), 2 deciliter melk, 1 rookworst, boter, peper en zout.</li>
+              <li><strong>Bereiding:</strong> Schil de aardappels en kook ze in 20 minuten gaar. Maak de andijvie schoon en snijd de bladeren in reepjes. Bak de spekjes en snijd de tomaten in stukjes. Intussen de worst warm maken. Aardappels tot puree stampen, melk erdoor roeren. Voeg de andijvie, spekjes, kaas en tomaten toe. Op smaak brengen met zout en peper. Smakelijk eten!</li>
             </ul>
           </div>
         ) : (
           <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #6366f1', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Text: Real Dutch winter food</h3>
-            <p className="text-sm text-slate-300">We read the recipe for *Stamppot*, a classic Dutch winter dish.</p>
-            <ul className="text-sm text-slate-200 mt-2 list-disc pl-5">
-              <li><strong>Ingrediënten (Ingredients):</strong> Potatoes, endive, bacon, cherry tomatoes, diced cheese, milk, smoked sausage, butter, pepper, and salt.</li>
-              <li><strong>Bereiding (Preparation):</strong> Peel the potatoes and boil them until done in 20 minutes. Clean the endive and cut the leaves. Fry the bacon. Mash the potatoes into a puree. Add the endive, bacon, cheese, and tomatoes.</li>
+            <h3 style={{ margin: '0 0 10px 0', color: '#93c5fd' }}>📄 Text: Echte Hollandse winterkost (Real Dutch Winter Food)</h3>
+            <p className="text-sm text-slate-300 mb-3"><em>Lekkere gerechten? De Universiteitskrant kijkt in studentenkeukens. Deze week: stamppot andijvie met spekjes. Eet smakelijk!</em></p>
+            <p className="text-xs text-slate-300 mb-3 bg-indigo-950/30 p-3 rounded-lg border border-indigo-500/20">
+              Tonight's chef is Tim (22), a student at Hanzehogeschool, together with fellow students Jorik (19) and Willard (21). Tim serves the main course in his room. On two of the six plates is a portion of yesterday's pasta, with smoked sausage (rookworst). Jorik and Willard don't really like stamppot, though they do like sausage. Tim peels two kilos of potatoes for the first time in his life. Tomorrow Tim and Jorik are going on a study trip to Norway, where it is cold and raining. <em>'Brr, quickly another bite of the warm stamppot.'</em>
+            </p>
+            <ul className="text-sm text-slate-200 mt-2 list-disc pl-5 space-y-1">
+              <li><strong>Ingredients (for 6 people):</strong> 2 kilos of potatoes, 500 g endive, 250 g bacon cubes, 300 g cherry tomatoes, 300 g diced cheese, 2 dl milk, 1 smoked sausage (rookworst), butter, pepper, and salt.</li>
+              <li><strong>Preparation:</strong> Peel the potatoes and boil for 20 minutes until done. Clean the endive and cut the leaves into strips. Fry the bacon and cut the tomatoes into pieces. Meanwhile heat up the sausage. Mash the potatoes into a puree and stir in the milk. Add the endive, bacon, cheese, and tomatoes. Season with salt and pepper. Enjoy your meal!</li>
             </ul>
           </div>
         )}
@@ -624,14 +674,14 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Opdracht 12: Begrip van het recept (Tarif okuma anlama / Recipe reading comprehension).",
+        instruction: "Opdracht 12: Begrip van het recept (Tarif okuma anlama / Recipe reading comprehension).", instructionTr: "Alıştırma 12: Hollanda yemek tarifi metnine göre soruları yanıtla.", instructionEn: "Exercise 12: Answer the reading comprehension questions about the recipe.",
         isExtra: false,
         questions: [
-          { id: "5.9_opd12_1", type: "multiple_choice", question: "Je maakt stamppot andijvie. Hoelang duurt dit ongeveer (koken, bakken, stampen)?", options: ["3 kwartier (45 dk)", "20 minuten", "2 uur", "10 minuten"], correctAnswer: "3 kwartier (45 dk)" },
-          { id: "5.9_opd12_2", type: "multiple_choice", question: "Wat is het hoofdingrediënt van een traditionele Nederlandse stamppot?", options: ["Gekookte en gestampte aardappelen met groenten", "Rijst met zoetzure groenten", "Pasta met room en spekjes", "Gebakken brood met beleg"], correctAnswer: "Gekookte en gestampte aardappelen met groenten" },
-          { id: "5.9_opd12_3", type: "multiple_choice", question: "Welk vleesproduct hoort traditioneel bij een Hollandse boerenkoolstamppot?", options: ["Rookworst (gerookte worst)", "Kebab", "Biefstuk", "Kipfilet"], correctAnswer: "Rookworst (gerookte worst)" },
-          { id: "5.9_opd12_4", type: "multiple_choice", question: "Wat voor soort gerecht is 'snert' in Nederland?", options: ["Dikke Hollandse erwtensoep (bezelye çorbası)", "Een zoet dessert met ijs", "Een hartige pannenkoek", "Koude pastasalade"], correctAnswer: "Dikke Hollandse erwtensoep (bezelye çorbası)" },
-          { id: "5.9_opd12_5", type: "multiple_choice", question: "Wat betekent het werkwoord 'stampen' bij het bereiden van stamppot?", options: ["Aardappelen met een stamper fijnmaken tot puree", "Groenten in kleine blokjes snijden", "Vlees op hoog vuur braden", "Water laten koken"], correctAnswer: "Aardappelen met een stamper fijnmaken tot puree" }
+          { id: "5.9_opd12_1", type: "multiple_choice", question: "Je maakt stamppot andijvie. Hoelang duurt dit ongeveer (koken, bakken, stampen)?", options: ["3 kwartier (45 minuten)", "20 minuten", "2 uur", "10 minuten"], correctAnswer: "3 kwartier (45 minuten)", explanationTr: "5.8 metnindeki tarife göre stamppot andijvie hazırlaması (pişirme, kızartma ve ezme dahil) yaklaşık 3 çeyrek saat yani 45 dakika ('3 kwartier / 45 minuten') sürer.", explanationEn: "According to the recipe in 5.8, making stamppot andijvie takes about 45 minutes ('3 kwartier')." },
+          { id: "5.9_opd12_2", type: "multiple_choice", question: "Wat is het hoofdingrediënt van een traditionele Nederlandse stamppot?", options: ["Gekookte en gestampte aardappelen met groenten", "Rijst met zoetzure groenten", "Pasta met room en spekjes", "Gebakken brood met beleg"], correctAnswer: "Gekookte en gestampte aardappelen met groenten", explanationTr: "Geleneksel Hollanda stamppot yemeğinin temel malzemesi haşlanıp ezilmiş patates ve sebzelerdir ('Gekookte en gestampte aardappelen met groenten').", explanationEn: "Traditional Dutch stamppot consists of boiled and mashed potatoes mixed with vegetables." },
+          { id: "5.9_opd12_3", type: "multiple_choice", question: "Welk vleesproduct hoort traditioneel bij een Hollandse boerenkoolstamppot?", options: ["Rookworst (gerookte worst)", "Kebab", "Biefstuk", "Kipfilet"], correctAnswer: "Rookworst (gerookte worst)", explanationTr: "Kıvırcık lahanalı stamppot ('boerenkoolstamppot') geleneksel olarak tütsülenmiş Hollanda sosisi olan 'rookworst' ile servis edilir.", explanationEn: "'Boerenkoolstamppot' is traditionally served with smoked sausage ('rookworst')." },
+          { id: "5.9_opd12_4", type: "multiple_choice", question: "Wat voor soort gerecht is 'snert' in Nederland?", options: ["Dikke Hollandse erwtensoep", "Een zoet dessert met ijs", "Een hartige pannenkoek", "Koude pastasalade"], correctAnswer: "Dikke Hollandse erwtensoep", explanationTr: "'Snert' Hollanda kış mutfağının meşhur koyu kıvamlı bezelye çorbasıdır ('Dikke Hollandse erwtensoep').", explanationEn: "'Snert' is the Dutch name for a thick traditional pea soup ('erwtensoep')." },
+          { id: "5.9_opd12_5", type: "multiple_choice", question: "Wat betekent het werkwoord 'stampen' bij het bereiden van stamppot?", options: ["Aardappelen met een stamper fijnmaken tot puree", "Groenten in kleine blokjes snijden", "Vlees op hoog vuur braden", "Water laten koken"], correctAnswer: "Aardappelen met een stamper fijnmaken tot puree", explanationTr: "'Stampen' haşlanmış patatesleri bir eziciyle ('stamper') püre haline getirmek anlamına gelir.", explanationEn: "'Stampen' means mashing potatoes into a puree with a potato masher ('stamper')." }
         ]
       }
     ]
@@ -646,8 +696,13 @@ export const chapter5Sections = [
         {lang === 'tr' ? (
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: u – uu</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 15 & 16:</strong> Hollandacada kısa 'u' (örn: dus, cursus, lukken, zus) ile uzun 'uu' (örn: uur, buurman, minuut, natuur) sesi arasında çok büyük bir fark vardır.</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Zinsaccent (Opd. 14) &amp; u – uu (Opd. 15–16)</h3>
+              <p className="text-sm text-slate-300"><strong>Opdracht 14 (Zinsaccent):</strong> Cevaptaki yeni/zıt bilgi vurgulanır: <em>Kosten de komkommers 3 euro? ➔ Nee, de <strong>tomaten</strong> kosten 3 euro. / Is het € 8,60? ➔ Nee, het is € <strong>8,50</strong>. / Anders nog iets? ➔ Nee, anders <strong>niets</strong>.</em></p>
+              <p className="text-sm text-slate-300 mt-2"><strong>Opdracht 15 &amp; 16 (u – uu):</strong> Kısa 'u' ile uzun 'uu' sesi arasında çok büyük fark vardır:</p>
+              <ul className="text-xs text-slate-300 list-disc pl-5 mt-1 space-y-1">
+                <li><strong>Kısa 'u':</strong> <em>dus, cursus, lukken, zus, augustus, hun, jullie, kunnen, lukt, zullen</em>.</li>
+                <li><strong>Uzun 'uu':</strong> <em>buurman, minuut, uur, nu, buren, u, alstublieft, uw</em>.</li>
+              </ul>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
@@ -663,8 +718,13 @@ export const chapter5Sections = [
         ) : (
           <>
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #f43f5e', marginBottom: '20px' }}>
-              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: u – uu (Pronunciation)</h3>
-              <p className="text-sm text-slate-300"><strong>Opdracht 15 & 16:</strong> In Dutch, there is a huge difference between a short 'u' (ex: dus, cursus, lukken, zus) and a long 'uu' sound (ex: uur, buurman, minuut, natuur).</p>
+              <h3 style={{ margin: '0 0 10px 0', color: '#fb7185' }}>🗣️ Uitspraak: Zinsaccent (Opd. 14) &amp; u – uu (Opd. 15–16)</h3>
+              <p className="text-sm text-slate-300"><strong>Opdracht 14 (Sentence Stress):</strong> New/contrasting info is stressed: <em>Kosten de komkommers 3 euro? ➔ Nee, de <strong>tomaten</strong> kosten 3 euro. / Is het € 8,60? ➔ Nee, het is € <strong>8,50</strong>. / Anders nog iets? ➔ Nee, anders <strong>niets</strong>.</em></p>
+              <p className="text-sm text-slate-300 mt-2"><strong>Opdracht 15 &amp; 16 (u – uu):</strong> In Dutch, there is a huge difference between a short 'u' and a long 'uu' sound:</p>
+              <ul className="text-xs text-slate-300 list-disc pl-5 mt-1 space-y-1">
+                <li><strong>Short 'u':</strong> <em>dus, cursus, lukken, zus, augustus, hun, jullie, kunnen, lukt, zullen</em>.</li>
+                <li><strong>Long 'uu':</strong> <em>buurman, minuut, uur, nu, buren, u, alstublieft, uw</em>.</li>
+              </ul>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #3b82f6', marginBottom: '20px' }}>
@@ -682,15 +742,15 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "Slimme Oefeningen (Smart Exercises): Uitspraak en Cultuur",
+        instruction: "Slimme Oefeningen (Smart Exercises): Uitspraak en Cultuur", instructionTr: "Akıllı Alıştırmalar: Telaffuz ('u' / 'uu'), Ölçü Birimleri ve Yemek Kültürü", instructionEn: "Smart Exercises: Pronunciation, Market Weights & Food Culture",
         isExtra: true,
         questions: [
-          { id: "5.10_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'uu' klank?", options: ["cursus", "buurman", "lukken"], correctAnswer: "buurman" },
-          { id: "5.10_smart_2", type: "multiple_choice", question: "Hoe laat eten de meeste Nederlanders hun avondeten?", options: ["Rond 18.00 uur", "Rond 20.00 uur", "Rond 22.00 uur"], correctAnswer: "Rond 18.00 uur" },
-          { id: "5.10_smart_3", type: "multiple_choice", question: "Wat eten Nederlanders vaak tijdens de lunch?", options: ["Boterhammen (sandviç/ekmek)", "Een uitgebreide warme maaltijd (bijv. pasta)", "Alleen een appel", "Drie gangen met soep"], correctAnswer: "Boterhammen (sandviç/ekmek)" },
-          { id: "5.10_smart_4", type: "multiple_choice", question: "Hoeveel gram is 'een pond' op de Nederlandse weekmarkt?", options: ["500 gram", "250 gram", "1000 gram", "100 gram"], correctAnswer: "500 gram" },
-          { id: "5.10_smart_5", type: "multiple_choice", question: "Hoeveel gram is 'een ons' kaas of vleeswaren?", options: ["100 gram", "50 gram", "200 gram", "500 gram"], correctAnswer: "100 gram" },
-          { id: "5.10_smart_6", type: "multiple_choice", question: "Wat betekent het typisch Nederlandse handgebaar 'wapperen' (el sallamak) na of tijdens het eten?", options: ["Het eten smaakt heerlijk / lekker!", "Het eten is koud geworden.", "De ober moet direct de rekening brengen.", "Ik heb te veel gegeten."], correctAnswer: "Het eten smaakt heerlijk / lekker!" }
+          { id: "5.10_smart_1", type: "multiple_choice", question: "Welk woord heeft een LANGE 'uu' klank?", options: ["cursus", "buurman", "lukken"], correctAnswer: "buurman", explanationTr: "'Buurman' kelimesinde çift 'uu' bulunduğu için uzun 'uu' sesi çıkar. 'Cursus' ve 'lukken' kısa 'u' sesi taşır.", explanationEn: "'Buurman' has double 'uu', giving a long 'uu' sound. 'Cursus' and 'lukken' have short 'u' in closed syllables." },
+          { id: "5.10_smart_2", type: "multiple_choice", question: "Hoe laat eten de meeste Nederlanders hun avondeten?", options: ["Rond 18.00 uur", "Rond 20.00 uur", "Rond 22.00 uur"], correctAnswer: "Rond 18.00 uur", explanationTr: "Hollanda'da çoğu insan akşam yemeğini Türkiye'ye kıyasla oldukça erken, genellikle saat 18:00 civarında ('Rond 18.00 uur') yer.", explanationEn: "Most Dutch households eat dinner around 18:00 ('Rond 18.00 uur')." },
+          { id: "5.10_smart_3", type: "multiple_choice", question: "Wat eten Nederlanders vaak tijdens de lunch?", options: ["Boterhammen met kaas of vleeswaren", "Een uitgebreide warme maaltijd (bijv. pasta)", "Alleen een appel", "Drie gangen met soep"], correctAnswer: "Boterhammen met kaas of vleeswaren", explanationTr: "Hollanda'da tipik öğle yemeği ('lunch') sıcak yemek yerine peynirli veya soğuk etli ekmek dilimleridir ('Boterhammen met kaas of vleeswaren').", explanationEn: "Dutch lunches typically consist of bread slices ('boterhammen') with cheese or cold cuts." },
+          { id: "5.10_smart_4", type: "multiple_choice", question: "Hoeveel gram is 'een pond' op de Nederlandse weekmarkt?", options: ["500 gram", "250 gram", "1000 gram", "100 gram"], correctAnswer: "500 gram", explanationTr: "Hollanda pazarlarında kullanılan geleneksel ağırlık birimi 'een pond' tam 500 grama (yarım kiloya) eşittir.", explanationEn: "At Dutch markets, 'een pond' equals 500 grams (half a kilo)." },
+          { id: "5.10_smart_5", type: "multiple_choice", question: "Hoeveel gram is 'een ons' kaas of vleeswaren?", options: ["100 gram", "50 gram", "200 gram", "500 gram"], correctAnswer: "100 gram", explanationTr: "Hollanda'da 'een ons' 100 gram anlamına gelir (peynir veya şarküteri alırken çok sık kullanılır).", explanationEn: "In the Netherlands, 'een ons' equals 100 grams (commonly used for cheese and cold cuts)." },
+          { id: "5.10_smart_6", type: "multiple_choice", question: "Wat betekent het typisch Nederlandse handgebaar 'wapperen' na of tijdens het eten?", options: ["Het eten smaakt heerlijk / lekker!", "Het eten is koud geworden.", "De ober moet direct de rekening brengen.", "Ik heb te veel gegeten."], correctAnswer: "Het eten smaakt heerlijk / lekker!", explanationTr: "Yemek yerken elini kulağın yanında sallama hareketi ('wapperen') Hollanda kültüründe yemeğin çok lezzetli olduğu ('Het eten smaakt heerlijk / lekker!') anlamına gelir.", explanationEn: "Waving a hand next to the ear ('wapperen') is a classic Dutch gesture meaning the food is delicious." }
         ]
       }
     ]
@@ -749,7 +809,7 @@ export const chapter5Sections = [
     },
     exerciseGroups: [
       {
-        instruction: "Deel 1: Direct Begrip & Boodschappen (1-7: Doğrudan Bilgi ve Alışveriş / Direct Facts)",
+        instruction: "Deel 1: Direct Begrip & Boodschappen (1-7: Doğrudan Bilgi ve Alışveriş / Direct Facts)", instructionTr: "Bölüm 1: Doğrudan Bilgi ve Alışveriş (1-7)", instructionEn: "Part 1: Direct Comprehension & Shopping (1-7)",
         isExtra: false,
         questions: [
           {
@@ -762,7 +822,7 @@ export const chapter5Sections = [
               "Op het Janskerkhof",
               "Op de Neude"
             ],
-            correctAnswer: "Op het plein Vredenburg"
+            correctAnswer: "Op het plein Vredenburg", explanationTr: "Metinde Edit ve Lucas'ın Utrecht'teki Vredenburg meydanındaki ('Op het plein Vredenburg') cumartesi pazarını ziyaret ettikleri yazar.", explanationEn: "The passage states Edit and Lucas visit the market on Vredenburg square in Utrecht."
           },
           {
             id: "reading_5_2",
@@ -774,7 +834,7 @@ export const chapter5Sections = [
               "Traditionele Nederlandse stamppot met verse boerenkool en rookworst",
               "Franse uiensoep met stokbrood"
             ],
-            correctAnswer: "Traditionele Nederlandse stamppot met verse boerenkool en rookworst"
+            correctAnswer: "Traditionele Nederlandse stamppot met verse boerenkool en rookworst", explanationTr: "Edit ve Lucas sınıf arkadaşları için akşam geleneksel Hollanda yemeği olan kıvırcık lahanalı stamppot ve rookworst pişirmeyi planlamaktadır.", explanationEn: "They plan to cook traditional Dutch 'stamppot' with kale ('boerenkool') and smoked sausage ('rookworst')."
           },
           {
             id: "reading_5_3",
@@ -786,7 +846,7 @@ export const chapter5Sections = [
               "Bloemkool, spinazie en prei",
               "Paprika's en champignons"
             ],
-            correctAnswer: "Aardappels, wortels, verse boerenkool en grote uien"
+            correctAnswer: "Aardappels, wortels, verse boerenkool en grote uien", explanationTr: "Sebze tezgahından patates, havuç, taze kıvırcık lahana ve büyük soğanlar ('Aardappels, wortels, verse boerenkool en grote uien') alırlar.", explanationEn: "At the vegetable stall they buy potatoes, carrots, fresh kale, and large onions."
           },
           {
             id: "reading_5_4",
@@ -798,7 +858,7 @@ export const chapter5Sections = [
               "Bananen en ananas",
               "Twee doosjes aardbeien"
             ],
-            correctAnswer: "Handsinaasappels en blauwe druiven"
+            correctAnswer: "Handsinaasappels en blauwe druiven", explanationTr: "Pazarcıdan meyve olarak portakal ve siyah/mavi üzüm ('Handsinaasappels en blauwe druiven') satın alırlar.", explanationEn: "They buy oranges ('handsinaasappels') and dark/blue grapes ('blauwe druiven')."
           },
           {
             id: "reading_5_5",
@@ -810,7 +870,7 @@ export const chapter5Sections = [
               "Griekse fetakaas",
               "Hüttenkäse"
             ],
-            correctAnswer: "Echte Hollandse oude boerenkaas"
+            correctAnswer: "Echte Hollandse oude boerenkaas", explanationTr: "Peynir tezgahında gerçek eski Hollanda çiftlik peyniri ('Echte Hollandse oude boerenkaas') tadarlar.", explanationEn: "At the cheese stall they taste authentic aged Dutch farmhouse cheese ('oude boerenkaas')."
           },
           {
             id: "reading_5_6",
@@ -822,7 +882,7 @@ export const chapter5Sections = [
               "Driehonderd gram (3 ons)",
               "Een hele kilo"
             ],
-            correctAnswer: "Driehonderd gram (3 ons)"
+            correctAnswer: "Driehonderd gram (3 ons)", explanationTr: "Sonunda eski peynirden 3 ons yani 300 gram ('Driehonderd gram / 3 ons') satın alırlar.", explanationEn: "They end up buying 300 grams (3 ons) of the aged cheese."
           },
           {
             id: "reading_5_7",
@@ -834,12 +894,12 @@ export const chapter5Sections = [
               "Met de trein",
               "Met een taxi"
             ],
-            correctAnswer: "Met hun fietsen"
+            correctAnswer: "Met hun fietsen", explanationTr: "Alışverişten sonra Edit ve Lucas bisikletleriyle ('Met hun fietsen') eve dönerler.", explanationEn: "After shopping, Edit and Lucas ride home on their bicycles ('Met hun fietsen')."
           }
         ]
       },
       {
-        instruction: "Deel 2: Gewichten, Prijzen & Rekenen (8-13: Ağırlık, Fiyat ve Hesap / Weights & Money)",
+        instruction: "Deel 2: Gewichten, Prijzen & Rekenen (8-13: Ağırlık, Fiyat ve Hesap / Weights & Money)", instructionTr: "Bölüm 2: Ağırlıklar, Fiyatlar ve Hesaplama (8-13)", instructionEn: "Part 2: Weights, Prices & Arithmetic (8-13)",
         isExtra: false,
         questions: [
           {
@@ -852,7 +912,7 @@ export const chapter5Sections = [
               "500 gram (een halve kilo)",
               "1000 gram"
             ],
-            correctAnswer: "500 gram (een halve kilo)"
+            correctAnswer: "500 gram (een halve kilo)", explanationTr: "Hollanda ölçü sisteminde 'een pond' 500 grama (yarım kilo) karşılık gelir.", explanationEn: "'Een pond' in the Dutch market system equals 500 grams (half a kilo)."
           },
           {
             id: "reading_5_9",
@@ -864,7 +924,7 @@ export const chapter5Sections = [
               "1 kilo en 500 gram",
               "3 kilo"
             ],
-            correctAnswer: "2 kilo en 100 gram"
+            correctAnswer: "2 kilo en 100 gram", explanationTr: "Metinde patateslerin terazide tam 2 kilo 100 gram ('2 kilo en 100 gram') geldiği belirtilir.", explanationEn: "The potatoes weigh 2 kilos and 100 grams on the vendor's scale."
           },
           {
             id: "reading_5_10",
@@ -876,7 +936,7 @@ export const chapter5Sections = [
               "500 gram",
               "750 gram"
             ],
-            correctAnswer: "250 gram"
+            correctAnswer: "250 gram", explanationTr: "Yarım pond ('een half pond') 500 gramın yarısı yani 250 gramdır.", explanationEn: "Half a pond ('een half pond') is half of 500g = 250 grams."
           },
           {
             id: "reading_5_11",
@@ -888,7 +948,7 @@ export const chapter5Sections = [
               "€ 10,50",
               "€ 12,00"
             ],
-            correctAnswer: "€ 10,50"
+            correctAnswer: "€ 10,50", explanationTr: "İlk tezgahta sebze ve meyvelerin toplam tutarı € 10,50 tutar.", explanationEn: "At the first stall, the vegetables and fruit cost € 10.50 in total."
           },
           {
             id: "reading_5_12",
@@ -900,7 +960,7 @@ export const chapter5Sections = [
               "Een briefje van twintig euro",
               "Een briefje van vijftig euro"
             ],
-            correctAnswer: "Een briefje van twintig euro"
+            correctAnswer: "Een briefje van twintig euro", explanationTr: "Lucas sebze tezgahında 20 Euro'luk banknotla ('Een briefje van twintig euro') ödeme yapar.", explanationEn: "Lucas pays with a €20 banknote ('Een briefje van twintig euro')."
           },
           {
             id: "reading_5_13",
@@ -912,12 +972,12 @@ export const chapter5Sections = [
               "€ 10,00",
               "€ 10,50"
             ],
-            correctAnswer: "€ 9,50"
+            correctAnswer: "€ 9,50", explanationTr: "€ 20,00 - € 10,50 = € 9,50 para üstü geri alır.", explanationEn: "€ 20.00 minus € 10.50 leaves € 9.50 in change."
           }
         ]
       },
       {
-        instruction: "Deel 3: Markttaal & Grammatica (14-20: Pazar Dili ve Dilbilgisi / Language & Grammar)",
+        instruction: "Deel 3: Markttaal & Grammatica (14-20: Pazar Dili ve Dilbilgisi / Language & Grammar)", instructionTr: "Bölüm 3: Pazar Dili ve Dilbilgisi (14-20)", instructionEn: "Part 3: Market Language & Grammar (14-20)",
         isExtra: false,
         questions: [
           {
@@ -930,7 +990,7 @@ export const chapter5Sections = [
               "\"Hoeveel kost dit?\"",
               "\"Wilt u pinnen of contant?\""
             ],
-            correctAnswer: "\"Mag het ietsje meer zijn?\""
+            correctAnswer: "\"Mag het ietsje meer zijn?\"", explanationTr: "Terazi istenenden biraz fazla tarttığında Hollandalı pazarcı 'Mag het ietsje meer zijn?' (Birazcık fazla olabilir mi?) diye sorar.", explanationEn: "When the scale weighs slightly over, Dutch vendors classically ask 'Mag het ietsje meer zijn?'."
           },
           {
             id: "reading_5_15",
@@ -942,7 +1002,7 @@ export const chapter5Sections = [
               "\"Waar woont u?\"",
               "\"Wat kost dat?\""
             ],
-            correctAnswer: "\"Anders nog iets?\""
+            correctAnswer: "\"Anders nog iets?\"", explanationTr: "Pazarcı müşterinin başka bir şey isteyip istemediğini 'Anders nog iets?' (Başka bir şey var mı?) diye sorar.", explanationEn: "To ask if the customer wants anything else, the vendor asks 'Anders nog iets?'."
           },
           {
             id: "reading_5_16",
@@ -954,7 +1014,7 @@ export const chapter5Sections = [
               "aardappelse en sinaasappelse",
               "aardappeltjes en sinaasappeltjes"
             ],
-            correctAnswer: "aardappels en sinaasappels (met -s)"
+            correctAnswer: "aardappels en sinaasappels (met -s)", explanationTr: "'Aardappel' ve 'sinaasappel' kelimeleri vurgusuz '-el' ile bittiği için yaygın çoğulları '-s' ile 'aardappels' ve 'sinaasappels'tır.", explanationEn: "Nouns ending in unstressed '-el' commonly take '-s': 'aardappels' and 'sinaasappels'."
           },
           {
             id: "reading_5_17",
@@ -966,7 +1026,7 @@ export const chapter5Sections = [
               "Zowel 'wortels' als 'wortelen' kan, maar 'wortels' is heel gebruikelijk.",
               "wortelt"
             ],
-            correctAnswer: "Zowel 'wortels' als 'wortelen' kan, maar 'wortels' is heel gebruikelijk."
+            correctAnswer: "Zowel 'wortels' als 'wortelen' kan, maar 'wortels' is heel gebruikelijk.", explanationTr: "'Wortel' kelimesinin çoğulunda hem 'wortels' hem 'wortelen' mümkündür, ancak günlük dilde 'wortels' çok daha yaygındır.", explanationEn: "Both 'wortels' and 'wortelen' exist, with 'wortels' being the standard everyday plural."
           },
           {
             id: "reading_5_18",
@@ -978,7 +1038,7 @@ export const chapter5Sections = [
               "Het is een typfout.",
               "Alleen bij eten krijgt een adjectief een -e."
             ],
-            correctAnswer: "Omdat meervouden en de-woorden met een bijvoeglijk naamwoord een buigings-e krijgen."
+            correctAnswer: "Omdat meervouden en de-woorden met een bijvoeglijk naamwoord een buigings-e krijgen.", explanationTr: "'Groenten' çoğul olduğu ve 'de kaas' bir 'de'-kelimesi olduğu için önlerindeki sıfatlara '-e' eki gelir ('verse groenten', 'oude kaas').", explanationEn: "Plural nouns ('groenten') and 'de'-words ('de kaas') always require the '-e' inflection on the adjective."
           },
           {
             id: "reading_5_19",
@@ -990,7 +1050,7 @@ export const chapter5Sections = [
               "Utrecht en Groningen",
               "Maastricht en Eindhoven"
             ],
-            correctAnswer: "Gouda en Edam"
+            correctAnswer: "Gouda en Edam", explanationTr: "Metinde Hollanda'nın dünyaca ünlü peynir şehirleri Gouda ve Edam ('Gouda en Edam') anılır.", explanationEn: "The text mentions the famous Dutch cheese towns Gouda and Edam."
           },
           {
             id: "reading_5_20",
@@ -1002,7 +1062,7 @@ export const chapter5Sections = [
               "De kaasboer weigert om hen een stukje kaas te laten proeven.",
               "Ze kopen driehonderd gram van de oude kaas."
             ],
-            correctAnswer: "De kaasboer weigert om hen een stukje kaas te laten proeven."
+            correctAnswer: "De kaasboer weigert om hen een stukje kaas te laten proeven.", explanationTr: "Peynirci onlara tatmayı reddetmez, aksine eski peynirden bir parça ikram eder; bu yüzden 3. ifade yanlıştır.", explanationEn: "The cheese vendor actually lets them taste the aged cheese, so claiming he refused is false."
           }
         ]
       }
@@ -1020,12 +1080,22 @@ export const chapter5Sections = [
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🔄 Repetitie Les 4 (Afspreken & Zullen)</h3>
               <p className="text-sm text-slate-300 mb-2">Buluşma ayarlamak ve teklifte bulunmak için kullanılan ifadeler:</p>
               <ul className="text-sm text-slate-200 list-disc pl-5 space-y-1">
-                <li><strong>Zullen we naar Parijs gaan?</strong> (Shall we go to Paris?)</li>
+                <li><strong>Zullen we naar Parijs gaan?</strong> (Shall we go to Paris?) — <span className="text-rose-400 line-through text-xs">❌ Zullen we gaan naar Parijs gaan?</span></li>
                 <li><strong>Zullen we na de les koffie drinken?</strong> ➔ Ja, leuk!</li>
                 <li><strong>Kun je vanavond?</strong> ➔ Nee, dan kan ik niet. (Can you tonight? No, I can't then.)</li>
                 <li><strong>Hoe laat zullen we afspreken?</strong> ➔ Zullen we om kwart over vijf afspreken? (What time shall we meet? Shall we meet at a quarter past five?)</li>
                 <li><strong>Waar zullen we afspreken?</strong> ➔ Zullen we in het café afspreken?</li>
               </ul>
+              <div className="bg-blue-900/30 p-3 rounded-lg border border-blue-500/30 mt-3">
+                <h4 className="font-bold text-blue-300 text-xs uppercase mb-1">🎯 Ders Hedefleri (Lesson Goals):</h4>
+                <ul className="text-xs text-slate-300 list-disc pl-5 space-y-0.5">
+                  <li>groente en fruit benoemen &amp; zeggen wat je wilt kopen</li>
+                  <li>begrijpen wat een groenteboer vraagt &amp; vragen wat iets kost</li>
+                  <li>hoeveelheden en prijzen begrijpen</li>
+                  <li>eenvoudige meervoudsvormen &amp; adjectieven voor een zelfstandig naamwoord gebruiken</li>
+                  <li>eenvoudige instructies met de imperatief begrijpen en geven</li>
+                </ul>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #8b5cf6', marginBottom: '20px' }}>
@@ -1087,6 +1157,9 @@ export const chapter5Sections = [
                 <li><strong>Kural 2:</strong> Tüm <strong>'de'</strong> kelimeleri için sıfata her zaman '-e' EKLENİR.<br/>➔ <em>de grote komkommer, een grote komkommer</em></li>
                 <li><strong>Kural 3 (İSTİSNA!):</strong> <strong>'het'</strong> kelimelerinde, eğer kelimenin önünde <strong>'een'</strong> varsa veya <strong>hiçbir artikel yoksa</strong> sıfata '-e' EKLENMEZ!</li>
               </ul>
+              <div className="bg-amber-900/20 p-3 rounded-lg border border-amber-500/30 mb-3 text-xs text-slate-200">
+                <strong>Sık Kullanılan Sıfat Çiftleri:</strong> <em>lekker/lekkere, vies/vieze, leuk/leuke, stom/stomme, groot/grote, klein/kleine, kort/korte, lang/lange</em> • Örn: <em>de lekkere maaltijd</em>, <em>de grote man</em>, <em>een mooi huis</em>.
+              </div>
 
               <table className="w-full text-sm text-left text-slate-300 border-collapse mt-2">
                 <thead>
@@ -1135,7 +1208,7 @@ export const chapter5Sections = [
                   <h4 className="font-bold text-rose-300 text-sm mb-2">Inversie (Devrik Cümle)</h4>
                   <p className="text-sm text-slate-300 mb-2">Cümleye zaman gibi başka bir öğe ile başlarsak fiil ve özne yer değiştirir (Fiil hep 2. sıradadır).</p>
                   <ul className="text-sm text-slate-200 list-disc pl-5">
-                    <li><em>Wij hebben vanavond een feestje.</em></li>
+                    <li><em>Wij hebben vanavond een feestje.</em> <span className="text-rose-400 line-through text-xs">(❌ Vanavond hebben wij hebben een feestje.)</span></li>
                     <li>➔ <strong>Vanavond hebben wij</strong> een feestje.</li>
                     <li><em>Ik wil nu pizza.</em></li>
                     <li>➔ <strong>Nu wil ik</strong> pizza.</li>
@@ -1162,12 +1235,22 @@ export const chapter5Sections = [
               <h3 style={{ margin: '0 0 10px 0', color: '#60a5fa' }}>🔄 Repetitie Les 4 (Review: Making an appointment)</h3>
               <p className="text-sm text-slate-300 mb-2">Phrases used to make an appointment and offer suggestions:</p>
               <ul className="text-sm text-slate-200 list-disc pl-5 space-y-1">
-                <li><strong>Zullen we naar Parijs gaan?</strong> (Shall we go to Paris?)</li>
+                <li><strong>Zullen we naar Parijs gaan?</strong> (Shall we go to Paris?) — <span className="text-rose-400 line-through text-xs">❌ Zullen we gaan naar Parijs gaan?</span></li>
                 <li><strong>Zullen we na de les koffie drinken?</strong> ➔ Ja, leuk!</li>
                 <li><strong>Kun je vanavond?</strong> ➔ Nee, dan kan ik niet. (Can you tonight? No, I can't then.)</li>
                 <li><strong>Hoe laat zullen we afspreken?</strong> ➔ Zullen we om kwart over vijf afspreken? (What time shall we meet? Shall we meet at a quarter past five?)</li>
                 <li><strong>Waar zullen we afspreken?</strong> ➔ Zullen we in het café afspreken?</li>
               </ul>
+              <div className="bg-blue-900/30 p-3 rounded-lg border border-blue-500/30 mt-3">
+                <h4 className="font-bold text-blue-300 text-xs uppercase mb-1">🎯 Lesson Goals:</h4>
+                <ul className="text-xs text-slate-300 list-disc pl-5 space-y-0.5">
+                  <li>groente en fruit benoemen &amp; zeggen wat je wilt kopen</li>
+                  <li>begrijpen wat een groenteboer vraagt &amp; vragen wat iets kost</li>
+                  <li>hoeveelheden en prijzen begrijpen</li>
+                  <li>eenvoudige meervoudsvormen &amp; adjectieven voor een zelfstandig naamwoord gebruiken</li>
+                  <li>eenvoudige instructies met de imperatief begrijpen en geven</li>
+                </ul>
+              </div>
             </div>
 
             <div style={{ backgroundColor: 'rgba(30, 41, 59, 0.6)', padding: '20px', borderRadius: '12px', borderLeft: '4px solid #8b5cf6', marginBottom: '20px' }}>
@@ -1229,6 +1312,9 @@ export const chapter5Sections = [
                 <li><strong>Rule 2:</strong> For all <strong>'de'</strong> words, ALWAYS add '-e'.<br/>➔ <em>de grote komkommer, een grote komkommer</em></li>
                 <li><strong>Rule 3 (EXCEPTION!):</strong> For <strong>'het'</strong> words, if preceded by <strong>'een'</strong> or <strong>no article at all</strong>, do NOT add '-e'!</li>
               </ul>
+              <div className="bg-amber-900/20 p-3 rounded-lg border border-amber-500/30 mb-3 text-xs text-slate-200">
+                <strong>Common Adjective Pairs:</strong> <em>lekker/lekkere, vies/vieze, leuk/leuke, stom/stomme, groot/grote, klein/kleine, kort/korte, lang/lange</em> • Ex: <em>de lekkere maaltijd</em>, <em>de grote man</em>, <em>een mooi huis</em>.
+              </div>
 
               <table className="w-full text-sm text-left text-slate-300 border-collapse mt-2">
                 <thead>
@@ -1277,7 +1363,7 @@ export const chapter5Sections = [
                   <h4 className="font-bold text-rose-300 text-sm mb-2">Inversie (Inversion)</h4>
                   <p className="text-sm text-slate-300 mb-2">If we start the sentence with something else like a time word, the verb and subject swap places (Verb is always 2nd).</p>
                   <ul className="text-sm text-slate-200 list-disc pl-5">
-                    <li><em>Wij hebben vanavond een feestje.</em></li>
+                    <li><em>Wij hebben vanavond een feestje.</em> <span className="text-rose-400 line-through text-xs">(❌ Vanavond hebben wij hebben een feestje.)</span></li>
                     <li>➔ <strong>Vanavond hebben wij</strong> een feestje.</li>
                     <li><em>Ik wil nu pizza.</em></li>
                     <li>➔ <strong>Nu wil ik</strong> pizza.</li>
@@ -1303,56 +1389,56 @@ export const chapter5Sections = [
     ),
     exerciseGroups: [
       {
-        instruction: "On-Class Oefening 1: Herhaling Les 4 (Zullen & Afspreken / Review: Making plans)",
+        instruction: "On-Class Oefening 1: Herhaling Les 4 (Zullen & Afspreken / Review: Making plans)", instructionTr: "Konu Pekiştirme 1: 4. Ünite Tekrarı ('Zullen' ve Sözleşme)", instructionEn: "Review Exercise 1: Chapter 4 Review ('Zullen' & Making Plans)",
         isExtra: false,
         questions: [
-          { id: "5_onclass_1_1", type: "fill_in", question: "Zullen we naar Parijs ________? (go)", correctAnswer: "gaan" },
-          { id: "5_onclass_1_2", type: "fill_in", question: "Hoe laat zullen we ________? (meet up)", correctAnswer: "afspreken" },
-          { id: "5_onclass_1_3", type: "multiple_choice", question: "Wat antwoord je op: 'Zullen we na de les koffie drinken?'", options: ["Ja, leuk!", "Nee, dan kan ik niet.", "Ik weet het niet."], correctAnswer: "Ja, leuk!" },
-          { id: "5_onclass_1_4", type: "fill_in", question: "Kun je vanavond? Nee, dan ________ ik niet. (can)", correctAnswer: "kan" }
+          { id: "5_onclass_1_1", type: "fill_in", question: "Zullen we naar Parijs ________? (go)", correctAnswer: "gaan", hintTr: "'Zullen we...' sonrasında cümle sonuna gelen 'gitmek' anlamındaki mastar fiil.", hintEn: "Infinitive verb meaning 'to go' at the end after 'Zullen we...'.", explanationTr: "'Zullen' yardımcı fiiliyle birlikte ana fiil mastar halde cümle sonunda bulunur: 'Zullen we naar Parijs gaan?'", explanationEn: "After 'Zullen we...', the infinitive 'gaan' (to go) stands at the end." },
+          { id: "5_onclass_1_2", type: "fill_in", question: "Hoe laat zullen we ________? (meet up)", correctAnswer: "afspreken", hintTr: "'buluşmak / randevulaşmak' anlamındaki mastar fiil.", hintEn: "Infinitive verb meaning 'to meet up / set a date'.", explanationTr: "'Saat kaçta buluşalım / sözleşelim?' sorusu 'Hoe laat zullen we afspreken?' şeklinde kurulur.", explanationEn: "'What time shall we meet up?' uses 'afspreken': 'Hoe laat zullen we afspreken?'." },
+          { id: "5_onclass_1_3", type: "multiple_choice", question: "Wat antwoord je op: 'Zullen we na de les koffie drinken?'", options: ["Ja, leuk!", "Nee, dan kan ik niet.", "Ik weet het niet."], correctAnswer: "Ja, leuk!", explanationTr: "Kahve içme teklifine olumlu ve doğal yanıt 'Ja, leuk!' (Evet, harika!) olur.", explanationEn: "'Ja, leuk!' is the natural positive acceptance to a coffee invitation." },
+          { id: "5_onclass_1_4", type: "fill_in", question: "Kun je vanavond? Nee, dan ________ ik niet. (can)", correctAnswer: "kan", hintTr: "'kunnen' (ebilmek) fiilinin 'ik' öznesiyle çekimi.", hintEn: "Present tense form of 'kunnen' (can) for 'ik'.", explanationTr: "'Kunnen' fiili 'ik' öznesiyle 'kan' olur ('Nee, dan kan ik niet' = Hayır, o zaman gelemem/yapamam).", explanationEn: "With 'ik', 'kunnen' conjugates as 'kan': 'Nee, dan kan ik niet.'" }
         ]
       },
       {
-        instruction: "On-Class Oefening 2: Groente en Fruit (Kernwoorden / Keywords)",
+        instruction: "On-Class Oefening 2: Groente en Fruit (Kernwoorden / Keywords)", instructionTr: "Konu Pekiştirme 2: Sebze ve Meyve Kelimeleri", instructionEn: "Review Exercise 2: Vegetables & Fruit Keywords",
         isExtra: false,
         questions: [
-          { id: "5_onclass_2_1", type: "fill_in", question: "The cucumber = de ________", correctAnswer: "komkommer" },
-          { id: "5_onclass_2_2", type: "fill_in", question: "The onion = de ________", correctAnswer: "ui" },
-          { id: "5_onclass_2_3", type: "fill_in", question: "The strawberry = de ________", correctAnswer: "aardbei" },
-          { id: "5_onclass_2_4", type: "fill_in", question: "A head of lettuce = een krop ________", correctAnswer: "sla" },
-          { id: "5_onclass_2_5", type: "multiple_choice", question: "Wat is 'cauliflower' in het Nederlands?", options: ["de courgette", "de bloemkool", "de champignon"], correctAnswer: "de bloemkool" }
+          { id: "5_onclass_2_1", type: "fill_in", question: "The cucumber = de ________", correctAnswer: "komkommer", hintTr: "'salatalık' anlamındaki Hollandaca sebze adı ('de' artikelsiz, tek kelime).", hintEn: "Dutch noun for 'cucumber' (without 'de').", explanationTr: "'Salatalık' Hollandaca'da 'de komkommer'dır.", explanationEn: "'The cucumber' is 'de komkommer'." },
+          { id: "5_onclass_2_2", type: "fill_in", question: "The onion = de ________", correctAnswer: "ui", hintTr: "'soğan' anlamındaki kısa Hollandaca sebze adı (2 harf).", hintEn: "Short two-letter Dutch noun for 'onion'.", explanationTr: "'Soğan' Hollandaca'da 'de ui' (iki harfli) olarak yazılır.", explanationEn: "'The onion' is 'de ui'." },
+          { id: "5_onclass_2_3", type: "fill_in", question: "The strawberry = de ________", correctAnswer: "aardbei", hintTr: "'çilek' anlamındaki Hollandaca meyve adı ('aard...' ile başlar).", hintEn: "Dutch noun for 'strawberry' (starts with 'aard...').", explanationTr: "'Çilek' Hollandaca'da 'de aardbei'dir.", explanationEn: "'The strawberry' is 'de aardbei'." },
+          { id: "5_onclass_2_4", type: "fill_in", question: "A head of lettuce = een krop ________", correctAnswer: "sla", hintTr: "'marul' anlamındaki Hollandaca kelime ('een krop ...').", hintEn: "Dutch noun for 'lettuce' in 'een krop ...'.", explanationTr: "Bir baş marul Hollandaca'da 'een krop sla' olarak adlandırılır.", explanationEn: "A head of lettuce is 'een krop sla'." },
+          { id: "5_onclass_2_5", type: "multiple_choice", question: "Wat is 'cauliflower' in het Nederlands?", options: ["de courgette", "de bloemkool", "de champignon"], correctAnswer: "de bloemkool", explanationTr: "'Karnabahar / Cauliflower' Hollandaca'da 'de bloemkool'dur. ('De courgette' = kabak, 'de champignon' = mantar.)", explanationEn: "'Cauliflower' is 'de bloemkool' ('courgette' = zucchini, 'champignon' = mushroom)." }
         ]
       },
       {
-        instruction: "On-Class Oefening 3: Meervoud (Plural)",
+        instruction: "On-Class Oefening 3: Meervoud (Plural)", instructionTr: "Konu Pekiştirme 3: Çoğul Yapma (Meervoud)", instructionEn: "Review Exercise 3: Plurals",
         isExtra: false,
         questions: [
-          { id: "5_onclass_3_1", type: "fill_in", question: "Eén jongen, twee ________", correctAnswer: "jongens" },
-          { id: "5_onclass_3_2", type: "fill_in", question: "Eén meisje, twee ________", correctAnswer: "meisjes" },
-          { id: "5_onclass_3_3", type: "fill_in", question: "Eén kamer, twee ________", correctAnswer: "kamers" },
-          { id: "5_onclass_3_4", type: "multiple_choice", question: "Hoe zeg je 'eight euros' in het Nederlands?", options: ["acht euros", "acht euro's", "acht euro"], correctAnswer: "acht euro" },
-          { id: "5_onclass_3_5", type: "multiple_choice", question: "Hoe zeg je 'two kilos of potatoes'?", options: ["twee kilo's aardappels", "twee kilo aardappels", "twee kilos aardappel"], correctAnswer: "twee kilo aardappels" }
+          { id: "5_onclass_3_1", type: "fill_in", question: "Eén jongen, twee ________", correctAnswer: "jongens", hintTr: "Vurgusuz '-en' ile biten 'jongen' kelimesinin çoğul hali ('-s' ekle).", hintEn: "Plural of 'jongen' (ends in unstressed '-en', add '-s').", explanationTr: "Sonu vurgusuz '-en' ile biten 'jongen' çoğul yapılırken '-s' alır: 'twee jongens'.", explanationEn: "Words ending in unstressed '-en' take '-s': 'twee jongens'." },
+          { id: "5_onclass_3_2", type: "fill_in", question: "Eén meisje, twee ________", correctAnswer: "meisjes", hintTr: "Küçültme eki '-je' ile biten 'meisje' kelimesinin çoğul hali.", hintEn: "Plural of diminutive 'meisje' (add '-s').", explanationTr: "Sonu '-je' ile biten küçültme isimleri çoğulda '-s' alır: 'twee meisjes'.", explanationEn: "Diminutives ending in '-je' always take '-s': 'twee meisjes'." },
+          { id: "5_onclass_3_3", type: "fill_in", question: "Eén kamer, twee ________", correctAnswer: "kamers", hintTr: "Vurgusuz '-er' ile biten 'kamer' kelimesinin çoğul hali.", hintEn: "Plural of 'kamer' (ends in unstressed '-er', add '-s').", explanationTr: "Vurgusuz '-er' ile biten isimler çoğulda '-s' alır: 'twee kamers'.", explanationEn: "Nouns ending in unstressed '-er' take '-s': 'twee kamers'." },
+          { id: "5_onclass_3_4", type: "multiple_choice", question: "Hoe zeg je 'eight euros' in het Nederlands?", options: ["acht euros", "acht euro's", "acht euro"], correctAnswer: "acht euro", explanationTr: "Para birimleri ('euro', 'cent') bir sayıdan sonra tekil halde kalır: 'acht euro' ('acht euro's' değil).", explanationEn: "Currency units stay singular after numbers: 'acht euro'." },
+          { id: "5_onclass_3_5", type: "multiple_choice", question: "Hoe zeg je 'two kilos of potatoes'?", options: ["twee kilo's aardappels", "twee kilo aardappels", "twee kilos aardappel"], correctAnswer: "twee kilo aardappels", explanationTr: "Ölçü/ağırlık birimi ('kilo') sayıdan sonra tekil kalır ('twee kilo'), sayılan ürün ise çoğul olur ('aardappels'): 'twee kilo aardappels'.", explanationEn: "Weight units stay singular ('twee kilo'), while the item measured is plural ('aardappels'): 'twee kilo aardappels'." }
         ]
       },
       {
-        instruction: "On-Class Oefening 4: Het Adjectief (+e of geen +e? / +e or no +e?)",
+        instruction: "On-Class Oefening 4: Het Adjectief (+e of geen +e? / +e or no +e?)", instructionTr: "Konu Pekiştirme 4: Sıfat Çekimi (+e mi, eksiz mi?)", instructionEn: "Review Exercise 4: Adjectives (+e or no +e?)",
         isExtra: true,
         questions: [
-          { id: "5_onclass_4_1", type: "multiple_choice", question: "Het woord is 'de tomaat'. Je gebruikt 'lekker'.", options: ["de lekker tomaat", "de lekkere tomaat", "een lekker tomaat"], correctAnswer: "de lekkere tomaat" },
-          { id: "5_onclass_4_2", type: "multiple_choice", question: "Het woord is 'het café'. Je gebruikt 'groot'.", options: ["het grote café", "het groot café", "een grote café"], correctAnswer: "het grote café" },
-          { id: "5_onclass_4_3", type: "multiple_choice", question: "LET OP! Het woord is 'het huis'. Je gebruikt 'een' en 'mooi'.", options: ["een mooi huis", "een mooie huis", "het mooie huis"], correctAnswer: "een mooi huis" },
-          { id: "5_onclass_4_4", type: "fill_in", question: "Het eten ________ lekker. (Sıfat isimden sonra/Adjective after noun, no '+e').", correctAnswer: "is" },
-          { id: "5_onclass_4_5", type: "fill_in", question: "De man is groot. ➔ Het is de ________ man.", correctAnswer: "grote" }
+          { id: "5_onclass_4_1", type: "multiple_choice", question: "Het woord is 'de tomaat'. Je gebruikt 'lekker'.", options: ["de lekker tomaat", "de lekkere tomaat", "een lekker tomaat"], correctAnswer: "de lekkere tomaat", explanationTr: "'De tomaat' bir 'de'-kelimesi olduğu için sıfat '-e' eki alır: 'de lekkere tomaat'.", explanationEn: "'Tomaat' is a 'de'-word, so the adjective must take '-e': 'de lekkere tomaat'." },
+          { id: "5_onclass_4_2", type: "multiple_choice", question: "Het woord is 'het café'. Je gebruikt 'groot'.", options: ["het grote café", "het groot café", "een grote café"], correctAnswer: "het grote café", explanationTr: "'Het café' bir 'het'-kelimesidir ve önünde BELİRLİ artikel ('het') vardır. Belirli 'het' artikeliyle sıfat '-e' alır: 'het grote café'. (Sadece 'een' ile '-e' almaz!)", explanationEn: "With the definite article 'het', the adjective DOES take '-e': 'het grote café'. (It only drops '-e' after 'een' or no article.)" },
+          { id: "5_onclass_4_3", type: "multiple_choice", question: "LET OP! Het woord is 'het huis'. Je gebruikt 'een' en 'mooi'.", options: ["een mooi huis", "een mooie huis", "het mooie huis"], correctAnswer: "een mooi huis", explanationTr: "'Het huis' tekil bir 'het'-kelimesidir ve önünde 'een' vardır; bu durumda sıfat '-e' ALMAZ: 'een mooi huis'.", explanationEn: "'Huis' is a singular 'het'-word after 'een', so the adjective takes NO '-e': 'een mooi huis'." },
+          { id: "5_onclass_4_4", type: "fill_in", question: "Het eten ________ lekker. (Sıfat isimden sonra/Adjective after noun, no '+e').", correctAnswer: "is", hintTr: "'zijn' fiilinin 3. tekil şahıs ('Het eten') çekimi.", hintEn: "3rd person singular form of 'zijn' (to be) for 'Het eten'.", explanationTr: "'Het eten' (yemek) tekil olduğu için 'is' fiili gelir: 'Het eten is lekker.' Sıfat isimden sonra yüklem olarak kullanıldığında hiçbir zaman '-e' almaz.", explanationEn: "'Het eten' is singular, taking 'is': 'Het eten is lekker.' Predicate adjectives never take '-e'." },
+          { id: "5_onclass_4_5", type: "fill_in", question: "De man is groot. ➔ Het is de ________ man.", correctAnswer: "grote", hintTr: "'De man' (de-kelimesi) önünde 'groot' sıfatının '-e' ekli çekimi (açık hecede tek 'o'!).", hintEn: "Inflected form of 'groot' before 'de man' (add '-e' and simplify 'oo' to 'o').", explanationTr: "'De man' bir 'de'-kelimesi olduğu için 'groot' sıfatına '-e' eklenir; 'gro-te' açık hecesi oluştuğundan çift 'oo' tek 'o'ya düşer: 'de grote man'.", explanationEn: "Add '-e' to 'groot' before 'de man', and drop one 'o' in the open syllable 'gro-te': 'de grote man'." }
         ]
       },
       {
-        instruction: "On-Class Oefening 5: Dialoog en Inversie (Dialogue and Inversion)",
+        instruction: "On-Class Oefening 5: Dialoog en Inversie (Dialogue and Inversion)", instructionTr: "Konu Pekiştirme 5: Diyalog ve Devrik Cümle (Inversie)", instructionEn: "Review Exercise 5: Dialogue & Inversion",
         isExtra: true,
         questions: [
-          { id: "5_onclass_5_1", type: "multiple_choice", question: "Wat gaan Hans en de buren eten?", options: ["Pizza", "Stamppot", "Andijvie"], correctAnswer: "Stamppot" },
-          { id: "5_onclass_5_2", type: "fill_in", question: "Koopt Hans komkommers? Nee, Hans koopt ________ komkommers.", correctAnswer: "geen" },
-          { id: "5_onclass_5_3", type: "multiple_choice", question: "Maak de zin correct met inversie: 'Wij hebben vanavond een feestje.' ➔ Vanavond...", options: ["Vanavond wij hebben een feestje.", "Vanavond hebben wij een feestje.", "Vanavond een feestje hebben wij."], correctAnswer: "Vanavond hebben wij een feestje." },
-          { id: "5_onclass_5_4", type: "fill_in", question: "Nu ________ ik pizza. (willen)", correctAnswer: "wil" }
+          { id: "5_onclass_5_1", type: "multiple_choice", question: "Wat gaan Hans en de buren eten?", options: ["Pizza", "Stamppot", "Andijvie"], correctAnswer: "Stamppot", explanationTr: "5.1 diyaloguna göre Hans komşularıyla birlikte 'Stamppot' (stamppot andijvie met spekjes) yiyecektir.", explanationEn: "In Dialogue 5.1, Hans and his neighbors are going to eat 'Stamppot'." },
+          { id: "5_onclass_5_2", type: "fill_in", question: "Koopt Hans komkommers? Nee, Hans koopt ________ komkommers.", correctAnswer: "geen", hintTr: "İsimlerden ('komkommers') önce 'hiç / değil' olumsuzu yapmak için kullanılan kelime ('niet' değil!).", hintEn: "Dutch negation word used before nouns without an article (not 'niet').", explanationTr: "İsimlerin önünde (burada çoğul 'komkommers' önünde) olumsuzluk yapmak için 'niet' değil 'geen' kullanılır: 'Hans koopt geen komkommers.'", explanationEn: "To negate a noun with no article (like plural 'komkommers'), use 'geen': 'Hans koopt geen komkommers.'" },
+          { id: "5_onclass_5_3", type: "multiple_choice", question: "Maak de zin correct met inversie: 'Wij hebben vanavond een feestje.' ➔ Vanavond...", options: ["Vanavond wij hebben een feestje.", "Vanavond hebben wij een feestje.", "Vanavond een feestje hebben wij."], correctAnswer: "Vanavond hebben wij een feestje.", explanationTr: "'Vanavond' zaman zarfı cümle başına gelince devrik yapı (inversie) gerekir: fiil ('hebben') 2. sırada, özne ('wij') 3. sırada olur.", explanationEn: "Fronting 'Vanavond' puts the verb 'hebben' in 2nd position before 'wij': 'Vanavond hebben wij een feestje.'" },
+          { id: "5_onclass_5_4", type: "fill_in", question: "Nu ________ ik pizza. (willen)", correctAnswer: "wil", hintTr: "'willen' (istemek) fiilinin 'ik' öznesi için çekimi (2. sırada).", hintEn: "Present tense form of 'willen' (to want) for 'ik' (in 2nd position).", explanationTr: "'Nu' 1. sıradayken 2. sıraya 'willen' fiilinin 'ik' çekimi olan 'wil' gelir: 'Nu wil ik pizza.'", explanationEn: "After 'Nu', use 'wil' (the 'ik' form of 'willen'): 'Nu wil ik pizza.'" }
         ]
       }
     ]

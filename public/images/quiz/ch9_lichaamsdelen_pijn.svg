@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Tekening van een menselijk lichaam bij de dokter met genummerde pijlen zonder tekst" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" fill="#0f172a" />
+  <rect x="20" y="18" width="600" height="344" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+
+  <!-- Exam room subtle backdrop -->
+  <rect x="44" y="36" width="552" height="308" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Human silhouette (no text labels!) -->
+  <!-- Head -->
+  <circle cx="320" cy="74" r="24" fill="#e2e8f0" stroke="#334155" stroke-width="3" />
+  <!-- Neck -->
+  <rect x="310" y="96" width="20" height="16" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+  <!-- Torso -->
+  <path d="M276 112 L364 112 L354 212 L286 212 Z" fill="#e2e8f0" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+  <!-- Left arm (viewer's left) -->
+  <path d="M276 112 L236 186 L252 194 L284 134" fill="#e2e8f0" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="240" cy="198" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+  <!-- Right arm (viewer's right, wrist at ~396,184) -->
+  <path d="M364 112 L404 186 L388 194 L356 134" fill="#e2e8f0" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="400" cy="198" r="10" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+  <!-- Legs -->
+  <path d="M288 212 L284 316 L306 316 L316 220" fill="#e2e8f0" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+  <path d="M352 212 L356 316 L334 316 L324 220" fill="#e2e8f0" stroke="#334155" stroke-width="3" stroke-linejoin="round" />
+  <!-- Feet -->
+  <ellipse cx="290" cy="322" rx="16" ry="7" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+  <ellipse cx="350" cy="322" rx="16" ry="7" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" />
+
+  <!-- Pin 1: Head -->
+  <line x1="252" y1="68" x2="294" y2="72" stroke="#475569" stroke-width="2.5" />
+  <circle cx="236" cy="68" r="16" fill="#0f766e" />
+  <text x="236" y="74" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+
+  <!-- Pin 2: Throat/neck -->
+  <line x1="252" y1="106" x2="308" y2="104" stroke="#475569" stroke-width="2.5" />
+  <circle cx="236" cy="106" r="16" fill="#0f766e" />
+  <text x="236" y="112" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+
+  <!-- Pin 3: WRIST (highlighted red, enlarged, bold pointer arrow) -->
+  <circle cx="395" cy="184" r="16" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+  <line x1="464" y1="168" x2="414" y2="180" stroke="#ef4444" stroke-width="4.5" />
+  <polygon points="404,183 418,171 422,186" fill="#ef4444" />
+  <circle cx="486" cy="162" r="22" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
+  <text x="486" y="170" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+
+  <!-- Pin 4: Ankle -->
+  <line x1="418" y1="306" x2="358" y2="308" stroke="#475569" stroke-width="2.5" />
+  <circle cx="436" cy="306" r="16" fill="#0f766e" />
+  <text x="436" y="312" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+</svg>

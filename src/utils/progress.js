@@ -2,6 +2,7 @@
 import { bookSections as defaultBookSections, vocabulary } from '../data';
 import { quizQuestions } from '../data/quizData';
 import { isSectionCompleted } from './sectionMigration';
+import { safeParseJsonObject, safeParseJsonArray } from './safeStorage';
 
 export const CHAPTER_INFO = {
   1: { tr: "Welkom (Tanışma & Başlangıç)", en: "Welkom (Welcome & Basics)", nl: "Welkom", icon: "fa-solid fa-handshake" },
@@ -14,7 +15,7 @@ export const CHAPTER_INFO = {
   8: { tr: "Bij de makelaar (Emlakçıda & Konut)", en: "Bij de makelaar (Real Estate)", nl: "Bij de makelaar", icon: "fa-solid fa-house" },
   9: { tr: "Bij de huisarts (Doktorda & Sağlık)", en: "Bij de huisarts (At the Doctor)", nl: "Bij de huisarts", icon: "fa-solid fa-user-doctor" },
   10: { tr: "Bij de fietsenmaker (Bisiklet & Ulaşım)", en: "Bij de fietsenmaker (Bike Repair)", nl: "Bij de fietsenmaker", icon: "fa-solid fa-bicycle" },
-  11: { tr: "Op een verjaardag (Doğum Günü & İş)", en: "Op een verjaardag (Birthday & Work)", nl: "Op bir verjaardag", icon: "fa-solid fa-cake-candles" },
+  11: { tr: "Op een verjaardag (Doğum Günü & İş)", en: "Op een verjaardag (Birthday & Work)", nl: "Op een verjaardag", icon: "fa-solid fa-cake-candles" },
   12: { tr: "Naar de Evenementenhal (Etkinlikler)", en: "Naar de Evenementenhal (Events & Fairs)", nl: "Naar de Evenementenhal", icon: "fa-solid fa-ticket" },
   13: { tr: "Bij vrienden (Arkadaşlarda & Ziyaret)", en: "Bij vrienden (With Friends)", nl: "Bij vrienden", icon: "fa-solid fa-users" },
   14: { tr: "In de sportschool (Spor & Yaşam)", en: "In de sportschool (In the Gym)", nl: "In de sportschool", icon: "fa-solid fa-dumbbell" },
@@ -52,23 +53,16 @@ export function notifyProgressUpdated() {
  * 3. Soru Bankası & Quizler: 3.000 XP
  */
 export function calculateOverallProgress({ completed = {}, favorites = {}, bookSections = [], quizQuestions: customQuizQuestions } = {}) {
-  let quizHistory = {};
-  let globalWordPool = {};
-  let flashcardStats = {};
-  let starredVerbs = [];
-
-  try {
-    quizHistory = JSON.parse(localStorage.getItem('quizHistory')) || {};
-    globalWordPool = JSON.parse(localStorage.getItem('globalWordPool')) || {};
-    flashcardStats = JSON.parse(localStorage.getItem('flashcardStats')) || {};
-    starredVerbs = JSON.parse(localStorage.getItem('starredIrregularVerbs')) || [];
-  } catch (e) {}
+  const quizHistory = safeParseJsonObject('quizHistory', {});
+  const globalWordPool = safeParseJsonObject('globalWordPool', {});
+  const flashcardStats = safeParseJsonObject('flashcardStats', {});
+  const starredVerbs = safeParseJsonArray('starredIrregularVerbs', []);
 
   // Benzersiz havuz kelimelerini temizle ve deduplicate et (örn: 'de man' ve 'man' ikililerini tekilleştir)
   const uniquePoolWordsMap = new Map();
   Object.values(globalWordPool).forEach(item => {
-    if (!item || !item.nl) return;
-    const cleanKey = (item.nl || '').toLowerCase().replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
+    if (!item || typeof item !== 'object' || typeof item.nl !== 'string') return;
+    const cleanKey = item.nl.toLowerCase().replace(/^(de|het|een)\s+/, '').replace(/\(.*?\)/g, '').trim();
     if (!cleanKey) return;
     const existing = uniquePoolWordsMap.get(cleanKey);
     // 'known' durumu olan kayıtlar daima önceliklidir
@@ -84,6 +78,7 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
   let flashcardUnknownTotal = 0;
   let uniqueFlashcardMastered = 0;
   Object.values(flashcardStats).forEach(s => {
+    if (!s || typeof s !== 'object') return;
     const k = Number(s.known) || 0;
     const u = Number(s.unknown) || 0;
     flashcardKnownTotal += k;
@@ -107,14 +102,9 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
     const ch = idx + 1;
     const chCurriculumWords = vocabulary.filter(w => w.chapter === ch);
     
-    let dialogueStatuses = {};
-    let readingStatuses = {};
-    let vocabStatuses = {};
-    try {
-      dialogueStatuses = JSON.parse(localStorage.getItem(`dialogueWordStatuses_${ch}`)) || {};
-      readingStatuses = JSON.parse(localStorage.getItem(`readingWordStatuses_${ch}`)) || {};
-      vocabStatuses = JSON.parse(localStorage.getItem(`vocabularyWordStatuses_${ch}`)) || {};
-    } catch (e) {}
+    const dialogueStatuses = safeParseJsonObject(`dialogueWordStatuses_${ch}`, {});
+    const readingStatuses = safeParseJsonObject(`readingWordStatuses_${ch}`, {});
+    const vocabStatuses = safeParseJsonObject(`vocabularyWordStatuses_${ch}`, {});
 
     let chCurriculumLearned = 0;
     let chCurriculumLearning = 0;
@@ -214,10 +204,10 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
   // DİREK 2: KELİMELER & KELİME ÇALIŞMALARI (TAVAN: 3.500 XP)
   // Şişirilemez, 4 Bağımsız Alt Kotaya Bölünmüş Matematiksel Dağılım
   // =========================================================================
-  const totalBookWords = vocabulary.length || 1066;
+  const totalBookWords = vocabulary.length || 1114;
 
-  // 2A. Resmi Müfredat Kelimeleri (Core 1.066 Words) - Maks 2.000 XP
-  // 18 ünitenin resmi ders kitabı sözlüğü. Her kelime tam öğrenildiğinde ~1.876 XP sağlar.
+  // 2A. Resmi Müfredat Kelimeleri (Core 1.114 Words) - Maks 2.000 XP
+  // 18 ünitenin resmi ders kitabı sözlüğü. Her kelime tam öğrenildiğinde ~1.795 XP sağlar.
   const totalCurriculumLearned = chapterVocabStats.reduce((acc, c) => acc + c.chCurriculumLearned, 0);
   const totalCurriculumLearning = chapterVocabStats.reduce((acc, c) => acc + c.chCurriculumLearning, 0);
   const curriculumScore = totalCurriculumLearned + (totalCurriculumLearning * 0.30);
@@ -292,7 +282,7 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
   questionsList.forEach(q => {
     totalWeightedQuizQuestions += (q && q.type === 'matching') ? 5 : 1;
   });
-  if (totalWeightedQuizQuestions === 0) totalWeightedQuizQuestions = 3069;
+  if (totalWeightedQuizQuestions === 0) totalWeightedQuizQuestions = 2600;
 
   const attemptedQIds = Object.keys(quizHistory);
   const uniqueAttempted = attemptedQIds.length;
@@ -331,11 +321,11 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
   const quizAccuracy = totalWeightedAttempts > 0 
     ? Math.round((totalWeightedCorrect / totalWeightedAttempts) * 100) 
     : 0;
-  const totalQuizQuestions = questionsList.length || 3069;
+  const totalQuizQuestions = questionsList.length || 1600;
   const uniqueCorrect = attemptedQIds.filter(id => (quizHistory[id]?.correct || 0) > 0).length;
 
   // 3A. Benzersiz Doğru Çözülen Sorular: Maks 2.200 XP
-  // Eşleştirme soruları 5x ağırlık taşır (matching = 5 ağırlık, çoktan seçmeli/boşluk doldurma = 1 ağırlık).
+  // Eşleştirme soruları 5x ağırlık taşır (matching = 5 ağırlık; multiple_choice, fill_in, image_multiple_choice, image_fill_in gibi tekil sorular = 1 ağırlık).
   const baseQuestionsXP = totalWeightedQuizQuestions > 0 
     ? Math.min(2200, Math.round((weightedUniqueCorrect / totalWeightedQuizQuestions) * 2200)) 
     : 0;
@@ -396,21 +386,17 @@ export function calculateOverallProgress({ completed = {}, favorites = {}, bookS
         partialSectionPoints += (v.progress / 100) * 0.5;
       }
     } else if (s.id.endsWith('.1')) {
-      try {
-        const diagSt = JSON.parse(localStorage.getItem(`dialogueWordStatuses_${s.chapter}`)) || {};
-        const studiedCount = Object.keys(diagSt).length;
-        if (studiedCount > 0) {
-          partialSectionPoints += Math.min(0.4, studiedCount * 0.04);
-        }
-      } catch (e) {}
+      const diagSt = safeParseJsonObject(`dialogueWordStatuses_${s.chapter}`, {});
+      const studiedCount = Object.keys(diagSt).length;
+      if (studiedCount > 0) {
+        partialSectionPoints += Math.min(0.4, studiedCount * 0.04);
+      }
     } else if (s.id.includes('Reading')) {
-      try {
-        const readSt = JSON.parse(localStorage.getItem(`readingWordStatuses_${s.chapter}`)) || {};
-        const studiedCount = Object.keys(readSt).length;
-        if (studiedCount > 0) {
-          partialSectionPoints += Math.min(0.4, studiedCount * 0.04);
-        }
-      } catch (e) {}
+      const readSt = safeParseJsonObject(`readingWordStatuses_${s.chapter}`, {});
+      const studiedCount = Object.keys(readSt).length;
+      if (studiedCount > 0) {
+        partialSectionPoints += Math.min(0.4, studiedCount * 0.04);
+      }
     }
   });
 

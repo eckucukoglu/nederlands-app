@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="16" fill="#eef2ff"/>
+  <rect x="48" y="32" width="544" height="336" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/>
+  <rect x="48" y="32" width="544" height="64" rx="12" fill="#4f46e5"/>
+  <rect x="48" y="76" width="544" height="20" fill="#4f46e5"/>
+  <text x="320" y="72" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">MAKELAAR VERMEER — TE HUUR</text>
+  <polygon points="145,140 85,190 205,190" fill="#ef4444"/>
+  <rect x="100" y="190" width="90" height="74" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+  <rect x="132" y="222" width="26" height="42" fill="#78350f"/>
+  <rect x="240" y="132" width="320" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="260" y="166" font-size="20" font-weight="700" fill="#0f172a">Het huis (120 m²)</text>
+  <rect x="260" y="180" width="120" height="28" rx="6" fill="#dbeafe"/>
+  <text x="320" y="200" text-anchor="middle" font-size="17" font-weight="800" fill="#1e40af">GROOT</text>
+  <rect x="240" y="236" width="320" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="260" y="270" font-size="20" font-weight="700" fill="#0f172a">De tuin (40 m²)</text>
+  <rect x="260" y="284" width="120" height="28" rx="6" fill="#fef08a"/>
+  <text x="320" y="304" text-anchor="middle" font-size="17" font-weight="800" fill="#854d0e">ZONNIG</text>
+</svg>

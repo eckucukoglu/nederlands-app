@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Tekening van een caféterras met twee tafels, een rode portemonnee en een weglopende figuur" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#0f172a" />
+  <!-- Terrace floor and sky -->
+  <rect x="20" y="64" width="600" height="316" rx="14" fill="#f8fafc" />
+  <rect x="20" y="294" width="600" height="86" rx="14" fill="#cbd5e1" />
+  <rect x="20" y="294" width="600" height="20" fill="#cbd5e1" />
+  <text x="32" y="45" font-size="22" font-weight="700" fill="#f8fafc">Terras — Wat gebeurde er?</text>
+
+  <!-- Left: Neighbor + Sam chatting at terrace table -->
+  <!-- Speech bubbles (NO 'praten'/'praatte'!) -->
+  <rect x="34" y="84" width="144" height="42" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+  <polygon points="82,126 76,142 96,126" fill="#e0f2fe" />
+  <text x="106" y="111" font-size="16" font-weight="700" fill="#0369a1" text-anchor="middle">"Hoi buurman!"</text>
+
+  <rect x="188" y="84" width="128" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <polygon points="212,126 206,142 226,126" fill="#fef3c7" />
+  <text x="252" y="111" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">"Mooi weer!"</text>
+
+  <!-- Neighbor figure -->
+  <circle cx="72" cy="174" r="20" fill="#f59e0b" />
+  <path d="M44 242 c0 -30 56 -30 56 0 Z" fill="#0284c7" />
+  <rect x="32" y="250" width="84" height="28" rx="6" fill="#1e293b" />
+  <text x="74" y="270" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">Buurman</text>
+
+  <!-- Sam figure (turned left toward neighbor) -->
+  <circle cx="198" cy="174" r="20" fill="#fbbf24" />
+  <path d="M170 242 c0 -30 56 -30 56 0 Z" fill="#047857" />
+  <rect x="164" y="250" width="68" height="28" rx="6" fill="#1e293b" />
+  <text x="198" y="270" font-size="15" font-weight="700" fill="#f8fafc" text-anchor="middle">Sam</text>
+
+  <!-- Center: Terrace table + empty colleague chair + fading red wallet outline -->
+  <rect x="262" y="218" width="134" height="14" rx="4" fill="#78350f" />
+  <rect x="323" y="232" width="12" height="62" fill="#475569" />
+  <rect x="296" y="288" width="66" height="8" rx="4" fill="#475569" />
+  <!-- Coffee cups -->
+  <rect x="280" y="202" width="16" height="16" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2" />
+  <!-- Fading red wallet outline -->
+  <rect x="336" y="198" width="44" height="20" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3" />
+  <text x="358" y="188" font-size="15" font-weight="700" fill="#b91c1c" text-anchor="middle">gestolen!</text>
+
+  <!-- Empty chair -->
+  <path d="M406 188 v106 M406 244 h38 v50" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+  <rect x="320" y="324" width="176" height="36" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="408" y="348" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">Collega → naar de wc</text>
+
+  <!-- Right: Dark thief silhouette walking away with red wallet -->
+  <circle cx="554" cy="148" r="18" fill="#1e293b" />
+  <path d="M532 232 l12 -64 h22 l10 64 Z" fill="#1e293b" />
+  <line x1="544" y1="232" x2="532" y2="292" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
+  <line x1="564" y1="232" x2="582" y2="292" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
+  <!-- Red wallet in hand -->
+  <rect x="498" y="196" width="32" height="22" rx="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+  <!-- Motion arrow -->
+  <path d="M472 148 h42 l-10 -8 m10 8 l-10 8" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

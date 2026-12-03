@@ -156,4 +156,43 @@ describe('calculatePopupPosition Utility Tests', () => {
     expect(pos.y).toBe(600 - 180 - 8); // 412
     expect(pos.y).toBeGreaterThanOrEqual(65);
   });
+
+  test('TC9: Mobile tall-content clamp (390x844 & 390x500) - popup top + maxHeight never overflows bottom margin', () => {
+    // Case 1: Tall 380px popup triggered near mid-lower screen on 390x844 mobile
+    const posMobile = calculatePopupPosition({
+      clickX: 200,
+      clickY: 466,
+      targetRect: { left: 180, right: 220, top: 446, bottom: 466, width: 40, height: 20 },
+      viewportWidth: 390,
+      viewportHeight: 844,
+      preferredWidth: 300,
+      estimatedHeight: 220,
+      actualHeight: 380,
+      margin: 12,
+      spacing: 8
+    });
+
+    expect(posMobile.y).toBeGreaterThanOrEqual(12);
+    expect(posMobile.maxHeight).toBeGreaterThanOrEqual(140);
+    expect(posMobile.maxHeight).toBeLessThanOrEqual(380);
+    expect(posMobile.y + Math.min(380, posMobile.maxHeight)).toBeLessThanOrEqual(844 - 12);
+
+    // Case 2: Very tall 440px content on compact 390x500 viewport clamps top and maxHeight safely
+    const posCompact = calculatePopupPosition({
+      clickX: 195,
+      clickY: 380,
+      targetRect: { left: 175, right: 215, top: 370, bottom: 390, width: 40, height: 20 },
+      viewportWidth: 390,
+      viewportHeight: 500,
+      preferredWidth: 300,
+      actualHeight: 440,
+      margin: 12,
+      spacing: 8
+    });
+
+    expect(posCompact.y).toBeGreaterThanOrEqual(12);
+    expect(posCompact.maxHeight).toBeGreaterThanOrEqual(140);
+    expect(posCompact.maxHeight).toBeLessThanOrEqual(380);
+    expect(posCompact.y + posCompact.maxHeight).toBeLessThanOrEqual(500 - 12);
+  });
 });

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="system-ui, sans-serif">
+  <rect width="640" height="380" rx="16" fill="#f1f5f9"/>
+  <rect x="44" y="22" width="552" height="336" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+  <rect x="44" y="22" width="552" height="64" rx="12" fill="#b91c1c"/>
+  <rect x="44" y="66" width="552" height="20" fill="#b91c1c"/>
+  <text x="320" y="62" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">Gemeente Utrecht — Balie Burgerzaken</text>
+  <text x="80" y="122" font-size="19" font-weight="700" fill="#0f172a">Maandag t/m Woensdag:</text>
+  <text x="556" y="122" text-anchor="end" font-size="19" font-weight="700" fill="#334155">09:00 – 17:00</text>
+  <rect x="64" y="138" width="512" height="42" rx="8" fill="#fef9c3" stroke="#eab308"/>
+  <text x="80" y="165" font-size="19" font-weight="800" fill="#854d0e">Donderdag (koopavond):</text>
+  <text x="556" y="165" text-anchor="end" font-size="19" font-weight="800" fill="#854d0e">09:00 – 20:00</text>
+  <text x="80" y="210" font-size="19" font-weight="700" fill="#0f172a">Vrijdag:</text>
+  <text x="556" y="210" text-anchor="end" font-size="19" font-weight="700" fill="#334155">09:00 – 13:00</text>
+  <text x="80" y="248" font-size="19" font-weight="700" fill="#dc2626">Zaterdag &amp; Zondag:</text>
+  <text x="556" y="248" text-anchor="end" font-size="19" font-weight="800" fill="#dc2626">Gesloten</text>
+  <rect x="64" y="278" width="512" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="312" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">Paspoort of ID-kaart ophalen? Alleen op afspraak!</text>
+</svg>

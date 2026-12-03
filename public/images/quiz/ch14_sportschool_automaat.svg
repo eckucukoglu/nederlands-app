@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" rx="20" fill="#0f172a"/>
+  <rect x="36" y="24" width="320" height="352" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="54" y="42" width="284" height="42" rx="8" fill="#0284c7"/>
+  <text x="196" y="69" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">DRANKENAUTOMAAT</text>
+
+  <rect x="54" y="96" width="284" height="196" rx="10" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <rect x="70" y="112" width="252" height="48" rx="8" fill="#1e293b"/>
+  <rect x="82" y="122" width="38" height="28" rx="6" fill="#38bdf8"/>
+  <text x="101" y="141" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">A1</text>
+  <text x="134" y="141" font-size="14" font-weight="700" fill="#f8fafc">Mineraalwater</text>
+  <text x="308" y="141" text-anchor="end" font-size="14" font-weight="800" fill="#7dd3fc">€ 1,50</text>
+  <rect x="70" y="170" width="252" height="48" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
+  <rect x="82" y="180" width="38" height="28" rx="6" fill="#facc15"/>
+  <text x="101" y="199" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">B2</text>
+  <text x="134" y="199" font-size="14" font-weight="700" fill="#fef08a">Energiedrankje</text>
+  <text x="308" y="199" text-anchor="end" font-size="14" font-weight="800" fill="#fde047">€ 2,50</text>
+  <rect x="70" y="228" width="252" height="48" rx="8" fill="#1e293b"/>
+  <rect x="82" y="238" width="38" height="28" rx="6" fill="#34d399"/>
+  <text x="101" y="257" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">C3</text>
+  <text x="134" y="257" font-size="14" font-weight="700" fill="#f8fafc">Sportdrank</text>
+  <text x="308" y="257" text-anchor="end" font-size="14" font-weight="800" fill="#6ee7b7">€ 2,00</text>
+
+  <rect x="54" y="306" width="284" height="52" rx="10" fill="#334155"/>
+  <text x="196" y="328" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Betalen: Muntgeld of Sportpasje</text>
+  <text x="196" y="348" text-anchor="middle" font-size="12" font-weight="600" fill="#cbd5e1">(Geen briefgeld • Wel contactloos pasje)</text>
+
+  <rect x="380" y="42" width="226" height="168" rx="16" fill="#0f766e" stroke="#5eead4" stroke-width="2.5"/>
+  <text x="400" y="74" font-size="14" font-weight="800" fill="#99f6e4">HAPPY SPORTS PASJE</text>
+  <text x="400" y="102" font-size="16" font-weight="800" fill="#ffffff">Naam: Paul</text>
+  <rect x="400" y="120" width="186" height="50" rx="8" fill="#042f2e"/>
+  <text x="493" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#5eead4">HUIDIG SALDO</text>
+  <text x="493" y="162" text-anchor="middle" font-size="18" font-weight="800" fill="#fde047">€ 1,00</text>
+  <text x="493" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#ccfbf1">Pasnummer: 4820-14</text>
+
+  <rect x="380" y="230" width="226" height="128" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="493" y="262" text-anchor="middle" font-size="14" font-weight="800" fill="#fde047">SALDO TE LAAG?</text>
+  <text x="493" y="290" text-anchor="middle" font-size="13" font-weight="600" fill="#f8fafc">Laad extra saldo op</text>
+  <text x="493" y="312" text-anchor="middle" font-size="13" font-weight="600" fill="#f8fafc">bij de balie of online!</text>
+  <text x="493" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">Veel plezier met sporten!</text>
+</svg>

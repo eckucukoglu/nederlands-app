@@ -1885,17 +1885,23 @@
         {
           "idx": 16,
           "start": 152.42,
-          "end": 156.91,
-          "duration": 4.49
+          "end": 154.25,
+          "duration": 1.83
         },
         {
           "idx": 17,
+          "start": 154.48,
+          "end": 156.2,
+          "duration": 1.72
+        },
+        {
+          "idx": 18,
           "start": 157.37,
           "end": 168.29,
           "duration": 10.92
         },
         {
-          "idx": 18,
+          "idx": 19,
           "start": 168.74,
           "end": 176.11,
           "duration": 7.37

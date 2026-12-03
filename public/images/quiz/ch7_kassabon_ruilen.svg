@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Kassabon van een kledingwinkel met aankoopdatum en ruilvoorwaarden naast een kalender" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#f1f5f9" />
+  <rect x="20" y="20" width="600" height="360" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+
+  <!-- Receipt on left -->
+  <rect x="44" y="42" width="316" height="316" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+  <text x="202" y="74" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">Modewinkel De Zon</text>
+  <line x1="64" y1="88" x2="340" y2="88" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <text x="64" y="122" font-size="15" font-weight="700" fill="#1d4ed8">Datum: 10 mei</text>
+  <text x="64" y="158" font-size="14" fill="#1e293b">1x Lichtblauwe spijkerbroek</text>
+  <text x="340" y="158" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">€ 49,95</text>
+  <text x="64" y="188" font-size="14" fill="#1e293b">Betaalwijze: PIN</text>
+
+  <rect x="62" y="216" width="280" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="202" y="246" font-size="15" font-weight="700" fill="#92400e" text-anchor="middle">Ruilen binnen 14 dagen</text>
+  <text x="202" y="270" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle">met de bon.</text>
+  <text x="202" y="290" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">Alleen pinnen!</text>
+
+  <!-- Desk calendar on right -->
+  <rect x="394" y="64" width="196" height="232" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+  <rect x="394" y="64" width="196" height="54" rx="14" fill="#dc2626" />
+  <rect x="394" y="102" width="196" height="16" fill="#dc2626" />
+  <text x="492" y="99" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">MEI</text>
+  <text x="492" y="148" font-size="14" font-weight="600" fill="#64748b" text-anchor="middle">Vandaag:</text>
+  <text x="492" y="232" font-size="74" font-weight="800" fill="#0f172a" text-anchor="middle">20</text>
+  <text x="492" y="274" font-size="16" font-weight="700" fill="#334155" text-anchor="middle">20 mei</text>
+</svg>

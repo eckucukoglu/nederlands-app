@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Dagschema met tijdstippen en activiteiten van Tina en Sam" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#0f172a" />
+  <rect x="20" y="16" width="600" height="368" rx="14" fill="#f8fafc" />
+  <rect x="20" y="16" width="600" height="52" rx="14" fill="#1e293b" />
+  <rect x="20" y="50" width="600" height="18" fill="#1e293b" />
+  <text x="40" y="49" font-size="22" font-weight="700" fill="#f8fafc">Dagschema — Tina &amp; Sam</text>
+
+  <!-- Vertical timeline line -->
+  <line x1="126" y1="84" x2="126" y2="364" stroke="#cbd5e1" stroke-width="3" />
+
+  <!-- 07.15 -->
+  <rect x="34" y="80" width="76" height="34" rx="8" fill="#0f172a" />
+  <text x="72" y="103" font-size="16" font-weight="700" fill="#38bdf8" text-anchor="middle">07.15</text>
+  <circle cx="126" cy="97" r="7" fill="#38bdf8" />
+  <rect x="148" y="76" width="456" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <circle cx="172" cy="98" r="10" fill="none" stroke="#0f172a" stroke-width="2" />
+  <polyline points="172,93 172,98 176,100" fill="none" stroke="#0f172a" stroke-width="2" />
+  <text x="194" y="104" font-size="16" font-weight="600" fill="#0f172a">Wekker gaat • Sam maakt ontbijt</text>
+
+  <!-- 08.00 -->
+  <rect x="34" y="138" width="76" height="34" rx="8" fill="#0f172a" />
+  <text x="72" y="161" font-size="16" font-weight="700" fill="#34d399" text-anchor="middle">08.00</text>
+  <circle cx="126" cy="155" r="7" fill="#34d399" />
+  <rect x="148" y="134" width="456" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <!-- Bike wheels -->
+  <circle cx="165" cy="161" r="6" fill="none" stroke="#047857" stroke-width="2" />
+  <circle cx="181" cy="161" r="6" fill="none" stroke="#047857" stroke-width="2" />
+  <polyline points="165,161 172,152 178,152 181,161" fill="none" stroke="#047857" stroke-width="2" />
+  <text x="194" y="162" font-size="16" font-weight="600" fill="#0f172a">Sam op de fiets naar werk</text>
+
+  <!-- 08.35 -->
+  <rect x="34" y="196" width="76" height="34" rx="8" fill="#7f1d1d" />
+  <text x="72" y="219" font-size="16" font-weight="700" fill="#fecaca" text-anchor="middle">08.35</text>
+  <circle cx="126" cy="213" r="8" fill="#dc2626" />
+  <rect x="148" y="192" width="456" height="44" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="2" />
+  <rect x="160" y="204" width="22" height="16" rx="3" fill="#b91c1c" />
+  <circle cx="165" cy="222" r="2.5" fill="#0f172a" />
+  <circle cx="177" cy="222" r="2.5" fill="#0f172a" />
+  <text x="194" y="220" font-size="16" font-weight="700" fill="#991b1b">Tina wacht op bus (vertraging: ongeluk)</text>
+
+  <!-- 13.00 -->
+  <rect x="34" y="254" width="76" height="34" rx="8" fill="#0f172a" />
+  <text x="72" y="277" font-size="16" font-weight="700" fill="#fbbf24" text-anchor="middle">13.00</text>
+  <circle cx="126" cy="271" r="7" fill="#fbbf24" />
+  <rect x="148" y="250" width="456" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="160" y="262" width="22" height="15" rx="2" fill="#334155" />
+  <rect x="157" y="278" width="28" height="3" fill="#334155" />
+  <text x="194" y="278" font-size="16" font-weight="600" fill="#0f172a">Sam: storing werk • Tina: lunch kantine</text>
+
+  <!-- 17.30 -->
+  <rect x="34" y="312" width="76" height="34" rx="8" fill="#0f172a" />
+  <text x="72" y="335" font-size="16" font-weight="700" fill="#38bdf8" text-anchor="middle">17.30</text>
+  <circle cx="126" cy="329" r="7" fill="#38bdf8" />
+  <rect x="148" y="308" width="456" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="160" y="324" width="22" height="14" rx="3" fill="#0369a1" />
+  <line x1="158" y1="324" x2="184" y2="324" stroke="#0f172a" stroke-width="2.5" />
+  <text x="194" y="336" font-size="16" font-weight="600" fill="#0f172a">Tina thuis &amp; kookt pasta</text>
+</svg>

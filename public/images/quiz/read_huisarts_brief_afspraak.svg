@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="system-ui, sans-serif">
+  <rect width="640" height="420" rx="16" fill="#f8fafc"/>
+  <rect x="44" y="24" width="552" height="372" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+  <rect x="44" y="24" width="552" height="68" rx="12" fill="#0369a1"/>
+  <rect x="44" y="72" width="552" height="20" fill="#0369a1"/>
+  <text x="320" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">St. Antonius Ziekenhuis — Uitnodiging</text>
+  <text x="84" y="134" font-size="18" font-weight="700" fill="#475569">Datum:</text>
+  <text x="220" y="134" font-size="20" font-weight="700" fill="#0f172a">Donderdag 14 mei</text>
+  <text x="84" y="174" font-size="18" font-weight="700" fill="#475569">Tijd:</text>
+  <text x="220" y="174" font-size="20" font-weight="700" fill="#0f172a">10:15 uur</text>
+  <rect x="76" y="198" width="488" height="56" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="92" y="232" font-size="18" font-weight="800" fill="#0369a1">Afdeling: Röntgenafdeling (Route 24, 2e etage)</text>
+  <text x="84" y="294" font-size="18" font-weight="700" fill="#475569">Meenemen:</text>
+  <text x="220" y="294" font-size="19" font-weight="700" fill="#0f172a">ID-bewijs en zorgpas</text>
+  <rect x="76" y="322" width="488" height="48" rx="8" fill="#fef9c3"/>
+  <text x="320" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#854d0e">Graag 10 minuten voor de afspraak aanwezig zijn.</text>
+</svg>

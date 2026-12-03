@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Bioscoopkaartje aan de kassa met tekst over taal, ondertiteling en zitplaatsen" font-family="system-ui, sans-serif">
+  <rect width="640" height="400" fill="#0f172a" />
+  <rect x="0" y="340" width="640" height="60" fill="#334155" />
+  <text x="32" y="48" font-size="22" font-weight="700" fill="#f8fafc">Aan de kassa — Bioscoopkaartje</text>
+
+  <!-- Cream Ticket with perforated notches -->
+  <path d="M28,74 H396 V195 A14,14 0 0,0 396,223 V322 H28 V223 A14,14 0 0,0 28,195 Z" fill="#fffbeb" stroke="#fbbf24" stroke-width="3" />
+  <rect x="28" y="74" width="368" height="44" fill="#b45309" />
+  <text x="46" y="103" font-size="20" font-weight="700" fill="#ffffff">KAARTJE — VOORSTELLING</text>
+  <line x1="46" y1="130" x2="378" y2="130" stroke="#fcd34d" stroke-width="2" stroke-dasharray="6 4" />
+
+  <text x="46" y="156" font-size="16" font-weight="700" fill="#78350f">FILM:</text>
+  <text x="165" y="156" font-size="17" font-weight="700" fill="#0f172a">De Nieuwe Wildernis</text>
+
+  <text x="46" y="186" font-size="16" font-weight="700" fill="#78350f">SOORT:</text>
+  <text x="165" y="186" font-size="16" font-weight="600" fill="#0f172a">Natuurdocumentaire</text>
+
+  <text x="46" y="216" font-size="16" font-weight="700" fill="#78350f">TAAL:</text>
+  <text x="165" y="216" font-size="16" font-weight="700" fill="#047857">Nederlands gesproken</text>
+
+  <text x="46" y="246" font-size="16" font-weight="700" fill="#78350f">ONDERTITELING:</text>
+  <text x="195" y="246" font-size="16" font-weight="700" fill="#b91c1c">Geen</text>
+
+  <text x="46" y="276" font-size="16" font-weight="700" fill="#78350f">DUUR:</text>
+  <text x="165" y="276" font-size="16" font-weight="600" fill="#0f172a">96 min (zonder pauze)</text>
+
+  <text x="46" y="306" font-size="16" font-weight="700" fill="#78350f">PRIJS:</text>
+  <text x="165" y="306" font-size="18" font-weight="700" fill="#0f172a">€ 9,00</text>
+
+  <!-- Right Plaque -->
+  <rect x="420" y="110" width="196" height="176" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="3" />
+  <rect x="440" y="128" width="156" height="32" rx="6" fill="#fbbf24" />
+  <text x="518" y="150" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">KASSA INFO</text>
+  <text x="518" y="194" font-size="18" font-weight="700" fill="#f8fafc" text-anchor="middle">Geen rangen</text>
+  <line x1="448" y1="212" x2="588" y2="212" stroke="#475569" stroke-width="2" />
+  <text x="518" y="242" font-size="16" font-weight="600" fill="#38bdf8" text-anchor="middle">Alles is 1e rang</text>
+  <text x="518" y="268" font-size="15" font-weight="600" fill="#cbd5e1" text-anchor="middle">Vrije zitplaatskeuze</text>
+</svg>
