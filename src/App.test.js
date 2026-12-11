@@ -18,7 +18,7 @@ jest.mock('./firebase', () => ({
 
 test('app version is defined and matches semantic versioning format', () => {
   expect(APP_VERSION).toMatch(/^v\d+\.\d+\.\d+$/);
-  expect(APP_VERSION).toBe('v0.1.26');
+  expect(APP_VERSION).toBe('v0.1.27');
 });
 
 test('studio audio data contains Chapter 1 lines and paragraphs timestamps', () => {

@@ -4,14 +4,19 @@ import Flashcards, { resolveFlashcardWord } from './Flashcards';
 import { vocabulary } from '../data';
 import { LanguageProvider } from '../contexts/LanguageContext';
 
+import { speakDutch, cancelDutchSpeech, getSpeechRate } from '../utils/speech';
+
 jest.mock('../utils/speech', () => ({
   speakDutch: jest.fn(),
+  cancelDutchSpeech: jest.fn(),
   getSpeechRate: jest.fn(() => 0.9),
 }));
 
 describe('Flashcards homograph resolution and bilingual rendering', () => {
   beforeEach(() => {
     localStorage.clear();
+    jest.clearAllMocks();
+    getSpeechRate.mockReturnValue(0.9);
   });
 
   afterEach(() => {
@@ -172,5 +177,185 @@ describe('Flashcards homograph resolution and bilingual rendering', () => {
     fireEvent.click(screen.getByRole('button', { name: /Chapter Words/i }));
     fireEvent.click(screen.getByRole('button', { name: /Dialogue \(Unknowns\)/i }));
     expect(screen.getByRole('heading', { level: 3, name: 'xyzprobe_diag' })).toBeInTheDocument();
+  });
+
+  test('Dutch card pronunciation calls speakDutch even when window.speechSynthesis is undefined', () => {
+    const originalSpeechSynthesis = window.speechSynthesis;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+
+    try {
+      localStorage.setItem('appLanguage', 'en');
+      localStorage.setItem(
+        'globalWordPool',
+        JSON.stringify({
+          huis: { id: 'w_huis', nl: 'het huis', en: 'the house', tr: 'ev' },
+        })
+      );
+
+      render(
+        <LanguageProvider>
+          <Flashcards initialChapter={1} />
+        </LanguageProvider>
+      );
+
+      const emptyTextButtons = screen
+        .getAllByRole('button')
+        .filter((btn) => btn.textContent.trim() === '');
+      expect(emptyTextButtons.length).toBeGreaterThanOrEqual(1);
+      fireEvent.click(emptyTextButtons[0]);
+      expect(speakDutch).toHaveBeenCalledWith('het huis');
+
+      speakDutch.mockClear();
+      fireEvent.keyDown(window, { key: 'ArrowDown' });
+      expect(speakDutch).toHaveBeenCalledWith('het huis');
+    } finally {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: originalSpeechSynthesis,
+      });
+    }
+  });
+
+  test('flipping to !showingDutch calls cancelDutchSpeech without crashing when window.speechSynthesis is undefined', () => {
+    const originalSpeechSynthesis = window.speechSynthesis;
+    const originalUtterance = global.SpeechSynthesisUtterance;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    global.SpeechSynthesisUtterance = undefined;
+
+    try {
+      localStorage.setItem('appLanguage', 'en');
+      localStorage.setItem(
+        'globalWordPool',
+        JSON.stringify({
+          huis: { id: 'w_huis', nl: 'het huis', en: 'the house', tr: 'ev' },
+        })
+      );
+
+      render(
+        <LanguageProvider>
+          <Flashcards initialChapter={1} />
+        </LanguageProvider>
+      );
+
+      // Flip card to show English/Turkish translation (!showingDutch)
+      fireEvent.click(screen.getByRole('heading', { level: 3, name: 'het huis' }));
+      expect(screen.getByRole('heading', { level: 3, name: 'the house' })).toBeInTheDocument();
+
+      cancelDutchSpeech.mockClear();
+      speakDutch.mockClear();
+
+      // Press ArrowDown to trigger speakWord() on the non-Dutch side
+      fireEvent.keyDown(window, { key: 'ArrowDown' });
+      expect(cancelDutchSpeech).toHaveBeenCalledTimes(1);
+      expect(speakDutch).not.toHaveBeenCalled();
+    } finally {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: originalSpeechSynthesis,
+      });
+      global.SpeechSynthesisUtterance = originalUtterance;
+    }
+  });
+
+  test('flipping to !showingDutch selects matching speechLang voice when speechSynthesis is available', () => {
+    const originalSpeechSynthesis = window.speechSynthesis;
+    const originalUtterance = global.SpeechSynthesisUtterance;
+    const mockSpeak = jest.fn();
+    const mockCancel = jest.fn();
+    const enVoice = { lang: 'en-US', name: 'English US' };
+    const trVoice = { lang: 'tr-TR', name: 'Turkish TR' };
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      writable: true,
+      value: {
+        cancel: mockCancel,
+        speak: mockSpeak,
+        getVoices: jest.fn(() => [trVoice, enVoice]),
+      },
+    });
+    global.SpeechSynthesisUtterance = function MockUtterance(text) {
+      this.text = text;
+      this.lang = '';
+      this.rate = 1;
+      this.voice = null;
+    };
+
+    try {
+      localStorage.setItem('appLanguage', 'en');
+      localStorage.setItem(
+        'globalWordPool',
+        JSON.stringify({
+          huis: { id: 'w_huis', nl: 'het huis', en: 'the house', tr: 'ev' },
+        })
+      );
+
+      render(
+        <LanguageProvider>
+          <Flashcards initialChapter={1} />
+        </LanguageProvider>
+      );
+
+      fireEvent.keyDown(window, { key: 'ArrowUp' });
+      fireEvent.keyDown(window, { key: 'ArrowDown' });
+
+      expect(cancelDutchSpeech).toHaveBeenCalledTimes(1);
+      expect(mockCancel).toHaveBeenCalledTimes(1);
+      expect(mockSpeak).toHaveBeenCalledTimes(1);
+      const spokenUtterance = mockSpeak.mock.calls[0][0];
+      expect(spokenUtterance.text).toBe('the house');
+      expect(spokenUtterance.lang).toBe('en-US');
+      expect(spokenUtterance.voice).toBe(enVoice);
+      expect(spokenUtterance.rate).toBe(0.9);
+    } finally {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: originalSpeechSynthesis,
+      });
+      global.SpeechSynthesisUtterance = originalUtterance;
+    }
+  });
+
+  test('flashcard-front and flashcard-back toggle pointer-events classes based on isFlipped so back face does not intercept front clicks', () => {
+    localStorage.setItem('appLanguage', 'en');
+    localStorage.setItem(
+      'globalWordPool',
+      JSON.stringify({
+        huis: { id: 'w_huis', nl: 'het huis', en: 'the house', tr: 'ev' },
+      })
+    );
+
+    render(
+      <LanguageProvider>
+        <Flashcards initialChapter={1} />
+      </LanguageProvider>
+    );
+
+    const frontFace = screen.getByTestId('flashcard-front');
+    const backFace = screen.getByTestId('flashcard-back');
+
+    expect(frontFace).toHaveClass('pointer-events-auto');
+    expect(frontFace).not.toHaveClass('pointer-events-none');
+    expect(backFace).toHaveClass('pointer-events-none');
+    expect(backFace).not.toHaveClass('pointer-events-auto');
+
+    // Flip card
+    fireEvent.click(screen.getByRole('heading', { level: 3, name: 'het huis' }));
+
+    expect(frontFace).toHaveClass('pointer-events-none');
+    expect(frontFace).not.toHaveClass('pointer-events-auto');
+    expect(backFace).toHaveClass('pointer-events-auto');
+    expect(backFace).not.toHaveClass('pointer-events-none');
   });
 });

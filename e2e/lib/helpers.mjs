@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { CONFIG } from '../config.mjs';
+import { assertAssetHttpOk } from './opaque-assert.mjs';
 
 export async function waitForAppReady(page) {
   await page.waitForSelector('header', { state: 'visible', timeout: CONFIG.timeouts.bootMs });
@@ -249,7 +250,12 @@ export async function filterQuizByTag(page, tag) {
   const before = await snapshotQuizState(page);
   const input = modal.locator('input[placeholder="tag..."], input[placeholder="etiket..."]');
   await input.fill(cleanTag);
-  await input.press('Enter');
+  const submitBtn = input.locator('xpath=ancestor::form[1]//button[@type="submit"]');
+  if (await submitBtn.isVisible().catch(() => false)) {
+    await submitBtn.click();
+  } else {
+    await input.press('Enter');
+  }
 
   // Phase 1: Wait until active filter chip (or empty state) is committed in .quiz-modal-header
   await page.waitForFunction(
@@ -510,10 +516,11 @@ export async function selectQuizDifficulty(page, level) {
       if (prevTotal !== null && tot !== prevTotal) {
         return cur === 1;
       }
+      const mHeader = root.querySelector('.quiz-modal-header');
       const qHeader = root.querySelector('.quiz-question-header');
       const contentArea = qHeader?.parentElement || root;
       const curSig = `${tot}::${(qHeader?.innerText || '').trim()}::${(contentArea.innerText || '').slice(0, 300)}`;
-      return cur === 1 && curSig !== prevSig && (qHeader?.innerText || '').includes(`${lvl}/5`);
+      return cur === 1 && curSig !== prevSig && (mHeader?.innerText || '').includes(`${lvl}/5`);
     },
     { lvl: level, prevTotal: before.total, prevSig: before.sig },
     { timeout: 2500 }
@@ -573,4 +580,252 @@ export async function clickExactMcOption(modal, expectedText) {
 export async function toggleSectionComplete(page) {
   const btn = page.locator('main button[title*="completed"], main button[title*="Tamamlandı"], main button:has(i.fa-circle-check)').first();
   await btn.click();
+}
+
+export async function installEnglishOnlySpeechMock(contextOrPage, { disableSpeechSynthesis = false } = {}) {
+  await contextOrPage.addInitScript(({ disable }) => {
+    window.__e2eEnglishSpeakCalls = 0;
+    window.__e2eCapturedUtterances = [];
+    window.__e2eSpeechEvents = [];
+
+    const recordEvent = (ev) => {
+      try {
+        window.__e2eSpeechEvents.push({
+          ...(ev && ev.detail ? ev.detail : {}),
+          event: ev?.type || 'unknown'
+        });
+      } catch {
+        // ignore
+      }
+    };
+    window.addEventListener('dutchSpeechStarted', recordEvent);
+    window.addEventListener('dutchSpeechEnded', recordEvent);
+    window.addEventListener('dutchSpeechError', recordEvent);
+
+    if (disable) {
+      try {
+        Object.defineProperty(window, 'speechSynthesis', {
+          configurable: true,
+          enumerable: true,
+          get: () => undefined
+        });
+      } catch {
+        // ignore non-configurable host property
+      }
+      return;
+    }
+
+    const englishVoices = [
+      {
+        lang: 'en-US',
+        name: 'Microsoft David',
+        voiceURI: 'Microsoft David',
+        default: true,
+        localService: true
+      }
+    ];
+    const listeners = new Set();
+    const mockSynth = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      onvoiceschanged: null,
+      getVoices: () => englishVoices.map(v => ({ ...v })),
+      speak: (utterance) => {
+        window.__e2eEnglishSpeakCalls += 1;
+        window.__e2eCapturedUtterances.push({
+          text: utterance?.text || '',
+          lang: utterance?.lang || '',
+          voiceName: utterance?.voice?.name || '',
+          voiceLang: utterance?.voice?.lang || '',
+          rate: utterance?.rate ?? null
+        });
+      },
+      cancel: () => {},
+      pause: () => {},
+      resume: () => {},
+      addEventListener: (type, fn) => {
+        if (type === 'voiceschanged' && typeof fn === 'function') listeners.add(fn);
+      },
+      removeEventListener: (type, fn) => {
+        listeners.delete(fn);
+      },
+      dispatchEvent: () => true
+    };
+
+    let defined = false;
+    try {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        enumerable: true,
+        get: () => mockSynth
+      });
+      defined = window.speechSynthesis?.getVoices?.()?.[0]?.lang === 'en-US';
+    } catch {
+      defined = false;
+    }
+
+    if (!defined && window.speechSynthesis) {
+      const target = window.speechSynthesis;
+      try {
+        Object.defineProperty(target, 'getVoices', { configurable: true, value: mockSynth.getVoices });
+        Object.defineProperty(target, 'speak', { configurable: true, value: mockSynth.speak });
+        Object.defineProperty(target, 'cancel', { configurable: true, value: mockSynth.cancel });
+      } catch {
+        try {
+          target.getVoices = mockSynth.getVoices;
+          target.speak = mockSynth.speak;
+          target.cancel = mockSynth.cancel;
+        } catch {
+          // ignore
+        }
+      }
+      const proto = Object.getPrototypeOf(target);
+      if (proto && (!target.getVoices || target.getVoices()?.[0]?.lang !== 'en-US')) {
+        try {
+          Object.defineProperty(proto, 'getVoices', { configurable: true, value: mockSynth.getVoices });
+          Object.defineProperty(proto, 'speak', { configurable: true, value: mockSynth.speak });
+          Object.defineProperty(proto, 'cancel', { configurable: true, value: mockSynth.cancel });
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    if (typeof window.SpeechSynthesisUtterance === 'undefined') {
+      window.SpeechSynthesisUtterance = function SpeechSynthesisUtterance(text) {
+        this.text = text || '';
+        this.lang = '';
+        this.voice = null;
+        this.rate = 1;
+        this.pitch = 1;
+        this.volume = 1;
+      };
+    }
+  }, { disable: disableSpeechSynthesis });
+}
+
+export function attachSpeechNetworkTracker(page) {
+  const tracker = {
+    requests: [],
+    externalTtsRequests: [],
+    spriteResponses: [],
+    ttsResponses: []
+  };
+
+  page.on('request', (req) => {
+    const url = req.url();
+    tracker.requests.push(url);
+    if (/translate\.google\.com|translate_tts/i.test(url)) {
+      tracker.externalTtsRequests.push(url);
+    }
+  });
+
+  page.on('response', (res) => {
+    const url = res.url();
+    const status = res.status();
+    const headers = res.headers();
+    const contentType = (headers['content-type'] || '').toLowerCase();
+
+    if (/\/audio\/speech\/sprite_[^/]+\.mp3(?:\?|$)/i.test(url)) {
+      tracker.spriteResponses.push({ url, status, contentType });
+    }
+    if (/\/tts\/(?:nl|mespeak_config)\.json(?:\?|$)/i.test(url)) {
+      tracker.ttsResponses.push({ url, status, contentType });
+    }
+  });
+
+  return tracker;
+}
+
+export async function getSpeechTelemetry(page) {
+  return page.evaluate(() => ({
+    englishSpeakCalls: window.__e2eEnglishSpeakCalls || 0,
+    capturedUtterances: Array.isArray(window.__e2eCapturedUtterances) ? window.__e2eCapturedUtterances : [],
+    lastEvent: window.__dutchSpeechLastEvent || null,
+    history: Array.isArray(window.__dutchSpeechHistory) ? window.__dutchSpeechHistory : [],
+    capturedEvents: Array.isArray(window.__e2eSpeechEvents) ? window.__e2eSpeechEvents : []
+  }));
+}
+
+export async function waitForDutchSpeechEvent(
+  page,
+  { event = 'dutchSpeechStarted', tier = null, minCount = 1, timeout = 12000 } = {}
+) {
+  await page.waitForFunction(
+    ({ evName, expectedTier, minLen }) => {
+      const hist = Array.isArray(window.__dutchSpeechHistory) ? window.__dutchSpeechHistory : [];
+      const matching = hist.filter(
+        (entry) => entry && entry.event === evName && (!expectedTier || entry.tier === expectedTier)
+      );
+      return matching.length >= minLen;
+    },
+    { evName: event, expectedTier: tier, minLen: minCount },
+    { timeout }
+  );
+  return getSpeechTelemetry(page);
+}
+
+export async function assertDutchSpeechResult(
+  telemetry,
+  tracker,
+  {
+    expectedTier = 'bundled-speech-audio',
+    expectedRate = null,
+    requireSpriteMp3 = false,
+    requireOfflineTtsAssets = false,
+    baseUrl = null
+  } = {}
+) {
+  assert.equal(
+    telemetry.englishSpeakCalls,
+    0,
+    `Expected 0 calls to English speechSynthesis.speak(), got ${telemetry.englishSpeakCalls}: ${JSON.stringify(telemetry.capturedUtterances)}`
+  );
+  assert.equal(
+    tracker.externalTtsRequests.length,
+    0,
+    `Expected 0 external TTS requests, got: ${tracker.externalTtsRequests.join(', ')}`
+  );
+
+  const matchingStarted = telemetry.history.filter(
+    (e) => e && e.event === 'dutchSpeechStarted' && e.tier === expectedTier
+  );
+  assert.ok(
+    matchingStarted.length > 0,
+    `Expected dutchSpeechStarted with tier="${expectedTier}", got history: ${JSON.stringify(telemetry.history)}`
+  );
+
+  const latest = matchingStarted[matchingStarted.length - 1];
+  assert.equal(latest.lang, 'nl-NL', `Expected lang="nl-NL", got "${latest.lang}"`);
+
+  if (expectedRate !== null) {
+    assert.ok(
+      Math.abs(Number(latest.rate) - expectedRate) < 0.01,
+      `Expected speech rate=${expectedRate}, got ${latest.rate}`
+    );
+  }
+
+  if (requireSpriteMp3) {
+    const okSprite = tracker.spriteResponses.some(
+      (r) => r.status === 200 && r.contentType.includes('audio/mpeg')
+    );
+    if (!okSprite && baseUrl && typeof latest.assetUrl === 'string' && /\/audio\/speech\/sprite_[^/]+\.mp3/i.test(latest.assetUrl)) {
+      await assertAssetHttpOk(baseUrl, latest.assetUrl, { expectedMimePrefixes: ['audio/mpeg'] });
+    } else {
+      assert.ok(
+        okSprite,
+        `Expected HTTP 200 audio/mpeg response for /audio/speech/sprite_*.mp3, got: ${JSON.stringify(tracker.spriteResponses)}`
+      );
+    }
+  }
+
+  if (requireOfflineTtsAssets) {
+    const hasNl = tracker.ttsResponses.some((r) => r.url.includes('/tts/nl.json') && r.status === 200);
+    const hasCfg = tracker.ttsResponses.some((r) => r.url.includes('/tts/mespeak_config.json') && r.status === 200);
+    assert.ok(
+      hasNl && hasCfg,
+      `Expected HTTP 200 for /tts/nl.json and /tts/mespeak_config.json, got: ${JSON.stringify(tracker.ttsResponses)}`
+    );
+  }
 }

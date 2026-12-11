@@ -135,12 +135,24 @@ const getSkillBadgeMeta = (skill, isTr) => {
   }
 };
 
+const getInitialFilterBuckets = (tags, tagFilterMode) => {
+  if (tagFilterMode === 'some' && Array.isArray(tags) && tags.length > 1) {
+    return { scopeTags: [...tags], activeTags: [] };
+  }
+  return {
+    scopeTags: [],
+    activeTags: Array.isArray(tags) ? [...tags] : [],
+  };
+};
+
 export default function QuizModule({ tags = [], customQuestions = null, onClose, title = "Oefening", tagFilterMode = 'some' }) {
   const { lang } = useLanguage();
   const isTr = lang === 'tr';
 
-  const [activeTags, setActiveTags] = useState(tags);
-  const [tagMatchMode, setTagMatchMode] = useState(tagFilterMode);
+  const initialBuckets = getInitialFilterBuckets(tags, tagFilterMode);
+  const [scopeTags, setScopeTags] = useState(initialBuckets.scopeTags);
+  const [activeTags, setActiveTags] = useState(initialBuckets.activeTags);
+  const [statusFilters, setStatusFilters] = useState([]);
   const [deck, setDeck] = useState([]); 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswer, setUserAnswer] = useState('');
@@ -151,10 +163,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
   
   const [quizHistory, setQuizHistory] = useState(() => safeParseStorage('quizHistory', {}));
 
-  const [activeFilter, setActiveFilter] = useState('all'); 
   const [selectedDifficulty, setSelectedDifficulty] = useState(null);
   const [isDiffMenuOpen, setIsDiffMenuOpen] = useState(false);
-  const [tagInput, setTagInput] = useState(tags && tags.length === 1 ? tags[0] : '');
+  const [tagInput, setTagInput] = useState('');
+  const [deckNonce, setDeckNonce] = useState(0);
 
   const [isImageLightboxOpen, setIsImageLightboxOpen] = useState(false);
   const [imageLoadError, setImageLoadError] = useState(false);
@@ -204,8 +216,9 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
 
   const tagsKey = Array.isArray(tags) ? tags.join(',') : '';
   useEffect(() => {
-    setActiveTags(tags);
-    setTagMatchMode(tagFilterMode);
+    const nextBuckets = getInitialFilterBuckets(tags, tagFilterMode);
+    setScopeTags(nextBuckets.scopeTags);
+    setActiveTags(nextBuckets.activeTags);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tagsKey, tagFilterMode]);
 
@@ -273,43 +286,50 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     };
   }, []);
 
+  const scopeTagsKey = Array.isArray(scopeTags) ? scopeTags.join(',') : '';
   const activeTagsKey = Array.isArray(activeTags) ? activeTags.join(',') : '';
+  const statusFiltersKey = Array.isArray(statusFilters) ? statusFilters.join(',') : '';
 
   useEffect(() => {
     const history = safeParseStorage('quizHistory', {});
     
     const sourceQuestions = customQuestionsRef.current || quizQuestions;
-    let filtered = activeTags.length === 0 
-        ? [...sourceQuestions] 
-        : sourceQuestions.filter(q => {
-            if (tagMatchMode === 'all') {
-              return activeTags.every(tag => matchesQuestionTagOrSkill(q, tag));
-            }
-            return activeTags.some(tag => matchesQuestionTagOrSkill(q, tag));
-          });
-    
-    if (selectedDifficulty !== null) {
-      filtered = filtered.filter(q => q.difficulty === selectedDifficulty);
-    }
+    let filtered = sourceQuestions.filter(q => {
+      const matchesScope =
+        scopeTags.length === 0 || scopeTags.some(tag => matchesQuestionTagOrSkill(q, tag));
+      if (!matchesScope) return false;
 
-    if (activeFilter === 'weak') {
-      filtered = filtered.filter(q => {
-        const hist = history[q.id];
-        return hist && hist.incorrect > hist.correct;
-      });
-    } else if (activeFilter === 'unattempted') {
-      filtered = filtered.filter(q => {
-        const hist = history[q.id];
-        return !hist || (hist.incorrect === 0 && hist.correct === 0);
-      });
-    }
+      const matchesActive =
+        activeTags.length === 0 || activeTags.every(tag => matchesQuestionTagOrSkill(q, tag));
+      if (!matchesActive) return false;
+
+      if (selectedDifficulty !== null && q.difficulty !== selectedDifficulty) {
+        return false;
+      }
+
+      if (statusFilters.length > 0) {
+        const matchesStatus = statusFilters.some(mode => {
+          const hist = history[q.id];
+          if (mode === 'weak') {
+            return Boolean(hist && hist.incorrect > hist.correct);
+          }
+          if (mode === 'unattempted') {
+            return !hist || (hist.incorrect === 0 && hist.correct === 0);
+          }
+          return false;
+        });
+        if (!matchesStatus) return false;
+      }
+
+      return true;
+    });
     
     for (let i = filtered.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
     }
 
-    if (selectedDifficulty === null && activeTags.some(isEarlyChapterTag)) {
+    if (selectedDifficulty === null && [...scopeTags, ...activeTags].some(isEarlyChapterTag)) {
       filtered.sort((a, b) => (a.difficulty || 3) - (b.difficulty || 3));
     }
 
@@ -330,9 +350,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     setSessionScore({ correct: 0, incorrect: 0, skipped: 0 });
     setWrongTagsCloud({});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTagsKey, tagMatchMode, activeFilter, selectedDifficulty, customQuestionsSignature]);
+  }, [scopeTagsKey, activeTagsKey, statusFiltersKey, selectedDifficulty, customQuestionsSignature, deckNonce]);
 
-  const currentQ = deck[currentIndex];
+  const safeIndex = Math.min(currentIndex, Math.max(0, deck.length - 1));
+  const currentQ = deck[safeIndex];
   const qHistory = currentQ ? quizHistory[currentQ.id] || { correct: 0, incorrect: 0 } : null;
   const isReported = (currentQ && currentUser) ? !!reportedQuestions[currentQ.id] : false;
 
@@ -374,7 +395,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     }
     return itemsCopy;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentQ, currentIndex]);
+  }, [currentQ, safeIndex]);
 
   // Eşleştirme Soruları İçin Kelime Havuzunu Karıştır (Doğru cevaplar + Yanıltıcılar)
   const shuffledWordPool = useMemo(() => {
@@ -389,7 +410,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     }
     return pool;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentQ, currentIndex]);
+  }, [currentQ, safeIndex]);
 
   const derivedChapterId = useMemo(() => {
     if (!currentQ?.tags || !Array.isArray(currentQ.tags)) return undefined;
@@ -470,38 +491,91 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
   };
 
 
+  const combinedDisplayTags = useMemo(() => {
+    const seen = new Set();
+    const result = [];
+    [...scopeTags, ...activeTags].forEach((tag) => {
+      const norm = String(tag || '').trim().toLowerCase();
+      if (norm && !seen.has(norm)) {
+        seen.add(norm);
+        result.push(tag);
+      }
+    });
+    return result;
+  }, [scopeTags, activeTags]);
+
+  const hasActiveFilters =
+    statusFilters.length > 0 ||
+    scopeTags.length > 0 ||
+    activeTags.length > 0 ||
+    selectedDifficulty !== null;
+
   const handleTagClick = (clickedTag) => {
+    const norm = String(clickedTag || '').trim().toLowerCase();
+    if (!norm) return;
     setTagInput('');
-    setActiveTags([clickedTag]);
-    setTagMatchMode('some');
+    const isAlreadyActive =
+      activeTags.some(t => String(t).trim().toLowerCase() === norm) ||
+      scopeTags.some(t => String(t).trim().toLowerCase() === norm);
+    if (isAlreadyActive) {
+      setActiveTags(prev => prev.filter(t => String(t).trim().toLowerCase() !== norm));
+      setScopeTags(prev => prev.filter(t => String(t).trim().toLowerCase() !== norm));
+      return;
+    }
+    setActiveTags(prev => [...prev, clickedTag]);
   };
 
   const handleTagSubmit = (e) => {
     if (e) e.preventDefault();
-    const cleanTag = tagInput.replace(/^#/, '').trim().toLowerCase();
+    const cleanTag = tagInput.trim().replace(/^#+/, '').trim().toLowerCase();
     if (!cleanTag) return;
     const matchedTag = allAvailableTags.find(t => t.toLowerCase() === cleanTag) || cleanTag;
+    const normMatched = matchedTag.toLowerCase();
     setTagInput('');
-    setActiveTags([matchedTag]);
-    setTagMatchMode('some');
+    if (activeTags.some(t => String(t).trim().toLowerCase() === normMatched)) {
+      return;
+    }
+    if (scopeTags.some(t => String(t).trim().toLowerCase() === normMatched)) {
+      if (scopeTags.length > 1) {
+        setScopeTags([]);
+        setActiveTags(prev => [...prev, matchedTag]);
+      }
+      return;
+    }
+    setActiveTags(prev => [...prev, matchedTag]);
   };
 
   const handleRemoveActiveTag = (tagToRemove) => {
-    setActiveTags(prev => prev.filter(t => t !== tagToRemove));
+    const norm = String(tagToRemove || '').trim().toLowerCase();
+    setActiveTags(prev => prev.filter(t => String(t).trim().toLowerCase() !== norm));
+    setScopeTags(prev => prev.filter(t => String(t).trim().toLowerCase() !== norm));
   };
 
-  const handleClearTagFilter = () => {
-    setTagInput('');
+  const toggleStatusFilter = (mode) => {
+    setStatusFilters(prev =>
+      prev.includes(mode) ? prev.filter(m => m !== mode) : [...prev, mode]
+    );
+  };
+
+  const removeStatusFilter = (mode) => {
+    setStatusFilters(prev => prev.filter(m => m !== mode));
+  };
+
+  const handleClearAllFilters = () => {
+    setStatusFilters([]);
+    setScopeTags([]);
     setActiveTags([]);
-    setTagMatchMode('some');
+    setSelectedDifficulty(null);
+    setTagInput('');
   };
 
-  const toggleFilter = (filterType) => {
-    if (activeFilter === filterType) {
-      setActiveFilter('all'); 
-    } else {
-      setActiveFilter(filterType);
-    }
+  const handleRestartWithTag = (tag) => {
+    setScopeTags([]);
+    setActiveTags([tag]);
+    setStatusFilters([]);
+    setSelectedDifficulty(null);
+    setTagInput('');
+    setDeckNonce(n => n + 1);
   };
 
   const handleSelectDifficulty = (lvl) => {
@@ -519,13 +593,15 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     }
     const sessionId = audioSessionRef.current + 1;
     audioSessionRef.current = sessionId;
-    const hasSpeechApi = typeof window !== 'undefined' && Boolean(window.speechSynthesis);
-    if (hasSpeechApi) {
-      setIsPlayingAudio(true);
-    }
+    setIsPlayingAudio(true);
     speakDutch(currentQ.audioText, {
       rate: audioRate,
       onEnd: () => {
+        if (audioSessionRef.current === sessionId) {
+          setIsPlayingAudio(false);
+        }
+      },
+      onError: () => {
         if (audioSessionRef.current === sessionId) {
           setIsPlayingAudio(false);
         }
@@ -685,8 +761,8 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     setShowTranscript(false);
     setWordLookupState(null);
     setShowWordClues(false);
-    if (currentIndex < deck.length - 1) {
-      setCurrentIndex(prev => prev + 1);
+    if (safeIndex < deck.length - 1) {
+      setCurrentIndex(safeIndex + 1);
       setUserAnswer('');
       setUserMatches({});
       setActiveSlotId(null);
@@ -788,7 +864,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAnswered, currentQ, userAnswer, userMatches, currentIndex, deck.length, isImageLightboxOpen, isDiffMenuOpen, wordLookupState]);
+  }, [isAnswered, currentQ, userAnswer, userMatches, safeIndex, deck.length, isImageLightboxOpen, isDiffMenuOpen, wordLookupState]);
 
   // Mobil Dokunmatik / Kaydırma (Swipe) Hareketleri:
   // Sağa veya sola kaydırma: Soruyu geç (veya soru yanıtlandıysa sıradaki soru)
@@ -868,14 +944,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
           <p className="text-slate-400 text-sm mb-6">{isTr ? 'Bu kriterlere uygun soru bulunamadı.' : 'No questions found matching these criteria.'}</p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            {(activeFilter !== 'all' || activeTags.length > 0 || selectedDifficulty !== null) && (
+            {hasActiveFilters && (
               <button 
                 type="button"
-                onClick={() => {
-                  setActiveFilter('all');
-                  setSelectedDifficulty(null);
-                  handleClearTagFilter();
-                }} 
+                onClick={handleClearAllFilters} 
                 className="bg-rose-900/40 text-rose-300 px-5 py-2.5 rounded-xl border border-rose-800/50 hover:bg-rose-900/60 transition-colors font-bold text-xs sm:text-sm"
               >
                 <i className="fa-solid fa-filter-circle-xmark mr-2"></i>
@@ -960,7 +1032,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
                   .map(([tag, count]) => (
                   <button 
                     key={tag}
-                    onClick={() => handleTagClick(tag)}
+                    onClick={() => handleRestartWithTag(tag)}
                     className="group bg-rose-950/40 border border-rose-900/50 hover:bg-rose-900 hover:border-rose-500 rounded-lg px-3 py-1.5 flex items-center gap-2 transition-all cursor-pointer"
                     title={isTr ? 'Sadece bu konudan tekrar test çöz' : 'Test again with this topic only'}
                   >
@@ -1165,6 +1237,13 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
             </div>
 
             <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+              <span
+                data-testid="quiz-question-counter"
+                className="text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-1 rounded-lg bg-slate-900/80 text-slate-300 border border-slate-700/80 uppercase tracking-wider whitespace-nowrap"
+              >
+                {isTr ? 'Soru' : 'Question'} {safeIndex + 1} / {deck.length}
+              </span>
+
               {/* Hatalı Soru Bildir */}
               <button 
                 type="button"
@@ -1210,9 +1289,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
             {/* Filtreler ve Etiket Arama */}
             <div className="flex items-center bg-slate-950/70 p-1 rounded-xl border border-slate-700/80 gap-1 sm:gap-1.5 flex-nowrap w-full sm:w-auto overflow-x-auto no-scrollbar">
               <button 
-                onClick={() => toggleFilter('weak')}
+                type="button"
+                onClick={() => toggleStatusFilter('weak')}
                 className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-all flex items-center gap-1 cursor-pointer flex-shrink-0 whitespace-nowrap ${
-                  activeFilter === 'weak' 
+                  statusFilters.includes('weak')
                     ? 'bg-rose-900/80 text-rose-200 border border-rose-700/80 shadow-sm' 
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
@@ -1221,9 +1301,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
               </button>
 
               <button 
-                onClick={() => toggleFilter('unattempted')}
+                type="button"
+                onClick={() => toggleStatusFilter('unattempted')}
                 className={`text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg transition-all flex items-center gap-1 cursor-pointer flex-shrink-0 whitespace-nowrap ${
-                  activeFilter === 'unattempted' 
+                  statusFilters.includes('unattempted')
                     ? 'bg-sky-900/80 text-sky-200 border border-sky-700/80 shadow-sm' 
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
@@ -1235,7 +1316,10 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
               {/* Manuel Tag Giriş Alanı */}
               <form onSubmit={handleTagSubmit} className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0">
                 <div className={`flex items-center bg-slate-900 rounded-lg px-2 py-1 border transition-all flex-1 min-w-0 ${
-                  activeTags.length > 0 && activeTags.includes(tagInput.replace(/^#/, '').trim())
+                  (() => {
+                    const trimmed = tagInput.trim().replace(/^#+/, '').trim().toLowerCase();
+                    return trimmed && combinedDisplayTags.some(t => String(t).trim().toLowerCase() === trimmed);
+                  })()
                     ? 'border-indigo-500 ring-2 ring-indigo-500/30'
                     : 'border-slate-700 focus-within:border-indigo-500'
                 }`}>
@@ -1262,7 +1346,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
 
                 <button
                   type="submit"
-                  disabled={!tagInput.trim()}
+                  disabled={!tagInput.replace(/^[\s#]+/, '').trim()}
                   className="text-xs font-bold px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg bg-indigo-950/80 text-indigo-300 border border-indigo-800/80 hover:bg-indigo-900 disabled:opacity-40 transition-all flex items-center cursor-pointer disabled:cursor-not-allowed shadow-sm flex-shrink-0"
                   title={isTr ? "Bu etikete göre soruları filtrele" : "Filter by this tag"}
                 >
@@ -1279,49 +1363,278 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
             </div>
           </div>
 
-          {/* Aktif Etiket Filtre Rozetleri */}
-          {activeTags.length > 0 && (
-            <div className="flex items-center gap-1.5 flex-wrap pt-0.5 text-xs animate-fadeIn">
-              <span className="text-slate-400 text-[11px] font-medium flex items-center gap-1">
-                <i className="fa-solid fa-filter text-indigo-400 text-[10px]"></i>
-                {isTr ? 'Aktif Filtreler:' : 'Active Filters:'}
-              </span>
-              {activeTags.map(tag => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-950/90 text-indigo-200 border border-indigo-700/80 font-mono text-[11px] font-semibold shadow-sm"
-                >
-                  <span>#{tag}</span>
+          {/* Alt Satır 2: Aktif Filtreler (Sol) + Zorluk & Kalite Göstergesi (Sağ) */}
+          {(hasActiveFilters || currentQ?.difficulty || currentQ?.quality) && (
+            <div className="flex items-center justify-between gap-2 pt-0.5 text-xs flex-wrap sm:flex-nowrap">
+              {hasActiveFilters && (
+                <div className="flex items-center gap-1.5 flex-wrap w-full sm:w-auto sm:flex-1 min-w-0 animate-fadeIn">
+                  <span className="text-slate-400 text-[11px] font-medium flex items-center gap-1 flex-shrink-0">
+                    <i className="fa-solid fa-filter text-indigo-400 text-[10px]"></i>
+                    {isTr ? 'Aktif Filtreler:' : 'Active Filters:'}
+                  </span>
+
+                  {statusFilters.map(mode => {
+                    const isWeak = mode === 'weak';
+                    const statusLabel = isWeak
+                      ? (isTr ? 'Zorlanılanlar' : 'Weakest')
+                      : (isTr ? 'Çözülmeyenler' : 'Unseen');
+                    return (
+                      <span
+                        key={`status_${mode}`}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold shadow-sm max-w-full ${
+                          isWeak
+                            ? 'bg-rose-950/90 text-rose-200 border-rose-700/80'
+                            : 'bg-sky-950/90 text-sky-200 border-sky-700/80'
+                        }`}
+                      >
+                        <span className="truncate">{statusLabel}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeStatusFilter(mode)}
+                          className={`${isWeak ? 'text-rose-400 hover:text-rose-200' : 'text-sky-400 hover:text-sky-200'} ml-0.5 cursor-pointer flex-shrink-0`}
+                          title={isTr ? `"${statusLabel}" filtresini kaldır` : `Remove "${statusLabel}" filter`}
+                        >
+                          <i className="fa-solid fa-xmark text-[10px]"></i>
+                        </button>
+                      </span>
+                    );
+                  })}
+
+                  {selectedDifficulty !== null && (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold shadow-sm max-w-full ${
+                        selectedDifficulty === 1
+                          ? 'bg-emerald-950/90 text-emerald-300 border-emerald-800/80'
+                          : selectedDifficulty === 2
+                          ? 'bg-teal-950/90 text-teal-300 border-teal-800/80'
+                          : selectedDifficulty === 3
+                          ? 'bg-amber-950/90 text-amber-300 border-amber-800/80'
+                          : selectedDifficulty === 4
+                          ? 'bg-orange-950/90 text-orange-300 border-orange-800/80'
+                          : 'bg-rose-950/90 text-rose-300 border-rose-800/80'
+                      }`}
+                    >
+                      <span className="truncate">{isTr ? 'Zorluk' : 'Diff'}: {selectedDifficulty}/5</span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDifficulty(null)}
+                        className="opacity-80 hover:opacity-100 hover:text-rose-300 ml-0.5 cursor-pointer flex-shrink-0"
+                        title={isTr ? 'Zorluk filtresini kaldır' : 'Remove difficulty filter'}
+                      >
+                        <i className="fa-solid fa-xmark text-[10px]"></i>
+                      </button>
+                    </span>
+                  )}
+
+                  {combinedDisplayTags.map(tag => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-950/90 text-indigo-200 border border-indigo-700/80 font-mono text-[11px] font-semibold shadow-sm max-w-full"
+                    >
+                      <span className="truncate">#{tag}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveActiveTag(tag)}
+                        className="text-indigo-400 hover:text-rose-300 ml-0.5 cursor-pointer flex-shrink-0"
+                        title={isTr ? `"${tag}" filtresini kaldır` : `Remove "${tag}" filter`}
+                      >
+                        <i className="fa-solid fa-xmark text-[10px]"></i>
+                      </button>
+                    </span>
+                  ))}
+
                   <button
                     type="button"
-                    onClick={() => handleRemoveActiveTag(tag)}
-                    className="text-indigo-400 hover:text-rose-300 ml-0.5 cursor-pointer"
-                    title={isTr ? `"${tag}" filtresini kaldır` : `Remove "${tag}" filter`}
+                    onClick={handleClearAllFilters}
+                    className="text-[10px] font-medium text-slate-400 hover:text-rose-300 underline underline-offset-2 ml-1 cursor-pointer transition-colors flex-shrink-0"
                   >
-                    <i className="fa-solid fa-xmark text-[10px]"></i>
+                    {isTr ? 'Temizle' : 'Clear'}
                   </button>
-                </span>
-              ))}
-              {tagMatchMode === 'all' && activeTags.length > 1 && (
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-950/90 text-emerald-300 border border-emerald-700/80 flex items-center gap-1 shadow-sm">
-                  <i className="fa-solid fa-link text-[9px]"></i>
-                  {isTr ? 'Birlikte Filtreleniyor' : 'Filtered Together'}
-                </span>
+                </div>
               )}
-              <button
-                type="button"
-                onClick={handleClearTagFilter}
-                className="text-[10px] font-medium text-slate-400 hover:text-rose-300 underline underline-offset-2 ml-1 cursor-pointer transition-colors"
-              >
-                {isTr ? 'Temizle' : 'Clear'}
-              </button>
+
+              {(currentQ?.difficulty || currentQ?.quality) && (
+                <div className="flex items-center gap-1.5 flex-shrink-0 ml-auto">
+                  {currentQ.difficulty && (
+                    <div className="relative inline-block text-left w-32 sm:w-36">
+                      {/* Arka plan tıklama katmanı (menü açıkken dışarıya tıklandığında kapatmak için) */}
+                      {isDiffMenuOpen && (
+                        <div
+                          className="fixed inset-0 z-40"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsDiffMenuOpen(false);
+                          }}
+                        />
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsDiffMenuOpen(prev => !prev);
+                        }}
+                        className={`w-full text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg border flex items-center justify-between gap-1 transition-all cursor-pointer relative z-40 ${
+                          selectedDifficulty !== null
+                            ? 'ring-2 ring-white/70 shadow-lg font-bold'
+                            : 'hover:brightness-125'
+                        } ${
+                          (selectedDifficulty || currentQ.difficulty) === 1
+                            ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/70'
+                            : (selectedDifficulty || currentQ.difficulty) === 2
+                            ? 'bg-teal-950/60 text-teal-300 border-teal-800/70'
+                            : (selectedDifficulty || currentQ.difficulty) === 3
+                            ? 'bg-amber-950/60 text-amber-300 border-amber-800/70'
+                            : (selectedDifficulty || currentQ.difficulty) === 4
+                            ? 'bg-orange-950/60 text-orange-300 border-orange-800/70'
+                            : 'bg-rose-950/60 text-rose-300 border-rose-800/70'
+                        }`}
+                        title={
+                          isTr
+                            ? selectedDifficulty !== null
+                              ? `Zorluk: ${currentQ.difficulty}/5 (${selectedDifficulty}/5 filtresi aktif). Seviyeyi değiştirmek veya kaldırmak için tıklayın.`
+                              : `Zorluk: ${currentQ.difficulty}/5. Zorluk seviyesi seçmek için tıklayın.`
+                            : `Difficulty: ${currentQ.difficulty}/5. Click to select difficulty level.`
+                        }
+                      >
+                        <div className="flex items-center gap-1 min-w-0 truncate">
+                          <i className="fa-solid fa-gauge-high text-[10px] flex-shrink-0"></i>
+                          <span className="truncate">{isTr ? 'Zorluk' : 'Diff'}: {currentQ.difficulty}/5</span>
+                        </div>
+                        <i className={`fa-solid fa-chevron-down text-[8px] flex-shrink-0 opacity-80 transition-transform ${isDiffMenuOpen ? 'rotate-180' : ''}`}></i>
+                      </button>
+
+                      {/* Açılır Dropdown Menü: Buton ile birebir aynı hizada ve genişlikte (w-full left-0) */}
+                      {isDiffMenuOpen && (
+                        <div className="absolute left-0 top-full mt-1 z-50 w-full bg-slate-900/98 backdrop-blur-md rounded-lg border border-slate-700 shadow-2xl p-1 space-y-0.5 animate-fadeIn max-h-[170px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700">
+                          {selectedDifficulty !== null && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedDifficulty(null);
+                                setIsDiffMenuOpen(false);
+                              }}
+                              className="w-full text-center h-5 py-0.5 px-1.5 mb-0.5 rounded-md bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-rose-300 border border-slate-700/80 text-[9.5px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
+                              title={isTr ? "Zorluk filtresini kaldır" : "Clear difficulty filter"}
+                            >
+                              <i className="fa-solid fa-xmark text-[8.5px]"></i>
+                              <span>{isTr ? 'Filtreyi Kaldır' : 'Clear Filter'}</span>
+                            </button>
+                          )}
+
+                          <div className="space-y-0.5">
+                            {DIFFICULTY_LEVELS.map(({ level, labelTr, labelEn, shortTr, shortEn, color }) => {
+                              const isSelected = selectedDifficulty === level;
+                              return (
+                                <button
+                                  key={level}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleSelectDifficulty(level);
+                                  }}
+                                  className={`w-full flex items-center justify-between px-2 py-0.5 h-6 rounded-md border text-[10px] font-semibold transition-all cursor-pointer ${color} ${
+                                    isSelected
+                                      ? 'ring-2 ring-white/90 shadow-md font-bold'
+                                      : 'opacity-90 hover:opacity-100'
+                                  }`}
+                                  title={
+                                    isTr
+                                      ? isSelected
+                                        ? `${level}/5 filtresi aktif. Kaldırmak için tekrar tıklayın.`
+                                        : `${level}/5 (${labelTr}) seviyesini filtrele.`
+                                      : isSelected
+                                        ? `${level}/5 filter active. Click again to clear.`
+                                        : `Filter by ${level}/5 (${labelEn}).`
+                                  }
+                                >
+                                  <div className="flex items-center gap-1 min-w-0">
+                                    <span className="font-bold">{level}/5</span>
+                                    <span className="text-[9.5px] opacity-80 truncate">· {isTr ? shortTr : shortEn}</span>
+                                  </div>
+                                  {isSelected && (
+                                    <i className="fa-solid fa-check text-[9px] text-white flex-shrink-0"></i>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {currentQ.quality && (() => {
+                    const qualityLevel = Math.min(3, Math.max(1, Math.round(Number(currentQ.quality)) || 1));
+                    const qStyle = QUALITY_BAR_STYLES[qualityLevel] || QUALITY_BAR_STYLES[1];
+                    const qualityTitle = isTr
+                      ? `Soru Kalitesi: ${qualityLevel}/3 (${
+                          qualityLevel >= 3 ? 'Yüksek Kalite / Zengin Açıklama' : qualityLevel === 2 ? 'İyi / Zengin Açıklama' : 'Standart'
+                        })`
+                      : `Question Quality: ${qualityLevel}/3 (${
+                          qualityLevel >= 3 ? 'High Quality / Rich Explanation' : qualityLevel === 2 ? 'Good / Rich Explanation' : 'Standard'
+                        })`;
+                    const barHeights = ['7px', '10px', '13px'];
+
+                    return (
+                      <span
+                        data-testid="question-quality-bar"
+                        data-quality-level={qualityLevel}
+                        role="img"
+                        aria-label={qualityTitle}
+                        title={qualityTitle}
+                        className="h-6 sm:h-7 px-2 rounded-md border inline-flex items-center justify-center transition-all select-none flex-shrink-0"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          backgroundColor: qStyle.containerBg,
+                          borderColor: qStyle.containerBorder,
+                          boxShadow: qStyle.containerShadow,
+                        }}
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'flex-end',
+                            gap: '3px',
+                            height: '13px',
+                          }}
+                        >
+                          {[1, 2, 3].map((segment) => {
+                            const isActive = segment <= qualityLevel;
+                            return (
+                              <span
+                                key={segment}
+                                data-testid={`question-quality-segment-${segment}`}
+                                data-quality-segment={segment}
+                                data-active={isActive ? 'true' : 'false'}
+                                style={{
+                                  display: 'inline-block',
+                                  width: '4px',
+                                  height: barHeights[segment - 1],
+                                  borderRadius: '1.5px',
+                                  backgroundColor: isActive ? qStyle.activeBg : qStyle.inactiveBg,
+                                  boxShadow: isActive ? qStyle.activeShadow : 'none',
+                                }}
+                              />
+                            );
+                          })}
+                        </span>
+                      </span>
+                    );
+                  })()}
+                </div>
+              )}
             </div>
           )}
         </div>
 
         {/* Progress Bar */}
         <div className="w-full bg-slate-800 h-1.5 flex-none">
-          <div className="bg-teal-500 h-full transition-all duration-300 shadow-[0_0_8px_rgba(20,184,166,0.6)]" style={{ width: `${((currentIndex) / deck.length) * 100}%` }}></div>
+          <div className="bg-teal-500 h-full transition-all duration-300 shadow-[0_0_8px_rgba(20,184,166,0.6)]" style={{ width: `${((safeIndex) / deck.length) * 100}%` }}></div>
         </div>
         
         {/* Content */}
@@ -1334,7 +1647,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
                       key={tag}
                       onClick={() => handleTagClick(tag)}
                       className={`text-xs font-semibold px-2.5 py-1 rounded-lg border shadow-sm transition-all cursor-pointer ${
-                        activeTags.includes(tag)
+                        combinedDisplayTags.some(t => String(t).trim().toLowerCase() === String(tag).trim().toLowerCase())
                           ? 'bg-indigo-900 border-indigo-500 text-white shadow-md'
                           : 'bg-indigo-950/60 text-indigo-300 border border-indigo-800/50 hover:bg-indigo-900 hover:text-white'
                       }`}
@@ -1346,210 +1659,36 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
                 </div>
               )}
 
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 flex-wrap">
-                <span className="text-[11px] sm:text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/80 uppercase tracking-wider">
-                  {isTr ? 'Soru' : 'Question'} {currentIndex + 1} / {deck.length}
-                </span>
+              {(skillMeta || hasPromptTokens) && (
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-2 flex-wrap">
+                  {skillMeta && (
+                    <span className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md border flex items-center gap-1 select-none ${skillMeta.color}`}>
+                      <i className={`${skillMeta.icon} text-[9px]`}></i>
+                      <span>{skillMeta.label}</span>
+                    </span>
+                  )}
 
-                {currentQ.difficulty && (
-                  <div className="relative inline-block text-left w-32 sm:w-36">
-                    {/* Arka plan tıklama katmanı (menü açıkken dışarıya tıklandığında kapatmak için) */}
-                    {isDiffMenuOpen && (
-                      <div
-                        className="fixed inset-0 z-40"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsDiffMenuOpen(false);
-                        }}
-                      />
-                    )}
-
+                  {hasPromptTokens && (
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        setIsDiffMenuOpen(prev => !prev);
+                        setShowWordClues(prev => !prev);
                       }}
-                      className={`w-full text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg border flex items-center justify-between gap-1 transition-all cursor-pointer relative z-40 ${
-                        selectedDifficulty !== null
-                          ? 'ring-2 ring-white/70 shadow-lg font-bold'
-                          : 'hover:brightness-125'
-                      } ${
-                        (selectedDifficulty || currentQ.difficulty) === 1
-                          ? 'bg-emerald-950/60 text-emerald-300 border-emerald-800/70'
-                          : (selectedDifficulty || currentQ.difficulty) === 2
-                          ? 'bg-teal-950/60 text-teal-300 border-teal-800/70'
-                          : (selectedDifficulty || currentQ.difficulty) === 3
-                          ? 'bg-amber-950/60 text-amber-300 border-amber-800/70'
-                          : (selectedDifficulty || currentQ.difficulty) === 4
-                          ? 'bg-orange-950/60 text-orange-300 border-orange-800/70'
-                          : 'bg-rose-950/60 text-rose-300 border-rose-800/70'
+                      aria-expanded={showWordClues}
+                      className={`text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1 transition-all cursor-pointer ${
+                        showWordClues
+                          ? 'bg-amber-950/70 text-amber-200 border-amber-600/70 shadow-sm'
+                          : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-amber-500/60 hover:text-amber-200'
                       }`}
-                      title={
-                        isTr
-                          ? selectedDifficulty !== null
-                            ? `Zorluk: ${currentQ.difficulty}/5 (${selectedDifficulty}/5 filtresi aktif). Seviyeyi değiştirmek veya kaldırmak için tıklayın.`
-                            : `Zorluk: ${currentQ.difficulty}/5. Zorluk seviyesi seçmek için tıklayın.`
-                          : `Difficulty: ${currentQ.difficulty}/5. Click to select difficulty level.`
-                      }
+                      title={isTr ? 'Soru metnindeki kelimeler için ipucu sözlüğü' : 'Show non-spoiler word clues for the prompt'}
                     >
-                      <div className="flex items-center gap-1 min-w-0 truncate">
-                        <i className="fa-solid fa-gauge-high text-[10px] flex-shrink-0"></i>
-                        <span className="truncate">{isTr ? 'Zorluk' : 'Diff'}: {currentQ.difficulty}/5</span>
-                      </div>
-                      <i className={`fa-solid fa-chevron-down text-[8px] flex-shrink-0 opacity-80 transition-transform ${isDiffMenuOpen ? 'rotate-180' : ''}`}></i>
+                      <i className="fa-solid fa-book-open-reader text-[9px] text-amber-400"></i>
+                      <span>{isTr ? 'Kelime İpucu' : 'Word Clues'}</span>
                     </button>
-
-                    {/* Açılır Dropdown Menü: Buton ile birebir aynı hizada ve genişlikte (w-full left-0) */}
-                    {isDiffMenuOpen && (
-                      <div className="absolute left-0 top-full mt-1 z-50 w-full bg-slate-900/98 backdrop-blur-md rounded-lg border border-slate-700 shadow-2xl p-1 space-y-0.5 animate-fadeIn max-h-[170px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-700">
-                        {selectedDifficulty !== null && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedDifficulty(null);
-                              setIsDiffMenuOpen(false);
-                            }}
-                            className="w-full text-center h-5 py-0.5 px-1.5 mb-0.5 rounded-md bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-rose-300 border border-slate-700/80 text-[9.5px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer"
-                            title={isTr ? "Zorluk filtresini kaldır" : "Clear difficulty filter"}
-                          >
-                            <i className="fa-solid fa-xmark text-[8.5px]"></i>
-                            <span>{isTr ? 'Filtreyi Kaldır' : 'Clear Filter'}</span>
-                          </button>
-                        )}
-
-                        <div className="space-y-0.5">
-                          {DIFFICULTY_LEVELS.map(({ level, labelTr, labelEn, shortTr, shortEn, color }) => {
-                            const isSelected = selectedDifficulty === level;
-                            return (
-                              <button
-                                key={level}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleSelectDifficulty(level);
-                                }}
-                                className={`w-full flex items-center justify-between px-2 py-0.5 h-6 rounded-md border text-[10px] font-semibold transition-all cursor-pointer ${color} ${
-                                  isSelected
-                                    ? 'ring-2 ring-white/90 shadow-md font-bold'
-                                    : 'opacity-90 hover:opacity-100'
-                                }`}
-                                title={
-                                  isTr
-                                    ? isSelected
-                                      ? `${level}/5 filtresi aktif. Kaldırmak için tekrar tıklayın.`
-                                      : `${level}/5 (${labelTr}) seviyesini filtrele.`
-                                    : isSelected
-                                      ? `${level}/5 filter active. Click again to clear.`
-                                      : `Filter by ${level}/5 (${labelEn}).`
-                                }
-                              >
-                                <div className="flex items-center gap-1 min-w-0">
-                                  <span className="font-bold">{level}/5</span>
-                                  <span className="text-[9.5px] opacity-80 truncate">· {isTr ? shortTr : shortEn}</span>
-                                </div>
-                                {isSelected && (
-                                  <i className="fa-solid fa-check text-[9px] text-white flex-shrink-0"></i>
-                                )}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {currentQ.quality && (() => {
-                  const qualityLevel = Math.min(3, Math.max(1, Math.round(Number(currentQ.quality)) || 1));
-                  const qStyle = QUALITY_BAR_STYLES[qualityLevel] || QUALITY_BAR_STYLES[1];
-                  const qualityTitle = isTr
-                    ? `Soru Kalitesi: ${qualityLevel}/3 (${
-                        qualityLevel >= 3 ? 'Yüksek Kalite / Zengin Açıklama' : qualityLevel === 2 ? 'İyi / Zengin Açıklama' : 'Standart'
-                      })`
-                    : `Question Quality: ${qualityLevel}/3 (${
-                        qualityLevel >= 3 ? 'High Quality / Rich Explanation' : qualityLevel === 2 ? 'Good / Rich Explanation' : 'Standard'
-                      })`;
-                  const barHeights = ['7px', '10px', '13px'];
-
-                  return (
-                    <span
-                      data-testid="question-quality-bar"
-                      data-quality-level={qualityLevel}
-                      role="img"
-                      aria-label={qualityTitle}
-                      title={qualityTitle}
-                      className="h-6 sm:h-7 px-2 rounded-md border inline-flex items-center justify-center transition-all select-none flex-shrink-0"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: qStyle.containerBg,
-                        borderColor: qStyle.containerBorder,
-                        boxShadow: qStyle.containerShadow,
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'flex-end',
-                          gap: '3px',
-                          height: '13px',
-                        }}
-                      >
-                        {[1, 2, 3].map((segment) => {
-                          const isActive = segment <= qualityLevel;
-                          return (
-                            <span
-                              key={segment}
-                              data-testid={`question-quality-segment-${segment}`}
-                              data-quality-segment={segment}
-                              data-active={isActive ? 'true' : 'false'}
-                              style={{
-                                display: 'inline-block',
-                                width: '4px',
-                                height: barHeights[segment - 1],
-                                borderRadius: '1.5px',
-                                backgroundColor: isActive ? qStyle.activeBg : qStyle.inactiveBg,
-                                boxShadow: isActive ? qStyle.activeShadow : 'none',
-                              }}
-                            />
-                          );
-                        })}
-                      </span>
-                    </span>
-                  );
-                })()}
-
-                {skillMeta && (
-                  <span className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md border flex items-center gap-1 select-none ${skillMeta.color}`}>
-                    <i className={`${skillMeta.icon} text-[9px]`}></i>
-                    <span>{skillMeta.label}</span>
-                  </span>
-                )}
-
-                {hasPromptTokens && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowWordClues(prev => !prev);
-                    }}
-                    aria-expanded={showWordClues}
-                    className={`text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1 transition-all cursor-pointer ${
-                      showWordClues
-                        ? 'bg-amber-950/70 text-amber-200 border-amber-600/70 shadow-sm'
-                        : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:border-amber-500/60 hover:text-amber-200'
-                    }`}
-                    title={isTr ? 'Soru metnindeki kelimeler için ipucu sözlüğü' : 'Show non-spoiler word clues for the prompt'}
-                  >
-                    <i className="fa-solid fa-book-open-reader text-[9px] text-amber-400"></i>
-                    <span>{isTr ? 'Kelime İpucu' : 'Word Clues'}</span>
-                  </button>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
               <h2 className="text-base sm:text-lg md:text-xl font-bold text-white leading-relaxed max-w-xl mx-auto w-full break-words">
                 {renderQuestionText()}
               </h2>
@@ -2076,7 +2215,7 @@ export default function QuizModule({ tags = [], customQuestions = null, onClose,
                  onClick={handleNext}
                  className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white px-8 sm:px-10 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl font-bold border border-indigo-500/80 shadow-lg transition-all text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer"
                >
-                 <span>{currentIndex < deck.length - 1 ? (isTr ? 'Sıradaki Soru' : 'Next Question') : (isTr ? 'Testi Bitir' : 'Finish')}</span>
+                 <span>{safeIndex < deck.length - 1 ? (isTr ? 'Sıradaki Soru' : 'Next Question') : (isTr ? 'Testi Bitir' : 'Finish')}</span>
                  <span className="text-xs opacity-75 font-mono hidden sm:inline">(Enter ↵ veya Kaydır)</span>
                  <i className="fa-solid fa-arrow-right text-xs"></i>
                </button>

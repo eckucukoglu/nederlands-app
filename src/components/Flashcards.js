@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { vocabulary } from '../data';
 import { globalDictionary } from '../data/globalDictionary';
 import { useLanguage } from '../contexts/LanguageContext';
-import { speakDutch as speakDutchAudio, getSpeechRate } from '../utils/speech';
+import { speakDutch as speakDutchAudio, cancelDutchSpeech, getSpeechRate } from '../utils/speech';
 import { safeParseJsonObject, safeParseJsonWordArray, sanitizeWordEntry } from '../utils/safeStorage';
 
 const translations = {
@@ -259,16 +259,42 @@ export default function Flashcards({ initialChapter, chapter }) {
       speakDutchAudio(textToSpeak);
       return;
     } else {
+      cancelDutchSpeech();
       textToSpeak = primaryDisplay;
       speechLang = lang === 'tr' ? "tr-TR" : "en-US";
     }
 
-    if (textToSpeak && textToSpeak !== t.noTranslation) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = speechLang;
-      utterance.rate = getSpeechRate();
-      window.speechSynthesis.speak(utterance);
+    if (
+      textToSpeak &&
+      textToSpeak !== t.noTranslation &&
+      typeof window !== 'undefined' &&
+      window.speechSynthesis &&
+      typeof SpeechSynthesisUtterance !== 'undefined'
+    ) {
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = speechLang;
+        utterance.rate = getSpeechRate();
+        const normalizedTarget = speechLang.toLowerCase();
+        const langPrefix = normalizedTarget.split('-')[0];
+        const voices = typeof window.speechSynthesis.getVoices === 'function'
+          ? window.speechSynthesis.getVoices() || []
+          : [];
+        const matchedVoice =
+          voices.find(
+            (v) => v && typeof v.lang === 'string' && v.lang.toLowerCase().replace('_', '-') === normalizedTarget
+          ) ||
+          voices.find((v) => {
+            if (!v || typeof v.lang !== 'string') return false;
+            const voiceLang = v.lang.toLowerCase().replace('_', '-');
+            return voiceLang === langPrefix || voiceLang.startsWith(`${langPrefix}-`);
+          });
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+        }
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {}
     }
   }, [currentWord, isFlipped, isReversed, primaryDisplay, lang, t.noTranslation]);
 
@@ -666,7 +692,7 @@ export default function Flashcards({ initialChapter, chapter }) {
         <div onClick={() => setIsFlipped(!isFlipped)} className={`flashcard w-full h-72 cursor-pointer ${isFlipped ? "flipped" : ""}`}>
           <div className="flashcard-inner relative w-full h-full rounded-3xl shadow-2xl border border-slate-700">
             
-            <div className="flashcard-front absolute inset-0 rounded-3xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-b from-slate-800 to-slate-900">
+            <div data-testid="flashcard-front" className={`flashcard-front absolute inset-0 rounded-3xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-b from-slate-800 to-slate-900 ${isFlipped ? 'pointer-events-none' : 'pointer-events-auto'}`}>
               <div className="flex justify-between w-full px-2">
                 <span className="text-xs font-bold text-brand-400 bg-brand-900/30 border border-brand-700/50 px-3 py-1 rounded-full uppercase">
                   {isReversed ? (lang === 'tr' ? 'Türkçe / İngilizce' : 'English / Turkish') : 'Nederlands'}
@@ -705,7 +731,7 @@ export default function Flashcards({ initialChapter, chapter }) {
               )}
             </div>
 
-            <div className="flashcard-back absolute inset-0 rounded-3xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-br from-rose-600 to-rose-800 text-white">
+            <div data-testid="flashcard-back" className={`flashcard-back absolute inset-0 rounded-3xl p-6 flex flex-col justify-between items-center text-center bg-gradient-to-br from-rose-600 to-rose-800 text-white ${isFlipped ? 'pointer-events-auto' : 'pointer-events-none'}`}>
               <span className="text-xs font-bold bg-white/20 px-3 py-1 rounded-full uppercase shadow-sm">
                 {isReversed ? 'Nederlands' : (lang === 'tr' ? 'Türkçe / İngilizce' : 'English / Turkish')}
               </span>

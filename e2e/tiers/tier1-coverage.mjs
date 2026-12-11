@@ -29,7 +29,11 @@ import {
   clearQuizFiltersIfAny,
   getFeedbackCorrectAnswer,
   clickExactMcOption,
-  toggleSectionComplete
+  toggleSectionComplete,
+  installEnglishOnlySpeechMock,
+  attachSpeechNetworkTracker,
+  waitForDutchSpeechEvent,
+  assertDutchSpeechResult
 } from '../lib/helpers.mjs';
 import {
   assertNoHorizontalOverflow,
@@ -1184,6 +1188,465 @@ export const tier1Tests = [
         assert.ok(text.includes('dag'), 'Expected "dag" results in mobile search modal');
         await mobileModal.locator('button:has(i.fa-xmark)').first().click();
         await mobileModal.waitFor({ state: 'hidden' });
+      });
+    }
+  },
+
+  // ======================== Dutch Speech Cross-Browser E2E (M4) ========================
+  {
+    id: 'T1-51',
+    tier: 'Tier 1',
+    feature: 'F-07',
+    title: 'Luisteren quiz Dutch speech plays bundled audio (0 English calls), 0.8x toggle & Stop cancel',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(
+        browser,
+        baseUrl,
+        {
+          testId: 'T1-51',
+          setupContext: async (context, page) => {
+            await installEnglishOnlySpeechMock(context);
+            return attachSpeechNetworkTracker(page);
+          }
+        },
+        async ({ page, setupResult: tracker }) => {
+          await waitForAppReady(page);
+          await openNavTab(page, 'fullQuiz');
+          await filterQuizByTag(page, 'luisteren');
+          const info = await findQuizQuestion(page, q => q.hasAudioPrompt, 10);
+          assert.ok(info, 'Expected a Luisteren question with audio prompt button');
+
+          const modal = page.locator('[data-quiz-module="true"]');
+          const listenBtn = modal.locator('button').filter({ hasText: /^(?:Listen|Stop)$/ }).first();
+          await listenBtn.waitFor({ state: 'visible' });
+          await listenBtn.click();
+
+          const telemetry1 = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 1
+          });
+          await assertDutchSpeechResult(telemetry1, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            expectedRate: 1.0,
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          const stopBtn = modal.locator('button').filter({ hasText: /^Stop$/ }).first();
+          if (await stopBtn.isVisible().catch(() => false)) {
+            await stopBtn.click();
+          }
+          await modal.locator('button').filter({ hasText: /^Listen$/ }).first().waitFor({ state: 'visible' });
+
+          const speedBtn = modal.locator('button').filter({ hasText: /^(?:1\.0x|0\.8x)$/ }).first();
+          await speedBtn.click();
+          assert.ok((await speedBtn.innerText()).includes('0.8x'), 'Expected playback speed toggle to 0.8x');
+
+          await modal.locator('button').filter({ hasText: /^Listen$/ }).first().click();
+          await stopBtn.waitFor({ state: 'visible' });
+          const telemetry2 = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 2
+          });
+          await assertDutchSpeechResult(telemetry2, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            expectedRate: 0.8,
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          if (await stopBtn.isVisible().catch(() => false)) {
+            await stopBtn.click();
+          }
+          await modal.locator('button').filter({ hasText: /^Listen$/ }).first().waitFor({ state: 'visible' });
+        }
+      );
+    }
+  },
+  {
+    id: 'T1-52',
+    tier: 'Tier 1',
+    feature: 'F-08',
+    title: 'WordLookupPopup single-word Dutch speech & Dialogue/Reading studio playback + highlighting/cancel',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(
+        browser,
+        baseUrl,
+        {
+          testId: 'T1-52',
+          setupContext: async (context, page) => {
+            await installEnglishOnlySpeechMock(context);
+            return attachSpeechNetworkTracker(page);
+          }
+        },
+        async ({ page, setupResult: tracker }) => {
+          await waitForAppReady(page);
+          await openChapter(page, 1);
+          await openSection(page, '1.1');
+          await page.locator('main h3:has-text("Dialoog Lezen en Luisteren")').waitFor({ state: 'visible' });
+
+          const dottedWord = page.locator('main p span[style*="dotted"]').first();
+          await dottedWord.waitFor({ state: 'visible' });
+          await dottedWord.click();
+
+          const popup = page.locator('[data-word-lookup-popup="true"]');
+          await popup.waitFor({ state: 'visible' });
+          const speakBtn = popup.locator('button:has(i.fa-volume-high)').first();
+          await speakBtn.waitFor({ state: 'visible' });
+          await speakBtn.click();
+
+          const telemetry = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 1
+          });
+          await assertDutchSpeechResult(telemetry, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          await page.locator('div.fixed.inset-0.z-40').first().click({ position: { x: 10, y: 200 } });
+          await popup.waitFor({ state: 'hidden' });
+
+          // Dialogue studio audio playback + highlighting & Stop cancellation
+          await page.locator('main button:has-text("Play All")').click();
+          const diagStopBtn = page.locator('main button:has-text("Stop")').first();
+          await diagStopBtn.waitFor({ state: 'visible' });
+          await page.locator('main div[id^="dialogue-line-"].ring-2, main span.bg-amber-400').first().waitFor({ state: 'visible', timeout: 8000 });
+          await diagStopBtn.click();
+          await page.locator('main button:has-text("Play All")').waitFor({ state: 'visible' });
+          assert.equal(await page.locator('main div[id^="dialogue-line-"].ring-2').count(), 0, 'Expected dialogue line highlight cleared after Stop');
+
+          // Reading studio audio playback + highlighting & Stop cancellation
+          await openSection(page, 'Reading-1');
+          await page.locator('main button:has-text("Play Full Text")').click();
+          const readStopBtn = page.locator('main button:has-text("Stop")').first();
+          await readStopBtn.waitFor({ state: 'visible' });
+          await page.locator('main div[id^="reading-para-"].ring-2, main span.bg-amber-400').first().waitFor({ state: 'visible', timeout: 8000 });
+          await readStopBtn.click();
+          await page.locator('main button:has-text("Play Full Text")').waitFor({ state: 'visible' });
+        }
+      );
+    }
+  },
+  {
+    id: 'T1-53',
+    tier: 'Tier 1',
+    feature: 'F-03',
+    title: 'Flashcards Dutch speech & Settings Test Audio at 0.8x use bundled Dutch audio (0 English fallback)',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(
+        browser,
+        baseUrl,
+        {
+          testId: 'T1-53',
+          setupContext: async (context, page) => {
+            await installEnglishOnlySpeechMock(context);
+            return attachSpeechNetworkTracker(page);
+          }
+        },
+        async ({ page, setupResult: tracker }) => {
+          await waitForAppReady(page);
+          await openNavTab(page, 'flashcards');
+          await page.locator('main button:has-text("Book\'s Word Pool")').click();
+
+          const cardSpeakBtn = page.locator('main .flashcard-front button:has(i.fa-volume-high)').first();
+          await cardSpeakBtn.waitFor({ state: 'visible' });
+          await cardSpeakBtn.click();
+
+          const fcTelemetry = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 1
+          });
+          await assertDutchSpeechResult(fcTelemetry, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          // Settings speed slider (0.8x) + Test speech button
+          await openAuthModal(page);
+          const slider = page.locator('input.analog-speed-slider').last();
+          await slider.waitFor({ state: 'visible' });
+          await slider.fill('0.8');
+          await slider.dispatchEvent('change');
+          const modalText = await page.locator('div.fixed').innerText();
+          assert.ok(modalText.includes('0.80x'), `Expected "0.80x" in Settings modal, got: ${modalText}`);
+
+          const testBtn = page.locator('button[title="Play Sample Audio"], button[title="Örnek Sesi Dinle"]').first();
+          await testBtn.click();
+
+          const settingsTelemetry = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 2
+          });
+          await assertDutchSpeechResult(settingsTelemetry, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            expectedRate: 0.8,
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          await closeAuthModal(page);
+        }
+      );
+    }
+  },
+
+  // ======================== QuizModule Multi-Filter & Header/Row Layout (R1/R2/R3) ========================
+  {
+    id: 'T1-54',
+    tier: 'Tier 1',
+    feature: 'F-07',
+    title: 'QuizModule additive multi-filter selection, toggle-off & individual chip removal (R1)',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(browser, baseUrl, { testId: 'T1-54' }, async ({ page }) => {
+        await waitForAppReady(page);
+        await openNavTab(page, 'fullQuiz');
+
+        const modal = page.locator('[data-quiz-module="true"]');
+        const header = modal.locator('.quiz-modal-header');
+        const totalAll = (await getQuizProgress(page))?.total || 0;
+        assert.ok(totalAll > 20, `Expected full quiz deck > 20 questions, got ${totalAll}`);
+
+        // 1. Add tag filter (#summary_ch1)
+        await filterQuizByTag(page, 'summary_ch1');
+        const progTag1 = await getQuizProgress(page);
+        assert.ok(
+          progTag1 && progTag1.total > 0 && progTag1.total < totalAll,
+          `Expected #summary_ch1 to narrow deck (got ${progTag1?.total} vs ${totalAll})`
+        );
+        await header.locator('text=Active Filters:').waitFor({ state: 'visible' });
+
+        const chipSummary = header
+          .locator('span')
+          .filter({ has: page.locator('span', { hasText: /^#summary_ch1$/i }) })
+          .filter({ has: page.locator('button') })
+          .first();
+        await chipSummary.waitFor({ state: 'visible' });
+
+        // 2. Add status filter (Unseen) additively — #summary_ch1 must remain active
+        await header.locator('button:has-text("Unseen")').click();
+        const chipUnseen = header
+          .locator('span')
+          .filter({ hasText: /^Unseen$/ })
+          .filter({ has: page.locator('button') })
+          .first();
+        await chipUnseen.waitFor({ state: 'visible' });
+        assert.equal(await chipSummary.isVisible(), true, 'Expected #summary_ch1 chip to remain active when Unseen is added');
+
+        // 3. Add a second tag by clicking a question tag pill inside .quiz-question-header
+        const multiTagQ = await findQuizQuestion(
+          page,
+          q => Array.isArray(q.tags) && q.tags.some(t => t.toLowerCase() !== 'summary_ch1'),
+          15
+        );
+        assert.ok(multiTagQ, 'Expected a question in #summary_ch1 with a second tag pill');
+        const secondTag = multiTagQ.tags.find(t => t.toLowerCase() !== 'summary_ch1');
+        const escapedSecond = secondTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const qTagPill = modal
+          .locator('.quiz-question-header button')
+          .filter({ hasText: new RegExp(`^#${escapedSecond}$`, 'i') })
+          .first();
+        await qTagPill.click();
+
+        const chipSecond = header
+          .locator('span')
+          .filter({ has: page.locator('span', { hasText: new RegExp(`^#${escapedSecond}$`, 'i') }) })
+          .filter({ has: page.locator('button') })
+          .first();
+        await chipSecond.waitFor({ state: 'visible' });
+        assert.equal(await chipSummary.isVisible(), true, 'Expected #summary_ch1 chip preserved after adding second tag pill');
+        assert.equal(await chipUnseen.isVisible(), true, 'Expected Unseen chip preserved after adding second tag pill');
+        const progThree = await getQuizProgress(page);
+        assert.ok(
+          progThree && progThree.total > 0 && progThree.total <= progTag1.total,
+          `Expected additive intersection <= ${progTag1.total}, got ${progThree?.total}`
+        );
+
+        // 4. Toggle Unseen OFF by clicking the Unseen button again
+        await header.locator('button:has-text("Unseen")').click();
+        await chipUnseen.waitFor({ state: 'hidden' });
+        assert.equal(await chipSummary.isVisible(), true, 'Expected #summary_ch1 chip preserved when toggling Unseen off');
+        assert.equal(await chipSecond.isVisible(), true, `Expected #${secondTag} chip preserved when toggling Unseen off`);
+
+        // 5. Toggle #secondTag OFF by clicking the active tag pill in .quiz-question-header again
+        await modal
+          .locator('.quiz-question-header button')
+          .filter({ hasText: new RegExp(`^#${escapedSecond}$`, 'i') })
+          .first()
+          .click();
+        await chipSecond.waitFor({ state: 'hidden' });
+        assert.equal(await chipSummary.isVisible(), true, 'Expected #summary_ch1 chip preserved when toggling second tag pill off');
+        await page.waitForFunction(
+          (expected) => {
+            const m = (document.querySelector('[data-quiz-module="true"]')?.innerText || '').match(/(?:Question|Soru)\s+(\d+)\s*\/\s*(\d+)/i);
+            return Boolean(m && Number(m[2]) === expected);
+          },
+          progTag1.total
+        );
+
+        // 6. Add Difficulty filter additively, then remove individual chips via their 'x' buttons
+        const diffBtnText = await header.locator('button:has-text("Diff:")').first().innerText();
+        const diffMatch = diffBtnText.match(/(\d)\/5/);
+        assert.ok(diffMatch, `Expected Diff: X/5 trigger text, got "${diffBtnText}"`);
+        const targetDiff = Number(diffMatch[1]);
+        await selectQuizDifficulty(page, targetDiff);
+
+        const chipDiff = header
+          .locator('span')
+          .filter({ hasText: new RegExp(`^Diff:\\s*${targetDiff}/5$`) })
+          .filter({ has: page.locator('button') })
+          .first();
+        await chipDiff.waitFor({ state: 'visible' });
+        assert.equal(await chipSummary.isVisible(), true, 'Expected #summary_ch1 chip preserved when Difficulty is added');
+
+        const progTagAndDiff = await getQuizProgress(page);
+        assert.ok(
+          progTagAndDiff && progTagAndDiff.total >= 1 && progTagAndDiff.total <= progTag1.total,
+          `Expected #summary_ch1 + Diff ${targetDiff}/5 to yield >=1 and <=${progTag1.total}, got ${progTagAndDiff?.total}`
+        );
+
+        // Remove ONLY #summary_ch1 via its chip 'x' button; Diff chip must remain active
+        await chipSummary.locator('button').click();
+        await chipSummary.waitFor({ state: 'hidden' });
+        assert.equal(await chipDiff.isVisible(), true, 'Expected Diff chip to remain active after removing #summary_ch1 chip');
+        await page.waitForFunction(
+          (prev) => {
+            const m = (document.querySelector('[data-quiz-module="true"]')?.innerText || '').match(/(?:Question|Soru)\s+(\d+)\s*\/\s*(\d+)/i);
+            return Boolean(m && Number(m[2]) >= prev);
+          },
+          progTagAndDiff.total
+        );
+
+        // Remove Diff chip via its 'x' button; Active Filters disappears and full deck restores
+        await chipDiff.locator('button').click();
+        await chipDiff.waitFor({ state: 'hidden' });
+        await header.locator('text=Active Filters:').waitFor({ state: 'hidden' });
+        await page.waitForFunction(
+          (expected) => {
+            const m = (document.querySelector('[data-quiz-module="true"]')?.innerText || '').match(/(?:Question|Soru)\s+(\d+)\s*\/\s*(\d+)/i);
+            return Boolean(m && Number(m[2]) === expected);
+          },
+          totalAll
+        );
+      });
+    }
+  },
+  {
+    id: 'T1-55',
+    tier: 'Tier 1',
+    feature: 'F-07×F-10',
+    title: 'QuizModule header counter (R3) & difficulty/quality row placement (R2) on Desktop & Mobile',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(browser, baseUrl, { testId: 'T1-55', viewport: CONFIG.viewports.desktop }, async ({ page }) => {
+        await waitForAppReady(page);
+        await openNavTab(page, 'fullQuiz');
+
+        const measureLayout = () =>
+          page.evaluate(() => {
+            const root = document.querySelector('[data-quiz-module="true"]');
+            if (!root) return null;
+            const modalHeader = root.querySelector('.quiz-modal-header');
+            const questionHeader = root.querySelector('.quiz-question-header');
+            const progressBar = modalHeader?.nextElementSibling || null;
+            if (!modalHeader || !questionHeader || !progressBar) return null;
+
+            const counterEl = modalHeader.querySelector('[data-testid="quiz-question-counter"]') ||
+              Array.from(modalHeader.querySelectorAll('span')).find(s => /^(?:Question|Soru)\s+\d+\s*\/\s*\d+$/i.test((s.innerText || '').trim()));
+            const flagBtn = modalHeader.querySelector('button i.fa-flag')?.closest('button') || null;
+            const closeBtn = modalHeader.querySelector('button[title="Close"], button[title="Kapat"]') || null;
+            const diffBtn = Array.from(modalHeader.querySelectorAll('button')).find(b => /^(?:Diff:|Zorluk:)/.test((b.innerText || '').trim())) || null;
+            const qualityEl = modalHeader.querySelector('[data-testid="question-quality-bar"]') ||
+              modalHeader.querySelector('[title*="Quality" i], [title*="Kalite" i]') || null;
+            const activeLabel = Array.from(modalHeader.querySelectorAll('span')).find(s => /^(?:Active Filters:|Aktif Filtreler:)$/.test((s.innerText || '').trim())) || null;
+
+            const rectObj = (el) => {
+              if (!el) return null;
+              const r = el.getBoundingClientRect();
+              return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height, cy: r.top + r.height / 2 };
+            };
+
+            const qHeaderText = questionHeader.innerText || '';
+            const qualityBarCount = qualityEl
+              ? (qualityEl.querySelectorAll('[data-quality-segment]').length || qualityEl.querySelectorAll(':scope > span > span').length)
+              : 0;
+
+            return {
+              innerWidth: window.innerWidth,
+              header: rectObj(modalHeader),
+              progress: rectObj(progressBar),
+              counter: rectObj(counterEl),
+              counterText: counterEl?.innerText?.trim() || '',
+              counterBeforeFlagInDom: Boolean(counterEl && flagBtn && (counterEl.compareDocumentPosition(flagBtn) & Node.DOCUMENT_POSITION_FOLLOWING)),
+              flag: rectObj(flagBtn),
+              close: rectObj(closeBtn),
+              diff: rectObj(diffBtn),
+              quality: rectObj(qualityEl),
+              qualityBarCount,
+              activeLabel: rectObj(activeLabel),
+              qHeaderHasCounter: /(?:Question|Soru)\s+\d+\s*\/\s*\d+/i.test(qHeaderText) || Boolean(questionHeader.querySelector('[data-testid="quiz-question-counter"]')),
+              qHeaderHasDiff: /(?:Diff:|Zorluk:)/.test(qHeaderText),
+              qHeaderHasQuality: Boolean(questionHeader.querySelector('[data-testid="question-quality-bar"], [title*="Quality" i], [title*="Kalite" i]'))
+            };
+          });
+
+        // 1. Desktop (1280x800) with NO active filters: R3 counter + R2 diff & quality remain visible above progress bar
+        const noFilter = await measureLayout();
+        assert.ok(noFilter && noFilter.counter && noFilter.flag && noFilter.close, 'Expected counter, flag, and close buttons in .quiz-modal-header');
+        assert.match(noFilter.counterText, /^(?:Question|Soru)\s+1\s*\/\s*\d+$/i);
+        assert.equal(noFilter.counterBeforeFlagInDom, true, 'Expected counter to precede flag button in DOM');
+        assert.ok(noFilter.counter.right <= noFilter.flag.left + 2, `Expected counter left of flag: ${JSON.stringify(noFilter)}`);
+        assert.ok(noFilter.flag.right <= noFilter.close.left + 2, `Expected flag left of close: ${JSON.stringify(noFilter)}`);
+        assert.ok(Math.abs(noFilter.counter.cy - noFilter.flag.cy) <= 10, 'Expected counter and flag on same top header row');
+
+        assert.ok(noFilter.diff && noFilter.quality, 'Expected Diff and 3-bar quality indicator visible in .quiz-modal-header even with no filters active');
+        assert.equal(noFilter.qualityBarCount, 3, `Expected 3 bars in quality indicator, got ${noFilter.qualityBarCount}`);
+        assert.ok(noFilter.diff.bottom <= noFilter.progress.top + 2, 'Expected Diff above progress bar');
+        assert.ok(noFilter.quality.bottom <= noFilter.progress.top + 2, 'Expected Quality indicator above progress bar');
+        assert.ok(noFilter.diff.left > noFilter.header.left + noFilter.header.width * 0.4, 'Expected Diff right-aligned in .quiz-modal-header');
+        assert.ok(noFilter.quality.left >= noFilter.diff.right - 2, 'Expected Quality indicator to the right of Diff');
+
+        assert.equal(noFilter.qHeaderHasCounter, false, 'Question counter must NOT remain in .quiz-question-header');
+        assert.equal(noFilter.qHeaderHasDiff, false, 'Difficulty selector must NOT remain in .quiz-question-header');
+        assert.equal(noFilter.qHeaderHasQuality, false, 'Quality indicator must NOT remain in .quiz-question-header');
+        await assertNoHorizontalOverflow(page, 'Desktop QuizModule no filters');
+
+        // 2. Desktop (1280x800) WITH active filters: Active Filters + Diff + Quality on same horizontal row
+        await filterQuizByTag(page, 'summary_ch1');
+        const withFilter = await measureLayout();
+        assert.ok(withFilter.activeLabel, 'Expected Active Filters label visible in .quiz-modal-header');
+        assert.ok(Math.abs(withFilter.activeLabel.cy - withFilter.diff.cy) <= 16, 'Expected Active Filters and Diff on same horizontal row on desktop');
+        assert.ok(Math.abs(withFilter.diff.cy - withFilter.quality.cy) <= 10, 'Expected Diff and Quality on same horizontal row');
+        assert.ok(withFilter.activeLabel.right <= withFilter.diff.left + 2, 'Expected Active Filters left of Diff');
+        assert.ok(withFilter.diff.bottom <= withFilter.progress.top + 2, 'Expected Diff above progress bar when filters active');
+
+        // Verify difficulty dropdown opens cleanly without header overflow clipping
+        const modal = page.locator('[data-quiz-module="true"]');
+        await modal.locator('.quiz-modal-header button:has-text("Diff:")').first().click();
+        const diffMenu = modal.locator('.quiz-modal-header div.z-50').first();
+        await diffMenu.waitFor({ state: 'visible' });
+        const menuBox = await diffMenu.boundingBox();
+        assert.ok(menuBox && menuBox.height >= 80, `Expected unclipped difficulty menu, got: ${JSON.stringify(menuBox)}`);
+        await modal.locator('.quiz-modal-header button:has-text("Diff:")').first().click();
+        await diffMenu.waitFor({ state: 'hidden' });
+        await assertNoHorizontalOverflow(page, 'Desktop QuizModule with active filters');
+
+        // 3. Mobile (390x844): clean wrap & 0 horizontal overflow
+        await page.setViewportSize(CONFIG.viewports.mobile);
+        await page.waitForTimeout(150);
+        const mobileLayout = await measureLayout();
+        assert.ok(mobileLayout.counter && mobileLayout.flag && mobileLayout.close, 'Expected top header counter/flag/close on mobile');
+        assert.ok(mobileLayout.counter.left >= 0 && mobileLayout.counter.right <= mobileLayout.flag.left + 2, 'Expected counter left of flag on mobile');
+        assert.ok(mobileLayout.close.right <= 390, `Close button overflowed 390px mobile viewport: right=${mobileLayout.close.right}`);
+        assert.ok(mobileLayout.diff.bottom <= mobileLayout.progress.top + 2, 'Expected Diff above progress bar on mobile');
+        assert.ok(mobileLayout.quality.bottom <= mobileLayout.progress.top + 2 && mobileLayout.quality.right <= 390, 'Expected Quality indicator within 390px and above progress bar');
+        await assertNoHorizontalOverflow(page, 'Mobile 390x844 QuizModule with active filters');
       });
     }
   }

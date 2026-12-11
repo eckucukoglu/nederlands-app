@@ -14,6 +14,96 @@ import WordLookupPopup from './WordLookupPopup';
 import { lookupWordMatches, getFallbackEntry, escapeRegExp } from '../utils/dictionaryLookup';
 import { safeParseJsonObject, safeParseJsonWordArray } from '../utils/safeStorage';
 
+const resolveAudioAbsoluteUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  try {
+    if (typeof window !== 'undefined' && window.location?.href) {
+      return new URL(rawUrl, window.location.href).href;
+    }
+  } catch (e) {}
+  return rawUrl;
+};
+
+const seekAndPlayAudio = (audio, src, seekStart, rate, isCancelled, onFail) => {
+  if (!audio || isCancelled()) return;
+
+  const resolvedSrc = resolveAudioAbsoluteUrl(src);
+  const currentUrl = resolveAudioAbsoluteUrl(audio.currentSrc || audio.src);
+  if (!currentUrl || currentUrl !== resolvedSrc) {
+    audio.src = src;
+  }
+
+  let fallbackTriggered = false;
+  const triggerFallback = () => {
+    if (fallbackTriggered || isCancelled()) return;
+    fallbackTriggered = true;
+    if (audio._cleanupMetaListener) {
+      audio._cleanupMetaListener();
+      audio._cleanupMetaListener = null;
+    }
+    audio.onended = null;
+    audio.ontimeupdate = null;
+    audio.onerror = null;
+    onFail();
+  };
+
+  const applySeekAndRate = () => {
+    if (isCancelled() || fallbackTriggered) return;
+    try {
+      const targetSeek = Math.max(0, Number.isFinite(seekStart) ? seekStart : 0);
+      const clampedSeek = (Number.isFinite(audio.duration) && audio.duration > 0)
+        ? Math.min(targetSeek, audio.duration)
+        : targetSeek;
+      audio.currentTime = clampedSeek;
+    } catch (e) {}
+    try {
+      audio.playbackRate = rate;
+    } catch (e) {}
+  };
+
+  if (audio._cleanupMetaListener) {
+    audio._cleanupMetaListener();
+    audio._cleanupMetaListener = null;
+  }
+
+  if (audio.readyState >= 1) {
+    applySeekAndRate();
+  } else {
+    try {
+      audio.playbackRate = rate;
+    } catch (e) {}
+    const onLoadedMetadata = () => {
+      if (typeof audio.removeEventListener === 'function') {
+        audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      }
+      if (audio._cleanupMetaListener === cleanupMeta) {
+        audio._cleanupMetaListener = null;
+      }
+      applySeekAndRate();
+    };
+    const cleanupMeta = () => {
+      if (typeof audio.removeEventListener === 'function') {
+        audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      }
+    };
+    audio._cleanupMetaListener = cleanupMeta;
+    if (typeof audio.addEventListener === 'function') {
+      audio.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
+    }
+  }
+
+  audio.onerror = triggerFallback;
+
+  try {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(triggerFallback);
+    }
+  } catch (err) {
+    triggerFallback();
+  }
+};
+
 export default function ReadingPassage({ 
   data, 
   lang = 'tr', 
@@ -131,6 +221,10 @@ export default function ReadingPassage({
     }
     if (studioAudioRef.current) {
       try {
+        if (studioAudioRef.current._cleanupMetaListener) {
+          studioAudioRef.current._cleanupMetaListener();
+          studioAudioRef.current._cleanupMetaListener = null;
+        }
         studioAudioRef.current.pause();
         studioAudioRef.current.onended = null;
         studioAudioRef.current.ontimeupdate = null;
@@ -242,8 +336,6 @@ export default function ReadingPassage({
           studioAudioRef.current = new Audio();
         }
         const audio = studioAudioRef.current;
-        audio.src = studioReading.audioSrc;
-        audio.playbackRate = currentSpeechRate;
 
         const prevParaTiming = paraTimingIdx > 0 ? studioReading.paragraphs[paraTimingIdx - 1] : null;
         // MP3 çerçeve eşleme ve ses donanımı başlangıç gecikmesinde ilk kelimenin
@@ -251,7 +343,6 @@ export default function ReadingPassage({
         const seekStart = prevParaTiming
           ? Math.max(prevParaTiming.end + 0.08, paraTiming.start - 0.18)
           : 0;
-        audio.currentTime = seekStart;
 
         const nextParaTiming = studioReading.paragraphs[paraTimingIdx + 1];
         // Doğal ses sönümlemesi ve son kelimelerin kesilmemesi için:
@@ -266,9 +357,14 @@ export default function ReadingPassage({
         audio.ontimeupdate = () => {
           if (playAllSessionRef.current !== currentSession) return;
           const cur = audio.currentTime;
+          const effectiveStopAt = nextParaTiming
+            ? stopAt
+            : (Number.isFinite(audio.duration) && audio.duration > 0
+                ? Math.min(paraTiming.end + 0.70, audio.duration)
+                : stopAt);
 
           // Bu paragrafın bitiş saniyesine (stopAt eşiğine) ulaşıldıysa durdur
-          if (cur >= stopAt) {
+          if (cur >= effectiveStopAt) {
             audio.pause();
             if (playAllSessionRef.current === currentSession) {
               setPlayingIdx(null);
@@ -299,9 +395,14 @@ export default function ReadingPassage({
           }
         };
 
-        audio.play().catch(() => {
-          playWebSpeechSinglePara(idx, para, currentSession);
-        });
+        seekAndPlayAudio(
+          audio,
+          studioReading.audioSrc,
+          seekStart,
+          currentSpeechRate,
+          () => playAllSessionRef.current !== currentSession,
+          () => playWebSpeechSinglePara(idx, para, currentSession)
+        );
         return;
       }
     }
@@ -357,6 +458,11 @@ export default function ReadingPassage({
         },
         onError: () => {
           if (playAllSessionRef.current !== currentSession) return;
+          playAllSessionRef.current += 1;
+          if (playAllTimeoutRef.current) {
+            clearTimeout(playAllTimeoutRef.current);
+            playAllTimeoutRef.current = null;
+          }
           setIsPlayingAll(false);
           setPlayingIdx(null);
           setActiveWordIdx(null);
@@ -387,9 +493,6 @@ export default function ReadingPassage({
         studioAudioRef.current = new Audio();
       }
       const audio = studioAudioRef.current;
-      audio.src = studioReading.audioSrc;
-      audio.playbackRate = currentSpeechRate;
-      audio.currentTime = 0;
 
       const paras = studioReading.paragraphs;
 
@@ -438,13 +541,14 @@ export default function ReadingPassage({
         }
       };
 
-      audio.onerror = () => {
-        playWebSpeechReading(currentSession);
-      };
-
-      audio.play().catch(() => {
-        playWebSpeechReading(currentSession);
-      });
+      seekAndPlayAudio(
+        audio,
+        studioReading.audioSrc,
+        0,
+        currentSpeechRate,
+        () => playAllSessionRef.current !== currentSession,
+        () => playWebSpeechReading(currentSession)
+      );
       return;
     }
 

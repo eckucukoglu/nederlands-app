@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import QuizModule from './QuizModule';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import { onAuthStateChanged } from '../firebase';
@@ -971,7 +971,8 @@ describe('QuizModule overhauled formats & regressions', () => {
         expect(bar).toHaveAttribute('data-quality-level', String(level));
         expect(bar).toHaveAttribute('title', expectedTitles[lang][level]);
         expect(bar).toHaveAttribute('aria-label', expectedTitles[lang][level]);
-        expect(bar.closest('.quiz-question-header')).not.toBeNull();
+        expect(bar.closest('.quiz-modal-header')).not.toBeNull();
+        expect(bar.closest('.quiz-question-header')).toBeNull();
         expect(bar.textContent).not.toContain('#');
 
         const segments = [1, 2, 3].map((seg) =>
@@ -1214,7 +1215,8 @@ describe('QuizModule overhauled formats & regressions', () => {
 
       const bar = screen.getByTestId('question-quality-bar');
       expect(bar).toHaveAttribute('data-quality-level', String(question.quality));
-      expect(bar.closest('.quiz-question-header')).not.toBeNull();
+      expect(bar.closest('.quiz-modal-header')).not.toBeNull();
+      expect(bar.closest('.quiz-question-header')).toBeNull();
       const activeCount = [1, 2, 3].filter(
         (seg) => within(bar).getByTestId(`question-quality-segment-${seg}`).getAttribute('data-active') === 'true'
       ).length;
@@ -1222,5 +1224,782 @@ describe('QuizModule overhauled formats & regressions', () => {
 
       unmount();
     });
+  });
+
+  test('26. luisteren audio toggles Listen -> Stop and calls speakDutch even when window.speechSynthesis is undefined, resets on onEnd/onError, and cancels on Stop', () => {
+    const originalSpeechSynthesis = window.speechSynthesis;
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+
+    try {
+      const audioQ = {
+        id: 'q_audio_no_webspeech',
+        type: 'multiple_choice',
+        tags: ['ch15'],
+        skill: 'luisteren',
+        audioText: 'De trein naar Utrecht vertrekt van spoor 4.',
+        questionNl: 'Van welk spoor vertrekt de trein?',
+        options: ['Spoor 2', 'Spoor 4', 'Spoor 6', 'Spoor 8'],
+        correctAnswer: 'Spoor 4',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      };
+
+      renderWithLang(
+        <QuizModule customQuestions={[audioQ]} onClose={jest.fn()} title="Luisteren No WebSpeech" />,
+        'en'
+      );
+
+      // 1. Click Listen when window.speechSynthesis is undefined -> toggles to Stop & invokes speakDutch
+      fireEvent.click(screen.getByRole('button', { name: /^Listen$/i }));
+      expect(speakDutch).toHaveBeenCalledTimes(1);
+      expect(speakDutch).toHaveBeenCalledWith(
+        'De trein naar Utrecht vertrekt van spoor 4.',
+        expect.objectContaining({
+          rate: 1.0,
+          onEnd: expect.any(Function),
+          onError: expect.any(Function),
+        })
+      );
+      expect(screen.getByRole('button', { name: /^Stop$/i })).toBeInTheDocument();
+
+      // 2. onEnd resets Stop -> Listen
+      const firstCallOpts = speakDutch.mock.calls[0][1];
+      act(() => {
+        firstCallOpts.onEnd();
+      });
+      expect(screen.getByRole('button', { name: /^Listen$/i })).toBeInTheDocument();
+
+      // 3. Play again and verify onError resets Stop -> Listen
+      fireEvent.click(screen.getByRole('button', { name: /^Listen$/i }));
+      expect(screen.getByRole('button', { name: /^Stop$/i })).toBeInTheDocument();
+      const secondCallOpts = speakDutch.mock.calls[1][1];
+      act(() => {
+        secondCallOpts.onError(new Error('Audio failed'));
+      });
+      expect(screen.getByRole('button', { name: /^Listen$/i })).toBeInTheDocument();
+
+      // 4. Play again and click Stop -> calls cancelDutchSpeech() and resets to Listen
+      fireEvent.click(screen.getByRole('button', { name: /^Listen$/i }));
+      expect(screen.getByRole('button', { name: /^Stop$/i })).toBeInTheDocument();
+      cancelDutchSpeech.mockClear();
+      fireEvent.click(screen.getByRole('button', { name: /^Stop$/i }));
+      expect(cancelDutchSpeech).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('button', { name: /^Listen$/i })).toBeInTheDocument();
+    } finally {
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        writable: true,
+        value: originalSpeechSynthesis,
+      });
+    }
+  });
+
+  test('27. R1: additive multi-filter toggling across Weakest, Unseen, tag pills, hashtag search (case-insensitive dedup), and difficulty', () => {
+    localStorage.setItem(
+      'quizHistory',
+      JSON.stringify({
+        q_r1_1: { correct: 0, incorrect: 2 }, // weak (only weak -> deterministic pill click)
+        q_r1_4: { correct: 3, incorrect: 0 }, // mastered (excluded by weak|unseen)
+      })
+    );
+
+    const pool = [
+      {
+        id: 'q_r1_1',
+        type: 'multiple_choice',
+        tags: ['ch1', 'grammar_syntax'],
+        questionNl: 'Q1 weak ch1 grammar diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_r1_2',
+        type: 'multiple_choice',
+        tags: ['ch1'],
+        questionNl: 'Q2 unseen ch1 only diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 2,
+      },
+      {
+        id: 'q_r1_3',
+        type: 'multiple_choice',
+        tags: ['ch1', 'grammar_syntax'],
+        questionNl: 'Q3 unseen ch1 grammar diff3',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 3,
+        quality: 3,
+      },
+      {
+        id: 'q_r1_4',
+        type: 'multiple_choice',
+        tags: ['ch1', 'grammar_syntax'],
+        questionNl: 'Q4 mastered ch1 grammar diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_r1_5',
+        type: 'multiple_choice',
+        tags: ['ch4', 'grammar_syntax'],
+        questionNl: 'Q5 unseen ch4 grammar diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 1,
+      },
+    ];
+
+    renderWithLang(
+      <QuizModule customQuestions={pool} onClose={jest.fn()} title="R1 Additive Filters" />,
+      'en'
+    );
+
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 5');
+    const tagInput = screen.getByPlaceholderText('tag...');
+    expect(tagInput).toHaveValue('');
+    expect(screen.queryByText(/Active Filters:/i)).not.toBeInTheDocument();
+
+    // 1. Toggle Weakest -> 1 weak question (q1)
+    fireEvent.click(screen.getByRole('button', { name: 'Weakest' }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByText(/Active Filters:/i)).toBeInTheDocument();
+
+    // 2. Click #grammar_syntax tag pill in .quiz-question-header -> additive AND with Weakest
+    const questionHeader = document.querySelector('.quiz-question-header');
+    fireEvent.click(within(questionHeader).getByRole('button', { name: '#grammar_syntax' }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+
+    // 3. Also toggle Unseen -> union (weak OR unseen) intersected with #grammar_syntax => q1, q3, q5 (excludes q2 & mastered q4)
+    fireEvent.click(screen.getByRole('button', { name: 'Unseen' }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 3');
+
+    // 4. Submit ch1 via hashtag search -> additive AND with #grammar_syntax and weak|unseen => q1, q3 (excludes q5)
+    fireEvent.change(tagInput, { target: { value: 'ch1' } });
+    fireEvent.submit(tagInput);
+    expect(tagInput).toHaveValue('');
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+
+    // 5. Submit #CH1 and #GRAMMAR_SYNTAX -> case-insensitive deduplication (no duplicate chips) & clears tagInput
+    fireEvent.change(tagInput, { target: { value: '#CH1' } });
+    fireEvent.submit(tagInput);
+    fireEvent.change(tagInput, { target: { value: 'GRAMMAR_SYNTAX' } });
+    fireEvent.submit(tagInput);
+    expect(tagInput).toHaveValue('');
+    const modalHeader = document.querySelector('.quiz-modal-header');
+    expect(within(modalHeader).getAllByText(/^#ch1$/i)).toHaveLength(1);
+    expect(within(modalHeader).getAllByText(/^#grammar_syntax$/i)).toHaveLength(1);
+    expect(screen.queryByText(/Filtered Together|Birlikte Filtreleniyor/i)).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+
+    // 6. Select Difficulty 2/5 -> narrows to q1 only while preserving all prior filters
+    fireEvent.click(screen.getByTitle(/Difficulty:/i));
+    fireEvent.click(screen.getByRole('button', { name: /2\/5\s*·/i }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Q1 weak ch1 grammar diff2');
+    const activeFiltersBar = screen.getByText(/Active Filters:/i).parentElement;
+    expect(within(activeFiltersBar).getByText('Diff: 2/5')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Weakest')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+  });
+
+  test('28. R1: individual removal via active tag pill, chip x button, difficulty Clear Filter, and Clear/Temizle all (EN & TR)', () => {
+    localStorage.setItem(
+      'quizHistory',
+      JSON.stringify({
+        q_rem_1: { correct: 0, incorrect: 2 }, // weak (only weak question -> deterministic Q1)
+        q_rem_2: { correct: 2, incorrect: 0 }, // mastered (restored only on Clear)
+      })
+    );
+
+    const pool = [
+      {
+        id: 'q_rem_1',
+        type: 'multiple_choice',
+        tags: ['ch1', 'grammar_syntax'],
+        questionNl: 'Q1 weak ch1 grammar diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_rem_2',
+        type: 'multiple_choice',
+        tags: ['ch1'],
+        questionNl: 'Q2 mastered ch1 diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 2,
+      },
+      {
+        id: 'q_rem_3',
+        type: 'multiple_choice',
+        tags: ['ch1', 'grammar_syntax'],
+        questionNl: 'Q3 unseen ch1 grammar diff3',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 3,
+        quality: 2,
+      },
+      {
+        id: 'q_rem_4',
+        type: 'multiple_choice',
+        tags: ['ch2'],
+        questionNl: 'Q4 unseen ch2 diff2',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 2,
+      },
+    ];
+
+    const { unmount } = renderWithLang(
+      <QuizModule customQuestions={pool} onClose={jest.fn()} title="R1 Individual Removal" />,
+      'en'
+    );
+
+    // Build up: Weakest (only q_rem_1 -> deterministic pills #ch1 & #grammar_syntax) + #ch1 + #grammar_syntax + Unseen + Diff 2/5
+    fireEvent.click(screen.getByRole('button', { name: 'Weakest' }));
+    const questionHeader = document.querySelector('.quiz-question-header');
+    fireEvent.click(within(questionHeader).getByRole('button', { name: '#ch1' }));
+    fireEvent.click(within(questionHeader).getByRole('button', { name: '#grammar_syntax' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Unseen' }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2'); // q_rem_1 (weak) + q_rem_3 (unseen)
+    fireEvent.click(screen.getByTitle(/Difficulty:/i));
+    fireEvent.click(screen.getByRole('button', { name: /2\/5\s*·/i }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1'); // q_rem_1
+
+    // 1. Clicking already-active tag pill (#grammar_syntax) in .quiz-question-header removes ONLY #grammar_syntax
+    fireEvent.click(within(document.querySelector('.quiz-question-header')).getByRole('button', { name: '#grammar_syntax' }));
+    const activeFiltersBar = screen.getByText(/Active Filters:/i).parentElement;
+    expect(within(activeFiltersBar).queryByText('#grammar_syntax')).not.toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('#ch1')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Weakest')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Diff: 2/5')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1'); // q_rem_1 (q_rem_3 is diff 3)
+
+    // 2. Clicking x on #ch1 chip removes ONLY #ch1 while preserving Weakest, Unseen, Diff: 2/5
+    fireEvent.click(screen.getByTitle('Remove "ch1" filter'));
+    expect(within(activeFiltersBar).queryByText('#ch1')).not.toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Weakest')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Diff: 2/5')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2'); // q_rem_1, q_rem_4
+
+    // 3. Clicking x on Weakest status chip removes ONLY Weakest while preserving Unseen & Diff: 2/5
+    fireEvent.click(screen.getByTitle('Remove "Weakest" filter'));
+    expect(within(activeFiltersBar).queryByText('Weakest')).not.toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Diff: 2/5')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1'); // q_rem_4
+
+    // 4. Clicking x on Diff: 2/5 chip removes ONLY difficulty while preserving Unseen
+    fireEvent.click(screen.getByTitle('Remove difficulty filter'));
+    expect(within(activeFiltersBar).queryByText('Diff: 2/5')).not.toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2'); // q_rem_3, q_rem_4
+
+    // 5. Re-select 2/5 and click Clear Filter inside dropdown -> clears ONLY difficulty while preserving Unseen
+    fireEvent.click(screen.getByTitle(/Difficulty:/i));
+    fireEvent.click(screen.getByRole('button', { name: /2\/5\s*·/i }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    fireEvent.click(screen.getByTitle(/Difficulty:/i));
+    fireEvent.click(screen.getByRole('button', { name: /Clear Filter/i }));
+    expect(within(activeFiltersBar).queryByText('Diff: 2/5')).not.toBeInTheDocument();
+    expect(within(activeFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+
+    // 6. Click Clear -> removes all filters & hides Active Filters bar
+    fireEvent.click(screen.getByRole('button', { name: /^Clear$/i }));
+    expect(screen.queryByText(/Active Filters:/i)).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 4');
+
+    unmount();
+
+    // Verify TR labels for additive filters, individual removal & Temizle
+    renderWithLang(
+      <QuizModule customQuestions={pool} onClose={jest.fn()} title="R1 TR Kaldır" />,
+      'tr'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Zorlanılanlar' }));
+    const tagInputTr = screen.getByPlaceholderText('etiket...');
+    fireEvent.change(tagInputTr, { target: { value: 'ch1' } });
+    fireEvent.submit(tagInputTr);
+    fireEvent.click(screen.getByTitle(/Zorluk:/i));
+    fireEvent.click(screen.getByRole('button', { name: /2\/5\s*·/i }));
+
+    const trFiltersBar = screen.getByText(/Aktif Filtreler:/i).parentElement;
+    expect(within(trFiltersBar).getByText('Zorlanılanlar')).toBeInTheDocument();
+    expect(within(trFiltersBar).getByText('#ch1')).toBeInTheDocument();
+    expect(within(trFiltersBar).getByText('Zorluk: 2/5')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTitle('"ch1" filtresini kaldır'));
+    expect(within(trFiltersBar).queryByText('#ch1')).not.toBeInTheDocument();
+    expect(within(trFiltersBar).getByText('Zorlanılanlar')).toBeInTheDocument();
+    expect(within(trFiltersBar).getByText('Zorluk: 2/5')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Temizle$/i }));
+    expect(screen.queryByText(/Aktif Filtreler:/i)).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Soru 1 / 4');
+  });
+
+  test('29. R1: preserves HomeView OR-launch (some) & Vocab AND-launch (all), scope narrowing on tag submit, and prop-sync stability', () => {
+    localStorage.setItem(
+      'quizHistory',
+      JSON.stringify({
+        q_scope_1: { correct: 0, incorrect: 1 }, // weak
+      })
+    );
+
+    const pool = [
+      {
+        id: 'q_scope_1',
+        type: 'multiple_choice',
+        tags: ['summary_ch1'],
+        questionNl: 'OR Q1 summary weak',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_scope_2',
+        type: 'multiple_choice',
+        tags: ['dialogue_ch1'],
+        questionNl: 'OR Q2 dialogue unseen',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_scope_3',
+        type: 'multiple_choice',
+        tags: ['ch1', 'vocabulary'],
+        questionNl: 'OR Q3 ch1 vocab unseen',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_scope_4',
+        type: 'multiple_choice',
+        tags: ['summary_ch1', 'vocabulary'],
+        questionNl: 'AND Q4 summary+vocab',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+      {
+        id: 'q_scope_5',
+        type: 'multiple_choice',
+        tags: ['ch5'],
+        questionNl: 'Unrelated ch5',
+        options: ['A', 'B', 'C', 'D'],
+        correctAnswer: 'A',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+    ];
+
+    // Part A: HomeView OR-launch (tagFilterMode="some")
+    const { unmount } = renderWithLang(
+      <QuizModule
+        tags={['summary_ch1', 'dialogue_ch1', 'ch1']}
+        tagFilterMode="some"
+        customQuestions={pool}
+        onClose={jest.fn()}
+        title="HomeView OR Scope"
+      />,
+      'en'
+    );
+
+    // Matches summary_ch1 OR dialogue_ch1 OR ch1 => q1, q2, q3, q4 (excludes ch5)
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 4');
+    const orFiltersBar = screen.getByText(/Active Filters:/i).parentElement;
+    expect(within(orFiltersBar).getByText('#summary_ch1')).toBeInTheDocument();
+    expect(within(orFiltersBar).getByText('#dialogue_ch1')).toBeInTheDocument();
+    expect(within(orFiltersBar).getByText('#ch1')).toBeInTheDocument();
+
+    // Remove #dialogue_ch1 -> removes q2, preserves summary_ch1 and ch1 (q1, q3, q4)
+    fireEvent.click(screen.getByTitle('Remove "dialogue_ch1" filter'));
+    expect(within(orFiltersBar).queryByText('#dialogue_ch1')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 3');
+
+    // Add Weakest -> intersects with remaining OR-scope => only q1
+    fireEvent.click(screen.getByRole('button', { name: 'Weakest' }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('OR Q1 summary weak');
+
+    // Remove Weakest, then submit #ch1 (a tag currently in scopeTags) -> narrows OR-scope directly to activeTags=['ch1']
+    fireEvent.click(screen.getByTitle('Remove "Weakest" filter'));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 3');
+
+    const tagInput = screen.getByPlaceholderText('tag...');
+    fireEvent.change(tagInput, { target: { value: 'ch1' } });
+    fireEvent.submit(tagInput);
+    expect(within(orFiltersBar).queryByText('#summary_ch1')).not.toBeInTheDocument();
+    expect(within(orFiltersBar).getByText('#ch1')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('OR Q3 ch1 vocab unseen');
+
+    unmount();
+
+    // Part B: Vocab AND-launch (tagFilterMode="all") + prop-sync stability
+    const { rerender } = renderWithLang(
+      <QuizModule
+        tags={['vocabulary', 'summary_ch1']}
+        tagFilterMode="all"
+        customQuestions={pool}
+        onClose={jest.fn()}
+        title="Vocab AND Scope"
+      />,
+      'en'
+    );
+
+    // Only q4 has BOTH vocabulary AND summary_ch1
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('AND Q4 summary+vocab');
+
+    // Add Unseen and rerender with a fresh array reference with same tags -> must NOT reset Unseen filter
+    fireEvent.click(screen.getByRole('button', { name: 'Unseen' }));
+    rerender(
+      <LanguageProvider>
+        <QuizModule
+          tags={['vocabulary', 'summary_ch1']}
+          tagFilterMode="all"
+          customQuestions={pool}
+          onClose={jest.fn()}
+          title="Vocab AND Scope"
+        />
+      </LanguageProvider>
+    );
+    const andFiltersBar = screen.getByText(/Active Filters:/i).parentElement;
+    expect(within(andFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(within(andFiltersBar).getByText('#vocabulary')).toBeInTheDocument();
+    expect(within(andFiltersBar).getByText('#summary_ch1')).toBeInTheDocument();
+
+    // Removing #vocabulary leaves #summary_ch1 + Unseen active (still q4 only since q1 is weak), then removing Unseen restores q1 + q4
+    fireEvent.click(screen.getByTitle('Remove "vocabulary" filter'));
+    expect(within(andFiltersBar).queryByText('#vocabulary')).not.toBeInTheDocument();
+    expect(within(andFiltersBar).getByText('#summary_ch1')).toBeInTheDocument();
+    expect(within(andFiltersBar).getByText('Unseen')).toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+
+    fireEvent.click(screen.getByTitle('Remove "Unseen" filter'));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+  });
+
+  test('30. R1: wrongTagsCloud restart rebuilds clean focused deck and empty-deck Clear Filters restores questions', () => {
+    const pool = [
+      {
+        id: 'q_wt_1',
+        type: 'multiple_choice',
+        tags: ['ch1'],
+        questionNl: 'Vraag ch1',
+        options: ['Goed', 'Fout', 'C', 'D'],
+        correctAnswer: 'Goed',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 1,
+        quality: 3,
+      },
+      {
+        id: 'q_wt_2',
+        type: 'multiple_choice',
+        tags: ['ch2'],
+        questionNl: 'Vraag ch2',
+        options: ['Goed', 'Fout', 'C', 'D'],
+        correctAnswer: 'Goed',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 2,
+        quality: 3,
+      },
+    ];
+
+    renderWithLang(
+      <QuizModule tags={['ch1', 'ch2']} tagFilterMode="some" customQuestions={pool} onClose={jest.fn()} title="WrongTags & Empty" />,
+      'en'
+    );
+
+    // Answer Q1 (ch1) wrong, Q2 (ch2) right, finish quiz
+    fireEvent.click(screen.getByRole('button', { name: /\bFout\b/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+    fireEvent.click(screen.getByRole('button', { name: /\bGoed\b/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Finish/i }));
+
+    expect(screen.getByText('Quiz Completed!')).toBeInTheDocument();
+    const missedBtn = screen.getByTitle('Test again with this topic only');
+    expect(missedBtn).toHaveTextContent('#ch1');
+
+    // Click missed tag pill -> exits finished screen & starts fresh #ch1-only deck
+    fireEvent.click(missedBtn);
+    expect(screen.queryByText('Quiz Completed!')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Vraag ch1');
+
+    // Now apply conflicting Diff 2/5 -> triggers empty deck with Clear Filters button
+    fireEvent.click(screen.getByTitle(/Difficulty:/i));
+    fireEvent.click(screen.getByRole('button', { name: /2\/5\s*·/i }));
+    expect(screen.getByText('No Questions Found')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Clear Filters/i }));
+    expect(screen.queryByText('No Questions Found')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+  });
+
+  test('31. R2: difficulty selector and quality bar render inside .quiz-modal-header above progress bar (with & without filters, EN & TR) while tags & Word Clues stay in .quiz-question-header', () => {
+    const q = {
+      id: 'q_r2_placement',
+      type: 'multiple_choice',
+      tags: ['ch1'],
+      skill: 'lezen',
+      questionNl: 'Hoe laat vertrekt de trein naar huis?',
+      options: ['Om acht uur', 'Om negen uur', 'Om tien uur', 'Om elf uur'],
+      correctAnswer: 'Om acht uur',
+      explanationTr: 'TR',
+      explanationEn: 'EN',
+      difficulty: 3,
+      quality: 2,
+    };
+
+    const assertR2Layout = (lang, expectActiveFilters) => {
+      const modalHeader = document.querySelector('.quiz-modal-header');
+      const questionHeader = document.querySelector('.quiz-question-header');
+      const progressBar = modalHeader.nextElementSibling;
+      expect(modalHeader).toBeInTheDocument();
+      expect(questionHeader).toBeInTheDocument();
+      expect(progressBar).toBeInTheDocument();
+      expect(modalHeader).not.toHaveClass('overflow-hidden');
+
+      const diffBtn = screen.getByTitle(lang === 'tr' ? /Zorluk:/i : /Difficulty:/i);
+      const qualityBar = screen.getByTestId('question-quality-bar');
+
+      // Inside .quiz-modal-header, NOT inside .quiz-question-header
+      expect(diffBtn.closest('.quiz-modal-header')).toBe(modalHeader);
+      expect(diffBtn.closest('.quiz-question-header')).toBeNull();
+      expect(qualityBar.closest('.quiz-modal-header')).toBe(modalHeader);
+      expect(qualityBar.closest('.quiz-question-header')).toBeNull();
+
+      // Above progress bar in DOM order
+      expect(diffBtn.compareDocumentPosition(progressBar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(qualityBar.compareDocumentPosition(progressBar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+      if (expectActiveFilters) {
+        expect(within(modalHeader).getByText(lang === 'tr' ? /Aktif Filtreler:/i : /Active Filters:/i)).toBeInTheDocument();
+      } else {
+        expect(within(modalHeader).queryByText(/Active Filters:|Aktif Filtreler:/i)).not.toBeInTheDocument();
+      }
+
+      // Tag pills, skill badge, and Word Clues stay in .quiz-question-header (below progress bar)
+      const tagPill = within(questionHeader).getByRole('button', { name: '#ch1' });
+      const cluesBtn = within(questionHeader).getByRole('button', {
+        name: lang === 'tr' ? /Kelime İpucu/i : /Word Clues/i,
+      });
+      const skillBadge = within(questionHeader).getByText(lang === 'tr' ? 'Okuma' : 'Lezen');
+      expect(tagPill.closest('.quiz-modal-header')).toBeNull();
+      expect(cluesBtn.closest('.quiz-modal-header')).toBeNull();
+      expect(skillBadge.closest('.quiz-modal-header')).toBeNull();
+    };
+
+    // 1. EN without active filters
+    const { unmount } = renderWithLang(
+      <QuizModule customQuestions={[q]} onClose={jest.fn()} title="R2 EN No Filters" />,
+      'en'
+    );
+    assertR2Layout('en', false);
+
+    // 2. EN with active filters
+    fireEvent.click(screen.getByRole('button', { name: '#ch1' }));
+    assertR2Layout('en', true);
+    unmount();
+
+    // 3. TR without and with active filters
+    renderWithLang(
+      <QuizModule customQuestions={[q]} onClose={jest.fn()} title="R2 TR" />,
+      'tr'
+    );
+    assertR2Layout('tr', false);
+    fireEvent.click(screen.getByRole('button', { name: '#ch1' }));
+    assertR2Layout('tr', true);
+  });
+
+  test('32. R3: quiz-question-counter renders inside .quiz-modal-header immediately before the report flag button (EN & TR)', () => {
+    const q1 = {
+      id: 'q_r3_1',
+      type: 'multiple_choice',
+      tags: ['ch1'],
+      questionNl: 'Eerste vraag',
+      options: ['A', 'B', 'C', 'D'],
+      correctAnswer: 'A',
+      explanationTr: 'TR',
+      explanationEn: 'EN',
+      difficulty: 1,
+      quality: 3,
+    };
+    const q2 = {
+      id: 'q_r3_2',
+      type: 'multiple_choice',
+      tags: ['ch1'],
+      questionNl: 'Tweede vraag',
+      options: ['A', 'B', 'C', 'D'],
+      correctAnswer: 'A',
+      explanationTr: 'TR',
+      explanationEn: 'EN',
+      difficulty: 2,
+      quality: 3,
+    };
+
+    ['en', 'tr'].forEach((lang) => {
+      const { unmount } = renderWithLang(
+        <QuizModule customQuestions={[q1, q2]} onClose={jest.fn()} title={`R3 ${lang}`} />,
+        lang
+      );
+
+      const modalHeader = document.querySelector('.quiz-modal-header');
+      const counter = screen.getByTestId('quiz-question-counter');
+      expect(counter).toHaveTextContent(lang === 'tr' ? 'Soru 1 / 2' : 'Question 1 / 2');
+      expect(counter.closest('.quiz-modal-header')).toBe(modalHeader);
+      expect(counter.closest('.quiz-question-header')).toBeNull();
+
+      // Immediately before report flag button inside right-side action container ([SORU X / Y] [flag] | [X])
+      const flagBtn = counter.nextElementSibling;
+      expect(flagBtn).not.toBeNull();
+      expect(flagBtn.tagName).toBe('BUTTON');
+      expect(flagBtn.getAttribute('title')).toMatch(
+        lang === 'tr' ? /Hata|Hatalı Soru/i : /Report/i
+      );
+      expect(within(counter.parentElement).getByTitle(lang === 'tr' ? 'Kapat' : 'Close')).toBeInTheDocument();
+
+      // Advancing updates counter text in header
+      fireEvent.click(screen.getByRole('button', { name: lang === 'tr' ? /Geç/i : /Skip/i }));
+      expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent(
+        lang === 'tr' ? 'Soru 2 / 2' : 'Question 2 / 2'
+      );
+
+      unmount();
+    });
+  });
+
+  test('33. R1 regression: tagInput normalization handles leading whitespace, multiple #, and hash-only whitespace', () => {
+    const pool = [
+      {
+        id: 'q_norm_1',
+        type: 'multiple_choice',
+        tags: ['phrases'],
+        questionNl: 'Wat betekent Goedemorgen?',
+        options: ['Good morning', 'Good night', 'Hello', 'Bye'],
+        correctAnswer: 'Good morning',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 1,
+        quality: 3,
+      },
+      {
+        id: 'q_norm_2',
+        type: 'multiple_choice',
+        tags: ['ch2'],
+        questionNl: 'Hoe gaat het?',
+        options: ['Goed', 'Slecht', 'Prima', 'Rustig'],
+        correctAnswer: 'Goed',
+        explanationTr: 'TR',
+        explanationEn: 'EN',
+        difficulty: 1,
+        quality: 3,
+      },
+    ];
+
+    renderWithLang(
+      <QuizModule customQuestions={pool} onClose={jest.fn()} title="Tag Normalization" />,
+      'en'
+    );
+
+    const tagInput = screen.getByPlaceholderText('tag...');
+    const submitBtn = screen.getByTitle('Filter by this tag');
+
+    // 1. Entering '#   ' (only # and whitespace) keeps submit button disabled
+    fireEvent.change(tagInput, { target: { value: '#   ' } });
+    expect(submitBtn).toBeDisabled();
+    fireEvent.submit(tagInput);
+    expect(screen.queryByText(/Active Filters:/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('No Questions Found')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+
+    // 2. Submitting ' #phrases' (leading whitespace before #) normalizes cleanly to #phrases
+    fireEvent.change(tagInput, { target: { value: ' #phrases' } });
+    expect(submitBtn).not.toBeDisabled();
+    fireEvent.submit(tagInput);
+    expect(tagInput).toHaveValue('');
+    expect(screen.queryByText('No Questions Found')).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+    const modalHeader = document.querySelector('.quiz-modal-header');
+    expect(within(modalHeader).getAllByText('#phrases')).toHaveLength(1);
+    expect(within(modalHeader).queryByText(/##phrases/i)).not.toBeInTheDocument();
+
+    // 3. Submitting '##phrases' (multiple leading #) deduplicates cleanly without creating ##phrases
+    fireEvent.change(tagInput, { target: { value: '##phrases' } });
+    expect(submitBtn).not.toBeDisabled();
+    fireEvent.submit(tagInput);
+    expect(tagInput).toHaveValue('');
+    expect(screen.queryByText('No Questions Found')).not.toBeInTheDocument();
+    expect(within(modalHeader).getAllByText('#phrases')).toHaveLength(1);
+    expect(within(modalHeader).queryByText(/##phrases/i)).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
+
+    // 4. Clear, then submit '  ###phrases  ' directly -> normalizes cleanly to #phrases
+    fireEvent.click(screen.getByRole('button', { name: /^Clear$/i }));
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 2');
+    fireEvent.change(tagInput, { target: { value: '  ###phrases  ' } });
+    fireEvent.submit(tagInput);
+    expect(screen.queryByText('No Questions Found')).not.toBeInTheDocument();
+    expect(within(modalHeader).getAllByText('#phrases')).toHaveLength(1);
+    expect(within(modalHeader).queryByText(/##phrases/i)).not.toBeInTheDocument();
+    expect(screen.getByTestId('quiz-question-counter')).toHaveTextContent('Question 1 / 1');
   });
 });

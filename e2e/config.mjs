@@ -11,6 +11,8 @@ export const SCREENSHOTS_DIR = path.join(RESULTS_DIR, 'screenshots');
 
 export const CONFIG = {
   chromePath: process.env.E2E_CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  defaultBrowser: process.env.E2E_BROWSER || 'chromium',
+  supportedBrowsers: ['chromium', 'firefox', 'webkit'],
   defaultBaseUrl: process.env.E2E_BASE_URL || 'http://127.0.0.1:3000',
   viewports: {
     desktop: { width: 1280, height: 800 },

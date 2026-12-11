@@ -26,7 +26,12 @@ import {
   clearQuizFiltersIfAny,
   getFeedbackCorrectAnswer,
   clickExactMcOption,
-  isMobileSectionBarVisible
+  isMobileSectionBarVisible,
+  installEnglishOnlySpeechMock,
+  attachSpeechNetworkTracker,
+  getSpeechTelemetry,
+  waitForDutchSpeechEvent,
+  assertDutchSpeechResult
 } from '../lib/helpers.mjs';
 import {
   assertNoHorizontalOverflow,
@@ -1658,6 +1663,386 @@ export const tier2Tests = [
         await page.setViewportSize(CONFIG.viewports.desktop);
         await page.waitForTimeout(250);
         assert.equal(await isMobileSectionBarVisible(page), false, 'Expected desktop pill bar restored at 1280x800');
+      });
+    }
+  },
+
+  // ======================== Dutch Speech Offline & Undefined Web Speech Boundaries (M4) ========================
+  {
+    id: 'T2-51',
+    tier: 'Tier 2',
+    feature: 'F-04',
+    title: 'Custom word Dutch speech speaks via Tier 3 offline-dutch-tts (/tts/nl.json) with 0 English fallback',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(
+        browser,
+        baseUrl,
+        {
+          testId: 'T2-51',
+          setupContext: async (context, page) => {
+            await installEnglishOnlySpeechMock(context);
+            return attachSpeechNetworkTracker(page);
+          }
+        },
+        async ({ page, setupResult: tracker }) => {
+          await waitForAppReady(page);
+          const customWord = 'ziekenhuisapothekersassistent';
+          await searchDesktop(page, customWord);
+          const dropdown = page.locator('header div.shadow-2xl').filter({ hasText: 'Just mark the word' });
+          await dropdown.waitFor({ state: 'visible' });
+          await dropdown.locator('button:has(i.fa-check)').first().click();
+
+          const addModal = page.locator('div.fixed:has-text("Add Word")');
+          await addModal.waitFor({ state: 'visible' });
+          await addModal.locator('input[placeholder*="English meaning"]').fill('hospital pharmacy assistant');
+          await addModal.locator('button[type="submit"]').click();
+          await addModal.waitFor({ state: 'hidden' });
+
+          await openNavTab(page, 'flashcards');
+          await page.locator('main button:has-text("My Word Pool")').click();
+          await page.locator(`main .flashcard-front h3:has-text("${customWord}")`).waitFor({ state: 'visible' });
+
+          const speakBtn = page.locator('main .flashcard-front button:has(i.fa-volume-high)').first();
+          await speakBtn.click();
+
+          const hasWebAudio = await page.evaluate(
+            () => typeof window.AudioContext === 'function' || typeof window.webkitAudioContext === 'function'
+          );
+
+          if (hasWebAudio) {
+            const telemetry = await waitForDutchSpeechEvent(page, {
+              event: 'dutchSpeechStarted',
+              tier: 'offline-dutch-tts',
+              minCount: 1,
+              timeout: 15000
+            });
+            await assertDutchSpeechResult(telemetry, tracker, {
+              expectedTier: 'offline-dutch-tts',
+              requireOfflineTtsAssets: true,
+              baseUrl
+            });
+          } else {
+            await page.waitForFunction(
+              () => {
+                const hist = Array.isArray(window.__dutchSpeechHistory) ? window.__dutchSpeechHistory : [];
+                return hist.some(
+                  (e) =>
+                    e &&
+                    ((e.event === 'dutchSpeechStarted' && e.tier === 'offline-dutch-tts') ||
+                      e.event === 'dutchSpeechError')
+                );
+              },
+              null,
+              { timeout: 15000 }
+            );
+            const telemetry = await getSpeechTelemetry(page);
+            assert.equal(
+              telemetry.englishSpeakCalls,
+              0,
+              `Expected 0 calls to English speechSynthesis.speak(), got ${telemetry.englishSpeakCalls}`
+            );
+            assert.equal(
+              tracker.externalTtsRequests.length,
+              0,
+              `Expected 0 external TTS requests, got: ${tracker.externalTtsRequests.join(', ')}`
+            );
+            const hasNl = tracker.ttsResponses.some((r) => r.url.includes('/tts/nl.json') && r.status === 200);
+            const hasCfg = tracker.ttsResponses.some((r) => r.url.includes('/tts/mespeak_config.json') && r.status === 200);
+            assert.ok(
+              hasNl && hasCfg,
+              `Expected HTTP 200 for /tts/nl.json and /tts/mespeak_config.json, got: ${JSON.stringify(tracker.ttsResponses)}`
+            );
+            const hasValidOutcome = telemetry.history.some(
+              (e) =>
+                e &&
+                e.lang === 'nl-NL' &&
+                ((e.event === 'dutchSpeechStarted' && e.tier === 'offline-dutch-tts') ||
+                  e.event === 'dutchSpeechError')
+            );
+            assert.ok(
+              hasValidOutcome,
+              `Expected offline-dutch-tts start or Tier 4 dutchSpeechError (lang nl-NL), got: ${JSON.stringify(telemetry.history)}`
+            );
+          }
+        }
+      );
+    }
+  },
+  {
+    id: 'T2-52',
+    tier: 'Tier 2',
+    feature: 'F-07',
+    title: 'Luisteren & custom-word Dutch speech work cleanly even when window.speechSynthesis is undefined',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(
+        browser,
+        baseUrl,
+        {
+          testId: 'T2-52',
+          seedStorage: {
+            globalWordPool: {
+              stethoscooptestwoord: {
+                id: 'custom_synth_undef',
+                nl: 'stethoscooptestwoord',
+                en: 'stethoscope test word',
+                tr: 'stetoskop test kelimesi',
+                status: 'unknown'
+              }
+            }
+          },
+          setupContext: async (context, page) => {
+            await installEnglishOnlySpeechMock(context, { disableSpeechSynthesis: true });
+            return attachSpeechNetworkTracker(page);
+          }
+        },
+        async ({ page, setupResult: tracker }) => {
+          await waitForAppReady(page);
+          await openNavTab(page, 'fullQuiz');
+          await filterQuizByTag(page, 'luisteren');
+          const info = await findQuizQuestion(page, q => q.hasAudioPrompt, 10);
+          assert.ok(info, 'Expected Luisteren question with audio prompt');
+
+          const modal = page.locator('[data-quiz-module="true"]');
+          const listenBtn = modal.locator('button').filter({ hasText: /^(?:Listen|Stop)$/ }).first();
+          await listenBtn.click();
+          const stopBtn = modal.locator('button').filter({ hasText: /^Stop$/ }).first();
+          await stopBtn.waitFor({ state: 'visible' });
+
+          const t1 = await waitForDutchSpeechEvent(page, {
+            event: 'dutchSpeechStarted',
+            tier: 'bundled-speech-audio',
+            minCount: 1
+          });
+          await assertDutchSpeechResult(t1, tracker, {
+            expectedTier: 'bundled-speech-audio',
+            requireSpriteMp3: true,
+            baseUrl
+          });
+
+          if (await stopBtn.isVisible().catch(() => false)) {
+            await stopBtn.click();
+          }
+          await modal.locator('button').filter({ hasText: /^Listen$/ }).first().waitFor({ state: 'visible' });
+          await closeQuizModal(page);
+
+          // Verify Tier 3 offline-dutch-tts also works when window.speechSynthesis is undefined
+          await openNavTab(page, 'flashcards');
+          await page.locator('main button:has-text("My Word Pool")').click();
+          await page.locator('main .flashcard-front button:has(i.fa-volume-high)').first().click();
+
+          const hasWebAudio = await page.evaluate(
+            () => typeof window.AudioContext === 'function' || typeof window.webkitAudioContext === 'function'
+          );
+
+          if (hasWebAudio) {
+            const t3 = await waitForDutchSpeechEvent(page, {
+              event: 'dutchSpeechStarted',
+              tier: 'offline-dutch-tts',
+              minCount: 1,
+              timeout: 15000
+            });
+            await assertDutchSpeechResult(t3, tracker, {
+              expectedTier: 'offline-dutch-tts',
+              requireOfflineTtsAssets: true,
+              baseUrl
+            });
+          } else {
+            await page.waitForFunction(
+              () => {
+                const hist = Array.isArray(window.__dutchSpeechHistory) ? window.__dutchSpeechHistory : [];
+                return hist.some(
+                  (e) =>
+                    e &&
+                    ((e.event === 'dutchSpeechStarted' && e.tier === 'offline-dutch-tts') ||
+                      e.event === 'dutchSpeechError')
+                );
+              },
+              null,
+              { timeout: 15000 }
+            );
+            const t3 = await getSpeechTelemetry(page);
+            assert.equal(
+              t3.englishSpeakCalls,
+              0,
+              `Expected 0 calls to English speechSynthesis.speak(), got ${t3.englishSpeakCalls}`
+            );
+            assert.equal(
+              tracker.externalTtsRequests.length,
+              0,
+              `Expected 0 external TTS requests, got: ${tracker.externalTtsRequests.join(', ')}`
+            );
+            const hasNl = tracker.ttsResponses.some((r) => r.url.includes('/tts/nl.json') && r.status === 200);
+            const hasCfg = tracker.ttsResponses.some((r) => r.url.includes('/tts/mespeak_config.json') && r.status === 200);
+            assert.ok(
+              hasNl && hasCfg,
+              `Expected HTTP 200 for /tts/nl.json and /tts/mespeak_config.json, got: ${JSON.stringify(tracker.ttsResponses)}`
+            );
+            const hasValidOutcome = t3.history.some(
+              (e) =>
+                e &&
+                e.lang === 'nl-NL' &&
+                ((e.event === 'dutchSpeechStarted' && e.tier === 'offline-dutch-tts') ||
+                  e.event === 'dutchSpeechError')
+            );
+            assert.ok(
+              hasValidOutcome,
+              `Expected offline-dutch-tts start or Tier 4 dutchSpeechError (lang nl-NL), got: ${JSON.stringify(t3.history)}`
+            );
+          }
+        }
+      );
+    }
+  },
+
+  // ======================== QuizModule Multi-Filter & Responsive Boundaries (R1/R2/R3) ========================
+  {
+    id: 'T2-53',
+    tier: 'Tier 2',
+    feature: 'F-07',
+    title: 'QuizModule TR multi-filter boundaries: case-insensitive dedup, Weakest+Unseen OR union & empty-deck Clear Filters',
+    run: async ({ browser, baseUrl }) => {
+      await runWithContext(browser, baseUrl, { testId: 'T2-53' }, async ({ page }) => {
+        await waitForAppReady(page);
+        await setLanguageViaModal(page, 'tr');
+        await openNavTab(page, 'fullQuiz');
+
+        const modal = page.locator('[data-quiz-module="true"]');
+        const header = modal.locator('.quiz-modal-header');
+
+        // Verify TR header counter (Soru X / Y) & Zorluk + quality indicator without active filters
+        const counter = header.locator('[data-testid="quiz-question-counter"]').first();
+        await counter.waitFor({ state: 'visible' });
+        assert.match((await counter.innerText()).trim(), /^Soru\s+1\s*\/\s*\d+$/i);
+        await header.locator('button:has-text("Zorluk:")').first().waitFor({ state: 'visible' });
+        await header.locator('[data-testid="question-quality-bar"]').first().waitFor({ state: 'visible' });
+
+        // Submit uppercase tag (#SUMMARY_CH1) then lowercase (#summary_ch1): must deduplicate case-insensitively
+        await filterQuizByTag(page, 'SUMMARY_CH1');
+        const tagInput = header.locator('input[placeholder="etiket..."]');
+        await tagInput.fill('summary_ch1');
+        await tagInput.press('Enter');
+        await page.waitForFunction(() => {
+          const inp = document.querySelector('[data-quiz-module="true"] .quiz-modal-header input[placeholder="etiket..."]');
+          return Boolean(inp && inp.value === '');
+        });
+
+        const summaryChips = header
+          .locator('span')
+          .filter({ has: page.locator('span', { hasText: /^#summary_ch1$/i }) })
+          .filter({ has: page.locator('button') });
+        assert.equal(await summaryChips.count(), 1, 'Expected case-insensitive tag deduplication (single #summary_ch1 chip)');
+
+        // Combine Çözülmeyenler (Unseen) + Zorlanılanlar (Weakest): OR within statusFilters keeps deck non-empty
+        await header.locator('button:has-text("Çözülmeyenler")').click();
+        const chipUnseen = header.locator('span').filter({ hasText: /^Çözülmeyenler$/ }).filter({ has: page.locator('button') }).first();
+        await chipUnseen.waitFor({ state: 'visible' });
+
+        await header.locator('button:has-text("Zorlanılanlar")').click();
+        const chipWeak = header.locator('span').filter({ hasText: /^Zorlanılanlar$/ }).filter({ has: page.locator('button') }).first();
+        await chipWeak.waitFor({ state: 'visible' });
+
+        const combinedProg = await getQuizProgress(page);
+        assert.ok(combinedProg && combinedProg.total > 0, 'Expected Weakest + Unseen OR union to remain non-empty');
+
+        // Remove ONLY Çözülmeyenler via chip 'x'; Zorlanılanlar + #summary_ch1 remain -> 0 weak questions -> empty state
+        await chipUnseen.locator('button').click();
+        await modal.locator(':is(h2, h3):has-text("Soru Bulunamadı")').waitFor({ state: 'visible' });
+
+        // Empty-deck Filtreleri Temizle restores full deck and clears Aktif Filtreler
+        await modal.locator('button:has-text("Filtreleri Temizle")').click();
+        await modal.locator('.quiz-question-header').waitFor({ state: 'visible' });
+        assert.equal(await header.locator('text=Aktif Filtreler:').isVisible().catch(() => false), false, 'Expected Aktif Filtreler hidden after Filtreleri Temizle');
+        const restoredProg = await getQuizProgress(page);
+        assert.ok(restoredProg && restoredProg.total > combinedProg.total, 'Expected full deck restored after Filtreleri Temizle');
+      });
+    }
+  },
+  {
+    id: 'T2-54',
+    tier: 'Tier 2',
+    feature: 'F-07×F-10',
+    title: 'QuizModule Mobile 390x844 TR multi-chip wrapping & HomeView OR-scope narrowing (0 overflow)',
+    run: async ({ browser, baseUrl }) => {
+      // 1. Mobile 390x844 TR multi-chip wrapping (tag + status + difficulty)
+      await runWithContext(browser, baseUrl, { testId: 'T2-54-mobile', viewport: CONFIG.viewports.mobile }, async ({ page }) => {
+        await waitForAppReady(page);
+        await setLanguageViaModal(page, 'tr');
+        await openNavTab(page, 'fullQuiz');
+
+        const modal = page.locator('[data-quiz-module="true"]');
+        const header = modal.locator('.quiz-modal-header');
+
+        await filterQuizByTag(page, 'summary_ch1');
+        await header.locator('button:has-text("Çözülmeyenler")').click();
+
+        const diffText = await header.locator('button:has-text("Zorluk:")').first().innerText();
+        const diffMatch = diffText.match(/(\d)\/5/);
+        assert.ok(diffMatch, `Expected Zorluk: X/5 text, got "${diffText}"`);
+        const lvl = Number(diffMatch[1]);
+        await selectQuizDifficulty(page, lvl);
+
+        // Verify all 3 chips are rendered without horizontal overflow
+        const layout = await page.evaluate(() => {
+          const root = document.querySelector('[data-quiz-module="true"]');
+          const hdr = root?.querySelector('.quiz-modal-header');
+          const prog = hdr?.nextElementSibling;
+          if (!hdr || !prog) return null;
+          const counter = hdr.querySelector('[data-testid="quiz-question-counter"]');
+          const flag = hdr.querySelector('button i.fa-flag')?.closest('button');
+          const close = hdr.querySelector('button[title="Kapat"], button[title="Close"]');
+          const diff = Array.from(hdr.querySelectorAll('button')).find(b => /^(?:Zorluk:|Diff:)/.test((b.innerText || '').trim()));
+          const quality = hdr.querySelector('[data-testid="question-quality-bar"]');
+          const chips = Array.from(hdr.querySelectorAll('span')).filter(sp => sp.querySelector('button'));
+
+          const r = (el) => el ? el.getBoundingClientRect() : null;
+          return {
+            counter: r(counter),
+            flag: r(flag),
+            close: r(close),
+            diff: r(diff),
+            quality: r(quality),
+            progress: r(prog),
+            chips: chips.map(c => ({ text: (c.innerText || '').trim(), rect: c.getBoundingClientRect() }))
+          };
+        });
+
+        assert.ok(layout && layout.counter && layout.flag && layout.close && layout.diff && layout.quality, 'Missing expected header elements on mobile TR');
+        assert.equal(layout.chips.length, 3, `Expected 3 active filter chips on mobile TR, got ${JSON.stringify(layout.chips.map(c => c.text))}`);
+        assert.ok(layout.counter.right <= layout.flag.left + 2, 'Expected Soru counter left of flag on mobile TR');
+        assert.ok(layout.close.right <= 390, `Close button overflowed 390px: ${layout.close.right}`);
+        assert.ok(layout.diff.bottom <= layout.progress.top + 2, 'Expected Zorluk above progress bar on mobile TR');
+        assert.ok(layout.quality.bottom <= layout.progress.top + 2 && layout.quality.right <= 390, 'Expected quality bar within 390px and above progress bar');
+        for (const c of layout.chips) {
+          assert.ok(c.rect.left >= 0 && c.rect.right <= 390, `Chip "${c.text}" overflowed 390px: ${JSON.stringify(c.rect)}`);
+          assert.ok(c.rect.bottom <= layout.progress.top + 2, `Chip "${c.text}" must sit above progress bar`);
+        }
+        await assertNoHorizontalOverflow(page, 'Mobile 390x844 TR multi-chip QuizModule');
+
+        await header.locator('button:text-is("Temizle")').click();
+        await header.locator('text=Aktif Filtreler:').waitFor({ state: 'hidden' });
+      });
+
+      // 2. HomeView multi-tag OR-scope launch narrowing & Clear restoring full deck
+      await runWithContext(browser, baseUrl, { testId: 'T2-54-scope' }, async ({ page }) => {
+        await waitForAppReady(page);
+        await openHomeTab(page, 'questions');
+        const ch1Card = page.locator('main div.grid > div.rounded-2xl').filter({ hasText: 'Welkom' }).first();
+        await ch1Card.locator('button:has-text("Practice Topic")').click();
+        await waitForQuizModal(page);
+
+        const launchProg = await getQuizProgress(page);
+        assert.ok(launchProg && launchProg.total > 5, `Expected Chapter 1 quiz > 5 questions, got ${launchProg?.total}`);
+
+        await filterQuizByTag(page, 'summary_ch1');
+        const narrowedProg = await getQuizProgress(page);
+        assert.ok(
+          narrowedProg && narrowedProg.total > 0 && narrowedProg.total <= launchProg.total,
+          `Expected narrowing Chapter 1 launch with #summary_ch1 (${narrowedProg?.total} <= ${launchProg.total})`
+        );
+
+        await clearQuizFiltersIfAny(page);
+        const clearedProg = await getQuizProgress(page);
+        assert.ok(clearedProg && clearedProg.total >= launchProg.total, 'Expected Clear to restore full deck');
       });
     }
   }

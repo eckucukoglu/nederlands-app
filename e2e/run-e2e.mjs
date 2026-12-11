@@ -14,6 +14,7 @@ function parseArgs(argv) {
     tier: 'all',
     filter: null,
     baseUrl: null,
+    browser: CONFIG.defaultBrowser || 'chromium',
     serveBuild: false,
     startDev: false,
     headless: true,
@@ -31,6 +32,8 @@ function parseArgs(argv) {
     else if (arg === '--filter' && argv[i + 1]) opts.filter = argv[++i];
     else if (arg.startsWith('--base-url=')) opts.baseUrl = arg.slice('--base-url='.length);
     else if (arg === '--base-url' && argv[i + 1]) opts.baseUrl = argv[++i];
+    else if (arg.startsWith('--browser=')) opts.browser = arg.slice('--browser='.length).toLowerCase().trim();
+    else if (arg === '--browser' && argv[i + 1]) opts.browser = argv[++i].toLowerCase().trim();
     else if (arg.startsWith('--headless=')) opts.headless = arg.slice('--headless='.length) !== 'false';
   }
   return opts;
@@ -865,7 +868,12 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`Opaque-box guard PASSED (${scannedFiles} files). Running ${tests.length} test(s)...`);
+  if (!CONFIG.supportedBrowsers.includes(opts.browser)) {
+    console.error(`Unsupported --browser="${opts.browser}". Supported: ${CONFIG.supportedBrowsers.join(', ')}`);
+    process.exit(1);
+  }
+
+  console.log(`Opaque-box guard PASSED (${scannedFiles} files). Running ${tests.length} test(s) on ${opts.browser}...`);
 
   let server = null;
   let browser = null;
@@ -880,9 +888,9 @@ async function main() {
     });
     console.log(`Target app ready at ${server.baseUrl} (mode: ${server.mode})`);
 
-    const launched = await launchBrowser({ headless: opts.headless });
+    const launched = await launchBrowser({ headless: opts.headless, browserName: opts.browser });
     browser = launched.browser;
-    console.log(`Chrome launched via Playwright (${launched.resolvedFrom})`);
+    console.log(`${launched.browserName} launched via Playwright (${launched.resolvedFrom})`);
 
     for (const t of tests) {
       const t0 = Date.now();
@@ -937,6 +945,7 @@ async function main() {
     results,
     durationMs: totalDuration,
     meta: {
+      browserName: opts.browser,
       baseUrl: server?.baseUrl || opts.baseUrl || null,
       serverMode: server?.mode || null,
       tierFilter: opts.tier,

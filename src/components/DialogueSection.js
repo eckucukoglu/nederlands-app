@@ -40,6 +40,96 @@ const resolveExerciseAssetUrl = (path) => {
   return `${prefix}${normalized}`;
 };
 
+const resolveAudioAbsoluteUrl = (rawUrl) => {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  try {
+    if (typeof window !== 'undefined' && window.location?.href) {
+      return new URL(rawUrl, window.location.href).href;
+    }
+  } catch (e) {}
+  return rawUrl;
+};
+
+const seekAndPlayAudio = (audio, src, seekStart, rate, isCancelled, onFail) => {
+  if (!audio || isCancelled()) return;
+
+  const resolvedSrc = resolveAudioAbsoluteUrl(src);
+  const currentUrl = resolveAudioAbsoluteUrl(audio.currentSrc || audio.src);
+  if (!currentUrl || currentUrl !== resolvedSrc) {
+    audio.src = src;
+  }
+
+  let fallbackTriggered = false;
+  const triggerFallback = () => {
+    if (fallbackTriggered || isCancelled()) return;
+    fallbackTriggered = true;
+    if (audio._cleanupMetaListener) {
+      audio._cleanupMetaListener();
+      audio._cleanupMetaListener = null;
+    }
+    audio.onended = null;
+    audio.ontimeupdate = null;
+    audio.onerror = null;
+    onFail();
+  };
+
+  const applySeekAndRate = () => {
+    if (isCancelled() || fallbackTriggered) return;
+    try {
+      const targetSeek = Math.max(0, Number.isFinite(seekStart) ? seekStart : 0);
+      const clampedSeek = (Number.isFinite(audio.duration) && audio.duration > 0)
+        ? Math.min(targetSeek, audio.duration)
+        : targetSeek;
+      audio.currentTime = clampedSeek;
+    } catch (e) {}
+    try {
+      audio.playbackRate = rate;
+    } catch (e) {}
+  };
+
+  if (audio._cleanupMetaListener) {
+    audio._cleanupMetaListener();
+    audio._cleanupMetaListener = null;
+  }
+
+  if (audio.readyState >= 1) {
+    applySeekAndRate();
+  } else {
+    try {
+      audio.playbackRate = rate;
+    } catch (e) {}
+    const onLoadedMetadata = () => {
+      if (typeof audio.removeEventListener === 'function') {
+        audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      }
+      if (audio._cleanupMetaListener === cleanupMeta) {
+        audio._cleanupMetaListener = null;
+      }
+      applySeekAndRate();
+    };
+    const cleanupMeta = () => {
+      if (typeof audio.removeEventListener === 'function') {
+        audio.removeEventListener('loadedmetadata', onLoadedMetadata);
+      }
+    };
+    audio._cleanupMetaListener = cleanupMeta;
+    if (typeof audio.addEventListener === 'function') {
+      audio.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
+    }
+  }
+
+  audio.onerror = triggerFallback;
+
+  try {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(triggerFallback);
+    }
+  } catch (err) {
+    triggerFallback();
+  }
+};
+
 const speakerColorPalette = [
   { bg: "bg-slate-800/50", border: "border-slate-500", text: "text-slate-400" },     
   { bg: "bg-teal-900/20", border: "border-teal-600", text: "text-teal-400" },        
@@ -130,6 +220,10 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
     // 3. Stüdyo ses oynatıcıyı derhal durdur ve sıfırla
     if (studioAudioRef.current) {
       try {
+        if (studioAudioRef.current._cleanupMetaListener) {
+          studioAudioRef.current._cleanupMetaListener();
+          studioAudioRef.current._cleanupMetaListener = null;
+        }
         studioAudioRef.current.pause();
         studioAudioRef.current.onended = null;
         studioAudioRef.current.ontimeupdate = null;
@@ -237,15 +331,12 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
           studioAudioRef.current = new Audio();
         }
         const audio = studioAudioRef.current;
-        audio.src = studioDialogue.audioSrc;
-        audio.playbackRate = currentSpeechRate;
         const prevTiming = lineTimingIdx > 0 ? studioDialogue.lines[lineTimingIdx - 1] : null;
         // MP3 çerçeve eşleme (seek jitter) ve ses donanımı başlangıç gecikmesinde ilk kelimenin
         // ilk hecesinin kesilmemesi için önceki satırın bitişinden sonraki sessizlik aralığından (150ms geriden) başlat
         const seekStart = prevTiming
           ? Math.max(prevTiming.end + 0.05, lineTiming.start - 0.15)
           : 0;
-        audio.currentTime = seekStart;
 
         const nextTiming = studioDialogue.lines[lineTimingIdx + 1];
         // Doğal ses sönümlemesi ve son kelimelerin kesilmemesi için:
@@ -260,9 +351,14 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         audio.ontimeupdate = () => {
           if (playAllSessionRef.current !== currentSession) return;
           const cur = audio.currentTime;
+          const effectiveStopAt = nextTiming
+            ? stopAt
+            : (Number.isFinite(audio.duration) && audio.duration > 0
+                ? Math.min(lineTiming.end + 0.60, audio.duration)
+                : stopAt);
 
           // Bu satırın bitiş saniyesine (stopAt eşiğine) ulaşıldıysa durdur
-          if (cur >= stopAt) {
+          if (cur >= effectiveStopAt) {
             audio.pause();
             if (playAllSessionRef.current === currentSession) {
               setPlayingLineIdx(null);
@@ -293,9 +389,14 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
           }
         };
 
-        audio.play().catch(() => {
-          playWebSpeechSingleLine(idx, line, currentSession);
-        });
+        seekAndPlayAudio(
+          audio,
+          studioDialogue.audioSrc,
+          seekStart,
+          currentSpeechRate,
+          () => playAllSessionRef.current !== currentSession,
+          () => playWebSpeechSingleLine(idx, line, currentSession)
+        );
         return;
       }
     }
@@ -363,6 +464,11 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         },
         onError: () => {
           if (playAllSessionRef.current !== currentSession) return;
+          playAllSessionRef.current += 1;
+          if (playAllTimeoutRef.current) {
+            clearTimeout(playAllTimeoutRef.current);
+            playAllTimeoutRef.current = null;
+          }
           setIsPlayingAll(false);
           setPlayingLineIdx(null);
           setActiveWordIdx(null);
@@ -395,9 +501,6 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         studioAudioRef.current = new Audio();
       }
       const audio = studioAudioRef.current;
-      audio.src = studioDialogue.audioSrc;
-      audio.playbackRate = currentSpeechRate;
-      audio.currentTime = 0;
 
       const lines = studioDialogue.lines;
 
@@ -447,13 +550,14 @@ export default function DialogueSection({ sectionId, favorites, toggleFavorite, 
         }
       };
 
-      audio.onerror = () => {
-        playWebSpeechDialogue(currentSession);
-      };
-
-      audio.play().catch(() => {
-        playWebSpeechDialogue(currentSession);
-      });
+      seekAndPlayAudio(
+        audio,
+        studioDialogue.audioSrc,
+        0,
+        currentSpeechRate,
+        () => playAllSessionRef.current !== currentSession,
+        () => playWebSpeechDialogue(currentSession)
+      );
       return;
     }
 

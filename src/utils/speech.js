@@ -1,7 +1,50 @@
 // src/utils/speech.js
+import {
+  canDecodeOrPlayAudio,
+  clearBundledAudioCache,
+  getBundledAudioInfo,
+  getSharedAudioElement,
+  hasBundledSpeechAudio,
+  pauseSharedAudioElementIfCreated,
+  playBundledAudioClip,
+  stopBundledAudioPlayback,
+} from './bundledSpeechAudio';
+import {
+  isOfflineDutchTtsSupported,
+  resetOfflineDutchTtsForTests,
+  speakWithOfflineDutchTts,
+  stopOfflineDutchTts,
+} from './offlineDutchTts';
 
 // Varsayılan konuşma hızı: 1.0x (Orijinal doğal konuşma hızı, ses kalitesi ve netlik için en ideali)
 const DEFAULT_SPEECH_RATE = 1.0;
+
+const getPublicUrlPrefix = () => {
+  if (typeof process !== 'undefined' && process.env && process.env.PUBLIC_URL) {
+    return process.env.PUBLIC_URL;
+  }
+  return '';
+};
+
+const emitSpeechEvent = (eventName, detail = {}) => {
+  if (typeof window === 'undefined') return;
+  const payload = {
+    ...detail,
+    event: eventName,
+    timestamp: Date.now(),
+  };
+  if (!Array.isArray(window.__dutchSpeechHistory)) {
+    window.__dutchSpeechHistory = [];
+  }
+  window.__dutchSpeechHistory.push(payload);
+  if (window.__dutchSpeechHistory.length > 20) {
+    window.__dutchSpeechHistory.splice(0, window.__dutchSpeechHistory.length - 20);
+  }
+  window.__dutchSpeechLastEvent = payload;
+  try {
+    window.dispatchEvent(new CustomEvent(eventName, { detail: payload }));
+  } catch (e) {}
+};
 
 export const getSpeechRate = () => {
   if (typeof window === 'undefined') return DEFAULT_SPEECH_RATE;
@@ -25,6 +68,7 @@ export const setSpeechRate = (rate) => {
 
 // Sistemdeki mevcut sesleri al
 let cachedVoices = [];
+const voicePollTimers = [];
 
 export const getVoices = () => {
   if (typeof window === 'undefined' || !window.speechSynthesis) return [];
@@ -52,34 +96,26 @@ if (typeof window !== 'undefined' && window.speechSynthesis) {
     window.speechSynthesis.addEventListener('voiceschanged', updateVoices);
   } catch (e) {}
   // Farklı tarayıcılarda (Chrome/Safari) asenkron ilk yüklemeyi yakalamak için kademeli yoklama
-  [50, 150, 400, 1000].forEach(delay => {
-    setTimeout(updateVoices, delay);
+  [50, 150, 400, 1000].forEach((delay) => {
+    const t = setTimeout(updateVoices, delay);
+    if (t && typeof t.unref === 'function') t.unref();
+    voicePollTimers.push(t);
   });
 }
 
-// Bir sesin kesinlikle Hollandaca olup olmadığını denetle (İngilizce seslerin yanlışlıkla seçilmesini engeller)
+// Bir sesin kesinlikle Hollandaca olup olmadığını denetle (İngilizce ve diğer tüm yabancı sesleri reddeder)
 export const isRealDutchVoice = (voice) => {
-  if (!voice) return false;
-  const l = (voice.lang || '').toLowerCase().replace('_', '-');
+  if (!voice || typeof voice !== 'object') return false;
+  const l = (voice.lang || '').toLowerCase().replace('_', '-').trim();
   const n = (voice.name || '').toLowerCase();
 
-  // Kesinlikle başka bir dil olamaz (İngilizce, Türkçe, Almanca, Fransızca, İspanyolca vb.)
-  if (
-    l.startsWith('en') || 
-    l.startsWith('tr') || 
-    l.startsWith('de') || 
-    l.startsWith('fr') || 
-    l.startsWith('es') ||
-    l.startsWith('it')
-  ) {
-    return false;
+  // Dil kodu mevcutsa yalnızca gerçek Hollandaca/Flaman kodları (nl*, nld*) kabul edilir
+  if (l) {
+    return l.startsWith('nl') || l.startsWith('nld');
   }
 
-  // Gerçek Hollandaca / Flaman dil kodu kontrolü (nl, nl-nl, nl-be, nld)
-  const isDutchLang = l.startsWith('nl') || l.startsWith('nld');
-  const isDutchName = (n.includes('nederlands') || n.includes('flemish') || n.includes('dutch')) && !n.includes('english');
-
-  return isDutchLang || isDutchName;
+  // Dil kodu boşsa yalnızca adı açıkça Hollandaca olan ve "english" içermeyen ses kabul edilir
+  return (n.includes('nederlands') || n.includes('flemish') || n.includes('dutch')) && !n.includes('english');
 };
 
 // En kaliteli, doğal ve insansı Hollandaca sesleri filtrele ve puanla
@@ -96,12 +132,10 @@ export const getDutchVoices = () => {
       const l = (voice.lang || '').toLowerCase().replace('_', '-');
 
       // 1. En Üst Seviye: Modern Neural / Natural Online Sesler (Edge, Azure Neural)
-      // Bu sesler gerçek insan gibi nefes alan, melodik ve robotik olmayan en gelişmiş seslerdir.
       if (n.includes('natural') || n.includes('neural')) s += 120;
       if (n.includes('online')) s += 40;
 
       // 2. Apple Siri & Premium / Enhanced Sesleri (Safari, iOS, macOS)
-      // Apple'ın stüdyo kayıtlı gelişmiş sesleri (Xander, Claire, Siri)
       if (n.includes('siri')) s += 100;
       if (n.includes('premium')) s += 90;
       if (n.includes('enhanced')) s += 80;
@@ -116,13 +150,12 @@ export const getDutchVoices = () => {
       if (voice.default) s += 5;
 
       // 5. Mekanik / Düşük Kaliteli Sesleri Güçlü Şekilde Geriye At
-      // eSpeak, festival veya compact gibi 80'ler tarzı robotik sesler asla ilk tercih olmamalıdır
       if (n.includes('compact')) s -= 50;
       if (
-        n.includes('espeak') || 
-        n.includes('festival') || 
-        n.includes('mbrola') || 
-        n.includes('flite') || 
+        n.includes('espeak') ||
+        n.includes('festival') ||
+        n.includes('mbrola') ||
+        n.includes('flite') ||
         n.includes('speech-dispatcher')
       ) {
         s -= 400;
@@ -134,11 +167,16 @@ export const getDutchVoices = () => {
   });
 };
 
+export const canUseDutchWebSpeech = () =>
+  typeof window !== 'undefined' &&
+  Boolean(window.speechSynthesis) &&
+  typeof SpeechSynthesisUtterance !== 'undefined' &&
+  getDutchVoices().length > 0;
+
 // Konuşmacının adından veya rolünden cinsiyet tespiti
 export const detectSpeakerGender = (speakerName = '') => {
   if (!speakerName) return 'neutral';
-  
-  // Normalizasyon: Küçük harfe çevir ve aksanları temizle (é, è, ë, ç vb.)
+
   const raw = speakerName.trim().toLowerCase();
   const normalized = raw
     .normalize('NFD')
@@ -146,41 +184,36 @@ export const detectSpeakerGender = (speakerName = '') => {
 
   const words = normalized.split(/[\s,/-]+/);
 
-  // Doğrudan kadın unvan / rol / anahtar kelimeleri
   const femaleRoles = [
-    'vrouw', 'mevrouw', 'meisje', 'moeder', 'dochter', 'zus', 'oma', 'tante', 
-    'vriendin', 'serveerster', 'verkoopster', 'caissiere', 'doktersassistente', 
-    'assistente', 'buurvrouw', 'dame', 'lerares', 'studente', 'vrouwen', 'dames'
+    'vrouw', 'mevrouw', 'meisje', 'moeder', 'dochter', 'zus', 'oma', 'tante',
+    'vriendin', 'serveerster', 'verkoopster', 'caissiere', 'doktersassistente',
+    'assistente', 'buurvrouw', 'dame', 'lerares', 'studente', 'vrouwen', 'dames',
   ];
 
-  // Doğrudan erkek unvan / rol / anahtar kelimeleri
   const maleRoles = [
-    'man', 'meneer', 'jongen', 'vader', 'zoon', 'broer', 'opa', 'oom', 
-    'vriend', 'ober', 'verkoper', 'makelaar', 'fietsenmaker', 'huisarts', 
-    'dokter', 'arts', 'politieagent', 'agent', 'portier', 'buschauffeur', 
-    'buurman', 'heer', 'docent', 'cursist', 'leraar', 'student', 'verteller', 
-    'voorbijganger', 'mannen', 'heren'
+    'man', 'meneer', 'jongen', 'vader', 'zoon', 'broer', 'opa', 'oom',
+    'vriend', 'ober', 'verkoper', 'makelaar', 'fietsenmaker', 'huisarts',
+    'dokter', 'arts', 'politieagent', 'agent', 'portier', 'buschauffeur',
+    'buurman', 'heer', 'docent', 'cursist', 'leraar', 'student', 'verteller',
+    'voorbijganger', 'mannen', 'heren',
   ];
 
-  // Kadın isimleri listesi (müfredattaki tüm diyalog karakterleri dahil)
   const femaleNames = new Set([
-    'amira', 'anna', 'anouk', 'ayse', 'christine', 'colette', 'claire', 'edit', 'elena', 
-    'ellen', 'emma', 'eva', 'fatima', 'fenna', 'fleur', 'janine', 'karin', 'kirsten', 
-    'laura', 'lisa', 'lotte', 'maria', 'marit', 'ning', 'patricia', 'sandra', 
+    'amira', 'anna', 'anouk', 'ayse', 'christine', 'colette', 'claire', 'edit', 'elena',
+    'ellen', 'emma', 'eva', 'fatima', 'fenna', 'fleur', 'janine', 'karin', 'kirsten',
+    'laura', 'lisa', 'lotte', 'maria', 'marit', 'ning', 'patricia', 'sandra',
     'sanne', 'sarah', 'saskia', 'selin', 'sophie', 'susy', 'tina', 'charlotte', 'willeke',
-    'inge', 'danielle', 'esther', 'monique', 'astrid', 'bianca'
+    'inge', 'danielle', 'esther', 'monique', 'astrid', 'bianca',
   ]);
 
-  // Erkek isimleri listesi (müfredattaki tüm diyalog karakterleri dahil)
   const maleNames = new Set([
-    'andres', 'arthur', 'bart', 'bas', 'bert', 'bram', 'daan', 'dijs', 
-    'finn', 'frank', 'hans', 'jan', 'jasper', 'lars', 'levi', 'luc', 
-    'lucas', 'maarten', 'milan', 'paul', 'peter', 'ruben', 'sam', 'sem', 
-    'tjeerd', 'tom', 'xander', 'willem', 'johan', 'thijs', 'stefan', 'koen', 
-    'mark', 'arjan', 'dennis', 'tim', 'jeroen', 'sander', 'erik', 'kevin'
+    'andres', 'arthur', 'bart', 'bas', 'bert', 'bram', 'daan', 'dijs',
+    'finn', 'frank', 'hans', 'jan', 'jasper', 'lars', 'levi', 'luc',
+    'lucas', 'maarten', 'milan', 'paul', 'peter', 'ruben', 'sam', 'sem',
+    'tjeerd', 'tom', 'xander', 'willem', 'johan', 'thijs', 'stefan', 'koen',
+    'mark', 'arjan', 'dennis', 'tim', 'jeroen', 'sander', 'erik', 'kevin',
   ]);
 
-  // 1. Rol kontrolü
   for (const role of femaleRoles) {
     if (words.includes(role) || normalized.includes(role)) return 'female';
   }
@@ -188,7 +221,6 @@ export const detectSpeakerGender = (speakerName = '') => {
     if (words.includes(role) || normalized.includes(role)) return 'male';
   }
 
-  // 2. İsim kontrolü
   for (const w of words) {
     if (femaleNames.has(w)) return 'female';
     if (maleNames.has(w)) return 'male';
@@ -200,9 +232,7 @@ export const detectSpeakerGender = (speakerName = '') => {
 export const getSpeakerVoiceConfig = (speakerName = '') => {
   const gender = detectSpeakerGender(speakerName);
   const dutchVoices = getDutchVoices();
-  // En kaliteli, doğal ve insansı Hollandaca ses (Neural / Natural / Google Nederlands)
   const selectedVoice = dutchVoices.length > 0 ? dutchVoices[0] : null;
-  // Farklı kişiler için perdeyi (pitch) değiştirme; daima temiz ve doğal insan perdesi (1.0) kullan
   const pitch = 1.0;
 
   return { pitch, voice: selectedVoice, gender };
@@ -226,6 +256,9 @@ const startUnpauseWatchdog = () => {
       }
     }
   }, 1000);
+  if (unpauseWatchdogTimer && typeof unpauseWatchdogTimer.unref === 'function') {
+    unpauseWatchdogTimer.unref();
+  }
 };
 
 const stopUnpauseWatchdog = () => {
@@ -235,23 +268,9 @@ const stopUnpauseWatchdog = () => {
   }
 };
 
-// Paylaşılan HTML5 Audio örneği (Mobil tarayıcılarda kullanıcı tıklama yetkisini korumak için)
-let currentSharedAudio = null;
+export const getSharedAudio = () => getSharedAudioElement();
 
-export const getSharedAudio = () => {
-  if (typeof window === 'undefined') return null;
-  if (!currentSharedAudio) {
-    try {
-      currentSharedAudio = new Audio();
-      currentSharedAudio.preload = 'auto';
-    } catch (e) {
-      currentSharedAudio = null;
-    }
-  }
-  return currentSharedAudio;
-};
-
-// Google Doğal Hollandaca Ses Akışı URL'si (Native Dutch Human Audio)
+// Legacy pure URL helper kept exported only for unit test backwards compatibility; never called at runtime.
 export const getDutchAudioUrl = (text) => {
   if (!text) return '';
   return `https://translate.google.com/translate_tts?ie=UTF-8&tl=nl&client=tw-ob&q=${encodeURIComponent(text)}`;
@@ -262,15 +281,11 @@ export const cancelDutchSpeech = () => {
   currentHighlightSession++;
   stopUnpauseWatchdog();
   activeUtterances.clear();
+  stopBundledAudioPlayback();
+  stopOfflineDutchTts();
 
   if (typeof window !== 'undefined') {
-    if (currentSharedAudio) {
-      try {
-        currentSharedAudio.pause();
-        currentSharedAudio.currentTime = 0;
-        currentSharedAudio.src = '';
-      } catch (e) {}
-    }
+    pauseSharedAudioElementIfCreated();
     if (window.speechSynthesis) {
       try {
         window.speechSynthesis.cancel();
@@ -279,17 +294,30 @@ export const cancelDutchSpeech = () => {
   }
 };
 
+export const resetSpeechStateForTests = () => {
+  cancelDutchSpeech();
+  while (voicePollTimers.length > 0) {
+    const timer = voicePollTimers.pop();
+    clearTimeout(timer);
+  }
+  cachedVoices = [];
+  activeUtterances.clear();
+  clearBundledAudioCache();
+  resetOfflineDutchTtsForTests();
+  if (typeof window !== 'undefined') {
+    window.__dutchSpeechHistory = [];
+    window.__dutchSpeechLastEvent = null;
+  }
+};
+
 // Kelime tokenını noktalama işaretlerinden temizle (iç kesme işaretlerini, 's ön ekini ve HH.MM saatlerini koru)
 export const cleanTextToken = (raw) => {
   if (!raw || typeof raw !== 'string') return '';
   let s = raw.trim().replace(/[’‘]/g, "'");
-  // Dış noktalama ve çift tırnakları temizle
   s = s.replace(/^[.,?!:;–—"“”()[\]…]+/, '').replace(/[.,?!:;–—"“”()[\]…]+$/, '');
-  // "'s" ön ekini koru ('s morgens, 's avonds vb.)
   if (/^'s$/i.test(s)) {
     return "'s";
   }
-  // Dış tek tırnakları temizle, kelime içi kesme işaretlerini (zo'n, hobby's, edit's) koru
   s = s.replace(/^'+/, '').replace(/'+$/, '');
   return s.toLowerCase();
 };
@@ -313,7 +341,7 @@ export const parseTextTokens = (text) => {
       clean,
       startChar,
       endChar,
-      sentenceIndex: currentSentence
+      sentenceIndex: currentSentence,
     });
 
     if (/[.!?]+["'”’]?$/.test(raw)) {
@@ -346,7 +374,7 @@ export const findTokenIndexAtChar = (tokens, charIndex) => {
 };
 
 // Uzun metinleri ve paragrafları tarayıcının 15 saniyelik kesilme sınırına takılmayacak
-// doğal cümle ve cümlecik parçalarına bölen akıllı böleme fonksiyonu
+// doğal cümle ve cümlecik parçalarına bölen akıllı bölme fonksiyonu
 export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
   if (!tokens || tokens.length === 0) {
     if (!text || !text.trim()) return [];
@@ -356,7 +384,7 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
       startChar: 0,
       endChar: text.length,
       startTokenIdx: 0,
-      endTokenIdx: 0
+      endTokenIdx: 0,
     }];
   }
 
@@ -376,7 +404,6 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
     const sEndChar = sTokens[sTokens.length - 1].endChar;
     const sText = text.substring(sStartChar, sEndChar);
 
-    // Doğal cümle ezgisi ve noktalama tonlamasını korumak için tek parça olarak al
     if (sText.length <= maxChunkLength && sTokens.length <= 22) {
       chunks.push({
         sentenceIndex: sIdx,
@@ -384,12 +411,11 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
         startChar: sStartChar,
         endChar: sEndChar,
         startTokenIdx: sTokens[0].tokenIdx,
-        endTokenIdx: sTokens[sTokens.length - 1].tokenIdx
+        endTokenIdx: sTokens[sTokens.length - 1].tokenIdx,
       });
       return;
     }
 
-    // Uzun cümleleri noktalama işaretlerinden (, ; : – —) veya güvenli kelime sınırlarından böl
     let currentChunkTokens = [];
     let currentStartChar = sTokens[0].startChar;
 
@@ -408,7 +434,7 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
           startChar: currentStartChar,
           endChar: cEndChar,
           startTokenIdx: currentChunkTokens[0].tokenIdx,
-          endTokenIdx: currentChunkTokens[currentChunkTokens.length - 1].tokenIdx
+          endTokenIdx: currentChunkTokens[currentChunkTokens.length - 1].tokenIdx,
         });
         currentChunkTokens = [];
         if (i + 1 < sTokens.length) {
@@ -425,7 +451,7 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
         startChar: currentStartChar,
         endChar: lastToken.endChar,
         startTokenIdx: currentChunkTokens[0].tokenIdx,
-        endTokenIdx: lastToken.tokenIdx
+        endTokenIdx: lastToken.tokenIdx,
       });
     }
   });
@@ -433,7 +459,9 @@ export const buildSpeechChunks = (text, tokens, maxChunkLength = 160) => {
   return chunks;
 };
 
-// Seslendirmeyi kelime ve cümle bazında kesintisiz parça kuyruğu (chunk queue) ile yürüten ana fonksiyon
+const PUNCTUATION_ONLY_REGEX = /^[\s().,?!–—…_:;\-[\]"'“”‘’]+$/;
+
+// Seslendirmeyi 3 katmanlı Hollandaca ses hattı + kelime/cümle vurgulama ile yürüten ana fonksiyon
 export const speakDutchWithHighlight = (text, options = {}) => {
   if (typeof window === 'undefined') {
     if (options.onEnd) options.onEnd();
@@ -445,7 +473,7 @@ export const speakDutchWithHighlight = (text, options = {}) => {
   }
 
   const trimmed = text.trim();
-  if (!trimmed || /^[\s().,?!–—…]+$/.test(trimmed)) {
+  if (!trimmed || PUNCTUATION_ONLY_REGEX.test(trimmed)) {
     if (options.onEnd) options.onEnd();
     return { cancel: () => {} };
   }
@@ -461,15 +489,13 @@ export const speakDutchWithHighlight = (text, options = {}) => {
   // Önceki seslendirmeyi durdur ve yeni oturum başlat
   cancelDutchSpeech();
   const sessionId = currentHighlightSession;
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('dutchSpeechStarted'));
-  }
-  startUnpauseWatchdog();
 
   let currentChunkTimers = null;
-  let chunkWatchdogTimer = null;
+  let interChunkTimer = null;
   let currentWordIdx = -1;
   let currentSentIdx = -1;
+  let lastTier = null;
+  let lastAssetUrl = null;
 
   const emitWord = (idx) => {
     if (sessionId !== currentHighlightSession) return;
@@ -499,9 +525,9 @@ export const speakDutchWithHighlight = (text, options = {}) => {
       currentChunkTimers();
       currentChunkTimers = null;
     }
-    if (chunkWatchdogTimer) {
-      clearTimeout(chunkWatchdogTimer);
-      chunkWatchdogTimer = null;
+    if (interChunkTimer) {
+      clearTimeout(interChunkTimer);
+      interChunkTimer = null;
     }
     stopUnpauseWatchdog();
     emitWord(null);
@@ -511,11 +537,83 @@ export const speakDutchWithHighlight = (text, options = {}) => {
   const { pitch, voice } = getSpeakerVoiceConfig(options.speaker);
   const currentPitch = options.pitch !== undefined ? options.pitch : pitch;
 
-  const playChunk = (index) => {
+  const startWordHighlighter = (startTime, totalDurationMs, chunkText, chunkTokens, baseTokenIdx, setTimers) => {
+    if (!chunkTokens || chunkTokens.length === 0) return;
+    const safeDurMs = Math.max(100, Number(totalDurationMs) || 500);
+    const charsPerSec = Math.max(1, chunkText.length) / (safeDurMs / 1000);
+    let cumulative = 0;
+    const wordTimes = chunkTokens.map((t, idx) => {
+      const nextStart = idx < chunkTokens.length - 1 ? chunkTokens[idx + 1].startChar : t.endChar;
+      const spanLen = Math.max(t.raw.length, nextStart - t.startChar);
+      let duration = (spanLen / charsPerSec) * 1000;
+      if (/[;,:\-–—]$/.test(t.raw)) duration += 120;
+      else if (/[.!?]$/.test(t.raw)) duration += 200;
+      const startMs = cumulative;
+      cumulative += duration;
+      return { tokenIdx: baseTokenIdx + idx, startMs };
+    });
+
+    const intervalId = setInterval(() => {
+      if (sessionId !== currentHighlightSession) {
+        clearInterval(intervalId);
+        return;
+      }
+      const elapsed = Date.now() - startTime;
+      let targetIdx = baseTokenIdx;
+      for (let i = 0; i < wordTimes.length; i++) {
+        if (elapsed >= wordTimes[i].startMs) {
+          targetIdx = wordTimes[i].tokenIdx;
+        } else {
+          break;
+        }
+      }
+      if (targetIdx >= currentWordIdx) {
+        emitWord(targetIdx);
+      }
+    }, 35);
+    if (typeof intervalId.unref === 'function') intervalId.unref();
+    setTimers(intervalId);
+  };
+
+  const triggerTier4Error = (failedText, errOrReason) => {
+    if (sessionId !== currentHighlightSession) return;
+    cleanup();
+    const err =
+      errOrReason instanceof Error
+        ? errOrReason
+        : new Error(typeof errOrReason === 'string' ? errOrReason : 'No Dutch audio runtime available');
+    const reason =
+      err.name === 'NotAllowedError'
+        ? 'autoplay-blocked'
+        : err.code || 'no-dutch-audio-available';
+
+    emitSpeechEvent('dutchSpeechError', {
+      text: failedText,
+      reason,
+      message: err.message,
+      rate: currentRate,
+      lang: 'nl-NL',
+    });
+
+    if (typeof options.onError === 'function') {
+      options.onError(err);
+    } else if (typeof options.onEnd === 'function') {
+      options.onEnd();
+    }
+  };
+
+  const playChunk = (index, skipTier1 = false, initialPriorErr = null) => {
     if (sessionId !== currentHighlightSession) return;
 
     if (index >= chunks.length) {
       cleanup();
+      emitSpeechEvent('dutchSpeechEnded', {
+        text: trimmed,
+        tier: lastTier,
+        assetUrl: lastAssetUrl,
+        rate: currentRate,
+        lang: 'nl-NL',
+      });
       if (options.onEnd) options.onEnd();
       return;
     }
@@ -523,7 +621,6 @@ export const speakDutchWithHighlight = (text, options = {}) => {
     const chunk = chunks[index];
     const chunkTokens = tokens.slice(chunk.startTokenIdx, chunk.endTokenIdx + 1);
 
-    // Cümle geçişini bildir ve ilk kelimeyi vurgula
     if (options.onSentence) {
       currentSentIdx = chunk.sentenceIndex;
       options.onSentence(chunk.sentenceIndex);
@@ -548,7 +645,6 @@ export const speakDutchWithHighlight = (text, options = {}) => {
     };
     currentChunkTimers = clearCurrentTimers;
 
-    // Noktalama işaretlerine göre nefes ve duraklama ile sıradaki parçaya geç
     const advanceToNextChunk = () => {
       if (hasAdvanced) return;
       hasAdvanced = true;
@@ -557,6 +653,13 @@ export const speakDutchWithHighlight = (text, options = {}) => {
 
       if (index + 1 >= chunks.length) {
         cleanup();
+        emitSpeechEvent('dutchSpeechEnded', {
+          text: trimmed,
+          tier: lastTier,
+          assetUrl: lastAssetUrl,
+          rate: currentRate,
+          lang: 'nl-NL',
+        });
         if (options.onEnd) options.onEnd();
         return;
       }
@@ -571,128 +674,261 @@ export const speakDutchWithHighlight = (text, options = {}) => {
       }
 
       const scaledPause = Math.round(pauseDuration / Math.max(0.7, Math.min(1.5, currentRate)));
-      setTimeout(() => {
+      interChunkTimer = setTimeout(() => {
+        interChunkTimer = null;
         if (sessionId !== currentHighlightSession) return;
         playChunk(index + 1);
       }, scaledPause);
+      if (typeof interChunkTimer.unref === 'function') interChunkTimer.unref();
     };
 
-    // Zaman ve harf uzunluğu oranına göre kelime vurgulama motoru
     const runWordHighlighter = (startTime, totalDurationMs) => {
-      const charsPerSec = chunk.text.length / (totalDurationMs / 1000);
-      let cumulative = 0;
-      const wordTimes = chunkTokens.map((t, idx) => {
-        const nextStart = idx < chunkTokens.length - 1 ? chunkTokens[idx + 1].startChar : t.endChar;
-        const spanLen = Math.max(t.raw.length, nextStart - t.startChar);
-        let duration = (spanLen / charsPerSec) * 1000;
-        if (/[;,:\-–—]$/.test(t.raw)) duration += 120;
-        else if (/[.!?]$/.test(t.raw)) duration += 200;
-        const startMs = cumulative;
-        cumulative += duration;
-        return { tokenIdx: chunk.startTokenIdx + idx, startMs };
-      });
-
-      chunkTimer = setInterval(() => {
-        if (sessionId !== currentHighlightSession) {
-          clearCurrentTimers();
-          return;
+      startWordHighlighter(
+        startTime,
+        totalDurationMs,
+        chunk.text,
+        chunkTokens,
+        chunk.startTokenIdx,
+        (intervalId) => {
+          chunkTimer = intervalId;
         }
-        const elapsed = Date.now() - startTime;
-        let targetIdx = chunk.startTokenIdx;
-        for (let i = 0; i < wordTimes.length; i++) {
-          if (elapsed >= wordTimes[i].startMs) {
-            targetIdx = wordTimes[i].tokenIdx;
-          } else {
+      );
+    };
+
+    // Tier 3: Self-Contained Offline Dutch Synthesizer (mespeak 'nl')
+    const attemptTier3 = (priorErr) => {
+      if (sessionId !== currentHighlightSession) return;
+      if (!isOfflineDutchTtsSupported()) {
+        triggerTier4Error(chunk.text, priorErr || 'no-dutch-audio-available');
+        return;
+      }
+
+      speakWithOfflineDutchTts(chunk.text, {
+        rate: currentRate,
+        pitch: currentPitch,
+        isCancelled: () => sessionId !== currentHighlightSession,
+        onStart: (effectiveDurationMs) => {
+          if (sessionId !== currentHighlightSession) return;
+          lastTier = 'offline-dutch-tts';
+          lastAssetUrl = `${getPublicUrlPrefix()}/tts/nl.json`;
+          emitSpeechEvent('dutchSpeechStarted', {
+            text: chunk.text,
+            tier: 'offline-dutch-tts',
+            rate: currentRate,
+            lang: 'nl-NL',
+            assetUrl: lastAssetUrl,
+          });
+          if (index === 0 && options.onStart) options.onStart();
+          runWordHighlighter(Date.now(), effectiveDurationMs);
+        },
+        onEnd: () => {
+          advanceToNextChunk();
+        },
+        onError: (err) => {
+          triggerTier4Error(chunk.text, err || priorErr);
+        },
+      });
+    };
+
+    // Tier 2: Verified Native Dutch Web Speech API (NEVER called if no Dutch voice exists)
+    const attemptTier2 = (priorErr) => {
+      if (sessionId !== currentHighlightSession) return;
+      if (!canUseDutchWebSpeech() || !voice || !isRealDutchVoice(voice)) {
+        attemptTier3(priorErr);
+        return;
+      }
+
+      startUnpauseWatchdog();
+
+      const utterance = new SpeechSynthesisUtterance(chunk.text);
+      utterance.volume = 1.0;
+      utterance.rate = currentRate;
+      utterance.pitch = currentPitch;
+      utterance.voice = voice;
+      utterance.lang = voice.lang || 'nl-NL';
+
+      activeUtterances.add(utterance);
+
+      const maxExpectedMs = Math.max(3000, (chunk.text.length / (7 * currentRate)) * 1000 + 3000);
+      watchdogTimer = setTimeout(() => {
+        if (sessionId !== currentHighlightSession) return;
+        if (activeUtterances.has(utterance)) {
+          activeUtterances.delete(utterance);
+          advanceToNextChunk();
+        }
+      }, maxExpectedMs);
+      if (typeof watchdogTimer.unref === 'function') watchdogTimer.unref();
+
+      utterance.onstart = () => {
+        if (sessionId !== currentHighlightSession) return;
+        lastTier = 'web-speech-dutch';
+        lastAssetUrl = null;
+        emitSpeechEvent('dutchSpeechStarted', {
+          text: chunk.text,
+          tier: 'web-speech-dutch',
+          rate: currentRate,
+          lang: utterance.lang || 'nl-NL',
+          assetUrl: null,
+          voiceName: voice.name || '',
+        });
+        if (index === 0 && options.onStart) options.onStart();
+        const estDurationMs = Math.max(700, (chunk.text.length / (13.5 * currentRate)) * 1000);
+        runWordHighlighter(Date.now(), estDurationMs);
+      };
+
+      utterance.onboundary = (e) => {
+        if (sessionId !== currentHighlightSession) return;
+        if (e.name && e.name !== 'word') return;
+        clearCurrentTimers();
+        const charIdx = e.charIndex !== undefined ? e.charIndex : 0;
+        for (let i = 0; i < chunkTokens.length; i++) {
+          const localStart = chunkTokens[i].startChar - chunk.startChar;
+          const nextLocalStart =
+            i < chunkTokens.length - 1
+              ? chunkTokens[i + 1].startChar - chunk.startChar
+              : Infinity;
+
+          if (charIdx >= localStart && charIdx < nextLocalStart) {
+            const targetIdx = chunk.startTokenIdx + i;
+            if (targetIdx >= currentWordIdx) {
+              emitWord(targetIdx);
+            }
             break;
           }
         }
-        // Kesin ileri akış
-        if (targetIdx >= currentWordIdx) {
-          emitWord(targetIdx);
+      };
+
+      utterance.onend = () => {
+        activeUtterances.delete(utterance);
+        advanceToNextChunk();
+      };
+
+      utterance.onerror = (e) => {
+        activeUtterances.delete(utterance);
+        clearCurrentTimers();
+        if (e && (e.error === 'interrupted' || e.error === 'canceled')) {
+          cleanup();
+          return;
         }
-      }, 35);
+        attemptTier3(new Error(e && e.error ? `Web Speech error: ${e.error}` : 'Web Speech error'));
+      };
+
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        activeUtterances.delete(utterance);
+        clearCurrentTimers();
+        attemptTier3(err);
+      }
     };
 
-    // --- Web Speech API Ses Sentezleyici (Kesin Tekil Seslendirme) ---
-    if (typeof window === 'undefined' || !window.speechSynthesis) {
-      advanceToNextChunk();
+    // Tier 1: Local Bundled Curriculum Dutch Audio Sprites
+    const bundledClip =
+      !skipTier1 && canDecodeOrPlayAudio() && hasBundledSpeechAudio(chunk.text)
+        ? getBundledAudioInfo(chunk.text)
+        : null;
+
+    if (bundledClip) {
+      playBundledAudioClip(bundledClip, {
+        rate: currentRate,
+        isCancelled: () => sessionId !== currentHighlightSession,
+        onStart: (effectiveDurationMs) => {
+          if (sessionId !== currentHighlightSession) return;
+          lastTier = 'bundled-speech-audio';
+          lastAssetUrl = bundledClip.spriteUrl;
+          emitSpeechEvent('dutchSpeechStarted', {
+            text: chunk.text,
+            tier: 'bundled-speech-audio',
+            rate: currentRate,
+            lang: 'nl-NL',
+            assetUrl: bundledClip.spriteUrl,
+          });
+          if (index === 0 && options.onStart) options.onStart();
+          runWordHighlighter(Date.now(), effectiveDurationMs);
+        },
+        onEnd: () => {
+          advanceToNextChunk();
+        },
+        onError: (err) => {
+          clearCurrentTimers();
+          attemptTier2(err);
+        },
+      });
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(chunk.text);
-    utterance.volume = 1.0;
-    utterance.rate = currentRate;
-    utterance.pitch = currentPitch;
-
-    if (voice && isRealDutchVoice(voice)) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang || 'nl-NL';
-    } else {
-      utterance.lang = 'nl-NL';
-    }
-
-    activeUtterances.add(utterance);
-
-    const maxExpectedMs = Math.max(3000, (chunk.text.length / (7 * currentRate)) * 1000 + 3000);
-    watchdogTimer = setTimeout(() => {
-      if (sessionId !== currentHighlightSession) return;
-      if (activeUtterances.has(utterance)) {
-        activeUtterances.delete(utterance);
-        advanceToNextChunk();
-      }
-    }, maxExpectedMs);
-
-    utterance.onstart = () => {
-      if (sessionId !== currentHighlightSession) return;
-      if (index === 0 && options.onStart) options.onStart();
-      const estDurationMs = Math.max(700, (chunk.text.length / (13.5 * currentRate)) * 1000);
-      runWordHighlighter(Date.now(), estDurationMs);
-    };
-
-    utterance.onboundary = (e) => {
-      if (sessionId !== currentHighlightSession) return;
-      if (e.name && e.name !== 'word') return;
-      clearCurrentTimers();
-      const charIdx = e.charIndex !== undefined ? e.charIndex : 0;
-      for (let i = 0; i < chunkTokens.length; i++) {
-        const localStart = chunkTokens[i].startChar - chunk.startChar;
-        const nextLocalStart = i < chunkTokens.length - 1
-          ? chunkTokens[i + 1].startChar - chunk.startChar
-          : Infinity;
-
-        if (charIdx >= localStart && charIdx < nextLocalStart) {
-          const targetIdx = chunk.startTokenIdx + i;
-          if (targetIdx >= currentWordIdx) {
-            emitWord(targetIdx);
-          }
-          break;
-        }
-      }
-    };
-
-    utterance.onend = () => {
-      activeUtterances.delete(utterance);
-      advanceToNextChunk();
-    };
-
-    utterance.onerror = (e) => {
-      activeUtterances.delete(utterance);
-      if (e.error === 'interrupted' || e.error === 'canceled') {
-        cleanup();
-        return;
-      }
-      advanceToNextChunk();
-    };
-
-    try {
-      window.speechSynthesis.speak(utterance);
-    } catch (err) {
-      advanceToNextChunk();
-    }
+    attemptTier2(initialPriorErr);
   };
 
-  // İlk parçayı başlat
-  playChunk(0);
+  // Single-clip fast path: play full bundled clip directly when exact/trimmed text matches manifest
+  const singleClip =
+    canDecodeOrPlayAudio() && hasBundledSpeechAudio(trimmed)
+      ? getBundledAudioInfo(trimmed)
+      : null;
+
+  if (singleClip) {
+    let singleClipTimer = null;
+    currentChunkTimers = () => {
+      if (singleClipTimer) {
+        clearInterval(singleClipTimer);
+        singleClipTimer = null;
+      }
+    };
+
+    playBundledAudioClip(singleClip, {
+      rate: currentRate,
+      isCancelled: () => sessionId !== currentHighlightSession,
+      onStart: (effectiveDurationMs) => {
+        if (sessionId !== currentHighlightSession) return;
+        lastTier = 'bundled-speech-audio';
+        lastAssetUrl = singleClip.spriteUrl;
+        emitSpeechEvent('dutchSpeechStarted', {
+          text: trimmed,
+          tier: 'bundled-speech-audio',
+          rate: currentRate,
+          lang: 'nl-NL',
+          assetUrl: singleClip.spriteUrl,
+        });
+        if (options.onStart) options.onStart();
+        if (tokens.length > 0) {
+          if (options.onSentence) {
+            currentSentIdx = tokens[0].sentenceIndex;
+            options.onSentence(tokens[0].sentenceIndex);
+          }
+          emitWord(0);
+          startWordHighlighter(
+            Date.now(),
+            effectiveDurationMs,
+            trimmed,
+            tokens,
+            0,
+            (intervalId) => {
+              singleClipTimer = intervalId;
+            }
+          );
+        }
+      },
+      onEnd: () => {
+        if (sessionId !== currentHighlightSession) return;
+        cleanup();
+        emitSpeechEvent('dutchSpeechEnded', {
+          text: trimmed,
+          tier: lastTier,
+          assetUrl: lastAssetUrl,
+          rate: currentRate,
+          lang: 'nl-NL',
+        });
+        if (options.onEnd) options.onEnd();
+      },
+      onError: (err) => {
+        if (sessionId !== currentHighlightSession) return;
+        cleanup();
+        playChunk(0, true, err);
+      },
+    });
+  } else {
+    playChunk(0);
+  }
 
   return {
     cancel: () => {
@@ -701,24 +937,33 @@ export const speakDutchWithHighlight = (text, options = {}) => {
       }
       cleanup();
       cancelDutchSpeech();
-    }
+    },
   };
 };
 
 // Standart konuşma fonksiyonu (kelime veya metin seslendirmeleri)
 export const speakDutch = (text, options = {}) => {
-  if (typeof window === 'undefined' || !window.speechSynthesis) return;
-  if (!text || typeof text !== 'string') return;
-
-  let cleanText = text.trim();
-  if (!cleanText || /^[\s().,?!–—…]+$/.test(cleanText)) {
+  if (typeof window === 'undefined') {
     if (options.onEnd) options.onEnd();
-    return;
+    return { cancel: () => {} };
+  }
+  if (!text || typeof text !== 'string') {
+    if (options.onEnd) options.onEnd();
+    return { cancel: () => {} };
   }
 
-  // Tekil kelime seslendirmelerinde parantez içindeki açıklamaları temizle: "ben (zijn)" -> "ben"
-  if (!options.onBoundary && !options.onWord && /\([^)]*\)/.test(cleanText)) {
-    cleanText = cleanText.replace(/\s*\([^)]*\)/g, '').trim() || text;
+  let cleanText = text.trim();
+
+  if (!options.onBoundary && !options.onWord) {
+    cleanText = cleanText.replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/\([^)]*\)/.test(cleanText)) {
+      cleanText = cleanText.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+    }
+  }
+
+  if (!cleanText || PUNCTUATION_ONLY_REGEX.test(cleanText)) {
+    if (options.onEnd) options.onEnd();
+    return { cancel: () => {} };
   }
 
   return speakDutchWithHighlight(cleanText, options);
@@ -727,10 +972,10 @@ export const speakDutch = (text, options = {}) => {
 // Hız ve ses testi için örnek cümle
 export const testDutchSpeech = (customRate) => {
   const testPhrases = [
-    "Goedemorgen! Hoe gaat het met u?",
-    "Welkom in Nederland, laten we samen oefenen.",
-    "Hallo! Dit is een test voor de uitspraak."
+    'Goedemorgen! Hoe gaat het met u?',
+    'Welkom in Nederland, laten we samen oefenen.',
+    'Hallo! Dit is een test voor de uitspraak.',
   ];
   const phrase = testPhrases[Math.floor(Math.random() * testPhrases.length)];
-  speakDutch(phrase, { rate: customRate, speaker: 'Emma' });
+  return speakDutch(phrase, { rate: customRate, speaker: 'Emma' });
 };
